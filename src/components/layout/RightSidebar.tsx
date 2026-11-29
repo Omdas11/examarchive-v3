@@ -24,8 +24,9 @@ export interface SidebarProfileResponse {
   total_uploads: number;
   approval_pct: number;
   verified_count?: number;
-  /** True when the user is listed in `md_verifiers` — drives the
-   * MD Verification sidebar entry for student verifiers. */
+  /** True when the user is listed in `md_verifiers`. Kept for the profile
+   *  API; no sidebar item uses it since the MD Verification page was
+   *  replaced by Reconstructed Papers (admin-only). */
   is_md_verifier?: boolean;
   ai_credits: number;
   /** Daily login reward awarded on this call, if this is the user's first
@@ -33,6 +34,14 @@ export interface SidebarProfileResponse {
   daily_reward?: { xp: number; streak: number } | null;
   /** True once the user clicked Join on the WhatsApp channel popup. */
   whatsapp_channel_joined?: boolean;
+  /**
+   * True while the user holds an active Supporter pass (paid subscription),
+   * from /api/profile — the popup gate uses this, not just the role flag,
+   * so a subscriber whose verify never ran still stops seeing the popup
+   * once the pass is active. Null expiry when not a supporter.
+   */
+  is_supporter?: boolean;
+  supporter_expires_at?: number | null;
 }
 
 interface RightSidebarProps {

@@ -1,5 +1,6 @@
 import { type NextRequest, NextResponse } from "next/server";
 import { getServerUser } from "@/lib/auth-cf";
+import { isModerator } from "@/lib/roles";
 import { isValidSignedPdfDownloadToken } from "@/lib/pdf-download-link";
 import { verifyTurnstileDownloadToken } from "@/lib/turnstile";
 import { getPaperByFileId, getPapersBucket } from "@/lib/d1";
@@ -44,7 +45,9 @@ function fileNameFromKey(fileKey: string): string {
  * Requires either:
  * - a valid Turnstile download token (`ctoken`, issued after passing the
  *   Cloudflare Turnstile check), or
- * - a valid HMAC-signed download token generated for email delivery links.
+ * - a valid HMAC-signed download token generated for email delivery links, or
+ * - a logged-in moderator/founder session (admin pages open the original
+ *   PDF with no human check).
  *
  * NOTE: a bare logged-in session is NOT enough — the Turnstile gate
  * applies to logged-in users too, so a bot with an account cannot
@@ -53,7 +56,8 @@ function fileNameFromKey(fileKey: string): string {
  * deferred). `getServerUser` is only consulted on the failure path, to
  * decide between redirect-to-login (guest) and 403 (logged-in) — it is
  * never called on the serving path, so a guest download costs no
- * Appwrite calls at all.
+ * Appwrite calls at all. (Admins are the exception: their role is checked
+ * up front so the admin pages can link the original PDF directly.)
  *
  * Deliberately NOT ported (Cloudflare phase): the download watermark
  * (lib/pdf-watermark reads a font file from disk with node:fs — not
@@ -95,6 +99,13 @@ export async function GET(
     token: signedToken,
   });
 
+  // Admins open the original PDF straight from the admin pages — no human
+  // check there. Moderators and the founder are trusted; the Turnstile gate
+  // below still applies to every other logged-in user and to guests.
+  const adminUser = await getServerUser();
+  const isAdminBypass =
+    !!adminUser && isModerator(adminUser.role);
+
   // A download needs a Turnstile token (`ctoken`, issued after passing
   // the Turnstile check) or a signed token (AI-generated PDF links). A
   // bare session is NOT enough — the Turnstile gate applies to logged-in
@@ -104,9 +115,8 @@ export async function GET(
     fileId,
     token: turnstileToken,
   });
-  if (!hasValidSignedToken && !hasValidTurnstileToken) {
-    const user = await getServerUser();
-    if (!user) {
+  if (!hasValidSignedToken && !hasValidTurnstileToken && !isAdminBypass) {
+    if (!adminUser) {
       // Redirect unauthenticated visitors to the login page instead of
       // returning a raw 401 so the browser navigates to sign-in when the
       // PDF is opened in a new tab.
@@ -119,12 +129,14 @@ export async function GET(
   }
 
   const requestedDownload = request.nextUrl.searchParams.get("download") === "1";
-  // A download is: an HMAC-signed link (always a download), or an explicit
-  // download=1 request backed by a valid Turnstile token. Without
-  // download=1 the file is served inline so the browser shows it in its
-  // PDF viewer (the "View" action).
+  // A download is: an HMAC-signed link (always a download), an explicit
+  // download=1 request backed by a valid Turnstile token, or an admin
+  // requesting download=1. Without download=1 the file is served inline
+  // so the browser shows it in its PDF viewer (the "View" action).
   const shouldDownload =
-    hasValidSignedToken || (hasValidTurnstileToken && requestedDownload);
+    hasValidSignedToken ||
+    (hasValidTurnstileToken && requestedDownload) ||
+    (isAdminBypass && requestedDownload);
 
   try {
     // Direct (uncached) D1 lookup: the file_id -> file_key mapping is

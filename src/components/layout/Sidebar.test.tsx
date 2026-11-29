@@ -9,9 +9,9 @@ jest.mock("next/navigation", () => ({
 const ITEMS = [
   { label: "Browse", icon: "search", href: "/browse" },
   {
-    label: "MD Verification",
+    label: "Reconstructed Papers",
     icon: "fact_check",
-    href: "/admin/md-verification",
+    href: "/admin/reconstructed-papers",
     tag: "New",
     badge: 3,
   },
@@ -42,10 +42,10 @@ describe("Sidebar collapsed-rail tooltip", () => {
       <Sidebar items={ITEMS} isCollapsed isLoggedIn userRole="founder" />
     );
     const nav = container.querySelector('nav[aria-label="Primary"]')!;
-    fireEvent.mouseEnter(screen.getByLabelText("MD Verification"));
+    fireEvent.mouseEnter(screen.getByLabelText("Reconstructed Papers"));
     const tooltip = document.body.querySelector('[role="tooltip"]');
     expect(tooltip).not.toBeNull();
-    expect(tooltip!.textContent).toContain("MD Verification");
+    expect(tooltip!.textContent).toContain("Reconstructed Papers");
     expect(tooltip!.textContent).toContain("New");
     expect(tooltip!.textContent).toContain("(3)");
     expect(nav.querySelector('[role="tooltip"]')).toBeNull();
@@ -55,7 +55,7 @@ describe("Sidebar collapsed-rail tooltip", () => {
     render(
       <Sidebar items={ITEMS} isCollapsed isLoggedIn userRole="founder" />
     );
-    const link = screen.getByLabelText("MD Verification");
+    const link = screen.getByLabelText("Reconstructed Papers");
     fireEvent.mouseEnter(link);
     expect(document.body.querySelector('[role="tooltip"]')).not.toBeNull();
     fireEvent.mouseLeave(link);
@@ -66,7 +66,7 @@ describe("Sidebar collapsed-rail tooltip", () => {
     render(
       <Sidebar items={ITEMS} isCollapsed={false} isLoggedIn userRole="founder" />
     );
-    fireEvent.mouseEnter(screen.getByText("MD Verification"));
+    fireEvent.mouseEnter(screen.getByText("Reconstructed Papers"));
     expect(document.body.querySelector('[role="tooltip"]')).toBeNull();
   });
 });

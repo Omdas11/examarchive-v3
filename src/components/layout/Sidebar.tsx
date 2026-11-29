@@ -111,8 +111,8 @@ export default function Sidebar({
     if (pathname === href) return true;
     if (hasExactMatch) return false;
     if (!pathname.startsWith(href + '/')) return false;
-    // Longest prefix wins: on /admin/md-verification/<id> the
-    // MD Verification item wins over Admin Panel (/admin), so only one
+    // Longest prefix wins: on /admin/reconstructed-papers/<code> the
+    // Reconstructed Papers item wins over Admin Panel (/admin), so only one
     // item glows on detail pages.
     return !visibleItems.some(
       (other) =>
