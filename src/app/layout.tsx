@@ -7,7 +7,6 @@ import "./globals.css";
 // fonts or spacing. The CSS is bundled once here, not per page.
 import "katex/dist/katex.min.css";
 import { getServerUser } from "@/lib/auth-cf";
-import { ADS_ENABLED } from "@/lib/site-flags";
 import DebugPanel from "@/components/DebugPanel";
 import { ToastProvider } from "@/components/ToastContext";
 import CourseSetupWrapper from "@/components/CourseSetupWrapper";
@@ -107,15 +106,6 @@ export const metadata: Metadata = {
       "max-video-preview": -1,
     },
   },
-  // Monetag site verification (fallback for the sw_0_g67j.js file method).
-  // Only emitted while ADS_ENABLED — no ad output at all when ads are off.
-  ...(ADS_ENABLED
-    ? {
-        other: {
-          monetag: "ce6c769abfa1d682f3fde191dc4c2aa3",
-        },
-      }
-    : {}),
 };
 
 /** JSON-LD structured data (WebSite schema). */
@@ -177,15 +167,13 @@ export default async function RootLayout({
         <script>{THEME_INIT_SCRIPT}</script>
         <script>{SERVICE_WORKER_SCRIPT}</script>
         {/* AdSense site-connection script, exactly as Google gives it.
-            Always emitted, even while ADS_ENABLED is false, so Google can
-            detect and verify the site for AdSense approval. It is in the
-            HTML head on every page so Google can detect it without needing
-            a cookie choice first. The script alone shows no ads and creates
-            no ad units: ads only appear after AdSense approval, and
-            personalised ads only after the visitor accepts cookies. Google
-            Analytics, by contrast, stays fully gated by the cookie banner.
-            (Was gated by ADS_ENABLED until 26 Nov 2026, which switched the
-            script off on the live site and made the code undetectable.) */}
+            Always emitted, so Google can detect and verify the site for
+            AdSense approval. It is in the HTML head on every page so Google
+            can detect it without needing a cookie choice first. The script
+            alone shows no ads and creates no ad units: ads only appear after
+            AdSense approval, and personalised ads only after the visitor
+            accepts cookies. Google Analytics, by contrast, stays fully gated
+            by the cookie banner. */}
         <script
           async
           fetchPriority="low"
