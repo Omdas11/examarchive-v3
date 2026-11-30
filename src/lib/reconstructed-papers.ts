@@ -3,7 +3,11 @@ import { getD1 } from "@/lib/d1";
 /** One reconstructed question paper (admin-only). Built from the verified
  *  questions database: clean markdown rebuilt from the question rows, so
  *  the paper reads like the original without needing the scanned PDF.
- *  Seeded from the 373 clean papers (migration 0018). */
+ *  Seeded from the 373 clean papers (migration 0018). The original PDF
+ *  link is stored directly on the row (migration 0020): the papers table
+ *  is matched by normalised code + year, with split papers resolved by
+ *  title/file_key, so 369 of 373 have a link; the 4 with no original in
+ *  the archive keep NULL. */
 export interface ReconstructedPaper {
   paper_code: string;
   title: string;
@@ -34,7 +38,7 @@ interface ReconstructedRow {
   time: string | null;
   question_count: number;
   md_content: string;
-  file_url: string | null;
+  original_pdf_url: string | null;
 }
 
 function toReconstructedPaper(row: ReconstructedRow): ReconstructedPaper {
@@ -51,24 +55,21 @@ function toReconstructedPaper(row: ReconstructedRow): ReconstructedPaper {
     time: row.time,
     question_count: Number(row.question_count),
     md_content: row.md_content,
-    original_pdf_url: row.file_url,
+    original_pdf_url: row.original_pdf_url,
   };
 }
 
-/** All reconstructed papers, with the original PDF link joined from the
- *  papers table (course_code = paper code without the -YYYY suffix, same
- *  year). Papers with no matching original PDF get original_pdf_url null. */
+/** All reconstructed papers. The original PDF link is read straight off
+ *  the row (migration 0020); papers with no original in the archive get
+ *  original_pdf_url null. */
 export async function getAllReconstructedPapers(): Promise<ReconstructedPaper[]> {
   const db = await getD1();
   const res = await db
     .prepare(
       `SELECT r.paper_code, r.title, r.subject, r.year, r.semester,
               r.paper_type, r.programme, r.full_marks, r.pass_marks, r.time,
-              r.question_count, r.md_content, p.file_url
+              r.question_count, r.md_content, r.original_pdf_url
        FROM reconstructed_papers r
-       LEFT JOIN papers p
-         ON p.course_code = SUBSTR(r.paper_code, 1, LENGTH(r.paper_code) - 5)
-        AND p.year = r.year
        ORDER BY r.year DESC, r.subject ASC, r.paper_code ASC`,
     )
     .all<ReconstructedRow>();
@@ -84,11 +85,8 @@ export async function getReconstructedPaper(
     .prepare(
       `SELECT r.paper_code, r.title, r.subject, r.year, r.semester,
               r.paper_type, r.programme, r.full_marks, r.pass_marks, r.time,
-              r.question_count, r.md_content, p.file_url
+              r.question_count, r.md_content, r.original_pdf_url
        FROM reconstructed_papers r
-       LEFT JOIN papers p
-         ON p.course_code = SUBSTR(r.paper_code, 1, LENGTH(r.paper_code) - 5)
-        AND p.year = r.year
        WHERE r.paper_code = ? LIMIT 1`,
     )
     .bind(code.toUpperCase())
