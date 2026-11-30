@@ -94,7 +94,6 @@ export const APP_SIDEBAR_ITEMS: AppSidebarItem[] = [
     label: "AI Notes",
     icon: "auto_awesome",
     href: "/ai-content",
-    tag: "Experimental",
   },
   {
     label: "Study Resources",

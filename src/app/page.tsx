@@ -72,7 +72,7 @@ const HOW_IT_WORKS = [
 /**
  * Homepage numbers come from D1 via getHomepageStatsD1() (src/lib/d1.ts):
  * approved paper count, distinct syllabus paper count, user count, 8
- * newest papers, 3 approved feedback entries — cached 1h. The old
+ * newest papers — cached 1h. The old
  * Appwrite getHomepageData was removed on the migrate/cloudflare branch
  * (Appwrite reads are exhausted; the live site is down). Auth is deferred
  * (Phase 5) — getServerUser() below returns null for guests, so the page
@@ -87,7 +87,6 @@ export default async function HomePage() {
     syllabusTotal,
     usersTotal,
     recentPapers,
-    feedbackEntries,
   } = await getHomepageStatsD1();
 
   const stats: { label: string; value: number; icon: React.ReactNode }[] = [
@@ -378,52 +377,6 @@ export default async function HomePage() {
               Contact Us
             </Link>
           </div>
-        </section>
-
-        {/* ── Student Feedback ── */}
-        <section className="py-16 ea-scroll-in">
-          <h2 className="mb-10 text-2xl font-extrabold tracking-tight text-center">Student Voices</h2>
-          {feedbackEntries.length > 0 ? (
-            <div className="grid gap-6 sm:grid-cols-3">
-              {feedbackEntries.map((t) => (
-                <div key={t.id} className="bg-surface p-8 rounded-[2rem] border border-outline-variant/10 shadow-lift flex flex-col h-full hover:shadow-ambient transition-all">
-                  <div className="mb-6 text-primary flex">
-                    <span className="material-symbols-outlined font-black">format_quote</span>
-                  </div>
-                  <p
-                    className="text-sm font-medium leading-relaxed mb-8 flex-1 italic text-on-surface/80"
-                  >
-                    &ldquo;{t.text}&rdquo;
-                  </p>
-                  <div className="flex items-center gap-4">
-                    <div
-                      className="h-12 w-12 rounded-2xl flex items-center justify-center text-lg font-black text-on-primary shrink-0 shadow-sm"
-                      style={{ background: "var(--color-primary)" }}
-                      aria-hidden="true"
-                    >
-                      {t.name.charAt(0).toUpperCase()}
-                    </div>
-                    <div className="min-w-0">
-                      <p className="text-sm font-extrabold text-on-surface truncate">{t.name}</p>
-                      <p className="text-[11px] font-bold uppercase tracking-widest text-on-surface-variant/60 truncate">{t.university}</p>
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          ) : (
-            <div className="bg-surface p-10 text-center rounded-3xl border border-outline-variant/10 shadow-lift max-w-xl mx-auto">
-              <p className="text-on-surface-variant font-medium mb-6">
-                No reviews yet — be the first to share your experience!
-              </p>
-              <a
-                href="mailto:feedback@examarchive.dev"
-                className="bg-surface-container-low text-primary font-bold text-sm px-8 py-3 rounded-full hover:bg-surface-container transition-all inline-block"
-              >
-                Send Feedback
-              </a>
-            </div>
-          )}
         </section>
 
       </div>

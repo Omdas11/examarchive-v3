@@ -80,7 +80,7 @@ export default async function TermsPage() {
           </p>
           <p className="mt-2">
             Many papers in the archive come from different sources — including Assam
-            University, LearnFo, E-learning Info, and student contributions — and are
+            University, other public archives, and student contributions — and are
             credited on the paper pages where the source is known. See our{" "}
             <Link href="/disclaimer" style={{ color: "var(--color-primary)" }} className="underline">
               Disclaimer
@@ -114,13 +114,10 @@ export default async function TermsPage() {
           <p className="mt-2">
             ExamArchive shows advertising to help keep the archive free. Google AdSense ads
             appear only after advertising is approved and you accept cookies in the cookie
-            banner. We also use Monetag: its ad tag runs on every page and may show ads as
-            configured in the Monetag dashboard. Monetag push notifications are sent only if
-            you allow notifications in your browser, and you can turn them off at any time in
-            your browser&apos;s site settings. The ads shown — including push notifications —
-            are chosen by the advertising networks, not by ExamArchive, and ExamArchive does
-            not endorse the advertised products or services. You can change your cookie choice
-            at any time from the Cookie Settings link in the footer. See our{" "}
+            banner. No other advertising network is currently in use on the site. The ads
+            shown are chosen by the advertising network, not by ExamArchive, and ExamArchive
+            does not endorse the advertised products or services. You can change your cookie
+            choice at any time from the Cookie Settings link in the footer. See our{" "}
             <Link href="/privacy" style={{ color: "var(--color-primary)" }} className="underline">
               Privacy Policy
             </Link>{" "}
