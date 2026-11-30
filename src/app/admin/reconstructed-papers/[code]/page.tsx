@@ -6,7 +6,7 @@ import { isModerator } from "@/lib/roles";
 import { getReconstructedPaper } from "@/lib/reconstructed-papers";
 import MainLayout from "@/components/layout/MainLayout";
 import { APP_SIDEBAR_ITEMS } from "@/components/layout/appSidebarItems";
-import MarkdownNotesRenderer from "@/app/ai-content/MarkdownNotesRenderer";
+import ReconstructedPaperView from "../ReconstructedPaperView";
 import { PAPER_TYPE_COLORS } from "@/components/PaperCard";
 
 export const metadata: Metadata = {
@@ -107,10 +107,8 @@ export default async function AdminReconstructedPaperDetailPage({
           </p>
         </div>
 
-        <div className="mt-6 rounded-[2rem] bg-surface p-6 sm:p-8 shadow-ambient border border-outline-variant/5">
-          <div className="markdown-preview prose max-w-none">
-            <MarkdownNotesRenderer markdown={body} />
-          </div>
+        <div className="mt-6">
+          <ReconstructedPaperView markdown={body} />
         </div>
       </section>
     </MainLayout>
