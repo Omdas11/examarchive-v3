@@ -78,13 +78,28 @@ export async function getRazorpayOrder(
 export async function getRazorpayPayment(
   keys: { keyId: string; keySecret: string },
   paymentId: string,
-): Promise<{ id: string; status: string; amount: number; order_id: string }> {
+): Promise<{
+  id: string;
+  status: string;
+  amount: number;
+  order_id: string;
+  /** Customer email collected at Checkout, when the payer provided one. */
+  email?: string;
+  subscription_id?: string;
+}> {
   const res = await fetch(
     `https://api.razorpay.com/v1/payments/${encodeURIComponent(paymentId)}`,
     { headers: { Authorization: basicAuth(keys.keyId, keys.keySecret) } },
   );
   if (!res.ok) throw new Error(`Razorpay payment fetch failed (${res.status})`);
-  return (await res.json()) as { id: string; status: string; amount: number; order_id: string };
+  return (await res.json()) as {
+    id: string;
+    status: string;
+    amount: number;
+    order_id: string;
+    email?: string;
+    subscription_id?: string;
+  };
 }
 
 /** Supporter plan id, read from the Worker env at runtime (never process.env — Worker secrets are not in process.env). Returns null when unset. */
@@ -94,6 +109,24 @@ export async function getRazorpayPlanIdAsync(): Promise<string | null> {
     const planId = (env as unknown as Record<string, string | undefined>)
       .RAZORPAY_PLAN_ID_SUPPORTER;
     return planId || null;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Razorpay webhook secret, set in the Razorpay dashboard when the webhook
+ * is created (Settings -> Webhooks) and stored as the Worker secret
+ * RAZORPAY_WEBHOOK_SECRET. This is NOT the API key_secret — Razorpay
+ * signs webhook deliveries with the per-webhook secret. Returns null
+ * when unset, in which case the webhook endpoint refuses deliveries.
+ */
+export async function getRazorpayWebhookSecretAsync(): Promise<string | null> {
+  try {
+    const { env } = await getCloudflareContext({ async: true });
+    const secret = (env as unknown as Record<string, string | undefined>)
+      .RAZORPAY_WEBHOOK_SECRET;
+    return secret || null;
   } catch {
     return null;
   }
@@ -112,10 +145,9 @@ export interface RazorpaySubscription {
 /**
  * Create a Razorpay subscription for the Supporter plan.
  * total_count: 12 — one year of monthly cycles; after the 12th charge the
- * subscription ends by itself instead of billing forever. NOTE: the site
- * has no Razorpay webhook yet, so later monthly charges do NOT extend the
- * site pass automatically — the pass granted at verify time lasts 30 days,
- * and renewal handling needs a webhook endpoint (follow-up work).
+ * subscription ends by itself instead of billing forever. Monthly charges
+ * are handled by the webhook at /api/webhooks/razorpay (subscription.charged
+ * extends the site pass); the pass granted at verify time lasts 30 days.
  */
 export async function createRazorpaySubscription(
   keys: { keyId: string; keySecret: string },
@@ -200,4 +232,19 @@ export async function verifyRazorpaySubscriptionSignature(
   signature: string,
 ): Promise<boolean> {
   return verifyHmacHex(keySecret, `${subscriptionId}|${paymentId}`, signature);
+}
+
+/**
+ * Verify a Razorpay webhook delivery: HMAC-SHA256 of the RAW request body
+ * (exact bytes Razorpay sent) using the per-webhook secret, compared
+ * against the X-Razorpay-Signature header. The raw body string must be
+ * passed untouched — re-serializing the parsed JSON changes the bytes
+ * and the check fails.
+ */
+export async function verifyRazorpayWebhookSignature(
+  webhookSecret: string,
+  rawBody: string,
+  signature: string,
+): Promise<boolean> {
+  return verifyHmacHex(webhookSecret, rawBody, signature);
 }

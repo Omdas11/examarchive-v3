@@ -1,6 +1,8 @@
 import { NextResponse, type NextRequest } from "next/server";
+import { getCloudflareContext } from "@opennextjs/cloudflare";
 import { getD1 } from "@/lib/d1";
 import { getServerUser } from "@/lib/auth-cf";
+import { SUPPORT_STATS_KV_KEY } from "@/lib/support";
 import {
   getRazorpayKeysAsync,
   getRazorpayPayment,
@@ -8,6 +10,7 @@ import {
   getRazorpaySubscription,
   verifyRazorpaySubscriptionSignature,
 } from "@/lib/razorpay-cf";
+import { sendSubscriptionConfirmationEmail } from "@/lib/support-emails";
 
 /**
  * First monthly charge of the Supporter plan, in paise (Rs 29).
@@ -29,9 +32,9 @@ const SUPPORTER_DURATION_MS = 30 * 24 * 60 * 60 * 1000;
  * returns the expiry. A replayed or tampered callback fails closed and
  * changes nothing; verifying an already-active pass returns success.
  *
- * NOTE: later monthly charges (total_count 12 on the Razorpay subscription)
- * do not extend the site pass — the site has no Razorpay webhook yet, so a
- * renewal endpoint is still follow-up work.
+ * NOTE: later monthly charges are handled by the Razorpay webhook at
+ * /api/webhooks/razorpay (subscription.charged extends the pass), so a
+ * renewal needs no verify call from the browser.
  */
 export async function POST(request: NextRequest) {
   const user = await getServerUser().catch(() => null);
@@ -160,9 +163,14 @@ export async function POST(request: NextRequest) {
   // Grant the supporter custom role: secondary slot first, tertiary if the
   // secondary slot already holds another custom role (mentor etc.).
   const rolesRow = await db
-    .prepare("SELECT secondary_role, tertiary_role FROM users WHERE id = ? LIMIT 1")
+    .prepare("SELECT email, name, secondary_role, tertiary_role FROM users WHERE id = ? LIMIT 1")
     .bind(user.id)
-    .first<{ secondary_role: string | null; tertiary_role: string | null }>();
+    .first<{
+      email: string;
+      name: string | null;
+      secondary_role: string | null;
+      tertiary_role: string | null;
+    }>();
   if (rolesRow) {
     if (!rolesRow.secondary_role) {
       await db
@@ -178,6 +186,54 @@ export async function POST(request: NextRequest) {
         .bind(now, user.id)
         .run();
     }
+  }
+
+  // Best-effort confirmation email — never fail the subscription over it.
+  // The pass above is already active, so the mail promises nothing ungranted.
+  try {
+    await sendSubscriptionConfirmationEmail({
+      email: rolesRow?.email ?? user.email,
+      name: rolesRow?.name ?? null,
+      subscriptionId,
+      expiresAt,
+    });
+  } catch (e) {
+    console.error("Supporter confirmation email failed:", e);
+  }
+
+  // Record the first payment in the support ledger so the public fund
+  // total counts subscriptions too (stats sums paid donations). Idempotent
+  // on the Razorpay payment id; failures never fail the subscription.
+  try {
+    const existing = await db
+      .prepare("SELECT id FROM donations WHERE razorpay_payment_id = ? LIMIT 1")
+      .bind(paymentId)
+      .first<{ id: string }>();
+    if (!existing) {
+      await db
+        .prepare(
+          "INSERT INTO donations (id, user_id, donor_name, amount_paise, currency, status, razorpay_payment_id, created_at, updated_at) VALUES (?, ?, ?, ?, 'INR', 'paid', ?, ?, ?)",
+        )
+        .bind(
+          crypto.randomUUID(),
+          user.id,
+          rolesRow?.name ?? user.name,
+          SUPPORTER_AMOUNT_PAISE,
+          paymentId,
+          now,
+          now,
+        )
+        .run();
+    }
+    try {
+      const { env } = await getCloudflareContext({ async: true });
+      const kv = (env as { CACHE?: KVNamespace }).CACHE;
+      if (kv) await kv.delete(SUPPORT_STATS_KV_KEY);
+    } catch {
+      // stats cache expires in 5 min anyway
+    }
+  } catch (e) {
+    console.error("Supporter ledger record failed:", e);
   }
 
   return NextResponse.json({

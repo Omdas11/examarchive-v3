@@ -163,11 +163,10 @@ export const APP_SIDEBAR_ITEMS: AppSidebarItem[] = [
     roles: ["moderator", "founder"],
   },
   {
-    label: "MD Verification",
+    label: "Reconstructed Papers",
     icon: "fact_check",
-    href: "/admin/md-verification",
-    roles: ["moderator", "founder", "verification_admin"],
-    showForMdVerifier: true,
+    href: "/admin/reconstructed-papers",
+    roles: ["moderator", "founder"],
   },
   // ── Founder only ──────────────────────────────────────
   {

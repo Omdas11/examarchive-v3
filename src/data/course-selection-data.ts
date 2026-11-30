@@ -109,11 +109,7 @@ export const VAC_OPTIONS: ReadonlyArray<string> = [
   "UI",
   "NSS",
   "NCC",
-  "Sports",
-  "DTS",
   "HW",
-  "Yoga",
-  "GCS",
 ];
 
 /** Stored user course preferences. */

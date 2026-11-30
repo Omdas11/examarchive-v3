@@ -187,6 +187,7 @@ export default function MainLayout({
     if (!profileChecked) return;
     if (pathname === "/maintenance-cost") return;
     if (
+      sidebarProfile?.is_supporter === true ||
       sidebarProfile?.role === "supporter" ||
       sidebarProfile?.secondary_role === "supporter" ||
       sidebarProfile?.tertiary_role === "supporter"

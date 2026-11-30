@@ -309,6 +309,55 @@ export async function GET() {
     // ignore
   }
 
+  // Supporter pass (paid subscription) — the popup gate and the badge use
+  // this, not just the role flag: the role is only granted by the verify
+  // endpoint, so a subscriber whose verify never ran (closed tab after
+  // paying) would keep seeing the popup. An active pass here also heals
+  // the role, so the profile badge shows too. Best-effort: failures just
+  // mean is_supporter stays false.
+  let is_supporter = false;
+  let supporter_expires_at: number | null = null;
+  let effectiveSecondaryRole: string | null = user.secondary_role ?? null;
+  let effectiveTertiaryRole: string | null = user.tertiary_role ?? null;
+  try {
+    const db = await getD1();
+    const passRow = await db
+      .prepare(
+        "SELECT expires_at FROM user_passes WHERE user_id = ? AND pass_id = 'supporter' AND status = 'active' AND expires_at > ? LIMIT 1",
+      )
+      .bind(user.id, Date.now())
+      .first<{ expires_at: number }>();
+    if (passRow) {
+      is_supporter = true;
+      supporter_expires_at = passRow.expires_at;
+      if (
+        effectiveSecondaryRole !== "supporter" &&
+        effectiveTertiaryRole !== "supporter"
+      ) {
+        const now = Date.now();
+        if (!effectiveSecondaryRole) {
+          await db
+            .prepare(
+              "UPDATE users SET secondary_role = 'supporter', updated_at = ? WHERE id = ?",
+            )
+            .bind(now, user.id)
+            .run();
+          effectiveSecondaryRole = "supporter";
+        } else if (!effectiveTertiaryRole) {
+          await db
+            .prepare(
+              "UPDATE users SET tertiary_role = 'supporter', updated_at = ? WHERE id = ?",
+            )
+            .bind(now, user.id)
+            .run();
+          effectiveTertiaryRole = "supporter";
+        }
+      }
+    }
+  } catch {
+    // ignore — popup shows, role unchanged
+  }
+
   return NextResponse.json({
     id: user.id,
     email: user.email,
@@ -316,8 +365,10 @@ export async function GET() {
     username: user.username,
     avatar_url: user.avatar_url,
     role: user.role,
-    secondary_role: user.secondary_role ?? null,
-    tertiary_role: user.tertiary_role ?? null,
+    secondary_role: effectiveSecondaryRole,
+    tertiary_role: effectiveTertiaryRole,
+    is_supporter,
+    supporter_expires_at,
     tier: user.tier ?? "bronze",
     xp: dbXp,
     streak_days: dbStreakDays,

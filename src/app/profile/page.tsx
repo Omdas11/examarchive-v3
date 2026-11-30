@@ -3,6 +3,8 @@ import { redirect } from "next/navigation";
 import { getServerUser } from "@/lib/auth-cf";
 import { getD1, getRecentUserActivityD1, type UserActivityEntry } from "@/lib/d1";
 import ProfileEditor from "./ProfileEditor";
+import CopyUserIdButton from "./CopyUserIdButton";
+import DiscordLinkCodeButton from "./DiscordLinkCodeButton";
 import { TierBadge } from "@/components/RoleBadge";
 import { Icon, type IconName } from "@/components/Icons";
 import Breadcrumb from "@/components/Breadcrumb";
@@ -419,9 +421,12 @@ export default async function ProfilePage({
             <dd><TierBadge tier={tier} /></dd>
           </div>
           <hr style={{ borderColor: "var(--color-border)" }} />
-          <div className="flex justify-between">
+          <div className="flex justify-between items-center gap-2">
             <dt style={{ color: "var(--color-text-muted)" }}>User ID</dt>
-            <dd className="font-mono text-xs truncate max-w-[200px]" title={user.id}>{user.id}</dd>
+            <dd className="flex items-center gap-2 min-w-0">
+              <span className="font-mono text-xs truncate max-w-[200px]" title={user.id}>{user.id}</span>
+              <CopyUserIdButton value={user.id} />
+            </dd>
           </div>
         </dl>
       </div>
@@ -475,18 +480,21 @@ export default async function ProfilePage({
             </form>
           </div>
         ) : (
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-full flex items-center justify-center font-bold text-white shrink-0" style={{ background: "#5865F2" }}>
-              D
+          <>
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 rounded-full flex items-center justify-center font-bold text-white shrink-0" style={{ background: "#5865F2" }}>
+                D
+              </div>
+              <div className="min-w-0 flex-1">
+                <p className="text-sm font-semibold">Discord</p>
+                <p className="text-xs" style={{ color: "var(--color-text-muted)" }}>
+                  Link your Discord to show it on your profile and confirm your server membership.
+                </p>
+              </div>
+              <a href="/api/auth/discord/link" className="btn text-sm px-3 py-1.5 shrink-0">Connect</a>
             </div>
-            <div className="min-w-0 flex-1">
-              <p className="text-sm font-semibold">Discord</p>
-              <p className="text-xs" style={{ color: "var(--color-text-muted)" }}>
-                Link your Discord to show it on your profile and confirm your server membership.
-              </p>
-            </div>
-            <a href="/api/auth/discord/link" className="btn text-sm px-3 py-1.5 shrink-0">Connect</a>
-          </div>
+            <DiscordLinkCodeButton />
+          </>
         )}
       </div>
 

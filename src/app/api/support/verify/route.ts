@@ -7,6 +7,7 @@ import {
   verifyRazorpaySignature,
 } from "@/lib/razorpay-cf";
 import { SUPPORT_STATS_KV_KEY } from "@/lib/support";
+import { sendSupportThankYouEmail } from "@/lib/support-emails";
 
 /**
  * POST /api/support/verify — confirm a support payment after Checkout.
@@ -50,10 +51,15 @@ export async function POST(request: NextRequest) {
   const db = await getD1();
   const row = await db
     .prepare(
-      "SELECT id, amount_paise, status FROM donations WHERE razorpay_order_id = ? LIMIT 1",
+      "SELECT id, amount_paise, donor_name, status FROM donations WHERE razorpay_order_id = ? LIMIT 1",
     )
     .bind(orderId)
-    .first<{ id: string; amount_paise: number; status: string }>();
+    .first<{
+      id: string;
+      amount_paise: number;
+      donor_name: string | null;
+      status: string;
+    }>();
   if (!row) {
     return NextResponse.json({ error: "Unknown order." }, { status: 404 });
   }
@@ -64,7 +70,7 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: "This order is no longer payable." }, { status: 400 });
   }
 
-  let payment: { status: string; amount: number; order_id: string };
+  let payment: { status: string; amount: number; order_id: string; email?: string };
   try {
     payment = await getRazorpayPayment(keys, paymentId);
   } catch {
@@ -98,6 +104,21 @@ export async function POST(request: NextRequest) {
     if (kv) await kv.delete(SUPPORT_STATS_KV_KEY);
   } catch {
     // stats cache expires in 5 min anyway
+  }
+
+  // Best-effort thank-you email — never fail the payment over it. The
+  // donations table stores no email, so the address comes from the
+  // Razorpay payment itself; when Checkout collected no email, skip.
+  if (payment.email) {
+    try {
+      await sendSupportThankYouEmail({
+        email: payment.email,
+        donorName: row.donor_name,
+        amountRupees: Math.round(Number(row.amount_paise) / 100),
+      });
+    } catch (e) {
+      console.error("Support thank-you email failed:", e);
+    }
   }
 
   return NextResponse.json({ message: "Thank you for keeping ExamArchive alive!" });
