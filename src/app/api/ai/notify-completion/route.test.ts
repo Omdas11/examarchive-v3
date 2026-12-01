@@ -82,7 +82,7 @@ describe("POST /api/ai/notify-completion", () => {
     const req = makeRequest({ jobId: "job1", status: "completed", fileId: "file1" });
     const res = await POST(req);
     expect(res.status).toBe(200);
-    const json = await res.json();
+    const json = (await res.json()) as Record<string, unknown>;
     expect(json.ok).toBe(true);
   });
 
@@ -97,7 +97,7 @@ describe("POST /api/ai/notify-completion", () => {
     const req = makeRequest({ jobId: "job1", status: "completed", fileId: "file1" });
     const res = await POST(req);
     expect(res.status).toBe(401);
-    const json = await res.json();
+    const json = (await res.json()) as Record<string, unknown>;
     expect(json.error).toMatch(/unauthorized/i);
   });
 
@@ -130,7 +130,7 @@ describe("POST /api/ai/notify-completion", () => {
     const req = makeRequest({ jobId: "job1", status: "completed", fileId: "file1" });
     const res = await POST(req);
     expect(res.status).toBe(200);
-    const json = await res.json();
+    const json = (await res.json()) as Record<string, unknown>;
     expect(json.ok).toBe(true);
   });
 
@@ -159,7 +159,7 @@ describe("POST /api/ai/notify-completion", () => {
     const req = makeRequest({ jobId: "job1", status: "completed", fileId: "file1" });
     const res = await POST(req);
     expect(res.status).toBe(200);
-    const json = await res.json();
+    const json = (await res.json()) as Record<string, unknown>;
     expect(json.ok).toBe(true);
     expect(mockSendGenerationPdfEmail).toHaveBeenCalledTimes(1);
   });
@@ -191,7 +191,7 @@ describe("POST /api/ai/notify-completion", () => {
     });
     const res = await POST(req);
     expect(res.status).toBe(400);
-    const json = await res.json();
+    const json = (await res.json()) as Record<string, unknown>;
     expect(json.error).toMatch(/invalid json/i);
   });
 
@@ -199,7 +199,7 @@ describe("POST /api/ai/notify-completion", () => {
     const req = makeRequest({ status: "completed", fileId: "file1" }, TEST_AUTH_BEARER);
     const res = await POST(req);
     expect(res.status).toBe(400);
-    const json = await res.json();
+    const json = (await res.json()) as Record<string, unknown>;
     expect(json.error).toMatch(/invalid payload/i);
   });
 
@@ -207,7 +207,7 @@ describe("POST /api/ai/notify-completion", () => {
     const req = makeRequest({ jobId: "job1", status: "unknown", fileId: "file1" }, TEST_AUTH_BEARER);
     const res = await POST(req);
     expect(res.status).toBe(400);
-    const json = await res.json();
+    const json = (await res.json()) as Record<string, unknown>;
     expect(json.error).toMatch(/invalid payload/i);
   });
 
@@ -216,7 +216,7 @@ describe("POST /api/ai/notify-completion", () => {
     const req = makeRequest({ jobId: "missing-job", status: "completed", fileId: "file1" }, TEST_AUTH_BEARER);
     const res = await POST(req);
     expect(res.status).toBe(404);
-    const json = await res.json();
+    const json = (await res.json()) as Record<string, unknown>;
     expect(json.error).toMatch(/not found/i);
   });
 
@@ -225,7 +225,7 @@ describe("POST /api/ai/notify-completion", () => {
     const req = makeRequest({ jobId: "missing-job", status: "completed", fileId: "file1" });
     const res = await POST(req);
     expect(res.status).toBe(401);
-    const json = await res.json();
+    const json = (await res.json()) as Record<string, unknown>;
     expect(json.error).toMatch(/unauthorized/i);
   });
 
@@ -254,7 +254,7 @@ describe("POST /api/ai/notify-completion", () => {
       const req = makeRequest({ jobId: "job1", status: "completed", fileId: "file-abc" }, TEST_AUTH_BEARER);
       const res = await POST(req);
       expect(res.status).toBe(200);
-      const json = await res.json();
+      const json = (await res.json()) as Record<string, unknown>;
       expect(json.ok).toBe(true);
       expect(mockSendGenerationPdfEmail).toHaveBeenCalledWith(
         expect.objectContaining({
@@ -280,7 +280,7 @@ describe("POST /api/ai/notify-completion", () => {
       const req = makeRequest({ jobId: "job1", status: "completed", fileId: "" }, TEST_AUTH_BEARER);
       const res = await POST(req);
       expect(res.status).toBe(400);
-      const json = await res.json();
+      const json = (await res.json()) as Record<string, unknown>;
       expect(json.error).toMatch(/missing fileid/i);
     });
 
@@ -289,7 +289,7 @@ describe("POST /api/ai/notify-completion", () => {
       const req = makeRequest({ jobId: "job1", status: "completed", fileId: "file-abc" }, TEST_AUTH_BEARER);
       const res = await POST(req);
       expect(res.status).toBe(500);
-      const json = await res.json();
+      const json = (await res.json()) as Record<string, unknown>;
       expect(json.error).toMatch(/completion email/i);
       expect(mockUpdateDocument).toHaveBeenCalled();
     });
@@ -302,7 +302,7 @@ describe("POST /api/ai/notify-completion", () => {
       const req = makeRequest({ jobId: "job1", status: "completed", fileId: "file-abc" }, TEST_AUTH_BEARER);
       const res = await POST(req);
       expect(res.status).toBe(200);
-      const json = await res.json();
+      const json = (await res.json()) as Record<string, unknown>;
       expect(json.ok).toBe(true);
       expect(json.warning).toBe("email_state_not_persisted");
       expect(mockSendGenerationPdfEmail).toHaveBeenCalledTimes(1);
@@ -366,7 +366,7 @@ describe("POST /api/ai/notify-completion", () => {
       const req = makeRequest({ jobId: "job1", status: "failed", fileId: "" }, TEST_AUTH_BEARER);
       const res = await POST(req);
       expect(res.status).toBe(200);
-      const json = await res.json();
+      const json = (await res.json()) as Record<string, unknown>;
       expect(json.ok).toBe(true);
       expect(mockSendGenerationFailureEmail).toHaveBeenCalledWith(
         expect.objectContaining({
@@ -382,7 +382,7 @@ describe("POST /api/ai/notify-completion", () => {
       const req = makeRequest({ jobId: "job1", status: "failed", fileId: "" }, TEST_AUTH_BEARER);
       const res = await POST(req);
       expect(res.status).toBe(500);
-      const json = await res.json();
+      const json = (await res.json()) as Record<string, unknown>;
       expect(json.error).toMatch(/failure email/i);
       expect(mockUpdateDocument).toHaveBeenCalled();
     });
@@ -395,7 +395,7 @@ describe("POST /api/ai/notify-completion", () => {
       const req = makeRequest({ jobId: "job1", status: "failed", fileId: "" }, TEST_AUTH_BEARER);
       const res = await POST(req);
       expect(res.status).toBe(200);
-      const json = await res.json();
+      const json = (await res.json()) as Record<string, unknown>;
       expect(json.ok).toBe(true);
       expect(json.warning).toBe("email_state_not_persisted");
       expect(mockSendGenerationFailureEmail).toHaveBeenCalledTimes(1);
@@ -473,7 +473,7 @@ describe("POST /api/ai/notify-completion", () => {
       const req = makeRequest({ jobId: "job1", status: "completed", fileId: "file3" }, TEST_AUTH_BEARER);
       const res = await POST(req);
       expect(res.status).toBe(500);
-      const json = await res.json();
+      const json = (await res.json()) as Record<string, unknown>;
       expect(json.error).toMatch(/resolve recipient email/i);
     });
   });

@@ -1,11 +1,6 @@
 import { adminDatabases, adminStorage, BUCKET_ID, COLLECTION, DATABASE_ID, ID, Query, SYLLABUS_BUCKET_ID } from "@/lib/appwrite";
 import { runWebSearch, formatSearchResults } from "@/lib/web-search";
-
-type PdfParseFn = (dataBuffer: Buffer) => Promise<{ text?: string }>;
-
-// Import the implementation entry directly to avoid package debug-mode side effects.
-// eslint-disable-next-line @typescript-eslint/no-require-imports
-const pdfParse = require("pdf-parse/lib/pdf-parse.js") as PdfParseFn;
+import { PDFParse } from "pdf-parse";
 
 export interface CoursePrefsPayload {
   dsc?: string;
@@ -150,8 +145,14 @@ function resolveFileInfo(doc: Record<string, unknown>): { fileId: string; source
 
 async function extractPdfText(bucketId: string, fileId: string): Promise<string> {
   const fileBuffer = await adminStorage().getFileDownload(bucketId, fileId);
-  const data = await pdfParse(Buffer.from(fileBuffer));
-  return cleanText(data.text ?? "");
+  // pdf-parse v2: class-based API (v1's `pdf-parse/lib/pdf-parse.js` function is gone).
+  const parser = new PDFParse({ data: Buffer.from(fileBuffer) });
+  try {
+    const data = await parser.getText();
+    return cleanText(data.text ?? "");
+  } finally {
+    await parser.destroy();
+  }
 }
 
 export async function ingestPdfToRag(args: {
