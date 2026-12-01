@@ -8,16 +8,21 @@ Free past-exam-papers and syllabi archive for Haflong Government College (Assam 
 
 ## What it has
 
-- **654 approved exam papers** (13 HGC departments, Assam University FYUGP) with search, browse by department/semester/year, and PDF view/download. Downloads are gated by Cloudflare Turnstile; guests can download, no login needed. At the 2026-11-20 count there were 653 papers: 479 FYUGP, 134 CBCS, 40 with no code; one more (UNIVAC-101T 2026) was added 2026-11-21.
+- **670 approved exam papers** (13 HGC departments, Assam University FYUGP) with search, browse by department/semester/year, and PDF view/download. Downloads are gated by Cloudflare Turnstile; guests can download, no login needed. D1 count 2026-12-01: 490 FYUGP, 135 CBCS, 45 with no programme recorded.
 - **Syllabus directory:** 517 syllabus papers, 2,585 syllabus rows in the database — temporarily disabled (see status below).
 - **Notes:** 20 study-note PDFs (7th semester, 534 pages) at [/notes](https://examarchive.dev/notes), no login needed.
 - **Accounts & gamification:** one XP ladder (Bronze 0 / Silver 100 / Gold 300 / Platinum 800 / Diamond 1500+); XP is earned by verifying AI content, plus +10 XP on the first signed-in visit of each UTC day (with a day streak). Virtual currency is called **tokens**; AI credits pay for AI Notes. Course picks (DSC/DSM/SEC/IDC/AEC/VAC) are saved to the database and shown to admins.
 - **AI Notes:** generates a study-notes PDF for a topic — 1 free PDF/day per registered account, then 10 credits per set. Currently in maintenance for everyone except the founder (see status below).
 - **Colleges:** [/colleges](https://examarchive.dev/colleges) lists all 75 Assam University-affiliated colleges (HGC shows "Papers available", the rest "Covering soon").
 - **Support:** [/maintenance-cost](https://examarchive.dev/maintenance-cost) shows the site's running costs (everything Rs 0 except the domain) and takes support via Razorpay (minimum Rs 20).
-- **Admin:** dashboard, user management, MD verification queue (syllabus markdown review), and an exam-timetable tracker (`/admin/exam-timetable`) for the Nov–Dec 2026 exams. Moderator/founder only.
+- **XP leaderboard:** [/leaderboard](https://examarchive.dev/leaderboard) ranks users by XP; a mandatory login prompt asks whether to show your name or just your username.
+- **Fellowships & Scholarships:** [/fellowships](https://examarchive.dev/fellowships) lists 13 curated fellowships/scholarships with verified deadlines.
+- **Official notices:** [/notices](https://examarchive.dev/notices) mirrors the latest AUS exam-portal and HGC notices with links to the official PDFs.
+- **Supporter:** ₹29/month via Razorpay — badge on the supporters wall, ask-the-team box, paper requests jump the queue.
+- **Question bank:** 13,003 verified questions from 394 FYUG papers, backing the planned quiz games.
+- **Admin:** dashboard, user management, reconstructed-papers review (`/admin/reconstructed-papers`), and the public exam timetable ([`/exam-timetable`](https://examarchive.dev/exam-timetable)) for the Nov–Dec 2026 exams. Moderator/founder only. (The old `/admin/md-verification` page was removed 2026-11-30.)
 
-## Current status (2026-11-21)
+## Current status (2026-12-01)
 
 - **Open 24/7.** The nightly closure was removed permanently on 2026-11-14.
 - **Live on Cloudflare since 2026-11-18** (DNS cut over, SSL on examarchive.dev + www). Google sign-in only; the old Appwrite login is gone.
@@ -26,8 +31,8 @@ Free past-exam-papers and syllabi archive for Haflong Government College (Assam 
 - **Store is Coming Soon.** Token balances are hidden while the store is closed; the token economy keeps running.
 - **Uploads are team-only** (moderator+). Regular users see a team-handled notice.
 - **Avatar uploads removed.** Google sign-ins use the Google profile photo; everyone else gets initials.
-- **Ads are off** behind the `ADS_ENABLED=false` flag (owner: ads are annoying on an early site). The Privacy/Terms pages and footer still mention ads — out of date until the owner says otherwise.
-- **AdSense not approved yet** (rejected 2026-10-31). Domain `examarchive.dev` renewal (₹2,254.75/yr) is due 2027-01-27 and unpaid.
+- **Ads:** the AdSense verification script runs on every page (ungated since 2026-11-26). Monetag was removed entirely on 2026-11-30 — no Monetag code, tags, or claims remain on the site.
+- **AdSense not approved yet** (3 rejections, latest 2026-11-17). All site-side fixes were done 2026-11-30; the account-side checks and resubmission are the owner's move. Domain `examarchive.dev` renewal (₹2,201.37/yr) is due 2027-01-27 and unpaid; ₹79 raised so far.
 - **Read budget:** D1 reads are budgeted — put a read estimate before any deploy and do no bulk, migration, export, or non-essential data work against production without the owner's explicit ask.
 
 ## Tech
@@ -39,7 +44,7 @@ Next.js 15 (App Router) + [@opennextjs/cloudflare](https://github.com/opennextjs
 - **KV** cache namespace `CACHE`
 - Google sign-in via hand-rolled OIDC with D1 sessions; Cloudflare Turnstile gates downloads and login forms.
 
-Work happens on branch `migrate/cloudflare`. Deploy with `npm run deploy` (builds with OpenNext and deploys to Workers). A legacy `vercel.json` and Appwrite-era files (`.env.example`, Appwrite sync scripts) remain in the repo — they are **not** how the live site is deployed; do not treat a Vercel push as a production deploy.
+Work happens on branch `migrate/cloudflare`. Deploy with `npm run deploy` (builds with OpenNext and deploys to Workers; it needs `CLOUDFLARE_API_TOKEN` in the environment). Every deploy is pushed to GitHub (`origin/migrate/cloudflare`) in the same session — a deploy without a push is how the live site once rolled back a week (2026-11-30). A legacy `vercel.json` and Appwrite-era files (`.env.example`, Appwrite sync scripts) remain in the repo — they are **not** how the live site is deployed; do not treat a Vercel push as a production deploy.
 
 Appwrite was the old backend (Singapore project, database `examarchive`). Data was migrated to D1/R2 in November 2026; the Appwrite project is kept only as a backup source.
 
