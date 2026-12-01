@@ -79,7 +79,13 @@ describe("appwrite", () => {
 
     it("creates, configures and returns an admin client singleton", () => {
       const { createAdminClient } = appwriteModule;
-      const client1 = createAdminClient();
+      // TS 7: the Record-typed module returns unknown; the mock client only
+      // needs its setter spies for these assertions.
+      const client1 = createAdminClient() as {
+        setEndpoint: jest.Mock;
+        setProject: jest.Mock;
+        setKey: jest.Mock;
+      };
       const client2 = createAdminClient();
 
       expect(client1).toBe(client2);
@@ -103,7 +109,11 @@ describe("appwrite", () => {
 
     it("creates, configures and returns a session client", () => {
       const { createSessionClient } = appwriteModule;
-      const client = createSessionClient("session-token");
+      const client = createSessionClient("session-token") as {
+        setEndpoint: jest.Mock;
+        setProject: jest.Mock;
+        setSession: jest.Mock;
+      };
 
       expect(client).toBeDefined();
       expect(client.setEndpoint).toHaveBeenCalledWith("https://endpoint.example.com");
@@ -154,7 +164,7 @@ describe("appwrite", () => {
       const { uploadFileToAppwrite } = appwriteModule;
       const { Storage } = require("node-appwrite");
       const storage = new Storage();
-      const result = await uploadFileToAppwrite(fakeFile);
+      const result = (await uploadFileToAppwrite(fakeFile)) as { fileId: string };
       expect(result.fileId).toBe("mocked-unique-id");
       expect(storage.createFile).toHaveBeenCalledWith("papers", "mocked-unique-id", expect.any(Object));
     });

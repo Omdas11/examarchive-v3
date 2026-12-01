@@ -44,7 +44,7 @@ describe("cleanup-orphaned-files cron", () => {
     const res = await GET(req);
     
     expect(res.status).toBe(403);
-    const body = await res.json();
+    const body = (await res.json()) as Record<string, unknown>;
     expect(body.error).toMatch(/CRON_SECRET is not configured/);
   });
 
@@ -73,7 +73,7 @@ describe("cleanup-orphaned-files cron", () => {
     const res = await GET(req);
     
     expect(res.status).toBe(200);
-    const body = await res.json();
+    const body = (await res.json()) as Record<string, unknown>;
     expect(body.success).toBe(true);
   });
 });

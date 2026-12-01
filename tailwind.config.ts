@@ -1,5 +1,9 @@
 import type { Config } from "tailwindcss";
-import type { PluginAPI } from "tailwindcss/types/config";
+import plugin from "tailwindcss/plugin";
+
+// NOTE (Tailwind v4): `tailwindcss/types/config` no longer exists, so the
+// custom utilities are registered through `plugin()` from
+// "tailwindcss/plugin", which types the `api` param as PluginAPI.
 
 const config: Config = {
   content: [
@@ -143,7 +147,7 @@ const config: Config = {
     },
   },
   plugins: [
-    function (api: PluginAPI) {
+    plugin(function (api) {
       api.addUtilities({
         ".glass": {
           "@apply bg-surface/80 backdrop-blur-md": {},
@@ -188,7 +192,7 @@ const config: Config = {
           }
         },
       });
-    },
+    }),
   ],
 };
 export default config;

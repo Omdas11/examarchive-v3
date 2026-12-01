@@ -3,15 +3,24 @@ import PaperCard from "./PaperCard";
 import type { Paper } from "@/types";
 
 describe("PaperCard", () => {
+  // course_name intentionally equals the title: PaperCard only shows the
+  // course name in the subtitle when it differs from the title, so this
+  // keeps the subtitle "CS101 · 2024" that the tests assert.
+  // file_url intentionally empty: the "missing url" test renders basePaper
+  // as-is and expects the disabled "PDF unavailable" state.
   const basePaper: Paper = {
-    $id: "paper_123",
     id: "paper_123",
     title: "Test Paper",
     course_code: "CS101",
+    course_name: "Test Paper",
     department: "Computer Science",
     year: 2024,
+    semester: "3rd",
+    exam_type: "End Semester",
+    file_url: "",
+    uploaded_by: "user_123",
+    approved: true,
     created_at: new Date().toISOString(),
-    updated_at: new Date().toISOString(),
   };
 
   it("renders basic paper information", () => {

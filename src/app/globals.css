@@ -1,6 +1,5 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+@config "../../tailwind.config.ts";
 
 /* ── Academic Vitality Palette – Light theme (default) ── */
 :root {
@@ -220,6 +219,12 @@ h4 { font-size: 1.05rem; font-weight: 700; }
 h5 { font-size: 0.95rem; font-weight: 600; }
 h6 { font-size: 0.85rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
 
+/* Tailwind v4: `@apply` can only reference real utilities, not plain component
+ * classes. `.btn` is @applied by `.btn-primary`, so it is a utility now. */
+@utility btn {
+  @apply inline-flex items-center justify-center px-8 py-3 text-sm font-bold transition-all rounded-full bg-surface-container text-on-surface shadow-sm;
+}
+
 @layer components {
   .input-field {
     @apply w-full px-5 py-3 text-sm placeholder:text-gray-400/60 focus:outline-none focus:ring-2 focus:ring-primary/20;
@@ -233,9 +238,6 @@ h6 { font-size: 0.85rem; font-weight: 600; text-transform: uppercase; letter-spa
     border-color: var(--color-primary);
   }
 
-  .btn {
-    @apply inline-flex items-center justify-center px-8 py-3 text-sm font-bold transition-all rounded-full bg-surface-container text-on-surface shadow-sm;
-  }
   .btn:hover {
     @apply bg-surface-container-high shadow-md -translate-y-0.5;
   }
