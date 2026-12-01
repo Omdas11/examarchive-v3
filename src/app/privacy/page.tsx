@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { getServerUser } from "@/lib/auth";
+import { getServerUser } from "@/lib/auth-cf";
 import MainLayout from "@/components/layout/MainLayout";
 import { APP_SIDEBAR_ITEMS } from "@/components/layout/appSidebarItems";
 import Link from "next/link";
@@ -7,6 +7,7 @@ import Link from "next/link";
 export const metadata: Metadata = {
   title: "Privacy Policy",
   description: "Privacy Policy for ExamArchive — how we collect, use, and protect your data.",
+  alternates: { canonical: "/privacy" },
 };
 
 export default async function PrivacyPage() {
@@ -111,11 +112,6 @@ export default async function PrivacyPage() {
             </a>
             .
           </p>
-          <p className="mt-2">
-            The Monetag ad tag is not gated by the cookie banner: it runs on every page, and
-            Monetag push notifications are sent only if you allow notifications in your browser.
-            See section 5 for what Monetag receives.
-          </p>
         </div>
 
         <div>
@@ -123,11 +119,8 @@ export default async function PrivacyPage() {
           <p className="mt-2">We use the following third-party services:</p>
           <ul className="mt-2 list-disc pl-5 space-y-1">
             <li>
-              <strong>Appwrite</strong> — backend-as-a-service for authentication, database, and
-              file storage.
-            </li>
-            <li>
-              <strong>Vercel</strong> — hosting and edge network; processes request logs.
+              <strong>Cloudflare</strong> — hosting, edge network, database, and file storage;
+              processes request logs.
             </li>
             <li>
               <strong>Vercel Analytics &amp; Speed Insights</strong> — privacy-friendly, cookieless
@@ -146,14 +139,6 @@ export default async function PrivacyPage() {
               Google can verify the site; it shows no ads on its own. Ads are served, and advertising
               cookies may be set, only once advertising is approved and enabled and you have accepted
               cookies. See section 4 for how to opt out of personalised advertising.
-            </li>
-            <li>
-              <strong>Monetag</strong> — advertising. Its banner ads appear only in clearly
-              marked &ldquo;Advertisement&rdquo; sections on some pages, as configured in the
-              Monetag dashboard. If you allow push
-              notifications, the network receives your IP address, browser and device details,
-              and a subscription identifier, and may send you push notification ads. You can
-              turn notifications off at any time in your browser&apos;s site settings.
             </li>
           </ul>
           <p className="mt-2">

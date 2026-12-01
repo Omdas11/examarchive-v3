@@ -7,9 +7,11 @@ interface ProfileRightSidebarProps {
   roleLabel: string;
   tierLabel: string;
   xpScore: number;
-  approvedCount: number;
-  verifiedCount: number;
-  totalUploads: number;
+  aiCredits: number;
+  /** Every selected course, one per line. */
+  courseLines: string[];
+  /** The DSC subject — the user's major department. */
+  department: string | null;
   streakDays: number;
   joinedDate: string;
 }
@@ -19,9 +21,9 @@ export default function ProfileRightSidebar({
   roleLabel,
   tierLabel,
   xpScore,
-  approvedCount,
-  verifiedCount,
-  totalUploads,
+  aiCredits,
+  courseLines,
+  department,
   streakDays,
   joinedDate,
 }: ProfileRightSidebarProps) {
@@ -120,16 +122,26 @@ export default function ProfileRightSidebar({
                 <dd className="font-semibold">{xpScore}</dd>
               </div>
               <div className="flex justify-between">
-                <dt style={{ color: "var(--color-text-muted)" }}>Approved</dt>
-                <dd>{approvedCount}</dd>
+                <dt style={{ color: "var(--color-text-muted)" }}>AI Credits</dt>
+                <dd>{aiCredits}</dd>
               </div>
               <div className="flex justify-between">
-                <dt style={{ color: "var(--color-text-muted)" }}>Verified</dt>
-                <dd>{verifiedCount}</dd>
+                <dt style={{ color: "var(--color-text-muted)" }}>Department</dt>
+                <dd className="font-medium">{department ?? "Not set yet"}</dd>
               </div>
-              <div className="flex justify-between">
-                <dt style={{ color: "var(--color-text-muted)" }}>Uploads</dt>
-                <dd>{totalUploads}</dd>
+              <div className="flex justify-between gap-4">
+                <dt className="shrink-0" style={{ color: "var(--color-text-muted)" }}>Courses</dt>
+                <dd className="text-right max-w-[220px]">
+                  {courseLines.length > 0 ? (
+                    <span className="flex flex-col gap-0.5">
+                      {courseLines.map((line) => (
+                        <span key={line} className="block">{line}</span>
+                      ))}
+                    </span>
+                  ) : (
+                    "Not set yet"
+                  )}
+                </dd>
               </div>
               <div className="flex justify-between">
                 <dt style={{ color: "var(--color-text-muted)" }}>Streak</dt>

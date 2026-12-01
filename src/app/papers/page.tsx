@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
-import { getServerUser } from "@/lib/auth";
+import { getServerUser } from "@/lib/auth-cf";
 
 export const metadata: Metadata = {
   title: "Browse",
@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 export default async function PapersPage() {
   const user = await getServerUser();
   if (!user) {
-    redirect("/login?next=/browse");
+    redirect("/login?redirect=/browse");
   }
   redirect("/browse");
 }

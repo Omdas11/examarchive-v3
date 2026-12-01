@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
-import { getServerUser } from "@/lib/auth";
+import { getServerUser } from "@/lib/auth-cf";
 import DigitalCuratorDashboard from "@/components/dashboard/DigitalCuratorDashboard";
 
 export const metadata: Metadata = {
@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 export default async function DashboardPage() {
   const user = await getServerUser();
-  if (!user) redirect("/login?next=/dashboard");
+  if (!user) redirect("/login?redirect=/dashboard");
 
   const userName = user.name || user.username || "Scholar";
   const userInitials = userName.slice(0, 2).toUpperCase();

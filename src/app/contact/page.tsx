@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { getServerUser } from "@/lib/auth";
+import { getServerUser } from "@/lib/auth-cf";
 import MainLayout from "@/components/layout/MainLayout";
 import { APP_SIDEBAR_ITEMS } from "@/components/layout/appSidebarItems";
 import Link from "next/link";
@@ -8,6 +8,7 @@ export const metadata: Metadata = {
   title: "Contact Us",
   description:
     "Contact ExamArchive: general questions, paper corrections, and copyright takedown requests.",
+  alternates: { canonical: "/contact" },
 };
 
 const CONTACTS = [

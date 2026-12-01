@@ -2,10 +2,15 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { Plus_Jakarta_Sans, Noto_Sans_Bengali } from "next/font/google";
 import "./globals.css";
-import { getServerUser } from "@/lib/auth";
+// KaTeX styles for `$...$` maths rendered by react-markdown (AI Notes and
+// the MD verification preview). Without this the maths renders with no
+// fonts or spacing. The CSS is bundled once here, not per page.
+import "katex/dist/katex.min.css";
+import { getServerUser } from "@/lib/auth-cf";
 import DebugPanel from "@/components/DebugPanel";
 import { ToastProvider } from "@/components/ToastContext";
 import CourseSetupWrapper from "@/components/CourseSetupWrapper";
+import LeaderboardConsentWrapper from "@/components/LeaderboardConsentWrapper";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Analytics } from "@vercel/analytics/next";
 import GoogleAnalytics from "@/components/GoogleAnalytics";
@@ -68,9 +73,6 @@ export const metadata: Metadata = {
     "free exam papers",
     "study materials",
   ],
-  alternates: {
-    canonical: "/",
-  },
   openGraph: {
     type: "website",
     url: SITE_URL,
@@ -103,10 +105,6 @@ export const metadata: Metadata = {
       "max-image-preview": "large",
       "max-video-preview": -1,
     },
-  },
-  // Monetag site verification (fallback for the sw_0_g67j.js file method).
-  other: {
-    monetag: "ce6c769abfa1d682f3fde191dc4c2aa3",
   },
 };
 
@@ -169,12 +167,13 @@ export default async function RootLayout({
         <script>{THEME_INIT_SCRIPT}</script>
         <script>{SERVICE_WORKER_SCRIPT}</script>
         {/* AdSense site-connection script, exactly as Google gives it.
-            It is in the HTML head on every page so Google can detect it
-            without needing a cookie choice first. The script alone shows
-            no ads and creates no ad units: ads only appear after AdSense
-            approval, and personalised ads only after the visitor accepts
-            cookies. Google Analytics, by contrast, stays fully gated by
-            the cookie banner. */}
+            Always emitted, so Google can detect and verify the site for
+            AdSense approval. It is in the HTML head on every page so Google
+            can detect it without needing a cookie choice first. The script
+            alone shows no ads and creates no ad units: ads only appear after
+            AdSense approval, and personalised ads only after the visitor
+            accepts cookies. Google Analytics, by contrast, stays fully gated
+            by the cookie banner. */}
         <script
           async
           fetchPriority="low"
@@ -190,6 +189,7 @@ export default async function RootLayout({
           <ToastProvider>
             {children}
             <CourseSetupWrapper isLoggedIn={!!user} />
+            <LeaderboardConsentWrapper />
             {process.env.NODE_ENV !== "production" &&
               process.env.NEXT_PUBLIC_ENABLE_DEBUG_PANEL === "true" && (
                 <DebugPanel />

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
-import { getServerUser } from "@/lib/auth";
+import { getServerUser } from "@/lib/auth-cf";
 import SettingsForm from "./SettingsForm";
 import MainLayout from "@/components/layout/MainLayout";
 import { APP_SIDEBAR_ITEMS } from "@/components/layout/appSidebarItems";
@@ -16,7 +16,7 @@ export default async function SettingsPage() {
   const userName = user?.name || "User";
 
   if (!user) {
-    redirect("/login?next=/settings");
+    redirect("/login?redirect=/settings");
   }
 
   return (

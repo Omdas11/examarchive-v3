@@ -12,13 +12,10 @@ import { openCookieSettings } from "@/lib/consent";
 const PLATFORM_LOGOS = [
   { href: "https://github.com/Omdas11/examarchive-v3", title: "GitHub",  src: "/branding/footer/partner-github.png" },
   { href: undefined as string | undefined, title: "Google",  src: "/branding/footer/partner-google.png" },
-  { href: "https://appwrite.io",                       title: "Appwrite", src: "/branding/footer/partner-appwrite.png" },
   // Note: filename was uploaded as "partner-netxjs.png" (typo for "nextjs") — kept as-is to match the actual file.
   { href: "https://nextjs.org",                        title: "Next.js", src: "/branding/footer/partner-netxjs.png" },
-  { href: "https://vercel.com",                        title: "Vercel", src: "/branding/footer/partner-vercel.svg" },
   { href: "https://www.cloudflare.com",                title: "Cloudflare", src: "/branding/footer/partner-cloudflare.svg" },
   { href: "https://razorpay.com",                      title: "Razorpay", src: "/branding/footer/partner-razorpay.svg" },
-  { href: "https://monetag.com",                       title: "Monetag", src: "/branding/footer/partner-monetag.png" },
   { href: "https://discord.com",                       title: "Discord", src: "/branding/footer/partner-discord.svg" },
   { href: "https://gemini.google.com",                 title: "Google Gemini", src: "/branding/footer/partner-googlegemini.svg" },
   { href: "https://muse.ai",                           title: "Muse", src: "/branding/footer/partner-muse.svg" },
@@ -45,11 +42,13 @@ export default function Footer() {
             <h3 className="mb-2 text-xs font-black uppercase tracking-[0.15em] text-primary">Resources</h3>
             <Link href="/" className="hover:text-primary transition-colors text-sm font-medium">Home</Link>
             <Link href="/browse" className="hover:text-primary transition-colors text-sm font-medium">Browse Archive</Link>
+            <Link href="/colleges" className="hover:text-primary transition-colors text-sm font-medium">Colleges under Assam University</Link>
             <Link href="/contact" className="hover:text-primary transition-colors text-sm font-medium">Contact Us</Link>
             <Link href="/syllabus" className="hover:text-primary transition-colors text-sm font-medium">Syllabus Registry</Link>
             <Link href="/guides" className="hover:text-primary transition-colors text-sm font-medium">Study Guides</Link>
             <Link href="/notes" className="hover:text-primary transition-colors text-sm font-medium">7th Semester Notes</Link>
             <Link href="/about" className="hover:text-primary transition-colors text-sm font-medium">About ExamArchive</Link>
+            <Link href="/maintenance-cost" className="hover:text-primary transition-colors text-sm font-medium">Maintenance Costs — Support Us</Link>
           </div>
 
           {/* Platform info */}

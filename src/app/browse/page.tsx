@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
 import type { Paper } from "@/types";
 import { getAllApprovedPapers } from "@/lib/papers-cache";
-import { getServerUser } from "@/lib/auth";
+import { getServerUser } from "@/lib/auth-cf";
 import { isModerator } from "@/lib/roles";
 import MainLayout from "@/components/layout/MainLayout";
-import BannerAd from "@/components/BannerAd";
 import { APP_SIDEBAR_ITEMS } from "@/components/layout/appSidebarItems";
 import BrowseClient from "./BrowseClient";
 
@@ -58,11 +57,10 @@ export default async function BrowsePage({ searchParams }: BrowsePageProps) {
   for (const p of papers) {
     if (p.year) yearSet.add(p.year);
     if (p.department) {
-      const upper = p.department.toUpperCase();
-      if (upper.includes("SCIENCE")) streamSet.add("SCIENCE");
-      else if (upper.includes("ARTS")) streamSet.add("ARTS");
-      else if (upper.includes("COMMERCE")) streamSet.add("COMMERCE");
-      else streamSet.add(p.department.toUpperCase());
+      // One chip per department. Collapsing by keyword ("SCIENCE",
+      // "ARTS", "COMMERCE") hid Political Science and Library Science
+      // inside a generic SCIENCE chip with no way to pick them.
+      streamSet.add(p.department.toUpperCase());
     }
     if (p.paper_type) paperTypeSet.add(p.paper_type);
     if (p.institute) universitySet.add(p.institute);
@@ -117,11 +115,9 @@ export default async function BrowsePage({ searchParams }: BrowsePageProps) {
           </p>
         </div>
 
-        {/* ── Banner ad (renders nothing until a Monetag Banner zone is set) ── */}
-        <BannerAd format="leaderboard" />
-
         <div className="mt-6 rounded-[2rem] bg-surface p-6 shadow-ambient border border-outline-variant/5">
           <BrowseClient
+            isLoggedIn={!!user}
             initialPapers={papers}
             availableYears={availableYears}
             availableStreams={availableStreams}

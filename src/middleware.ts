@@ -3,8 +3,8 @@ import { syllabusDeptSlugForPaperCode } from "@/lib/syllabus-departments";
 import { SYLLABUS_DISABLED, MAINTENANCE_MODE } from "@/lib/site-flags";
 import paperIdRedirects from "@/data/paper-id-redirects.json";
 
-/** Name of the cookie that stores the Appwrite session secret. */
-const SESSION_COOKIE = "ea_session";
+/** Name of the cookie that stores the Cloudflare session token (auth-cf). */
+const SESSION_COOKIE = "ea_cf_session";
 
 /** Routes that require an authenticated session. */
 const PROTECTED_PATHS = [
@@ -18,14 +18,16 @@ const PROTECTED_PATHS = [
   // NOTE: /paper/[id] detail pages are intentionally public (SEO + sharing).
   // The PDF itself stays gated: /api/files/papers requires a session or a
   // signed token. (The hCaptcha gate was removed 2026-11-14.)
-  "/ai-content",
+  // NOTE: /ai-content is intentionally NOT protected here — guests can see
+  // the page with a login-required banner; only the /api/ai routes below
+  // stay gated, so guests can never generate.
   // NOTE: /store is intentionally NOT protected here — while the store is
   // closed anyone can see it. When the store reopens, the page
   // itself redirects logged-out users to /login.
   // API routes
+  // NOTE: /api/admin and /api/devtool routes were deleted 2026-11-19
+  // (dead Appwrite code — the admin actions need a D1 rebuild if wanted).
   "/api/upload",
-  "/api/admin",
-  "/api/devtool",
   "/api/ai",
 ];
 
@@ -152,7 +154,7 @@ export async function middleware(request: NextRequest) {
 
     const url = request.nextUrl.clone();
     url.pathname = "/login";
-    url.searchParams.set("next", pathname);
+    url.searchParams.set("redirect", pathname);
     return NextResponse.redirect(url);
   }
 

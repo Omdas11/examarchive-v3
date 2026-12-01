@@ -95,6 +95,8 @@ export interface UserProfile {
   role: UserRole;
   /** Community/custom secondary role, if any. */
   secondary_role?: CustomRole;
+  /** Community/custom tertiary role, if any. */
+  tertiary_role?: CustomRole;
   /** Activity-based tier. */
   tier?: UserTier;
   xp: number;
@@ -104,6 +106,12 @@ export interface UserProfile {
   streak_days: number;
   last_activity: string;
   created_at: string;
+  /**
+   * Leaderboard name consent: null = not asked yet (mandatory prompt
+   * shows on login), 1 = show real name on the leaderboard,
+   * 0 = username only.
+   */
+  leaderboard_name_visible?: number | null;
   /** Linked Discord account (OAuth2), if any. */
   discord_id?: string | null;
   discord_username?: string | null;
@@ -123,6 +131,7 @@ export type UserRole =
   | "student"
   | "contributor"
   | "specialist"
+  | "verification_admin"
   | "subject_admin"
   | "moderator"
   | "founder"
@@ -200,8 +209,26 @@ export interface AdminUser {
   subject_admin_subject?: string | null;
   tier: UserTier;
   upload_count: number;
+  /** Current semester (FYUGP 1-8) from users.semester; null = not set yet. */
+  semester: number | null;
   /** Verifications submitted (set by callers that count them; optional). */
   verified_count?: number;
+  /** Last seen across any recorded signal (page visit, paper view/download,
+   * login) as ISO 8601; null when the user has no recorded activity. Set by
+   * the admin users page, not by toAdminUser. */
+  last_seen_at?: string | null;
+  /** Course selection (DSC / DSM / SEC / IDC / AEC / VAC) mirrored from the
+   * user's browser into user_course_prefs; null when never set. Set by the
+   * admin users page, not by toAdminUser. */
+  course_prefs?: {
+    dsc: string;
+    dsm1: string;
+    dsm2: string;
+    sec: string;
+    idc: string;
+    aec: string;
+    vac: string;
+  } | null;
   xp: number;
   streak_days: number;
   /** Last login / activity timestamp (ISO 8601). */
@@ -227,6 +254,7 @@ export function toAdminUser(doc: Record<string, unknown>): AdminUser {
     // Tier is derived from XP alone (roles.ts xpTier), never from the stored value.
     tier: xpTier(xpScore),
     upload_count: toNumber(doc.upload_count ?? 0),
+    semester: doc.semester == null ? null : toNumber(doc.semester),
     xp: xpScore,
     streak_days: toNumber(doc.streak_days ?? doc.streak ?? 0),
     last_login: ((doc.last_login ?? doc.last_activity ?? "") as string),

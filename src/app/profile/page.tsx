@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
-import { getServerUser } from "@/lib/auth";
-import { adminDatabases, DATABASE_ID, COLLECTION, Query } from "@/lib/appwrite";
-import { signOut } from "@/app/auth/actions";
+import { getServerUser } from "@/lib/auth-cf";
+import { getD1, getRecentUserActivityD1, type UserActivityEntry } from "@/lib/d1";
 import ProfileEditor from "./ProfileEditor";
+import CopyUserIdButton from "./CopyUserIdButton";
+import DiscordLinkCodeButton from "./DiscordLinkCodeButton";
 import { TierBadge } from "@/components/RoleBadge";
 import { Icon, type IconName } from "@/components/Icons";
 import Breadcrumb from "@/components/Breadcrumb";
@@ -14,7 +15,6 @@ import MainLayout from "@/components/layout/MainLayout";
 import { APP_SIDEBAR_ITEMS } from "@/components/layout/appSidebarItems";
 import ProfileRightSidebar from "./ProfileRightSidebar";
 import { normalizeRole, roleLabel, tierLabel, xpTier, XP_TIERS } from "@/lib/roles";
-import { getRecentUserActivity, type ActivityEntry } from "@/lib/counts";
 import Link from "next/link";
 
 export const metadata: Metadata = {
@@ -97,15 +97,15 @@ export default async function ProfilePage({
   searchParams?: Promise<{ discord?: string }>;
 }) {
   const user = await getServerUser();
-  if (!user) redirect("/login?next=/profile");
+  if (!user) redirect("/login?redirect=/profile");
   const userName = user.name || "User";
   const discordStatus = (await searchParams)?.discord ?? null;
 
-  const db = adminDatabases();
+  const db = await getD1();
 
-  // `upload_count` in the users collection tracks approved uploads (incremented on
+  // `upload_count` in the users table tracks approved uploads (incremented on
   // approval in moderation/gamification logic). Total submissions (all statuses)
-  // are queried from the uploads collection.
+  // are queried from the uploads table.
   let usernameLastChanged: string | null = null;
   let approvedCount = 0;
   let discordId: string | null = null;
@@ -113,55 +113,94 @@ export default async function ProfilePage({
   let discordAvatar: string | null = null;
   let discordInServer = false;
   try {
-    const profileDoc = await db.getDocument(DATABASE_ID, COLLECTION.users, user.id);
-    usernameLastChanged = (profileDoc.username_last_changed as string) ?? null;
-    approvedCount = (profileDoc.upload_count as number) ?? 0;
-    discordId = (profileDoc.discord_id as string) ?? null;
-    discordUsername = (profileDoc.discord_username as string) ?? null;
-    discordAvatar = (profileDoc.discord_avatar as string) ?? null;
-    discordInServer = (profileDoc.discord_in_server as boolean) ?? false;
+    const profileRow = await db
+      .prepare(
+        "SELECT username_last_changed, upload_count, discord_id, discord_username, discord_avatar, discord_in_server FROM users WHERE id = ? LIMIT 1",
+      )
+      .bind(user.id)
+      .first<{
+        username_last_changed: string | null;
+        upload_count: number;
+        discord_id: string | null;
+        discord_username: string | null;
+        discord_avatar: string | null;
+        discord_in_server: number;
+      }>();
+    if (profileRow) {
+      usernameLastChanged = profileRow.username_last_changed ?? null;
+      approvedCount = profileRow.upload_count ?? 0;
+      discordId = profileRow.discord_id ?? null;
+      discordUsername = profileRow.discord_username ?? null;
+      discordAvatar = profileRow.discord_avatar ?? null;
+      discordInServer = (profileRow.discord_in_server ?? 0) === 1;
+    }
   } catch {
     // ignore – not found or env missing
   }
 
-  // Total uploads submitted by this user (all statuses across upload types)
-  let totalUploads = 0;
+  // Own view count for the "At a glance" stats (downloads are shown in the
+  // Downloads list below, not as a stat, so only views are counted here).
+  let viewedCount = 0;
   try {
-    const { total } = await db.listDocuments(DATABASE_ID, COLLECTION.uploads, [
-      Query.equal("user_id", user.id),
-      Query.limit(1),
-    ]);
-    totalUploads = total;
+    const row = await db
+      .prepare(
+        "SELECT COUNT(*) AS n FROM user_activity WHERE user_id = ? AND action = 'view'",
+      )
+      .bind(user.id)
+      .first<{ n: number }>();
+    viewedCount = Number(row?.n ?? 0);
   } catch {
     // ignore
   }
 
-  const approvalPct = totalUploads > 0 ? Math.round((approvedCount / totalUploads) * 100) : 0;
-
-  // Verifications submitted (verify-to-earn ledger).
-  let verifiedCount = 0;
+  // Course selection mirrored to D1 (see /api/profile/course-prefs) for the
+  // "Show profile details" panel. Local-only prefs sync on the next visit.
+  // `department` is the DSC subject (the major); `courseLines` is every
+  // selected course, one per line, for the details panel.
+  let courseLines: string[] = [];
+  let department: string | null = null;
   try {
-    const { total } = await db.listDocuments(DATABASE_ID, COLLECTION.content_verifications, [
-      Query.equal("user_id", user.id),
-      Query.limit(1),
-    ]);
-    verifiedCount = Number(total ?? 0);
+    const prefs = await db
+      .prepare(
+        "SELECT dsc, dsm1, dsm2, sec, idc, aec, vac FROM user_course_prefs WHERE user_id = ? LIMIT 1",
+      )
+      .bind(user.id)
+      .first<{
+        dsc: string;
+        dsm1: string;
+        dsm2: string;
+        sec: string;
+        idc: string;
+        aec: string;
+        vac: string;
+      }>();
+    if (prefs) {
+      department = prefs.dsc || null;
+      courseLines = [
+        prefs.dsc ? `DSC ${prefs.dsc}` : "",
+        prefs.dsm1 ? `DSM ${prefs.dsm1}` : "",
+        prefs.dsm2 ? `DSM ${prefs.dsm2}` : "",
+        prefs.sec ? `SEC ${prefs.sec}` : "",
+        prefs.idc ? `IDC ${prefs.idc}` : "",
+        prefs.aec ? `AEC ${prefs.aec}` : "",
+        prefs.vac ? `VAC ${prefs.vac}` : "",
+      ].filter(Boolean);
+    }
   } catch {
     // ignore
   }
 
   // Recently viewed papers/syllabi + downloads (own history only).
   const [recentlyViewed, recentDownloads] = await Promise.all([
-    getRecentUserActivity(user.id, "view", 10),
-    getRecentUserActivity(user.id, "download", 10),
+    getRecentUserActivityD1(user.id, "view", 10),
+    getRecentUserActivityD1(user.id, "download", 10),
   ]);
 
-  // Date format: "Jan 2026" matches v2 screenshot "Member since Feb 2026".
-  // Using en-US with { month: 'short', year: 'numeric' } gives the same output
-  // regardless of browser locale (e.g. "Feb 2026"), which is what v2 renders.
+  // Date format: "18 Nov 2026" — the exact join date, not just month + year.
   const joinedDate = new Date(user.created_at).toLocaleDateString("en-US", {
-    year: "numeric",
+    day: "numeric",
     month: "short",
+    year: "numeric",
   });
 
   const xpScore = user.xp;
@@ -172,16 +211,12 @@ export default async function ProfilePage({
   const weekActive = getWeekActiveDays(streakDays, user.last_activity ?? "");
   const streakGoal = nextStreakGoal(streakDays);
 
-  // ── Earned achievements (v2 badge types from ACHIEVEMENTS.md) ────────────
-  // Badges that can't be auto-computed (first_review, first_publish, early_user)
-  // use best available proxies; see docs/XP_ACHIEVEMENTS.md for full details.
+  // ── Earned achievements ────────────────────────────────────────────────
+  // Upload-based badges were dropped: uploads are team-only now, so regular
+  // users could never earn them. Streak and XP badges remain.
   const earnedAchievements: EarnedAchievement[] = [
-    totalUploads >= 1   ? { icon: "upload",    label: "First Upload" }    : null,
-    totalUploads >= 10  ? { icon: "trophy",    label: "10 Uploads" }      : null,
-    totalUploads >= 100 ? { icon: "sparkles",  label: "100 Uploads" }     : null,
     streakDays >= 7     ? { icon: "fire",      label: "7-Day Streak" }    : null,
     streakDays >= 30    ? { icon: "lightning", label: "30-Day Streak" }   : null,
-    (approvalPct >= 90 && totalUploads >= 10) ? { icon: "badge", label: "90% Approval" } : null,
     // Top Contributor proxy: Platinum tier (800+ XP)
     user.xp >= 800      ? { icon: "medal",     label: "Top Contributor" } : null,
   ].filter(Boolean) as EarnedAchievement[];
@@ -200,7 +235,7 @@ export default async function ProfilePage({
       userName={userName}
       userInitials={userName.substring(0, 2).toUpperCase()}
     >
-    <section className="mx-auto px-4 py-8 space-y-4" style={{ maxWidth: "var(--max-w)" }}>
+    <section className="mx-auto px-4 py-5 sm:py-8 space-y-4" style={{ maxWidth: "var(--max-w)" }}>
 
       {/* Confetti on first approval */}
       <ConfettiTrigger approvedCount={approvedCount} />
@@ -215,15 +250,15 @@ export default async function ProfilePage({
         roleLabel={roleDisplayLabel}
         tierLabel={tier}
         xpScore={xpScore}
-        approvedCount={approvedCount}
-        verifiedCount={verifiedCount}
-        totalUploads={totalUploads}
+        aiCredits={user.ai_credits ?? 0}
+        courseLines={courseLines}
+        department={department}
         streakDays={streakDays}
         joinedDate={joinedDate}
       />
 
       {/* ── Main profile card ── */}
-      <div className="card p-6">
+      <div className="card p-4 sm:p-6">
         <div className="flex flex-col items-center">
 
           {/* Avatar + name + username (client component for interactive editing) */}
@@ -233,6 +268,7 @@ export default async function ProfilePage({
             initialAvatarUrl={user.avatar_url}
             initialUsernameLastChanged={usernameLastChanged}
             role={user.role}
+            initialLeaderboardNameVisible={user.leaderboard_name_visible ?? null}
           />
 
           {/* Member since */}
@@ -301,7 +337,7 @@ export default async function ProfilePage({
               {WEEK_DAYS.map((day, i) => (
                 <div key={day} className="flex flex-col items-center gap-1">
                   <div
-                    className="w-10 h-10 rounded-full flex items-center justify-center text-sm font-semibold"
+                    className="w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center text-sm font-semibold"
                     style={
                       weekActive[i]
                         ? { background: "var(--color-primary)", color: "#fff" }
@@ -341,43 +377,33 @@ export default async function ProfilePage({
             </div>
           </div>
 
-           {/* ── 4-stat grid (Uploads / Approved / Approval % / XO) ── */}
-          {/* Matches v2 profile stats layout (get_user_upload_stats RPC equivalent) */}
-          <div className="w-full mt-5 grid grid-cols-2 gap-y-0">
+           {/* ── At a glance (replaces the old Uploads / Approved / Approval % grid:
+               uploads are team-only now, so those numbers were 0 for everyone) ── */}
+          <div className="w-full mt-5 grid grid-cols-3 gap-y-0">
             <div
-              className="text-center py-4"
+              className="text-center py-3 sm:py-4"
               style={{ borderRight: "1px solid var(--color-border)" }}
             >
-              <p className="text-3xl font-bold" style={{ color: "var(--color-primary)" }}>{totalUploads}</p>
-              <p className="text-[11px] tracking-wider mt-1 uppercase" style={{ color: "var(--color-text-muted)" }}>Uploads</p>
-            </div>
-            <div className="text-center py-4">
-              <p className="text-3xl font-bold" style={{ color: "var(--color-primary)" }}>{approvedCount}</p>
-              <p className="text-[11px] tracking-wider mt-1 uppercase" style={{ color: "var(--color-text-muted)" }}>Approved</p>
+              <p className="text-2xl sm:text-3xl font-bold" style={{ color: "var(--color-primary)" }}>{user.ai_credits ?? 0}</p>
+              <p className="text-[11px] tracking-wider mt-1 uppercase" style={{ color: "var(--color-text-muted)" }}>AI Credits</p>
             </div>
             <div
-              className="text-center py-4"
-              style={{
-                borderRight: "1px solid var(--color-border)",
-                borderTop: "1px solid var(--color-border)",
-              }}
+              className="text-center py-3 sm:py-4"
+              style={{ borderRight: "1px solid var(--color-border)" }}
             >
-              <p className="text-3xl font-bold" style={{ color: "var(--color-primary)" }}>{approvalPct}%</p>
-              <p className="text-[11px] tracking-wider mt-1 uppercase" style={{ color: "var(--color-text-muted)" }}>Approval</p>
+              <p className="text-2xl sm:text-3xl font-bold" style={{ color: "var(--color-primary)" }}>{streakDays}</p>
+              <p className="text-[11px] tracking-wider mt-1 uppercase" style={{ color: "var(--color-text-muted)" }}>Day Streak</p>
             </div>
-            <div
-              className="text-center py-4"
-              style={{ borderTop: "1px solid var(--color-border)" }}
-            >
-               <p className="text-3xl font-bold" style={{ color: "var(--color-primary)" }}>{xpScore}</p>
-               <p className="text-[11px] tracking-wider mt-1 uppercase" style={{ color: "var(--color-text-muted)" }}>XP</p>
+            <div className="text-center py-3 sm:py-4">
+              <p className="text-2xl sm:text-3xl font-bold" style={{ color: "var(--color-primary)" }}>{viewedCount}</p>
+              <p className="text-[11px] tracking-wider mt-1 uppercase" style={{ color: "var(--color-text-muted)" }}>Papers Viewed</p>
             </div>
           </div>
         </div>
       </div>
 
       {/* ── Account Info (read-only) ── */}
-      <div className="card p-6">
+      <div className="card p-4 sm:p-6">
         <h2 className="text-base font-semibold mb-3">Account Info</h2>
         <dl className="space-y-3 text-sm">
           <div className="flex justify-between">
@@ -395,20 +421,18 @@ export default async function ProfilePage({
             <dd><TierBadge tier={tier} /></dd>
           </div>
           <hr style={{ borderColor: "var(--color-border)" }} />
-          <div className="flex justify-between">
-            <dt style={{ color: "var(--color-text-muted)" }}>Verified</dt>
-            <dd className="font-medium">{verifiedCount}</dd>
-          </div>
-          <hr style={{ borderColor: "var(--color-border)" }} />
-          <div className="flex justify-between">
+          <div className="flex justify-between items-center gap-2">
             <dt style={{ color: "var(--color-text-muted)" }}>User ID</dt>
-            <dd className="font-mono text-xs truncate max-w-[200px]" title={user.id}>{user.id}</dd>
+            <dd className="flex items-center gap-2 min-w-0">
+              <span className="font-mono text-xs truncate max-w-[200px]" title={user.id}>{user.id}</span>
+              <CopyUserIdButton value={user.id} />
+            </dd>
           </div>
         </dl>
       </div>
 
       {/* ── Connected Accounts ── */}
-      <div className="card p-6">
+      <div className="card p-4 sm:p-6">
         <h2 className="text-base font-semibold mb-3">Connected Accounts</h2>
         {discordStatus === "linked" && (
           <p className="text-sm mb-3" style={{ color: "var(--color-primary)" }}>
@@ -456,23 +480,26 @@ export default async function ProfilePage({
             </form>
           </div>
         ) : (
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-full flex items-center justify-center font-bold text-white shrink-0" style={{ background: "#5865F2" }}>
-              D
+          <>
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 rounded-full flex items-center justify-center font-bold text-white shrink-0" style={{ background: "#5865F2" }}>
+                D
+              </div>
+              <div className="min-w-0 flex-1">
+                <p className="text-sm font-semibold">Discord</p>
+                <p className="text-xs" style={{ color: "var(--color-text-muted)" }}>
+                  Link your Discord to show it on your profile and confirm your server membership.
+                </p>
+              </div>
+              <a href="/api/auth/discord/link" className="btn text-sm px-3 py-1.5 shrink-0">Connect</a>
             </div>
-            <div className="min-w-0 flex-1">
-              <p className="text-sm font-semibold">Discord</p>
-              <p className="text-xs" style={{ color: "var(--color-text-muted)" }}>
-                Link your Discord to show it on your profile and confirm your server membership.
-              </p>
-            </div>
-            <a href="/api/auth/discord/link" className="btn text-sm px-3 py-1.5 shrink-0">Connect</a>
-          </div>
+            <DiscordLinkCodeButton />
+          </>
         )}
       </div>
 
       {/* ── Recently viewed ── */}
-      <div className="card p-6">
+      <div className="card p-4 sm:p-6">
         <h2 className="text-base font-semibold mb-3">Recently viewed</h2>
         {recentlyViewed.length === 0 ? (
           <p className="text-sm" style={{ color: "var(--color-text-muted)" }}>
@@ -480,7 +507,7 @@ export default async function ProfilePage({
           </p>
         ) : (
           <ul className="space-y-2">
-            {recentlyViewed.map((entry: ActivityEntry) => (
+            {recentlyViewed.map((entry: UserActivityEntry) => (
               <li key={`${entry.scope}:${entry.paper_ref}`}>
                 <Link href={entry.href} className="flex items-center justify-between gap-3 text-sm hover:underline">
                   <span className="min-w-0 truncate font-medium">{entry.title}</span>
@@ -503,7 +530,7 @@ export default async function ProfilePage({
           </p>
         ) : (
           <ul className="space-y-2">
-            {recentDownloads.map((entry: ActivityEntry) => (
+            {recentDownloads.map((entry: UserActivityEntry) => (
               <li key={`${entry.scope}:${entry.paper_ref}`}>
                 <Link href={entry.href} className="flex items-center justify-between gap-3 text-sm hover:underline">
                   <span className="min-w-0 truncate font-medium">{entry.title}</span>
@@ -521,7 +548,7 @@ export default async function ProfilePage({
       <ProfileCoursePrefs />
 
       {/* Sign out */}
-      <form action={signOut}>
+      <form action="/api/auth/signout" method="post">
         <button type="submit" className="btn text-sm px-4 py-2">Sign out</button>
       </form>
     </section>

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { getServerUser } from "@/lib/auth";
+import { getServerUser } from "@/lib/auth-cf";
 import MainLayout from "@/components/layout/MainLayout";
 import { APP_SIDEBAR_ITEMS } from "@/components/layout/appSidebarItems";
 import Link from "next/link";
@@ -7,6 +7,7 @@ import Link from "next/link";
 export const metadata: Metadata = {
   title: "Disclaimer",
   description: "Disclaimer for ExamArchive — where the papers come from and what the site does and does not promise.",
+  alternates: { canonical: "/disclaimer" },
 };
 
 export default async function DisclaimerPage() {
@@ -36,9 +37,8 @@ export default async function DisclaimerPage() {
           <p className="mt-2">
             Many PDFs in the archive come from different sources. The question papers are
             examination papers originally set by Assam University. Some were collected from
-            other archives and study sites, including LearnFo and E-learning Info, and some
-            were contributed directly by students. Where the source of a paper is known, it
-            is credited on the paper page.
+            other public archives and study sites, and some were contributed directly by
+            students. Where the source of a paper is known, it is credited on the paper page.
           </p>
           <p className="mt-2">
             185 papers in the archive have no recorded source. We are working to identify

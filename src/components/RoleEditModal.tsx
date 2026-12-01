@@ -11,6 +11,7 @@ const ROLES: UserRole[] = [
   "founder",
   "moderator",
   "subject_admin",
+  "verification_admin",
   "specialist",
   "contributor",
   "student",
@@ -21,6 +22,7 @@ const ROLE_LABELS: Record<UserRole, string> = {
   founder: "Founder",
   moderator: "Moderator",
   subject_admin: "Subject Administrator",
+  verification_admin: "Verification Admin",
   specialist: "Specialist",
   contributor: "Contributor",
   student: "Student",
@@ -104,7 +106,7 @@ export default function RoleEditModal({
       });
 
       if (!res.ok) {
-        const data = await res.json();
+        const data = (await res.json()) as { error?: string };
         throw new Error(data.error ?? "Update failed");
       }
 

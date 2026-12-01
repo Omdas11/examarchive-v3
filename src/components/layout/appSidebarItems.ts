@@ -3,8 +3,30 @@ export interface AppSidebarItem {
   icon: string; // Material Symbols name
   href: string;
   badge?: number;
+  /** Short text tag shown as a pill next to the label (e.g. "Experimental"). */
+  tag?: string;
   /** Roles that may see this item. Omit to show to all roles. */
   roles?: string[];
+  /**
+   * Also show to assigned md verifiers (students listed in
+   * `md_verifiers`), even when their role is not in `roles`.
+   */
+  showForMdVerifier?: boolean;
+}
+
+/**
+ * Sidebar visibility rule, shared with the Sidebar component so it can be
+ * unit-tested: a role match wins, and an assigned md verifier also sees
+ * items flagged `showForMdVerifier` (the friend is a student, so a
+ * moderator/founder-only `roles` list alone would hide it from him).
+ */
+export function isSidebarItemVisible(
+  item: Pick<AppSidebarItem, "roles" | "showForMdVerifier">,
+  userRole: string,
+  isMdVerifier: boolean,
+): boolean {
+  if (!item.roles || item.roles.includes(userRole)) return true;
+  return Boolean(item.showForMdVerifier) && isMdVerifier;
 }
 
 const ALL_AUTHENTICATED_ROLES = [
@@ -34,6 +56,26 @@ export const APP_SIDEBAR_ITEMS: AppSidebarItem[] = [
     href: "/browse",
   },
   {
+    label: "Exam Timetable",
+    icon: "calendar_month",
+    href: "/exam-timetable",
+  },
+  {
+    label: "Notices",
+    icon: "campaign",
+    href: "/notices",
+  },
+  {
+    label: "Fellowships",
+    icon: "workspace_premium",
+    href: "/fellowships",
+  },
+  {
+    label: "Submit a Paper",
+    icon: "upload",
+    href: "/submit-paper",
+  },
+  {
     label: "Syllabus Library",
     icon: "menu_book",
     href: "/syllabus",
@@ -49,7 +91,7 @@ export const APP_SIDEBAR_ITEMS: AppSidebarItem[] = [
     href: "https://syllabus.examarchive.dev",
   },
   {
-    label: "AI Content",
+    label: "AI Notes",
     icon: "auto_awesome",
     href: "/ai-content",
   },
@@ -63,6 +105,11 @@ export const APP_SIDEBAR_ITEMS: AppSidebarItem[] = [
     icon: "shopping_cart",
     href: "/store",
   },
+  {
+    label: "Leaderboard",
+    icon: "leaderboard",
+    href: "/leaderboard",
+  },
   // ── Info ──────────────────────────────────────────────
   {
     label: "About",
@@ -73,6 +120,16 @@ export const APP_SIDEBAR_ITEMS: AppSidebarItem[] = [
     label: "Support",
     icon: "help",
     href: "/support",
+  },
+  {
+    label: "Maintenance Costs",
+    icon: "volunteer_activism",
+    href: "/maintenance-cost",
+  },
+  {
+    label: "Colleges",
+    icon: "domain",
+    href: "/colleges",
   },
   // ── Account ───────────────────────────────────────────
   {
@@ -102,6 +159,12 @@ export const APP_SIDEBAR_ITEMS: AppSidebarItem[] = [
     label: "Manage Users",
     icon: "group",
     href: "/admin/users",
+    roles: ["moderator", "founder"],
+  },
+  {
+    label: "Reconstructed Papers",
+    icon: "fact_check",
+    href: "/admin/reconstructed-papers",
     roles: ["moderator", "founder"],
   },
   // ── Founder only ──────────────────────────────────────

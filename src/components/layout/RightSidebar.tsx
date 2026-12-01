@@ -13,6 +13,8 @@ export interface SidebarProfileResponse {
   username: string;
   avatar_url: string;
   role: string;
+  secondary_role?: string | null;
+  tertiary_role?: string | null;
   tier: string;
   xp: number;
   streak_days: number;
@@ -22,7 +24,24 @@ export interface SidebarProfileResponse {
   total_uploads: number;
   approval_pct: number;
   verified_count?: number;
+  /** True when the user is listed in `md_verifiers`. Kept for the profile
+   *  API; no sidebar item uses it since the MD Verification page was
+   *  replaced by Reconstructed Papers (admin-only). */
+  is_md_verifier?: boolean;
   ai_credits: number;
+  /** Daily login reward awarded on this call, if this is the user's first
+   * authenticated visit of the UTC day; null otherwise. */
+  daily_reward?: { xp: number; streak: number } | null;
+  /** True once the user clicked Join on the WhatsApp channel popup. */
+  whatsapp_channel_joined?: boolean;
+  /**
+   * True while the user holds an active Supporter pass (paid subscription),
+   * from /api/profile — the popup gate uses this, not just the role flag,
+   * so a subscriber whose verify never ran still stops seeing the popup
+   * once the pass is active. Null expiry when not a supporter.
+   */
+  is_supporter?: boolean;
+  supporter_expires_at?: number | null;
 }
 
 interface RightSidebarProps {
@@ -78,6 +97,7 @@ export default function RightSidebar({
   const joinedDate = useMemo(() => {
     if (!profile?.created_at) return "—";
     return new Date(profile.created_at).toLocaleDateString(undefined, {
+      day: "numeric",
       month: "short",
       year: "numeric",
     });
@@ -92,7 +112,7 @@ export default function RightSidebar({
   const streakDays = profile?.streak_days ?? 0;
 
   return (
-    <div className="space-y-4 min-h-full">
+    <div className="w-full min-w-0 space-y-4 min-h-full overflow-x-hidden">
       <div className="card p-4">
         <p className="text-xs font-semibold uppercase tracking-[0.12em] text-primary">Profile</p>
         <div className="mt-3 flex items-center gap-3">
