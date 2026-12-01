@@ -5,7 +5,7 @@ Place partner and institution logo files in this directory.
 ## Naming convention
 
 ```
-partner-<slug>.png    ← e.g. partner-au.png for Assam University
+partner-<slug>.png    ← e.g. partner-cloudflare.svg for Cloudflare
 partner-<slug>.svg
 ```
 
@@ -27,5 +27,5 @@ Update `src/components/Footer.tsx` to reference the new files.
 Example:
 
 ```tsx
-<img src="/branding/footer/partner-au.png" alt="Assam University" height={32} />
+<img src="/branding/footer/partner-cloudflare.svg" alt="Cloudflare" height={32} />
 ```
