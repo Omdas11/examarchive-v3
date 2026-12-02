@@ -161,7 +161,7 @@ export default function Sidebar({
           </div>
           {!isCollapsed && (
             <div>
-              <h1 className="text-lg font-extrabold text-on-surface tracking-tight truncate max-w-[140px] leading-tight">{userName}</h1>
+              <p className="text-lg font-extrabold text-on-surface tracking-tight truncate max-w-[140px] leading-tight">{userName}</p>
               <p className="text-[10px] font-bold uppercase tracking-widest text-primary mt-0.5">ExamArchive</p>
             </div>
           )}

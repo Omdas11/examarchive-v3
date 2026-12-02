@@ -84,14 +84,12 @@ const config: Config = {
         // Tint
         "surface-tint": "rgb(var(--rgb-primary) / <alpha-value>)",
       },
-      spacing: {
-        xs: "0.25rem",     // 4px
-        sm: "0.75rem",     // 12px
-        md: "1.5rem",      // 24px
-        lg: "2.5rem",      // 40px
-        xl: "4rem",        // 64px
-        "2xl": "6rem",     // 96px
-      },
+      // NOTE: do NOT add a `spacing` block here with xs/sm/md/lg/xl/2xl keys.
+      // In Tailwind v4 those keys collide with the container scale, so
+      // max-w-sm became 0.75rem, max-w-xl 4rem and max-w-2xl 6rem — every
+      // dialog, hero paragraph and search box on the site collapsed to a
+      // narrow vertical strip (Dec 2026). Named spacing utilities are not
+      // used anywhere in src/; max-w-* uses the v4 defaults.
       borderRadius: {
         sm: "0.5rem",      // 8px
         md: "1rem",        // 16px

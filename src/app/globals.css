@@ -153,10 +153,14 @@
   background-clip: content-box;
 }
 
-/* Hide the scrollbar on horizontal chip rows (browse filters) while keeping them scrollable. */
+/* Hide the scrollbar on horizontal chip rows (browse filters) while keeping them scrollable.
+ * A fade at the right edge signals that more chips hide off-screen — without
+ * it the row reads as clipped, since no scrollbar is shown. */
 .no-scrollbar {
   scrollbar-width: none;
   -ms-overflow-style: none;
+  mask-image: linear-gradient(to right, #000 94%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, #000 94%, transparent 100%);
 }
 .no-scrollbar::-webkit-scrollbar {
   display: none;
@@ -206,18 +210,26 @@ body {
 }
 
 /* ── SEO-friendly heading rhythm ── */
-h1, h2, h3, h4, h5, h6 {
-  color: var(--color-text);
-  line-height: 1.2;
-  letter-spacing: -0.01em;
-  margin: 0.4em 0 0.35em;
+/* Tailwind v4 puts its utilities in @layer utilities, and UNLAYERED author
+ * rules beat layered ones no matter the specificity — so a bare `h1 {}`
+ * rule here forced every <h1 class="text-2xl ..."> on the site to
+ * clamp(2rem, 4vw, 2.8rem), including the sidebar user name (rendered as
+ * a giant "Guest"). These defaults live in @layer base so a text-* utility
+ * on a heading wins, as intended. */
+@layer base {
+  h1, h2, h3, h4, h5, h6 {
+    color: var(--color-text);
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    margin: 0.4em 0 0.35em;
+  }
+  h1 { font-size: clamp(2rem, 4vw, 2.8rem); font-weight: 800; }
+  h2 { font-size: clamp(1.4rem, 3vw, 2rem); font-weight: 700; }
+  h3 { font-size: 1.2rem; font-weight: 700; }
+  h4 { font-size: 1.05rem; font-weight: 700; }
+  h5 { font-size: 0.95rem; font-weight: 600; }
+  h6 { font-size: 0.85rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
 }
-h1 { font-size: clamp(2rem, 4vw, 2.8rem); font-weight: 800; }
-h2 { font-size: clamp(1.4rem, 3vw, 2rem); font-weight: 700; }
-h3 { font-size: 1.2rem; font-weight: 700; }
-h4 { font-size: 1.05rem; font-weight: 700; }
-h5 { font-size: 0.95rem; font-weight: 600; }
-h6 { font-size: 0.85rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
 
 /* Tailwind v4: `@apply` can only reference real utilities, not plain component
  * classes. `.btn` is @applied by `.btn-primary`, so it is a utility now. */
