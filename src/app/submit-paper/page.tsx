@@ -12,16 +12,13 @@ export const metadata: Metadata = {
 
 /** Short share link for the paper-collection Google Form. */
 const FORM_SHORT_URL = "https://forms.gle/kDnGMqF7L4ic9oho8";
-/** Embed URL for the same form (iframe). */
-const FORM_EMBED_URL =
-  "https://docs.google.com/forms/d/e/1FAIpQLSf6XjqLHvcDAufmROTF2efqxYowPwPDdhnF4OT0N9VT-hNRwQ/viewform?embedded=true";
 
 const SCAN_STEPS = [
   "Install Adobe Scan from the Play Store — it's free. Sign in with your Google account. (If it shows a Premium trial, tap “Not Now” — scanning to PDF is free.)",
   "Tap the camera, hold your phone over the paper. The app finds the page edges by itself — tap to capture each page.",
   "When all pages are done, tap the page thumbnail, then tap Save PDF.",
   "To get the PDF on your phone: open the saved file, tap the three dots, then Copy to device.",
-  "Come back here and upload that PDF in the form below.",
+  "Come back here and tap the button below to open the form and upload that PDF.",
 ];
 
 export default async function SubmitPaperPage() {
@@ -60,30 +57,20 @@ export default async function SubmitPaperPage() {
           </p>
         </div>
 
-        <div className="mt-8">
-          <iframe
-            src={FORM_EMBED_URL}
-            title="Submit a Question Paper - ExamArchive"
-            width="100%"
-            height="1600"
-            frameBorder="0"
-            loading="lazy"
-            className="w-full rounded-3xl border border-outline-variant/10 bg-surface shadow-lift"
-          >
-            Loading…
-          </iframe>
-          <p className="mt-3 text-center text-sm" style={{ color: "var(--color-text-muted)" }}>
-            Form not loading?{" "}
-            <a
-              href={FORM_SHORT_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-semibold text-primary underline"
-            >
-              Open the form in a new tab
-            </a>
-            .
+        <div className="mt-8 rounded-3xl border border-outline-variant/10 bg-surface p-6 text-center shadow-lift">
+          <h2 className="text-lg font-bold">Upload your paper</h2>
+          <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed" style={{ color: "var(--color-text-muted)" }}>
+            The form opens in a new tab. Google will ask you to sign in first — that
+            is needed to upload a file.
           </p>
+          <a
+            href={FORM_SHORT_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-primary mt-5 inline-block px-10 py-4 text-base rounded-full shadow-lg hover:shadow-floating transition-all active:scale-95"
+          >
+            Open the submission form
+          </a>
         </div>
       </section>
     </MainLayout>
