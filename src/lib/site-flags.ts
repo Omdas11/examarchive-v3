@@ -18,3 +18,12 @@ export const SYLLABUS_DISABLED = false;
 // syllabus grounding). Founder bypasses it in the page and the API route.
 // Set to false to open AI Notes to everyone again.
 export const AI_NOTES_MAINTENANCE = true;
+
+// TEMPORARY for the AdSense review (rejected again 2026-12-04, resubmitting
+// now the 529 syllabus pages are live): hide the WhatsApp channel popup and
+// the Supporter popup so a reviewer's first paint is content, not pop-ups.
+// Set to false to turn both popups back on after AdSense approves. This
+// only gates rendering in MainLayout — the components, their D1 state
+// (users.whatsapp_channel_joined) and localStorage/sessionStorage state are
+// untouched. The cookie consent banner is NOT gated by this flag.
+export const POPUPS_PAUSED_FOR_ADSENSE = true;

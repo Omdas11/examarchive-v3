@@ -13,6 +13,7 @@ import WhatsAppChannelPopup from '@/components/WhatsAppChannelPopup';
 import { cn } from '@/lib/utils';
 import { roleLabel, xpTier } from '@/lib/roles';
 import { PROFILE_REFRESH_EVENT } from '@/lib/profile-events';
+import { POPUPS_PAUSED_FOR_ADSENSE } from '@/lib/site-flags';
 
 const RIGHT_SIDEBAR_WIDTH = '300px';
 const RIGHT_SIDEBAR_COLLAPSED_WIDTH = '84px';
@@ -419,20 +420,26 @@ export default function MainLayout({
 
       {/* WhatsApp channel invite (every visitor, until they click Join).
           Mounted before the Supporter popup so the Supporter card paints
-          above it when both are visible at once (see `stacked`). */}
-      <WhatsAppChannelPopup
-        open={whatsappPopup}
-        onJoin={handleWhatsAppJoin}
-        onDismiss={handleWhatsAppDismiss}
-      />
+          above it when both are visible at once (see `stacked`).
+          Temporarily hidden while POPUPS_PAUSED_FOR_ADSENSE is true
+          (AdSense review) — set the flag false to restore. */}
+      {!POPUPS_PAUSED_FOR_ADSENSE && (
+        <WhatsAppChannelPopup
+          open={whatsappPopup}
+          onJoin={handleWhatsAppJoin}
+          onDismiss={handleWhatsAppDismiss}
+        />
+      )}
 
       {/* Supporter subscription popup (once per session, non-supporters only).
           Mounted only once opened, so the fresh mount picks up
           initialMinimized from sessionStorage — MainLayout remounts on every
           navigation, and the popup must reopen minimized on the new page.
           `stacked` moves the card to the top-right while the WhatsApp
-          modal is open, so both stay visible instead of overlapping. */}
-      {supporterPopup && (
+          modal is open, so both stay visible instead of overlapping.
+          Temporarily hidden while POPUPS_PAUSED_FOR_ADSENSE is true
+          (AdSense review) — set the flag false to restore. */}
+      {!POPUPS_PAUSED_FOR_ADSENSE && supporterPopup && (
         <SupporterPopup
           open={supporterPopup}
           initialMinimized={supporterInitialMinimized}
