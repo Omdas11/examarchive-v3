@@ -59,7 +59,16 @@ export async function middleware(request: NextRequest) {
   // pages. TEMPORARY: set the flag to false to re-enable the syllabus.
   // Checked first, before the legacy syllabus redirects below, so even
   // old /syllabus/paper/<CODE> URLs get a 503 instead of a 308.
-  if (SYLLABUS_DISABLED && (pathname === "/syllabus" || pathname.startsWith("/syllabus/"))) {
+  // The syllabus subdomain's root ("/") is also a syllabus page (see the
+  // rewrite below), so it gets the same 503 treatment while disabled.
+  const isSyllabusSubdomain =
+    request.nextUrl.hostname === "syllabus.examarchive.dev";
+  if (
+    SYLLABUS_DISABLED &&
+    (pathname === "/syllabus" ||
+      pathname.startsWith("/syllabus/") ||
+      (isSyllabusSubdomain && pathname === "/"))
+  ) {
     // next() lets the page render (it shows the "temporarily
     // unavailable" message inside the normal site layout); the status
     // init carries through to the final response.
@@ -67,6 +76,22 @@ export async function middleware(request: NextRequest) {
       status: 503,
       headers: { "Retry-After": "86400" },
     });
+  }
+
+  // Syllabus subdomain (syllabus.examarchive.dev): serve the syllabus
+  // section as the site root. A REWRITE, not a redirect, so the URL
+  // stays syllabus.examarchive.dev/ while rendering /syllabus.
+  // /syllabus/* paths on this hostname need no rewrite — they already
+  // render. examarchive.dev and www.examarchive.dev are untouched
+  // (exact hostname match only).
+  // Placed after the maintenance and SYLLABUS_DISABLED checks above so
+  // those still apply first, and before the legacy redirects and the
+  // protected-path check below, which then run against the rewritten
+  // /syllabus path exactly as they would on examarchive.dev.
+  if (isSyllabusSubdomain && pathname === "/") {
+    const url = request.nextUrl.clone();
+    url.pathname = "/syllabus";
+    return NextResponse.rewrite(url);
   }
 
   // /api/generate-notes was deleted (2026-11-17) to stop its uncached
