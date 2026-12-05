@@ -66,7 +66,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
   // ── DSC (Discipline Specific Core) ─────────────────────────────────────
 
   // Semester I
-  {
+    {
     paper_code: "PHYDSC101T",
     paper_name: "Mathematical Physics - I",
     semester: 1,
@@ -87,22 +87,28 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         name: "Vector Algebra and Matrices",
         lectures: 9,
         topics: [
-          "Scalar and vector products, Physical interpretation of vector product.",
+          "Vector Algebra and Matrices Scalar and vector products, Physical interpretation of scalar and vector product.",
           "Scalar and vector triple products & their properties with physical interpretation.",
-          "Derivation of important identities. Preliminary ideas of Scalar and Vector fields.",
-          "Different types of matrices: Symmetric and antisymmetric matrices, Hermitian matrix and its properties.",
-          "Inverse and transpose of matrices. Solution of simultaneous linear equations.",
+          "Derivation of important identities.",
+          "Preliminary ideas of Scalar and Vector fields.",
+          "Different types of matrices.",
+          "Symmetric and antisymmetric matrices.",
+          "Hermitian matrix and its properties.",
+          "Inverse and transpose of matrices.",
+          "Solution of simultaneous linear equations.",
           "Eigenvalue, Eigenvectors and diagonalization of a matrix.",
         ],
       },
       {
         unit: 2,
-        name: "Ordinary Differential Equations",
+        name: "Ordinary differential equations",
         lectures: 9,
         topics: [
-          "Order and Degrees of a differential equation.",
-          "First Order ODE: General form of first order ODE Mdx + Ndy = 0, Separation of variables, Exact equation, in-exact equations and integrating factors, Linear equations.",
-          "Second Order ODE: Homogeneous Equations with constant coefficients. Wronskian and general solution. Complementary function. Methods for finding particular integrals.",
+          "Ordinary differential equations Order and Degrees of a differential equation.",
+          "First Order ODE: General form of first order ODE- 0Mdx Ndy  , Separation of variables, Exact equation, in-exact equations and integrating factors, Linear equations.Second Order ODE: Homogeneous Equations with constant coefficients.",
+          "Wronskian and general solution.",
+          "Complementary function.",
+          "Methods for finding particular integrals.",
         ],
       },
       {
@@ -110,9 +116,11 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         name: "Vector Calculus",
         lectures: 10,
         topics: [
-          "Vector Differentiation: Directional derivatives and normal derivatives.",
+          "Vector Calculus Vector Differentiation: Directional derivatives and normal derivatives.",
           "Gradient of a scalar field and its geometrical interpretation.",
-          "Divergence and curl of a vector field. Laplacian operator. Vector identities.",
+          "Divergence and curl of a vector field.",
+          "Laplacian operator.",
+          "Vector identities.",
           "Vector Integration: Ordinary Integrals of Vectors.",
           "Line, surface and volume integrals of Vector fields.",
           "Gauss's divergence theorem and Stokes Theorem.",
@@ -123,8 +131,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         name: "Orthogonal Curvilinear Coordinates",
         lectures: 8,
         topics: [
-          "Definition and examples of Orthogonal Curvilinear Coordinates.",
-          "Transformation from orthogonal curvilinear coordinate systems to Cartesian coordinate system and vice versa.",
+          "Orthogonal Curvilinear Coordinates Definition and examples of Orthogonal Curvilinear Coordinates, transformation from orthogonal curvilinear coordinate systems to Cartesian coordinate system and vice versa.",
           "Expressions for infinitesimal line, surface and volume elements.",
           "Derivation of Gradient, Divergence, Curl and Laplacian in curvilinear Coordinate Systems (Spherical & Cylindrical).",
         ],
@@ -134,10 +141,9 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         name: "Beta and Gamma Functions and Numerical Techniques",
         lectures: 9,
         topics: [
-          "Beta and Gamma Functions: Beta and Gamma Functions and Relation between them.",
+          "Beta and Gamma Functions and Numerical Techniques Beta and Gamma Functions: Beta and Gamma Functions and Relation between them.",
           "Expression of Integrals in terms of Gamma Functions.",
-          "Solution of Algebraic and Transcendental equations by Bisection, Newton Raphson, Simpson Rule.",
-          "Interpolation by Newton Gregory Forward & Backward difference formula.",
+          "Finite difference, Interpolation and extrapolation, Newton- Gregory forward and backward difference formulas, Trapezoidal and Simpson’s rule and approximation of definite integrals.",
         ],
       },
     ],
@@ -145,19 +151,19 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Mathematical Physics by H.K. Dass, published by S. Chand.",
       "Mathematical Physics with Classical Mechanics by S. Prakash, published by Sultan Chand & Sons, Sixth edition.",
       "Mathematical Methods for Physicists, G.B. Arfken, H.J. Weber, F.E. Harris, 2013, 7th Edn Elsevier.",
-      "Differential Equations, George F. Simmons, 2007, McGraw Hill.",
-      "Differential Calculus by B.C. Das and B.N. Mukherjee, published by U.N. Dhur.",
+      "Differential Equations, George F. Simmons, 2007, McGraw Hill",
+      "Differential Calculus by B. C. Das and B. N. Mukherjee, published by U.N. Dhur",
       "Mathematical Tools for Physics, James Nearing, 2010, Dover Publications.",
-      "Vector Analysis, by Murray R. Spiegel, published by McGraw Hill Education, part of the Schaum's Outlines Series.",
-      "Engineering Mathematics, S. Pal and S.C. Bhunia, 2015, Oxford University Press.",
+      "Vector Analysis, by Murray R. Spiegel, published by McGraw Hill Education, part of the Schaum’s Outlines Series.",
+      "Engineering Mathematics, S.Pal and S.C. Bhunia, 2015, Oxford University Press.",
       "Advanced Engineering Mathematics, Erwin Kreyszig, 2008, Wiley India.",
-      "Essential Mathematical Methods, K.F. Riley & M.P. Hobson, 2011, Cambridge Univ. Press.",
+      "Essential Mathematical Methods, K.F.Riley & M.P.Hobson, 2011, Cambridge Univ. Press.",
       "Mathematical methods for Scientists and Engineers, D.A. McQuarrie, 2003, Viva Book.",
       "Mathematical Physics, Goswami, 1st edition, Cengage Learning.",
     ],
   },
 
-  {
+    {
     paper_code: "PHYDSC102T",
     paper_name: "Mechanics and Relativity",
     semester: 1,
@@ -167,17 +173,21 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     programme: "FYUGP",
     university: "Assam University",
     category: "DSC",
+    course_objective:
+      "The objective of this is to review few concepts of mechanics learnt earlier from a more advanced perspective and utilize those to build new concepts. It begins with fundamentals of dynamics and ends with the Special Theory of Relativity. It begins with fundamentals of dynamics and ends with the Special Theory of Relativity.",
+    learning_outcomes:
+      "Upon completion of this course, the students will be able to learn the concepts of collisions, rotational dynamics, gravitation, oscillations, central forces and the Special Theory of Relativity including Lorentz transformations and its consequences.",
     units: [
       {
         unit: 1,
         name: "Fundamentals of Dynamics",
         lectures: 10,
         topics: [
-          "Fundamentals of Dynamics Force and Linear momentum, Principle of conservation of momentum, Momentum of variablemass system: motion of rocket.",
+          "Fundamentals of Dynamics Force and Linear momentum, Principle of conservation of momentum of variable- mass system: motion of rocket.",
           "Motion of a projectile in Uniform gravitational field, Dynamics of a system of particles.",
           "Centre of Mass.",
           "Impulse.",
-          "Work and Energy: Work - Energy Theorem.",
+          "Work and Energy: Concept of Work and Energy.",
           "Conservative and non-conservative forces.",
           "Elastic potential energy.",
           "Force as gradient of potential energy.",
@@ -194,7 +204,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
           "Rotational Dynamics Angular momentum of a particle and system of particles.",
           "Torque, Principle of conservation of angular momentum.",
           "Moment of Inertia.",
-          "Calculation of moment of inertia for rectangular, of cylindrical and spherical bodies.",
+          "Calculation of moment of inertia for rectangular, cylindrical and spherical bodies.",
           "Elasticity: Hooke’s law, Poisson’s ratio and its limiting values, Relation connecting Elastic constants.",
           "Twisting torque on a Cylinder or Wire.",
         ],
@@ -208,7 +218,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
           "Central force: Definition & Characteristics.",
           "Kepler’s Laws with derivation.",
           "Deduction of Newton’s law of gravitation from Keplers law.",
-          "Satellite in circular orbit (orbital velocity, escape velocity & time period) and applications.",
+          "Satellite in circular orbit (orbital velocity, escape velocity& time period) and applications.",
           "Geosynchronous orbits.",
           "Weightlessness.",
           "Basic idea of global positioning system (GPS).",
@@ -216,16 +226,17 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       },
       {
         unit: 4,
-        name: "Oscillations SHM: Simple Harmonic Oscillations",
+        name: "Oscillations",
         lectures: 9,
         topics: [
+          "Oscillations SHM: Simple Harmonic Oscillations.",
           "Differential equation of SHM and its solution.",
           "Kinetic Energy, potential energy, total energy in SHM and their time-average values.",
           "Damped oscillation.",
           "Forced oscillations, Resonance, sharpness of resonance",
           "power dissipation and Quality Factor.",
           "Non-Inertial Systems: Inertial and Non-inertial frames and fictitious forces.",
-          "Uniformly rotating Page | 3 frame.",
+          "Uniformly rotating frame.",
           "Laws of Physics in rotating coordinate systems: Coriolis Theorem",
           "Centrifugal force.",
           "Coriolis force and its applications.",
@@ -248,25 +259,24 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
           "Relativistic addition of velocities.",
           "Variation of mass with velocity.",
           "Massless Particles.",
-          "Massenergy Equivalence.",
+          "Mass- energy Equivalence.",
         ],
       },
     ],
     reference_books: [
-      "An introduction to mechanics, D. Kleppner, R.J. Kolenkow, 1973, 1973, McGraw-Hill.",
-      "Mechanics, Berkeley Physics, Vol.1, C.Kittel, W.Knight, et.al. 2007, Tata McGraw-Hill.",
+      "An introduction to mechanics, D. Kleppner, R.J. Kolenkow, 1973, McGraw-Hill.",
+      "Mechanics, Berkeley Physics, Vol.1, C. Kittel, W. Knight, et.al. 2007, Tata McGraw-Hill.",
       "Physics, Resnick, Halliday and Walker 8/e. 2008, Wiley.",
       "Analytical Mechanics, G.R. Fowles and G.L. Cassiday. 2005, Cengage Learning.",
-      "Feynman Lectures, Vol. I, R.P.Feynman, R.B.Leighton, M.Sands, 2008, Pearson Education.",
+      "Feynman Lectures, Vol. I, R. P. Feynman, R. B. Leighton, M. Sands, 2008, Pearson Education.",
       "Introduction to Special Relativity, R. Resnick, 2005, John Wiley and Sons.",
       "A treatise on General Properties of matter, Chatterjee & Sengupta, New Central Book Agency.",
       "Classical Mechanics and properties of Matter, A. B. Gupta, Books and Allied publisher.",
-      "SEMESTER-II SEMESTER-T",
     ],
   },
 
   // Semester II
-  {
+    {
     paper_code: "PHYDSC151T",
     paper_name: "Electricity and Magnetism",
     semester: 2,
@@ -276,11 +286,15 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     programme: "FYUGP",
     university: "Assam University",
     category: "DSC",
+    course_objective:
+      "The objective of this course is to review the concepts of electromagnetism learnt earlier from a more advanced perspective and to build new concept on their basis. The course covers static and dynamic electric and magnetic fields due to continuous charge and current distributions respectively. The course also intends to built the concepts of thermoelectricity and its applications along with ideas of various electrical circuits.",
+    learning_outcomes:
+      "After completing this course, the students will be able to apply Gauss’s law of electrostatics to distribution of charges, understand the effects of electric polarization and concepts of bound charges in dielectric materials, understand the applications of Biot-Savart’s law to calculate magnetic field, understand concepts of thermoelectricity along with their applications and also to understand various network theorems for analysing various dc circuits.",
     units: [
       {
         unit: 1,
-        name: "Electric",
-        lectures: 9,
+        name: "Electric Field and Electric Potential",
+        lectures: 10,
         topics: [
           "Electric Field and Electric Potential Electric field: Electric field lines.",
           "Electric flux.",
@@ -289,25 +303,23 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
           "Electrostatic Potential.",
           "Relation between Electric field intensity and potential difference, Laplace’s and Poisson equations.",
           "The Uniqueness Theorem (statement only).",
-          "Potential and Electric Field of (9 Lectures) of an electric dipole.",
-          "Force and Torque on a dipole.",
+          "Method of Images and its application to: (1) Plane Infinite Sheet and (2) Sphere.",
         ],
       },
       {
         unit: 2,
         name: "Electrostatic energy, capacitance and dielectric properties",
-        lectures: 10,
+        lectures: 9,
         topics: [
           "Electrostatic energy, capacitance and dielectric properties Electrostatic energy of system of charges.",
           "Electrostatic energy of a charged sphere.",
           "Surface charge and force on a conductor.",
           "Capacitance, Principle of a capacitor.",
           "Capacitance of an isolated conductor.",
-          "Method of Images and its application to: (1) Plane Infinite Sheet and (2) Sphere.",
           "Dielectric Properties of Matter: Electric Field in matter.",
-          "Polarization, Polarization Charges.",
+          "Polarization Charges.",
           "Electrical Susceptibility and Dielectric Constant.",
-          "Capacitor (parallel plate, spherical, cylindrical) filled with dielectric.",
+          "Capacitor (spherical, cylindrical) filled with dielectric.",
           "Displacement vector D.",
           "Relations connecting E, P and D.",
           "Gauss’ Law in dielectrics.",
@@ -335,36 +347,35 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
           "Thermoelectricity Introduction of thermoelectricity, variation of thermo-emf with temperature, neutral temperature and inversion temperature.",
           "Explanation of Seeback effect and Peltier effect, Peltier coefficient.",
           "Thomson effect and its prediction.",
-          "Emf in a thermocouple, law of intermediate temperature and Page | 5 law of intermediate metals.",
+          "Emf in a thermocouple, law of intermediate temperature and law of intermediate metals.",
           "Thermoelectric power and thermoelectric power diagram.",
           "Applications of thermodynamics on thermocouple.",
         ],
       },
       {
         unit: 5,
-        name: "Electrical Circuits: AC Circuits",
+        name: "Electrical Circuits",
         lectures: 9,
         topics: [
-          "Electrical Circuits: AC Circuits: Kirchhoff’s laws for AC circuits.",
+          "Electrical Circuits AC Circuits: Kirchhoff’s laws for AC circuits.",
           "Complex Reactance and Impedance.",
           "Series LCR Circuit: (i) Resonance, (ii) Power Dissipation and (iii) Quality Factor and (iv) Band Width.",
           "Parallel LCR Circuit.",
           "Network theorems: Thevenin’s theorem, Norton’s theorem, Maximum Power Transfer theorem.",
-          "Ballistic Galvanometer: Working and its Sensitivity.",
         ],
       },
     ],
     reference_books: [
       "Electricity, Magnetism & Electromagnetic Theory, S. Mahajan and Choudhury, 2012, Tata McGraw.",
       "Electricity and Magnetism, Edward M. Purcell, 1986 McGraw-Hill Education.",
-      "Introduction to Electrodynamics, D.J. Griffiths, 3rd Edn., 1998, 1998, Benjamin Cummings.",
-      "Feynman Lectures Vol.2, R.P.Feynman, R.B.Leighton, M. Sands, 2008, Pearson Education.",
+      "Introduction to Electrodynamics, D.J. Griffiths, 3rd Edn., 1998, Benjamin Cummings.",
+      "Feynman Lectures Vol.2, R. P. Feynman, R. B. Leighton, M. Sands, 2008, Pearson Education.",
       "Elements of Electromagnetics, M.N.O. Sadiku, 2010, Oxford University Press.",
-      "Electricity and Magnetism, J.H.Fewkes & J.Yarwood. Vol. I, 1991, 1991, Oxford Univ. Press.",
+      "Electricity and Magnetism, J. H. Fewkes & J. Yarwood. Vol. I, 1991, Oxford Univ. Press.",
       "Classical Electromagnetism in a Nutshell, Anupam Garg, 2012, Princeton University Press.",
     ],
   },
-  {
+    {
     paper_code: "PHYDSC152P",
     paper_name: "Lab.: (Part A: Mechanics + Part B: Electricity)",
     semester: 2,
@@ -374,52 +385,54 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     programme: "FYUGP",
     university: "Assam University",
     category: "DSC",
+    course_objective:
+      "In this course, the students will learn to use various instruments, estimate various physical parameters for every experiment performed and report the result of experiment related to mechanics and electricity magnetism. This course also aims at study and analysis of various electrical circuits using network theorems and various bridges.",
+    learning_outcomes:
+      "At the end of the above course the students will have hands-on knowledge and overview of various experiments related to various key aspects of mechanics and electricity.",
     units: [
       {
         unit: 0,
         name: "Practical",
         topics: [
-          "Two Experiments are to be performed – * one from each part Part-A: Mechanics To determine the Moment of Inertia of a regular body by torsional pendulum.",
+          "Two Experiments are to be performed – one from each part-A: Mechanics",
+          "To determine the Moment of Inertia of a regular body by torsional pendulum.",
           "To determine the Young's Modulus of a Wire by Searle’s Method.",
           "To determine the Modulus of Rigidity of a Wire by Statical method.",
           "To determine g by Bar Pendulum.",
           "To determine g by Kater’s Pendulum.",
           "To determine the co-efficient of viscosity of water by suitable method.",
           "To study the motion of spring and calculate (a) spring constant (b) 'g'.",
-          "'g’.",
-          "To determine the height of a building using aa sextant.",
-          "onrnyvw sr Y NS",
-          "Part-B: Electricity To determine the specific resistance of the material of a given wire by meter bridge.",
-          "To determine an unknown low resistance using Carey Foster's bridge.",
+          "To determine the height of a building using a sextant.",
+          "Part-B: Electricity",
+          "To determine the specific resistance of the material of a given wire by meter bridge.",
+          "To determine resistance per unit length of the metre bridge wire by using Carey Foster's bridge.",
           "To determine an unknown low resistance using potentiometer.",
           "To verify laws of series and parallel resistances by P.O.",
           "Box",
-          "To compare the magnetic moments of two given bar magnets by deflection wk Ye SN",
-          "magnetometer.",
+          "To compare the magnetic moments of two given bar magnets by deflection magnetometer.",
           "To convert a given galvanometer into an ammeter and to calibrate it using copper voltameter",
           "To determine the resistance of a given galvanometer by half deflection method.",
           "To determine the strengths of the magnetic field produced at the centre of the tangent galvanometer coil due to a current flowing in it and hence to determine the horizontal component of the earth's magnetic field.",
           "To determine the value of 'J' by Joule's electrical calorimeter.",
-          "Page | 7",
           "To verify Thevenin’s/Norton’s/maximum power transfer theorem.",
           "To study response curve of a series LCR circuit and determine its (a) Resonant frequency (b) Impedance at resonance (c) Quality factor Q (d) Band width.",
         ],
       },
     ],
     reference_books: [
-      "Advanced Practical Physics for students, B.L.Flint and H.T.Worsnop, 1971, 1971, Asia Publishing House. Advanced level Physics Practicals, Michael Nelson and Jon M. Ogborn, 4th Edition,",
-      "reprinted 1985, 1985, Heinemann Educational Publishers.",
-      "Engineering Practical Physics, S.Panigrahi & B.Mallick,2015, Cengage Learning India Pvt. Ltd.",
+      "Advanced Practical Physics for students, B. L. Flint and H. T. Worsnop, 1971, Asia Publishing House.",
+      "Advanced level Physics Practicals, Michael Nelson and Jon M. Ogborn, 4th Edition, reprinted 1985, Heinemann Educational Publishers.",
+      "Engineering Practical Physics, S. Panigrahi & B.Mallick,2015, Cengage Learning India Pvt. Ltd.",
       "A Text Book of Practical Physics, Indu Prakash and Ramakrishna, 11th Edition, 2011, Kitab Mahal, New Delhi.",
-      "Advanced Practical Physics for students, B.L.Flint & H.T.Worsnop, 1971, 1971, Asia Publishing House.",
-      "Engineering Practical Physics, S.Panigrahi & B.Mallick, 2015, Cengage Learning India Pvt. Ltd.",
-      "Advanced level Physics Practicals, Michael Nelson and Jon M. Ogborn, 4th Edition, reprinted 1985, 1985, Heinemann Educational Publishers.",
-      "SEMESTER-III",
+      "Advanced Practical Physics for students, B.L.Flint&H.T.Worsnop, 1971, Asia Publishing House.",
+      "A Text Book of Practical Physics, Indu Prakash and Ramakrishna, 11th Edition, 2011, Kitab Mahal, New Delhi.",
+      "Engineering Practical Physics, S. Panigrahi & B. Mallick, 2015, Cengage Learning India Pvt. Ltd.",
+      "Advanced level Physics Practicals, Michael Nelson and Jon M. Ogborn, 4th Edition, reprinted 1985, Heinemann Educational Publishers.",
     ],
   },
 
   // Semester III
-  {
+    {
     paper_code: "PHYDSC201T",
     paper_name: "Waves and Optics",
     semester: 3,
@@ -429,13 +442,17 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     programme: "FYUGP",
     university: "Assam University",
     category: "DSC",
+    course_objective:
+      "The course aims at reviewing the concepts of waves and oscillations from a more advanced perspective and goes on to build new concepts. It begins with superposition of harmonic motion leading to physics of damped and forced oscillations. The course will also introduce students to the broad idea of wave optics including various interferometers.",
+    learning_outcomes:
+      "On successful completion of this course, the students will have the skill and knowledge to, understand simple harmonic motion, superposition of collinear harmonic oscillations, phenomena of interference, diffraction, various interferometers, zone plates and holography as manifestation of interference.",
     units: [
       {
         unit: 1,
-        name: "Superposition of Collinear",
+        name: "Superposition of Collinear Harmonic oscillations",
         lectures: 12,
         topics: [
-          "Superposition of Collinear Harmonic oscillations: Linearity and Superposition Principle.",
+          "Superposition of Collinear Harmonic oscillations Superposition of Collinear Harmonic oscillations: Linearity and Superposition Principle.",
           "Superposition of two collinear oscillations having (1) equal frequencies and (2) different frequencies (Beats).",
           "Superposition of N collinear Harmonic Oscillations with (1) equal phase differences and (2) equal frequency differences.",
           "Superposition of two perpendicular Harmonic Oscillations: Graphical and Analytical Methods.",
@@ -452,15 +469,13 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         name: "Velocity of Waves",
         lectures: 12,
         topics: [
-          "Velocity of Waves: Velocity of Transverse Vibrations of Stretched Strings.",
+          "Velocity of Waves Velocity of Waves: Velocity of Transverse Vibrations of Stretched Strings.",
           "Velocity of Longitudinal Waves in a Fluid in a Pipe.",
           "Newton’s Formula for Velocity of Sound.",
           "Laplace’s Correction.",
           "Superposition of Two Harmonic Waves: Standing (Stationary) Waves in a String: Fixed and Free Ends (analytical treatment).",
           "Phase and group velocities and relations between them.",
           "Energy of vibrating string.",
-          "Normal Modes of Stretched Strings.",
-          "Plucked and Struck Strings.",
           "Melde’s Experiment.",
           "Longitudinal Standing Waves and Normal Modes.",
         ],
@@ -470,7 +485,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         name: "Wave Optics",
         lectures: 12,
         topics: [
-          "Wave Optics: Definition and properties of wave front.",
+          "Wave Optics Wave Optics: Definition and properties of wave front.",
           "Huygens Principle.",
           "Interference: Division of amplitude and wavefront.",
           "Methods for production of interference fringe by Lloyd’s Mirror and Fresnel’s Biprism.",
@@ -478,31 +493,31 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
           "Interference in Thin films: Parallel and wedge-shaped films.",
           "Fringes of equal inclination (Haidinger Fringes)",
           "Fringes of equal thickness (Fizeau Fringes).",
-          "Newton’s Rings: Measurement of (12 Lectures) of wavelength and refractive index.",
+          "Newton’s Rings: Measurement of wavelength and refractive index.",
         ],
       },
       {
         unit: 4,
-        name: "Interferometer: Michelson Interferometer - (1) Idea of form of fringes",
+        name: "Interferometer",
         lectures: 12,
         topics: [
-          "Interferometer: Michelson Interferometer - (1) Idea of form of fringes (No theory required), (2) Determination of Wavelength, (3) Wavelength Difference, (4) Refractive Index, and (5) Visibility of Fringes.",
+          "Interferometer: Michelson Interferometer-(1) Idea of form of fringes (No theory required), (2) Determination of Wavelength, (3) Wavelength Difference, (4) Refractive Index, and (5) Visibility of Fringes.",
           "Diffraction: Types of diffraction, differences between Fresnel and Fraunhofer diffraction.",
-          "Kirchhoff’s Kirchhoff's Integral Theorem (statement only), Fresnel-Kirchhoff’s Integral formula (Qualitative discussion only).",
-          "Fraunhofer diffraction: Single slit, double slit and transmission diffraction grating, resolving power of grating, Resolving Power of (12 Lectures) of a telescope.",
+          "Kirchhoff’s Integral Theorem (statement only), Fresnel-Kirchhoff’s Integral formula (Qualitative discussion only).",
+          "Fraunhofer diffraction: Single slit, double slit and transmission diffraction grating, resolving power of grating, Resolving Power of a telescope.",
         ],
       },
       {
         unit: 5,
-        name: "Fresnel Diffraction: Fresnel’s Assumptions. Fresnel’s Half-Period",
+        name: "Fresnel Diffraction",
         lectures: 12,
         topics: [
-          "Fresnel Diffraction: Fresnel’s Assumptions.",
+          "Fresnel Diffraction Fresnel Diffraction: Fresnel’s Assumptions.",
           "Fresnel’s Half-Period Zones for Plane Wave.",
           "Explanation of Rectilinear Propagation of Light.",
           "Theory of a Zone Plate: Multiple Foci of a Zone Plate.",
           "Fresnel’s Integral, Fresnel diffraction pattern of a straight edge, a slit and a wire.",
-          "of Holography: Principle of Holography.",
+          "Holography: Principle of Holography.",
           "Recording and Reconstruction Method.",
           "Theory of Holography as Interference between two Plane Waves.",
           "Point source holograms.",
@@ -510,18 +525,18 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       },
     ],
     reference_books: [
-      "Waves: Berkeley Physics Course, vol. 3, Francis Crawford, 2007, Tata McGraw-Hill.",
-      "Fundamentals of Optics, F.A. Jenkins and H.E. White, 1981, 1981, McGraw-Hill.",
-      "th Principles of Edn., 1999, of Optics, Max Born and Emil Wolf, 77\" 1999, Pergamon Press.",
-      "Optics, Ajoy Ghatak, 2008, Tata McGraw Hill.",
-      "The Physics of Vibrations and Waves, H. J. Pain, 2013, John Wiley and Sons.",
-      "The Physics of Waves and Oscillations, N.K. Bajaj, 1998, 1998, Tata McGraw Hill.",
-      "Fundamental of Optics, A. Kumar, H.R. Gulati and D.R. Khanna, 2011, R. Chand Publications.",
-      "– B. Ghosh and K. G. Mazumdar (Shreedhar Publishers). villi. A text book on Light —",
-      "Advanced Practical Physics Vol II — – B. Ghosh (Shreedhar Publishers).",
+      "Waves: Berkeley Physics Course, vol.3, Francis Crawford, 2007, Tata McGraw-Hill.",
+      "Fundamentals of Optics, F. A. Jenkins and H. E. White, 1981, McGraw-Hill.",
+      "Principles of Optics, Max Born and Emil Wolf, 7thEdn., 1999, Pergamon Press.",
+      "Optics, AjoyGhatak,2008, Tata McGraw Hill.",
+      "The Physics of Vibrations and Waves, H.J. Pain, 2013,John Wiley and Sons.",
+      "The Physics of Waves and Oscillations, N.K.Bajaj,1998,TataMcGrawHill.",
+      "Fundamental of Optics, A. Kumar, H.R.GulatiandD.R.Khanna,2011,R.ChandPublications.",
+      "A text book on Light– B. Ghosh and K. G. Mazumdar (Shreedhar Publishers).",
+      "Advanced Practical Physics Vol II – B. Ghosh (Shreedhar Publishers).",
     ],
   },
-  {
+    {
     paper_code: "PHYDSC202T",
     paper_name: "Thermal Physics",
     semester: 3,
@@ -530,14 +545,19 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     programme: "FYUGP",
     university: "Assam University",
     category: "DSC",
+    full_marks: 100,
+    course_objective:
+      "This course aims at reviewing the basic concepts of thermodynamics, kinetic theory of gases, phenomena related to real gases with a brief introduction to Maxwell's thermodynamical equations. The primary goal is to understand the applications of fundamental laws of thermodynamics to various systems and processes.",
+    learning_outcomes:
+      "At the end of this course, the students will get an essence of the basic concepts of thermodynamics - the first and the second law of thermodynamics, the concept of entropy and the associated theorems along with the thermodynamic potentials and their physical interpretations. They are also expected to learn Maxwell’s thermodynamic relations, the fundamentals of the kinetic theory of gases, Maxwell-Boltzmann distribution law, mean free path of molecular collisions, transport phenomena including Brownian motion.",
     units: [
       {
         unit: 1,
         name: "Introduction to Thermodynamics",
         lectures: 12,
         topics: [
-          "Introduction to Thermodynamics Zeroth and First Law of Thermodynamics: Zeroth Law of Thermodynamics & Concept of Temperature, First Law of Thermodynamics and its differential form, Applications of First Law: General Relation between C V, Work Done during Isothermal and Adiabatic Processes.",
-          "C_P and C_V, Second Law of Thermodynamics: Heat Engines & its efficiency.",
+          "Introduction to Thermodynamics Zeroth and First Law of Thermodynamics: Zeroth Law of Thermodynamics & Concept of Temperature, First Law of Thermodynamics and its differential form, Applications of First Law: General Relation between CP and CV, Work Done during Isothermal and Adiabatic Processes.",
+          "Second Law of Thermodynamics: Heat Engines &its efficiency.",
           "Refrigerator & coefficient of performance, 2nd Law of Thermodynamics: Kelvin-Planck and Clausius Statements and their Equivalence.",
           "Carnot’s Theorem.",
           "Thermodynamic Scale of Temperature and its Equivalence to Perfect Gas Scale.",
@@ -553,7 +573,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
           "Entropy Changes in Reversible and Irreversible processes with examples.",
           "Principle of Increase of Entropy and Entropy of the Universe.",
           "Principle of Increase of Entropy.",
-          "Temperature–Entropy Temperature-Entropy diagrams for Carnot’s Cycle.",
+          "Temperature–Entropy diagrams for Carnot’s Cycle.",
           "Third Law of Thermodynamics.",
           "Unattainability of Absolute Zero.",
           "Thermodynamic Potentials: Internal Energy, Enthalpy, Helmholtz Free Energy, Gibb’s Free Energy.",
@@ -565,14 +585,14 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         name: "Maxwell’s Thermodynamic Relations",
         lectures: 10,
         topics: [
-          "Maxwell’s Thermodynamic Relations: Derivations of Maxwell’s Relations.",
-          "Application of Maxwell’s Relations to:(1) Clausius Clapeyron equation, (2) Values of C,—C, C_P - C_V 3) TdS Equations, (4) Joule-Kelvin coefficient for Ideal and Van der Waal Gases, (5) Change of Temperature during Adiabatic Process etc.",
+          "Maxwell’s Thermodynamic Relations Maxwell’s Thermodynamic Relations: Derivations of Maxwell’sRelations.",
+          "Application of Maxwell’s Relations to:(1) Clausius Clapeyron equation, (2) Values of P VC C 3) TdS Equations, (4) Joule-Kelvin coefficient for Ideal and Van der Waal Gases, (5) Change of Temperature during Adiabatic Process etc.",
           "Phase Transition: First and second order Phase Transitions with examples, Clausius Clapeyron Equation.",
         ],
       },
       {
         unit: 4,
-        name: "Kinetic",
+        name: "Kinetic Theory of Gases",
         lectures: 12,
         topics: [
           "Kinetic Theory of Gases Distribution of Velocities: Maxwell-Boltzmann Law of Distribution of Velocities in an Ideal Gas and its Experimental Verification.",
@@ -580,9 +600,9 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
           "Degrees of Freedom.",
           "Law of Equipartition of Energy.",
           "Specific heats of Gases.",
-          "of Molecular Collisions: Basic idea of Mean Free Path.",
+          "Molecular Collisions: Basic idea of Mean Free Path.",
           "Collision Probability.",
-          "Transport Page | 11 Phenomenon in Ideal Gases: (1) Viscosity, (2) Thermal Conductivity and (3) Diffusion.",
+          "Transport Phenomenon in Ideal Gases: (1) Viscosity, (2) Thermal Conductivity and (3) Diffusion.",
           "Einstein’s theory of translational Brownian Motion.",
         ],
       },
@@ -591,35 +611,33 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         name: "Real Gases",
         lectures: 13,
         topics: [
-          "Real Gases: Behaviour of Real Gases: Deviations from the Ideal Gas Equation.",
-          "Andrew’s Experiments on CO COz22 Gas.",
+          "Real Gases Real Gases: Andrew’s Experiments on CO2 Gas.",
           "Critical Constants.",
           "Continuity of Liquid and Gaseous State, Vapour and Gas.",
           "Van der Waal’s Equation of State for Real Gases.",
           "Values of Critical constants.",
           "Comparison with Experimental Curves.",
           "P-V Diagrams.",
-          "Law of Corresponding States.",
-          "Jouleof Thomson Porous Plug Experiment.",
+          "Law of Corresponding States.Joule-Thomson Porous Plug Experiment.",
           "Joule-Thomson Effect for Real and Van der Waal Gases.",
-          "Temperature of (13 Lectures) of Inversion.",
+          "Temperature of Inversion.",
           "Joule-Thomson Cooling.",
           "Regenerative cooling.",
         ],
       },
     ],
     reference_books: [
-      "A Treatise on Heat, Meghnad Saha and B.N.Srivastava, 1958, 1958, Indian Press nd",
-      "Thermal Physics, S. Garg, R. Bansal and Ghosh, 22\" Edition, 1993, 1993, Tata McGraw-Hill",
-      "Thermodynamics, Kinetic Theory & Statistical Thermodynamics, Sears & Salinger. 1988, 1988, Narosa. nd",
-      "Concepts in Thermal Physics, S.J. Blundell and K.M. Blundell, 22\"¢ Ed., 2012, Oxford University Press.",
+      "A Treatise on Heat, Meghnad Saha and B. N. Srivastava, 1958, Indian Press",
+      "Thermal Physics, S. Garg, R. Bansal and Ghosh, 2nd Edition, 1993, Tata McGraw-Hill",
+      "Thermodynamics, Kinetic Theory & Statistical Thermodynamics, Sears & Salinger. 1988, Narosa.",
+      "Concepts in Thermal Physics, S.J. Blundell and K.M. Blundell, 2nd Ed., 2012, Oxford University Press.",
       "Thermal Physics, A. Kumar and S.P. Taneja, 2014, S. Chand Publications.",
       "Thermal physics, A. B. Gupta and H. P. Roy, Books and Allied Publisher.",
     ],
   },
 
   // Semester IV
-  {
+    {
     paper_code: "PHYDSC251T",
     paper_name: "Mathematical Physics - II",
     semester: 4,
@@ -629,6 +647,10 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     programme: "FYUGP",
     university: "Assam University",
     category: "DSC",
+    course_objective:
+      "The emphasis of this course is on applications in solving problems of interest to physicists. The course will also expose students to fundamental computational physics skills enabling them to solve a wide range of physics problems. The skills developed during this course will prepare them not only for carrying out fundamental and applied research but also for a wide variety of careers.",
+    learning_outcomes:
+      "At the end of this course, the students will be able to represent a periodic function by a sum of harmonics using Fourier series and their applications in physical problems. Students are also expected to, obtain power series solution of differential equation of second order with variable coefficient using Frobenius method, understand properties and applications of special functions like Legendre polynomials, Bessel functions and their differential equations, recurrence relations, learn about Laplace transform and inverse transform along with their applications.",
     units: [
       {
         unit: 1,
@@ -643,7 +665,6 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
           "Complex representation of Fourier series.",
           "Expansion of functions with arbitrary period.",
           "Expansion of non-periodic functions over an interval.",
-          "Term-by-Term differentiation and of integration of Fourier Series.",
         ],
       },
       {
@@ -651,60 +672,57 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         name: "Frobenius Method",
         lectures: 12,
         topics: [
-          "Frobenius Method Regular and Singular Points of Second Order Linear Differential Equations.",
-          "Frobenius method and its applications to find the solution of Legendre, Bessel, Hermite and Laguerre Differential Equations.",
-          "Properties of Legendre, Hermite and Laguerre Polynomials: Rodrigues Formula, Generating Function, Orthogonality.",
-          "Simple recurrence relations.",
+          "Frobenius Method Ordinary and Singular Points of Second Order Linear Differential Equations.",
+          "Power series solution, Frobenius method and its applications to find the solution of Legendre, Bessel, Hermite and Laguerre Differential Equations.",
         ],
       },
       {
         unit: 3,
-        name: "Special Functions & Partial Differential Equations",
+        name: "Special Functions",
         lectures: 10,
         topics: [
-          "Special Functions & Partial Differential Equations Properties of Legendre Polynomials: Rodrigues Formula, Generating Function, Orthogonality.",
+          "Special Functions Properties of Legendre Polynomials: Rodrigues Formula, Generating Function, Orthogonality.",
           "Simple recurrence relations.",
           "Expansion of function in a series of Legendre Polynomials.",
           "Bessel Functions of the First Kind: Generating Function, simple recurrence relations.",
-          "Zeros of Bessel Functions [J [Jo(x) Ji(x)] 0(x) and J 1(x)] and Orthogonality.",
-          "Solutions to partial differential equations using separation of variables: Laplace's Equation in problems of rectangular symmetry.",
+          "Zeros of Bessel Functions [J0(x) and J1(x)] and Orthogonality.",
         ],
       },
       {
         unit: 4,
-        name: "Laplace Transform (LT) Laplace Transform (LT) of Elementary functions",
+        name: "Laplace Transform (LT)",
         lectures: 12,
         topics: [
-          "Properties of LTs: Change of Scale Theorem, st nd Shifting Theorem.",
-          "LTs of 115' and 22\"™4 order Derivatives and Integrals of Functions, Derivatives and Integrals of LTs.",
-          "LT of (12 Lectures) of Unit Step function, Periodic Functions.",
+          "Laplace Transform (LT) Laplace Transform (LT) of Elementary functions.",
+          "Properties of LTs: Change of Scale Theorem, Shifting Theorem.",
+          "LTs of 1st and 2nd order Derivatives and Integrals of Functions, Derivatives and Integrals of LTs.",
+          "LT of Unit Step function, Periodic Functions.",
         ],
       },
       {
         unit: 5,
-        name: "Inverse LT and Application of LT nd Convolution Theorem. Inverse LT",
+        name: "Inverse LT and Application of LT",
         lectures: 12,
         topics: [
-          "Inverse LT and Application of LT nd Convolution Theorem.",
+          "Inverse LT and Application of LT Convolution Theorem.",
           "Inverse LT.",
-          "Application of Laplace Transforms to 2gnd order Differential Equations: Damped Harmonic Oscillator, Simple Electrical Circuits, Coupled differential equations st of 11* order.",
+          "Application of Laplace Transforms to 2nd order Differential Equations: Damped Harmonic Oscillator, Simple Electrical Circuits, Coupled differential equations of 1st order.",
           "Solution of heat flow along infinite bar using Laplace transform.",
-          "(12 Lectures) periodic",
         ],
       },
     ],
     reference_books: [
-      "Ordinary and Partial Differential Equations by M.D. Raisinghania, SS Chand Publisher.",
+      "Ordinary and Partial Differential Equations by M. D. Raisinghania, S Chand Publisher.",
       "Mathematical Methods for Physicists: Arfken, Weber, 2005, Harris, Elsevier.",
-      "Fourier Analysis by M.R. MLR. Spiegel, 2004, Tata McGraw-Hill.",
+      "Fourier Analysis by M. R. Spiegel, 2004, Tata McGraw-Hill.",
       "Mathematics for Physicists, Susan M. Lea, 2004, Thomson Brooks/Cole.",
       "Differential Equations, George F. Simmons, 2006, Tata McGraw-Hill.",
-      "Partial Differential Equations for Scientists & Engineers, S.J. Farlow, Farlow, 1993, 1993, Dover Pub.",
-      "Engineering Mathematics, S. Pal and S.C. Bhunia, 2015, Oxford University Press.",
+      "Partial Differential Equations for Scientists & Engineers, S.J. Farlow, 1993, Dover Pub.",
+      "Engineering Mathematics, S. Pal and S. C. Bhunia, 2015, Oxford University Press.",
       "Mathematical methods for Scientists & Engineers, D.A. McQuarrie, 2003, Viva Books.",
     ],
   },
-  {
+    {
     paper_code: "PHYDSC252T",
     paper_name: "Creditics (Analog + Digital)",
     semester: 4,
@@ -714,38 +732,40 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     programme: "FYUGP",
     university: "Assam University",
     category: "DSC",
+    course_objective:
+      "The emphasis of course is on building basic concepts of electronics covering both analog and digital parts. The course will also expose students to fundamental concepts of semiconductor devices and their wide range of applications. The topics covered in this course will also give flavours of digital electronics connecting both arithmetic and sequential circuits.",
+    learning_outcomes:
+      "At the end of this course the students are expected to be conversant with semiconductors devices like junction diodes, transistors along with their applications. Students are also expected to have the clear idea of synthesis of Boolean functions, simplification and construction of digital circuits like flipflops, multiplexers, adders by employing Boolean algebra.",
     units: [
       {
         unit: 1,
         name: "Semiconductor Diodes",
         lectures: 10,
         topics: [
-          "Semiconductor Diodes: Conductivity and Mobility, Concept of Drift velocity.",
-          "Formation & V-I characteristics of p-n junction diode.",
+          "Semiconductor Diodes Semiconductor Diodes: Conductivity and Mobility, Concept of Drift velocity.",
+          "Formation &V-I characteristics of p-n junction diode.",
           "Current Flow Mechanism in Forward and Reverse Biased Diode.",
-          "Static & Dynamic resistance of p-n junction diode.",
-          "Half-wave and Full-wave Rectifiers, Calculation of Ripple Factor and efficiency.",
-          "CC & π a -filter.",
+          "Static & Dynamic resistance of p-n junction diode in forward and reverse bias.",
+          "Half- wave and Full-wave Rectifiers, Calculation of Ripple Factor and efficiency.",
+          "C & π -filter.",
           "Zener and avalanche breakdown, Zener Diode and Voltage Regulation.",
-          "LED & Solar cell (Principle and working).",
         ],
       },
       {
         unit: 2,
-        name: "Bipolar",
+        name: "Bipolar Junction transistors",
         lectures: 14,
         topics: [
-          "Bipolar Junction transistors: Working of n-p-n and p-n-p transistors.",
+          "Bipolar Junction transistors Bipolar Junction transistors: Working of n-p-n and p-n-p transistors.",
           "Characteristics of CB and CE Configurations, Active, Cut-off and Saturation Regions.",
-          "Current gains α o and β.",
+          "Current gains α and β.",
           "DC Load line and Q-point and its importance.",
-          "Classification of Class A, BB & C amplifiers.",
+          "Classification of Class A, B & C amplifiers.",
           "Transistor biasing and stabilization: Transistor Biasing and Stabilization Circuits.",
           "Fixed bias and voltage divider Bias circuits along with derivation of stability factor.",
           "Feedback in Amplifiers: Concepts of positive and negative feedback.",
           "Voltage gain of feedback amplifiers.",
-          "Effect of feedback on impedance, Gain, Stability and BW.",
-          "(14 Lectures) of",
+          "Effect of feedback on impedance, Gain.",
         ],
       },
       {
@@ -753,9 +773,8 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         name: "Amplifiers",
         lectures: 14,
         topics: [
-          "Amplifiers: Hybrid parameter & its Equivalent Circuit.",
+          "Amplifiers: Hybrid parameter &its Equivalent Circuit.",
           "Expressions of various gains and impedances for a CE amplifier using h-parameter.",
-          "4-parameter.",
           "Idea of frequency response of two stage R-C coupled amplifier - gain & band width (No derivation).",
           "Sinusoidal Oscillators: Barkhausen's Criterion for self-sustained oscillations.",
           "Working of RC Phase shift oscillator and expression of frequency of oscillation (No derivation).",
@@ -765,14 +784,15 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       },
       {
         unit: 4,
-        name: "Boolean Algebra: Binary Numbers",
+        name: "Boolean Algebra",
         lectures: 10,
         topics: [
+          "Boolean Algebra Boolean Algebra: Binary Numbers.",
           "Decimal to binary and binary to decimal conversion.",
           "BCD.",
           "AND, OR and NOT Gates (realization using Diodes and Transistor).",
           "NAND and NOR Gates as Universal Gates.",
-          "XOR Gate.",
+          "XOR & XNOR Gate.",
           "De Morgan's Theorems.",
           "Boolean Laws.",
           "Simplification of Logic Circuit using Boolean Algebra.",
@@ -784,27 +804,27 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       },
       {
         unit: 5,
-        name: "Arithmetic Circuits: Binary",
+        name: "Arithmetic Circuits",
         lectures: 12,
         topics: [
-          "Arithmetic Circuits: Binary Addition and Subtraction using 1's 1's complement.",
+          "Arithmetic Circuits Arithmetic Circuits: Binary Addition and Subtraction using 1's complement.",
           "Half adder and Full Adder.",
           "2-bit half subtractor and 2-bit Full subtractor.",
-          "Sequential Circuits: SR, JK & MS JK flip flop.",
-          "Race-around condition in JK Flip-Flop.",
+          "Sequential Circuits: Difference between latch and flipflop, SR, JK & MS JK flip flop.",
+          "Race- around condition in JK Flip-Flop.",
           "Data processing circuits: Multiplexers and De-multiplexers.",
         ],
       },
     ],
     reference_books: [
-      "A Textbook on Electronics by S. Chattopadhay (Publisher: NCBA, 2016). we Ye SN",
-      "Integrated Electronics, J. Millman and C.C. Halkias, 1991, 1991, Tata Mc-Graw Hill.",
+      "A Textbook on Electronics by S. Chattopadhay (Publisher: NCBA, 2016).",
+      "Integrated Electronics, J. Millman and C.C. Halkias, 1991, Tata Mc-Graw Hill.",
       "Electronic Devices, 7/e Thomas L. Floyd, 2008, Pearson India.",
       "Electronic devices & circuits, Sanjeev Gupta & Santosh Gupta, Dhanpat Rai Pub.(P), Ltd.",
-      "Modern Digital Electronics, R.P. Jain, 44th Edition, 2010, Tata McGraw Hill. Page | 15",
+      "Modern Digital Electronics, R.P. Jain, 4th Edition, 2010, Tata McGraw Hill.",
     ],
   },
-  {
+    {
     paper_code: "PHYDSC253P",
     paper_name: "Lab.: (Part A: Thermal Physics + Part B: Analog Creditics)",
     semester: 4,
@@ -814,12 +834,17 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     programme: "FYUGP",
     university: "Assam University",
     category: "DSC",
+    course_objective:
+      "In this course, the students will learn to use various instruments, estimate various physical parameters for every experiment performed and report the results of experiment srelated to thermal physics and analog electronics.",
+    learning_outcomes:
+      "For demonstrating comprehensive knowledge and understanding, at the end of the above course the students will have hands-on knowledge and overview of various instruments and perform experiments related to various key aspects of thermal physics and analog electronics.",
     units: [
       {
         unit: 0,
         name: "Practical",
         topics: [
-          "Two Experiments are to be performed – * one from each part Part-A: Thermal Physics To determine Mechanical Equivalent of Heat, J, by Joule’s / Callender and Barne’s constant flow method.",
+          "Two Experiments are to be performed – one from each part-A: Thermal Physics",
+          "To determine Mechanical Equivalent of Heat, J, by Joule’s / Callender and Barne’s constant flow method.",
           "To determine the Coefficient of Thermal Conductivity of Cu by Searle’s Apparatus or any suitable method.",
           "To determine the coefficient of linear expansion by optical lever method or any other suitable method.",
           "To determine the Coefficient of Thermal Conductivity of a bad conductor by Lee and Charlton’s disc method or any suitable method.",
@@ -827,38 +852,37 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
           "To study the variation of resistance with temperature by Carry-Foster bridge and hence determine the temperature coefficient of the material using hotplate.",
           "To study the variation of Thermo-emf of a Thermocouple with difference of temperature of its two Junctions",
           "To determine the specific heat of a liquid by the method of cooling.",
-          "To study V-I characteristics of PN junction diode and Light emitting diode.",
-          "To study the V-I characteristics of a Zener diode and its use as voltage regulator.",
+          "Part-B: Analog Electronics",
+          "To study V-I characteristics of PN junction diode and to determine the static and dynamic resistance.",
+          "To study Zener diode as a voltage regulator.",
           "To study the V-I and power curves of solar cells and find the maximum power point and efficiency.",
           "To study the characteristics of a Bipolar Junction Transistor in CE configuration.",
           "To design a CE transistor amplifier of a given gain (mid-gain) using voltage divider bias.",
           "To study the frequency response of a single stage RC-coupled transistor amplifier.",
           "To show the tunnelling effect in tunnel diode using I-V characteristics.",
           "To design an inverting amplifier using Op-amp (741,351) for dc input voltage and find its closed loop gain.",
-          "on ios)",
-          "nn Part-B: Analog Electronics Page | 16",
-          "To design non-inverting amplifier using Op-amp (741,351) for dc de input voltage and find its closed loop gain.",
+          "To design non-inverting amplifier using Op-amp (741,351) for dc input voltage and find its closed loop gain.",
           "To investigate the use of an op-amp (741,351) as an Integrator and Differentiator.",
           "To investigate the use of an op-amp (741,351) as adder and subtractor.",
         ],
       },
     ],
     reference_books: [
-      "Advanced Practical Physics for students, B. L. Flint and H.T. Worsnop, 1971, 1971, Asia Publishing House.",
-      "th A Text Book of Practical Physics, I.Prakash & Ramakrishna, 11“ Ed., 2011, Kitab Mahal.",
-      "Advanced level Physics Practicals, Michael Nelson and Jon M. Ogborn, 44\"th Edition, reprinted 1985, 1985, Heinemann Educational Publishers.",
+      "Advanced Practical Physics for students, B. L. Flint and H.T. Worsnop, 1971, Asia Publishing House.",
+      "A Text Book of Practical Physics, I. Prakash & Ramakrishna, 11th Ed., 2011, Kitab Mahal.",
+      "Advanced level Physics Practicals, Michael Nelson and Jon M. Ogborn, 4th Edition, reprinted 1985, Heinemann Educational Publishers.",
       "A Laboratory Manual of Physics for undergraduate classes,D. P. Khandelwal,1985, Vani Pub.",
-      "– B. Ghosh (Shreedhar Publishers). Advanced Practical Physics Vol I —",
-      "Basic Electronics: A text lab manual, P.B. Zbar, A.P. Malvino, M.A. Miller, 1994, 1994, Mc-Graw Hill.",
+      "Advanced Practical Physics Vol I – B. Ghosh (Shreedhar Publishers).",
+      "Basic Electronics: A text lab manual, P. B. Zbar, A. P. Malvino, M.A. Miller, 1994, Mc-Graw Hill.",
       "OP-Amps and Linear Integrated Circuit, R. A. Gayakwad, 4th edition, 2000, Prentice Hall.",
       "Electronic Principle, Albert Malvino, 2008, Tata Mc-Graw Hill.",
-      "Advanced Practical Physics Vol II —– B. Ghosh (Shreedhar Publishers).",
+      "Advanced Practical Physics Vol II – B. Ghosh (Shreedhar Publishers).",
       "A Textbook on Electronics by S. Chattopadhay (Publisher: NCBA, 2016).",
     ],
   },
 
   // Semester V
-  {
+    {
     paper_code: "PHYDSC301T",
     paper_name: "Modern Physics",
     semester: 5,
@@ -868,13 +892,17 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     programme: "FYUGP",
     university: "Assam University",
     category: "DSC",
+    course_objective:
+      "The emphasis of course is on building basic knowledge in the field of Modern physics which have utmost importance at both undergraduate and postgraduate level. Starting from limitations of Classical Physics, it develops the idea of wave particle duality, probability interpretation, Uncertainty Relation and then discusses the formulation of Schrodinger equation along with the idea of various quantum mechanical operators and their eigen states. The topics covered in this course will also give flavours of atomic physics along with LASERs and their applications.",
+    learning_outcomes:
+      "At the end of this course the students are expected to develop a comprehensive idea of the main aspects of the inadequacies of classical mechanics and understand historical development of quantum mechanics and ability to discuss and interpret experiments that reveal the dual nature of matter, understand the theory of quantum measurements, wave packets and Uncertainty Principle, understand the central concepts of quantum mechanics: wave functions, the Schrodinger equation, probability. Students are also expected to have the basic idea of some atomic models and applications of LASERs.",
     units: [
       {
         unit: 1,
-        name: "Inadequacy of classical mechanics with special reference to",
+        name: "Inadequacy of classical mechanics",
         lectures: 12,
         topics: [
-          "Inadequacy of classical mechanics with special reference to Black body radiation, Photo electric effect and Compton effect (No derivation), Planck’s quantum hypothesis.",
+          "Inadequacy of classical mechanics Inadequacy of classical mechanics with special reference to Black body radiation, Photo electric effect and Compton effect (No derivation), Planck’s quantum hypothesis.",
           "Planck’s radiational law: its derivation and special cases.",
           "de Broglie concept of matter wave and Wave-particle duality",
           "Davisson-Germer's experiment as evidence of the wave property of particles",
@@ -883,42 +911,43 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       },
       {
         unit: 2,
-        name: "Heisenberg’s Uncertainty",
+        name: "Uncertainty relation and Properties of wave function",
         lectures: 12,
         topics: [
-          "Heisenberg’s Uncertainty Relation and application to simple problems, a) Non-existence of electron within nucleus b) Radius and ground state energy of Hydrogen atom.",
-          "Fundamental postulates of Quantum Mechanics, Physical interpretation of wave function, Boundary conditions for a wave function, Orthogonality and normalization of wave functions.",
-          "Probability and probability current densitiy.",
-          "Equation of continuity.",
+          "Uncertainty relation and Properties of wave function Heisenberg’s Uncertainty Relation and application to simple problems, a) Non-existence of electron within nucleus b) Radius and ground state energy of Hydrogen atom.",
+          "Fundamental postulates of Quantum Mechanics, Physical interpretation of wave function, Boundary conditions for a wave function, One dimensional and three dimensional time dependent and time independent Schrӧdinger equation.",
+          "Orthogonality and normalization of wave functions.",
         ],
       },
       {
         unit: 3,
-        name: "Time dependent & time-independent Schrӧdinger",
-        lectures: 12,
+        name: "Ions and Electrons",
+        lectures: 10,
         topics: [
-          "Time dependent & time-independent Schrӧdinger Schrédinger equation for non-relativistic particles",
-          "Expectation value of dynamical variables, Quantum mechanical Operators and their algebra, Linear operator, Eigen value and eigen function, Hamiltonian operator, Kinetic energy operator, momentum operator, angular momentum operator, Commutation relations.",
-          "Hermitian operators and their properties.",
+          "Ions and Electrons Discovery of electrons, Specific charge (e/m) of electrons and its determination by Thomsons method, Charge of electron, Millikan's method of determination of charge.",
+          "Energy of moving electron.",
+          "Positive rays, Positive ray analysis by Thomson's parabola method.",
+          "Mass spectrograph: Aston and Bainbridge mass spectrograph.",
         ],
       },
       {
         unit: 4,
-        name: "Rutherford’s gold foil experiment,",
-        lectures: 12,
+        name: "Atomic models",
+        lectures: 14,
         topics: [
-          "Rutherford’s gold foil experiment, Derivation of Rutherford’s differential scattering cross section formula, Rutherford’s model of atom and its limitations.",
-          "Sommerfield’s atom model and explanation of fine structure of hydrogen atom.",
+          "Atomic models Rutherford’s gold foil experiment, Derivation of Rutherford’s differential scattering cross section formula, Rutherford’s model of atom and its limitations.",
+          "Bohr Model, Sommerfield’s atom model and explanation of fine structure of hydrogen atom.",
           "Limitations of Sommerfield atom model.",
-          "Vector atom model and different quantum numbers associated with it..",
+          "Vector atom model and different quantum numbers associated with it.",
           "Gyromagnetic Ratio and Bohr Magneton.",
         ],
       },
       {
         unit: 5,
-        name: "Lasers, spontaneous and stimulated emission of radiation, optical pumping and population inversion",
+        name: "Laser",
         lectures: 12,
         topics: [
+          "Laser Lasers, spontaneous and stimulated emission of radiation, optical pumping and population inversion.",
           "Metastable states.",
           "Three level and four level lasers.",
           "Einstein’s coefficients, Requisites for producing laser light, Laser rate equations, Optical resonators, He-Ne laser, Solid state laser, Gas lasers, Semiconductor lasers, Laser applications.",
@@ -927,16 +956,16 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       },
     ],
     reference_books: [
-      "Concepts of Modern Physics, Arthur Beiser, 2002, McGraw-Hill. McGraw-Hill.",
-      "Introduction to Quantum Mechanics, David J. Griffith, 2005, Pearson Education. Education.",
-      "Quantum Mechanics, Robert Eisberg and Robert Resnick, 2\" Edn., 2002, Wiley.",
-      "nd Quantum Mechanics, G. Aruldhas, 22\" Edn. 2002, PHI Learning of India.",
-      "Atomic Physics - J. B. Rajam, S. Chand & Co.",
-      "Modern Physics by R. Murugesan, S. Chand & Co., Reprint, 2008.",
-      "Atomic and Nuclear Physics- N. Subramaniam & Brijlal, S. Chand & Co.",
+      "Concepts of Modern Physics, Arthur Beiser, 2002, McGraw-Hill.",
+      "Introduction to Quantum Mechanics, David J. Griffith, 2005, Pearson Education.",
+      "Quantum Mechanics, Robert Eisberg and Robert Resnick, 2nd Edn., 2002, Wiley.",
+      "Quantum Mechanics, G. Aruldhas, 2nd Edn. 2002, PHI Learning of India.",
+      "Atomic Physics - J. B. Rajam, S.Chand & Co.",
+      "Modern Physics by R. Murugesan, S.Chand & Co., Reprint, 2008.",
+      "Atomic and Nuclear Physics- N. Subramaniam & Brijlal, S.Chand & Co.",
     ],
   },
-  {
+    {
     paper_code: "PHYDSC302T",
     paper_name: "Introduction to Classical Mechanics and Electromagnetic Theory",
     semester: 5,
@@ -946,85 +975,76 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     programme: "FYUGP",
     university: "Assam University",
     category: "DSC",
+    course_objective:
+      "The objective of this course is to develop a fundamental understanding of classical mechanics and electromagnetic theory by introducing the concepts of systems of particles, central force motion, electromagnetic induction, Maxwell’s equations, and electromagnetic waves, while enhancing students’ analytical and problem-solving skills in understanding the motion of physical systems and the behaviour of electric and magnetic fields.",
+    learning_outcomes:
+      "After completing this course, students will be able to understand and explain the dynamics of systems of particles and the role of constraints in mechanical systems, analyse motion under central forces and apply the concepts to planetary and satellite motion, describe the principles of electromagnetic induction including self and mutual inductance, explain energy storage in magnetic fields and the significance of Maxwell’s equations, and understand the propagation and properties of electromagnetic waves along with their energy transport and applications.",
     units: [
       {
         unit: 1,
-        name: "Classical Mechanics",
+        name: "System of Particles and Constraints",
         lectures: 12,
         topics: [
-          "Classical Mechanics Dynamics of a system of particles: Centre of mass of two particle system, Velocity, acceleration and linear momentum of centre of mass of two particle system, degrees of freedom, Constraints, and their classification Characteristics of motion under central force, Reduction of two-body central force problem to the equivalent one body problem, Central force and motion in a plane, Equations of motion and differential equation of (12 Lectures) of orbit.",
-          "Kepler’s laws of motion and their deductions.",
+          "System of Particles and Constraints System of particles and concept of centre of mass, Centre of mass of a two-particle system, Velocity of centre of mass, Acceleration of centre of mass, Linear momentum of a system of particles, Degrees of freedom of a mechanical system, Constraints in mechanical systems, Classification of constraints (holonomic and non-holonomic), Conservative and non- conservative forces, Conservation of linear momentum for a system of particles, Angular momentum of a system of particles, Conservation of angular momentum, Work–energy theorem for a system of particles.",
         ],
       },
       {
         unit: 2,
-        name: "Lagrangian formalism",
+        name: "Dynamics in Non-Inertial Systems",
         lectures: 12,
         topics: [
-          "Lagrangian formalism Generalized coordinates and velocities, Principle of virtual work, D’Alembert’s Principle.",
-          "Langrange’s equations from D’Alembert’s principle.",
-          "Hamilton’s principle, and the Lagrange’s equations.",
-          "Deduction of Hamilton’s principle from D’Alembert’s principle.",
-          "Application of the Euler-Lagrange equations to one-dimensional Simple Harmonic Oscillators, simple pendulum, compound pendulum and free-falling body in uniform gravity.",
+          "Dynamics in Non-Inertial Systems Transformation equation of coordinate, velocity, acceleration in rotating frame of reference.",
+          "Velocity and acceleration of a particle in plane polar coordinate system (radial and transverse component of velocity and acceleration), tangential and normal components of velocity and acceleration Angular momentum of a particle and system of particles.",
+          "Kinetic energy of rotation of rigid body.",
+          "Motion along an inclined plane.",
+          "Kinetic energy of rolling bodies: acceleration of rolling body along inclined surface.",
         ],
       },
       {
         unit: 3,
-        name: "Hamiltonian Formalism",
+        name: "Electromagnetic Induction and Inductances",
         lectures: 12,
         topics: [
-          "Hamiltonian Formalism Canonical momenta & Hamiltonian.",
-          "Hamilton's equations of motion, Physical significance of Hamiltonian (H).",
-          "Application of Hamilton’s equation for free particle, Simple Harmonic Oscillators, simple pendulum, compound pendulum, particle in a central force field, charged particle in electromagnetic field, particle moving near the surface of earth, conservation of linear momentum, angular momentum and energy.",
+          "Electromagnetic Induction and Inductances Electric flux and Magnetic flux, Electro-motive force (EMF), Faraday's Law of Electromagnetic Induction (Integral form",
+          "Differential form), Lenz's Law and conservation of energy, Self- inductance (L) and Mutual inductance (M), Self-inductances in series and parallel, Self- inductance of long solenoid, Coaxial cylinders, Toroid, Mutual inductance between two coaxial solenoids, Coefficient of coupling and its derivation, Motional electromotive force (EMF), Eddy currents and their applications, Measurement of inductance (basic methods such as bridge methods).",
         ],
       },
       {
         unit: 4,
-        name: "Electromagnetic Induction",
+        name: "Energy, Transformers and Maxwell’s Equations",
         lectures: 12,
         topics: [
-          "Electromagnetic Induction Electric and Magnetic flux, Electro-motive force, Faraday's law of induction (differential and integral form Lenz's law and conservation of energy.",
-          "Self (L) and mutual inductance (M), selfinductances in series and in parallel.",
-          "L of a long solenoid, coaxial cylinders and Toroids.",
-          "Mutual inductance between two coaxial solenoids, coefficient of coupling & its derivation.",
-          "Energy stored in magnetic Field.",
-          "Transformer, different losses of transformer.",
+          "Energy, Transformers and Maxwell’s Equations Energy stored in a magnetic field, Transformer, Different losses in transformers, Equation of continuity of current, Displacement Current, Maxwell's Equations (integral and differential form), Scalar and Vector potentials, Gauge transformations: Lorenz Gauge, Coulomb Gauge, Physical significance of Maxwell’s equations, Maxwell’s equations in free space and in material media, Energy density of electromagnetic fields (electric and magnetic), Applications of Maxwell’s equations in electromagnetic theory.",
         ],
       },
       {
         unit: 5,
-        name: "Maxwell`s",
+        name: "Electromagnetic Waves and Energy Flow",
         lectures: 12,
         topics: [
-          "Maxwell`s Maxwell's equations and Electromagnetic wave propagation Equation of continuity of current, Displacement Current.",
-          "Maxwell’s equations.",
-          "Vector and Scalar Potentials.",
-          "Gauge Transformations: Lorentz and Coulomb Gauge.",
-          "Wave Equations for Plane EM waves through vacuum and isotropic dielectric medium, transverse nature of plane EM waves, refractive index and dielectric constant, wave impedance.",
-          "Propagation through conducting media, relaxation time, skin depth.",
-          "Poynting Theorem and Poynting Vector.",
-          "(12 Lectures) this course the students are expected to know the Lagrangian",
+          "Electromagnetic Waves and Energy Flow Wave equation for plane electromagnetic waves in vacuum, Wave equation in isotropic dielectric medium, Transverse nature of plane EM waves, Refractive index and dielectric constant, Wave impedance, Propagation through conducting media, Relaxation time, Skin depth, Poynting Theorem, Poynting Vector and energy flow in EM waves, Intensity of electromagnetic waves, Radiation pressure of electromagnetic waves.",
         ],
       },
     ],
     reference_books: [
-      "Classical Mechanics, H.Goldstein, C.P. Poole, J.L. Safko, 33‘rd Edn. 2002, Pearson Education.",
-      "Mechanics, L. D. Landau and E. M. Lifshitz, 1976, 1976, Pergamon.",
-      "rd Classical Electrodynamics, J.D. Jackson, 33\" Edn., 1998, 1998, Wiley.",
-      "th The Classical Theory of Fields, L.D Landau, E.M Lifshitz, 4°\" Edn., 2003, Elsevier.",
-      "Introduction to Electrodynamics, D.J. Griffiths, 2012, Pearson Education.",
-      "Classical Mechanics, P.S. Joag, N.C. Rana, 11*'st Edn., McGraw Hall.",
-      "Classical Mechanics, R. Douglas Gregory, 2015, Cambridge University Press. viii. Vili.",
-      "Classical Mechanics: An introduction, Dieter Strauch, 2009, Springer. Page | 20",
+      "Classical Mechanics, H. Goldstein, C.P. Poole, J.L. Safko, 3rdEdn. 2002,Pearson Education.",
+      "Mechanics, L. D. Landau and E. M. Lifshitz, 1976, Pergamon.",
+      "Classical Electrodynamics, J.D. Jackson, 3rdEdn., 1998, Wiley.",
+      "The Classical Theory of Fields, L.D Landau, E.M Lifshitz, 4thEdn., 2003, Elsevier.",
+      "Introduction to Electrodynamics, D. J. Griffiths, 2012, Pearson Education.",
+      "Classical Mechanics, P. S. Joag, N. C. Rana, 1stEdn., McGraw Hall.",
+      "Classical Mechanics, R. Douglas Gregory, 2015, Cambridge University Press.",
+      "Classical Mechanics: An introduction, Dieter Strauch, 2009, Springer.",
       "Solved Problems in classical Mechanics, O.L. Delange and J. Pierrus, 2010, Oxford Press.",
       "Classical Mechanics and properties of Matter, A. B. Gupta, Books and Allied publisher.",
-      "rd Introduction to Electrodynamics, D.J. Griffiths, 33\" Ed., 1998, 1998, Benjamin Cummings.",
+      "Introduction to Electrodynamics, D.J. Griffiths, 3rd Ed., 1998, Benjamin Cummings.",
       "Elements of Electromagnetics, M.N.O. Sadiku, 2001, Oxford University Press.",
       "Introduction to Electromagnetic Theory, T.L. Chow, 2006, Jones & Bartlett Learning.",
       "Electromagnetic field Theory, R.S. Kshetrimayun, 2012, Cengage Learning.",
+      "J. C. Upadhyaya, Classical Mechanics, Himalaya Publishing House",
     ],
   },
-  {
+    {
     paper_code: "PHYDSC303P",
     paper_name: "Lab.: (Part A: Ray Optics + Part B: Physical Optics)",
     semester: 5,
@@ -1034,49 +1054,51 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     programme: "FYUGP",
     university: "Assam University",
     category: "DSC",
+    course_objective:
+      "In this course, the students will learn to use various instruments, estimate various physical parameters for every experiment performed and report the result of experiment srelated to Ray optics and Physical optics.",
+    learning_outcomes:
+      "For demonstrating comprehensive knowledge and understanding, at the end of the above course the students will have the hands-on experience of using various optical instruments like optical bench, spectrometer, travelling microscopes and polarimeter.",
     units: [
       {
         unit: 0,
         name: "Practical",
         topics: [
-          "Two Experiments are to be performed – * one from each part Part-A: Ray Optics",
+          "Two Experiments are to be performed – one from each part-A: Ray Optics",
           "To determine the focal length of a given convex lens by pin method.",
           "To determine the focal length of a given convex lens by displacement method.",
           "To determine the focal length of convex mirror with the help of convex lens by optical bench.",
           "To determine the refractive index of the given liquid with the help of plane mirror, convex lens and spherometer.",
           "To determine the refractive index of a given liquid by travelling microscope.",
           "To determine refractive index of the material of a prism using sodium light source.",
+          "To determine the focal length of a concave lens by using a convex lens with the help of convex lens by optical bench.",
+          "Part-B: Physical Optics",
+          "To determine wavelength of sodium light using Fresnel Bi-prism.",
+          "To determine wavelength of sodium light using Newton’s Rings.",
+          "To determine wavelength of (i) Na source & (ii) spectral lines of Hg source using plane diffraction grating.",
+          "To determine the width of a single slit by the spectrometer with diffraction method.",
+          "To determine the wavelength of a laser source using diffraction of a single slit.",
+          "To determine specific rotation of sugar solution using polarimeter.",
           "To determine the angle of minimum deviation of the angle of the given prism with the help of spectrometer & hence to find the refractive index of the material of the prism.",
           "To draw the calibration curve connecting refractive index & wavelength of some known lines using prism & spectrometer & hence to calculate the wavelength of an unknown line.",
           "To draw the calibration curve connecting the deviation of a ray by a prism & wavelength of some known lines using spectrometer & hence to calculate the wavelength of unknown line.",
-          "unknown Page | 21 Part-B: Physical Optics",
-          "To determine the dispersive power & Cauchy constants of the material of a prism using mercury source.",
-          "To determine wavelength of sodium light using Fresnel Bi-prism.",
-          "To determine wavelength of sodium light using Newton’s Rings.",
-          "To determine wavelength of (i) (1) Na source & (ii) spectral lines of Hg source using plane diffraction grating.",
-          "To determine dispersive power & resolving power of a plane diffraction grating.",
-          "To determine the width of a single slit by the spectrometer with diffraction method.",
-          "To determine the grating constant of plane diffraction grating & hence to find the wavelength of an unknown line.",
-          "To determine the wavelength of a laser source using diffraction of a single slit.",
-          "To determine specific rotation of sugar solution using polarimeter.",
         ],
       },
     ],
     reference_books: [
-      "Waves: Berkeley Physics Course, vol. 3, Francis Crawford, 2007, Tata McGraw-Hill.",
-      "Fundamentals of Optics, F.A. Jenkins and H.E. White, 1981, 1981, McGraw-Hill.",
-      "th Principles of Optics, Max Born and Emil Wolf, 7 Edn., 1999, 1999, Pergamon Press.",
-      "Optics, Ajoy Ghatak, 2008, Tata McGraw Hill.",
-      "The Physics of Vibrations and Waves, H. J. Pain, 2013, John Wiley and Sons.",
-      "The Physics of Waves and Oscillations, N.K. Bajaj, 1998, 1998, Tata McGraw Hill.",
-      "Fundamental of Optics, A. Kumar, H.R. Gulati and D.R. Khanna, 2011, R. Chand Publications.",
-      "A text book on Light — – B. Ghosh and K. G. Mazumdar (Shreedhar Publishers). Viii.",
-      "Advanced Practical Physics Vol II – B. Ghosh (Shreedhar Publishers). II—",
+      "Waves: Berkeley Physics Course, vol.3, Francis Crawford,2007, Tata McGraw-Hill.",
+      "Fundamentals of Optics, F.A. Jenkins and H. E. White, 1981, McGraw-Hill.",
+      "Principles of Optics, Max Born and Emil Wolf, 7thEdn.,1999, Pergamon Press.",
+      "Optics, Ajoy Ghatak, 2008,Tata McGraw Hill.",
+      "The Physics of Vibrations and Waves, H.J. Pain, 2013, John Wiley and Sons.",
+      "The Physics of Waves and Oscillations, N.K.Bajaj,1998, Tata Mc GrawHill.",
+      "Fundamental of Optics, A. Kumar, H.R. Gulati and D.R.Khanna,2011, S. Chand Publications.",
+      "A text book on Light– B. Ghosh and K. G. Mazumdar (Shreedhar Publishers).",
+      "Advanced Practical Physics Vol II–B. Ghosh (Shreedhar Publishers).",
     ],
   },
 
   // Semester VI
-  {
+    {
     paper_code: "PHYDSC351T",
     paper_name: "Nuclear and Particle Physics",
     semester: 6,
@@ -1086,15 +1108,19 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     programme: "FYUGP",
     university: "Assam University",
     category: "DSC",
+    course_objective:
+      "The objective of this course is to build the concepts of ground state properties of a nucleus, the nuclear models and their roles in explaining the various properties of the nucleus, basic aspects of interaction of nuclear radiation with matter. The emphasis of the course is also on understanding the principles and basic constructions of particle accelerators and gain knowledge on the elementary features of Particle Physics.",
+    learning_outcomes:
+      "At the end of this course the students are expected to develop the skills to describe and explain the properties of nuclei and derive them from various models of nuclear structure. The students are also expected to understand, explain and derive the various theoretical formulation of nuclear disintegrations like α, β and γ decays, understand the construction and operation of detectors and particle accelerators and finally to develop the basic knowledge of elementary particles as fundamental constituent of matter, their properties, conservation laws during their interactions.",
     units: [
       {
         unit: 1,
-        name: "General",
+        name: "General Properties of Nuclei",
         lectures: 12,
         topics: [
-          "General Properties of Nuclei: Constituents of nucleus and their Intrinsic properties, quantitative facts about mass, radii, charge density, matter density, binding energy, packing fraction, main features of binding energy versus mass number curve, N/Z plot, angular momentum, parity, magnetic moment, dipole & quadrupole moments.",
-          "Alpha Decay: Basics of α-decay a-decay processes, theory of α-emission, a-emission, Gamow’s theory of alpha decay.",
-          "Geiger Nuttall law, α-ray a-ray spectra.",
+          "General Properties of Nuclei Constituents of nucleus and their Intrinsic properties, quantitative facts about mass, radii, charge density, matter density, binding energy, packing fraction, main features of binding energy versus mass number curve, N/Z plot, angular momentum, parity, magnetic moment, dipole & quadrupole moments.",
+          "Alpha Decay: Basics of α-decay processes, Gamow’s theory of alpha decay.",
+          "Geiger Nuttall law, α-ray spectra.",
           "Range of alpha particle and its determination.",
         ],
       },
@@ -1103,9 +1129,9 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         name: "Beta & Gamma decays",
         lectures: 12,
         topics: [
-          "Beta & Gamma decays: Beta-decay: energy kinematics for β-decay, B-decay, β B spectrum, positron emission, electron capture, neutrino hypothesis, Rein & Cowans experiment of detection of neutrino.",
+          "Beta & Gamma decays Beta-decay: energy kinematics for -decay, β spectrum, positron emission, electron capture, theoretical inadequacy to explain β spectrum, neutrino hypothesis, inverse β decay, Rein & Cowan’s experiment of detection of neutrino.",
           "Gamma decay: Gamma ray emissions and internal conversion.",
-          "Nuclear Reactions: Types of Reactions, Conservation Laws, kinematics of reactions, Q-value, Q value of alpha, beta and gamma decay, endothermic & exoergic reaction, Expression of scattering cross-section.",
+          "Nuclear Reactions: Types of Reactions, Conservation Laws, kinematics of reactions, Q-value, endothermic & exoergic reaction, Expression of scattering cross-section.",
         ],
       },
       {
@@ -1113,8 +1139,8 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         name: "Nuclear Models",
         lectures: 12,
         topics: [
-          "Nuclear Models: Liquid drop model.",
-          "Nuclear fission & Bohr-wheeler theory of nuclear fission.",
+          "Nuclear Models Nuclear Models: Liquid drop model.",
+          "Nuclear fission & Bohr-wheeler theory of nuclear fission (Qualitative idea only).",
           "semi empirical mass formula and significance of its various terms, condition of nuclear stability.",
           "Nuclear shell model and basic assumption of shell model, evidences for nuclear shell model, nuclear magic numbers.",
           "Nuclear force & its properties, Meson theory of nuclear force (detail).",
@@ -1122,22 +1148,22 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       },
       {
         unit: 4,
-        name: "Interaction of Nuclear",
+        name: "Interaction of Nuclear Radiation with matter",
         lectures: 13,
         topics: [
-          "Interaction of Nuclear Radiation with matter: Cerenkov radiation.",
+          "Interaction of Nuclear Radiation with matter Cerenkov radiation.",
           "Gamma ray interaction through matter: Detailed theory of photoelectric effect, Compton scattering and pair production.",
           "Mossbauer effect (qualitative idea only).",
           "Detector for Nuclear Radiations: Ionization chamber, proportional counter, GM Counter and Cerenkov radiation detector.",
-          "Particle Accelerators: Cyclotron, Betatron.",
+          "Particle Accelerators: Linear accelerator, Betatron & introductory idea of LHC.",
         ],
       },
       {
         unit: 5,
-        name: "Particle physics: Fundamental",
+        name: "Particle physics",
         lectures: 11,
         topics: [
-          "Particle physics: Fundamental Particle interactions, relative strengths of these interactions and their basic features, types of particles and its families.",
+          "Particle physics Fundamental Particle interactions, relative strengths of these interactions and their basic features, types of particles and its families.",
           "Symmetries and Conservation Laws, Spin, baryon number, Lepton number, Isospin, Strangeness, hyper charge and charm.",
           "Concept of quark model, Standard model.",
           "Concepts of charge conjugation, parity, time reversal and CPT theorem.",
@@ -1146,20 +1172,21 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     ],
     reference_books: [
       "Introductory Nuclear Physics by Kenneth S. Krane. (Wiley-India Publication, 2008)",
-      "Concepts of Nuclear Physics by Bernard L Cohen. (Tata McGraw Hill Publication, 1998). 1998).",
-      "Introduction to the physics of nuclei & particles. R.A. Dunlap. (Thomson Asia,2004).",
+      "Concepts of Nuclear Physics by Bernard L Cohen. (Tata McGraw Hill Publication, 1998).",
+      "Introduction to the physics of nuclei & particles. R.A. Dunlap.(Thomson Asia,2004).",
       "Introduction to elementary particles, David J Griffiths, John Wiley & Sons.",
       "Quarks and Leptons, F. Halzen and A.D. Martin, Wiley India, New Delhi.",
-      "Theoretical Nuclear Physics, J.M. Blatt &V.F.Weisskopf & V.F.Weisskopf (Dover Pub.Inc., 1991). 1991).",
+      "Theoretical Nuclear Physics, J.M. Blatt & V.F.Weisskopf (Dover Pub.Inc., 1991).",
       "Introduction to High Energy Physics, D.H. Perkins, Cambridge Univ. Press.",
       "Concepts of Modern Physics by Arthur Beiser, McGraw Hill Education, 2009.",
       "Nuclear Physics by S. N. Ghosal, S. Chand Publication, 2010.",
       "Modern Physics by R. Murugaeshan. S. Chand Publication, 2010.",
-      "Principles of Modern Physics, AA K Saxena, Narosa Publishing House.",
+      "Principles of Modern Physics, A K Saxena, Narosa Publishing House.",
       "Atomic & Nuclear Physics by A. B. Gupta, Books & allied publisher.",
+      "Lecture notes in Physics: Particle Physics, Sabyasachi Roy (Tirthabhumi Publication, 2017).",
     ],
   },
-  {
+    {
     paper_code: "PHYDSC352T",
     paper_name: "Statistical Mechanics and Plasma Physics",
     semester: 6,
@@ -1169,13 +1196,17 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     programme: "FYUGP",
     university: "Assam University",
     category: "DSC",
+    course_objective:
+      "This course aims to introduce statistical mechanics and introductory plasma physics to the students. This course will enable the students to understand the connection between the macroscopic observations of physical systems and microscopic behaviour of atoms and molecules through statistical mechanics.",
+    learning_outcomes:
+      "At the end of this course the students are expected to understand the concepts of microstate, macrostate, ensemble, phase space, thermodynamic probability and partition function, understand the combinatory studies of particles with their nature and conditions which lead to the three different distribution laws, develop the ability to derive radiation laws of black body radiation. Students are also expected to learn Gibb's paradox& its resolution, understand the macroscopic properties of degenerate photon gas and degenerate fermi gas. Finally, the students are expected to know the basic ideas of plasma state of matter with ideas of composition, behaviour, magnetic confinement etc.",
     units: [
       {
         unit: 1,
-        name: "Microstates and macrostates, Phase Space,",
+        name: "Microstates and macrostates, Phase Space",
         lectures: 12,
         topics: [
-          "Microstates and macrostates, Phase Space, Entropy and Thermodynamic Probability, MaxwellBoltzmann Distribution Law, Concept of statistical ensemble - Micro-canonical, Canonical and Grand canonical ensemble.",
+          "Microstates and macrostates, Phase Space Microstates and macrostates, Phase Space, Entropy and Thermodynamic Probability, Maxwell- Boltzmann Distribution Law, Concept of statistical ensemble -Micro-canonical and Grand canonical ensemble.",
           "Basic idea of partition functions, Expressions of different thermodynamical quantities (e.g.",
           "Free energy, pressure, average energy, entropy, Specific heat) in terms of partition function.",
         ],
@@ -1185,31 +1216,31 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         name: "Properties of Thermal Radiation",
         lectures: 12,
         topics: [
+          "Properties of Thermal Radiation Properties of Thermal Radiation.",
           "Kirchhoff’s law.",
           "Blackbody Radiation, Spectral Distribution of Black Body Radiation.",
-          "Wein’s law & Rayleigh Jeans law (No derivation), Ultraviolet catastrophe.",
+          "Wein’s law & Rayleigh Jeans law (No derivation), ultraviolet catastrophe.",
           "Planck’s Quantum Postulates.",
           "Planck’s Law of Blackbody Radiation and its derivation.",
-          "Deduction of (1) Wien’s Distribution Law, (2) Rayleigh-Jeans Law, (3) StefanBoltzmann Law, (4) Wien’s Displacement law from Planck’s law.",
-          "Saha’s Ionization Formula (qualitative idea only).",
+          "Deduction of (1) Wien’s Distribution Law, (2) Rayleigh-Jeans Law, (3) Stefan- Boltzmann Law, (4) Wien’s Displacement law from Planck’s law.",
         ],
       },
       {
         unit: 3,
-        name: "Entropy of mixing and Gibb's paradox,",
+        name: "Entropy of mixing and Gibb's paradox, Resolution of Gibb's paradox",
         lectures: 12,
         topics: [
-          "Entropy of mixing and Gibb's paradox, Resolution of Gibb's paradox, Concept of identical particles, Limitation of classical statistics.",
+          "Entropy of mixing and Gibb's paradox, Resolution of Gibb's paradox Entropy of mixing and Gibb's paradox, Resolution of Gibb's paradox, Concept of identical particles, Limitation of classical statistics.",
           "Fermions and Bosons.",
           "Bose-Einstein distribution function and its behaviour with temperature, Basic idea of phenomenon of Bose-Einstein condensation (Qualitative description), Calculation of various thermodynamical quantities of photon gas (black body radiation).",
         ],
       },
       {
         unit: 4,
-        name: "Fermi-Dirac distribution function and its behaviour with temperature,",
+        name: "Fermi-Dirac distribution function and its behaviour with temperature",
         lectures: 13,
         topics: [
-          "Fermi-Dirac distribution function and its behaviour with temperature, Basic idea of Fermi surface and fermi energy, Calculation of various thermodynamical quantities of free electron of gas",
+          "Fermi-Dirac distribution function and its behaviour with temperature Fermi-Dirac distribution function and its behaviour with temperature, Basic idea of Fermi surface and fermi energy, Calculation of various thermodynamical quantities of free electron gas",
           "Classical limits and distinguishing features of classical and quantum statistics.",
           "Basic idea of degenerate Fermi gas.",
           "Comparison of three distribution laws and their properties.",
@@ -1221,24 +1252,24 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         lectures: 11,
         topics: [
           "Plasma: Its definition, composition and characteristics, microscopic and macroscopic descriptions of plasma.",
-          "Difference between ordinary gas and plasma, Plasma Parameters, Concept of Debye shielding distance, Quassi-neutrality in plasma, Dielectric constant of plasma, Production of plasma through collisions, Plasma Diagnostics - Single probe method, magnetic confinement of (11 Lectures) of plasma.",
+          "Difference between ordinary gas and plasma Parameters, Concept of Debye shielding distance, Quassi-neutrality in plasma, Dielectric constant of plasma Diagnostics - Single probe method, magnetic confinement of plasma.",
           "Solar corona and Solar wind.",
         ],
       },
     ],
     reference_books: [
-      "Thermodynamics, Kinetic Theory & Statistical Thermodynamics, Sears & Salinger. 1988, 1988, Narosa.",
-      "nd Statistical Mechanics, R.K. Pathria, Butterworth Heinemann: 22\"4 Ed., 1996, 1996, Oxford University Press.",
+      "Thermodynamics, Kinetic Theory & Statistical Thermodynamics, Sears & Salinger. 1988, Narosa.",
+      "Statistical Mechanics, R. K. Pathria, Butterworth Heinemann: 2nd Ed., 1996, Oxford University Press.",
       "Statistical Physics, Berkeley Physics Course, F. Reif, 2008, Tata McGraw-Hill.",
-      "Statistical and Thermal Physics, S. Lokanathan and R.S. Gambhir. 1991, 1991, Prentice Hall.",
-      "Thermodynamics, Kinetic Theory and Statistical Thermodynamics, Francis W. Sears and Gerhard L. Salinger, 1986, 1986, Narosa.",
+      "Statistical and Thermal Physics, S. Lokanathan and R.S. Gambhir. 1991, Prentice Hall.",
+      "Thermodynamics, Kinetic Theory and Statistical Thermodynamics, Francis W. Sears and Gerhard L. Salinger, 1986, Narosa.",
       "An Introduction to Statistical Mechanics & Thermodynamics, R.H. Swendsen, 2012, Oxford Univ. Press.",
       "Introduction to Plasma Physics & Controlled fusion, Francis F. Chen, Springer.",
-      "Elements of Plasma Physics, S. N.Goswami, NCBA, Publisher.",
+      "Elements of Plasma Physics, S. N. Goswami, NCBA, Publisher.",
       "Text book of Plasma Physics, Suresh Chandra, CBS Publishers & Distributors Pvt, Ltd.",
     ],
   },
-  {
+    {
     paper_code: "PHYDSC353T",
     paper_name: "Solid State Physics",
     semester: 6,
@@ -1248,13 +1279,17 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     programme: "FYUGP",
     university: "Assam University",
     category: "DSC",
+    course_objective:
+      "This course aims to introduce the basic phenomena in solid state physics. On successful completion of this course the students would be able to elucidate the main features of crystal lattices and phonons, understand the elementary lattice dynamics and its influence on the properties of materials, describe the main features of the physics of electrons in solids; explain the dielectric ferroelectric and magnetic properties of solids and understand the basic concept in superconductivity.",
+    learning_outcomes:
+      "At the end of this course the students are expected to learn the basics of crystal structure and physics of lattice dynamics, the physics of different types of magnetic materials and their properties, understand the physics of insulators, semiconductor and conductors with special emphasis on the elementary band theory, comprehend the basic theory of superconductors, Type I and II superconductors, their properties and concept of BCS theory.",
     units: [
       {
         unit: 1,
-        name: "Crystal Structure: Solids",
+        name: "Crystal Structure",
         lectures: 11,
         topics: [
-          "Crystal Structure: Solids: Amorphous and Crystalline Materials.",
+          "Crystal Structure Crystal Structure: Solids: Amorphous and Crystalline Materials.",
           "Lattice Translation Vectors.",
           "Unit Cell, Lattice with a Basis, Types of Lattices, Bravais lattice, symmetry, point groups and space groups.",
           "Miller Indices.",
@@ -1262,46 +1297,45 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
           "Brillouin Zones.",
           "Diffraction of X-rays by Crystals.",
           "Bragg’s Law.",
-          "Theory of (11 Lectures) of Laue Spots.",
+          "Theory of Laue Spots.",
         ],
       },
       {
         unit: 2,
-        name: "Elementary Lattice Dynamics: Lattice",
+        name: "Elementary Lattice Dynamics",
         lectures: 13,
         topics: [
-          "Elementary Lattice Dynamics: Lattice Vibrations and Phonons: Linear Monoatomic and Diatomic Chains.",
+          "Elementary Lattice Dynamics Elementary Lattice Dynamics: Lattice Vibrations and Phonons: Linear Monoatomic and Diatomic Chains.",
           "Acoustical and Optical Phonons.",
           "Qualitative Description of the Phonon Spectrum in Solids.",
-          "Dulong and Petit’s Law, Einstein and Debye theories of specific heat of 3 solids.",
-          "T?",
-          "law.",
+          "Dulong and Petit’s Law, Einstein and Debye theories of specific heat of solids.",
+          "T3 law.",
           "Bonding in Solids: Types of bonding in solids, covalent, Ionic bindings, metallic bonding, Vander waal’s bonding, hydrogen bond.",
         ],
       },
       {
         unit: 3,
-        name: "Magnetic",
+        name: "Magnetic Properties of Matter",
         lectures: 11,
         topics: [
-          "Magnetic Properties of Matter: Magnetic moment due to spin and orbital motion of the electron in atom, Effect of magnetic field on the angular momentum of electron",
+          "Magnetic Properties of Matter Magnetic Properties of Matter: Magnetic moment due to spin and orbital motion of the electron in atom, Effect of magnetic field on the angular momentum of electron",
           "Dia, Para, Ferro and Ferrimagnetic Materials.",
           "Classical Langevin Theory of dia and Paramagnetic Domains Curie’s law, Weiss’s Theory of Ferromagnetism and Ferromagnetic Domains.",
-          "Discussion of BH Curve.",
+          "Discussion of B- H Curve.",
           "Hysteresis and Energy Loss.",
         ],
       },
       {
         unit: 4,
-        name: "Dielectric",
+        name: "Dielectric Properties of Materials",
         lectures: 13,
         topics: [
-          "Dielectric Properties of Materials: Polarization.",
+          "Dielectric Properties of Materials Dielectric Properties of Materials: Polarization.",
           "Local Electric Field at an Atom.",
           "Depolarization Field.",
           "Electric Susceptibility.",
           "Polarizability.",
-          "Clausius Clausitus Mosotti Equation.",
+          "Clausius Mosotti Equation.",
           "Classical Theory of Electric Polarizability.",
           "Normal and Anomalous Dispersion, Lorenz theory of dispersion for both Normal and Anomalous Dispersion.",
           "Cauchy and Sellmeier relations.",
@@ -1314,7 +1348,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         name: "Elementary Band Theory",
         lectures: 12,
         topics: [
-          "Elementary Band Theory: Qualitative description of free electron theory, Band Gap, Conductor, Semiconductor (P and N type) and insulator.",
+          "Elementary Band Theory Elementary Band Theory: Qualitative description of free electron theory, Band Gap, Conductor, Semiconductor (P and N type) and insulator.",
           "Conductivity and mobility of Semiconductor.",
           "Hall Effect and Hall coefficient.",
           "Effective mass of election.",
@@ -1324,23 +1358,23 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
           "Meissner effect.",
           "Type I and type II Superconductors, London’s Equation and Penetration Depth.",
           "Isotope effect.",
-          "Idea of (12 Lectures) of BCS theory (No derivation).",
+          "Idea of BCS theory (No derivation).",
         ],
       },
     ],
     reference_books: [
-      "Introduction to Solid State Physics, Charles Kittel, 88th Edition, 2004, Wiley India Pvt. Ltd.",
-      "th ii. | Elements of Solid State Physics, J.P. Srivastava, 4\" Edition, 2015, Prentice-Hall of India.",
+      "Introduction to Solid State Physics, Charles Kittel, 8th Edition, 2004, Wiley India Pvt. Ltd.",
+      "Elements of Solid State Physics, J.P. Srivastava, 4th Edition, 2015, Prentice-Hall of India.",
       "Introduction to Solids, Leonid V. Azaroff, 2004, Tata Mc-Graw Hill.",
-      "Solid State Physics, N.W. Ashcroft and N.D. Mermin, 1976, 1976, Cengage Learning.",
+      "Solid State Physics, N.W. Ashcroft and N.D. Mermin, 1976, Cengage Learning.",
       "Solid-state Physics, H. Ibach and H. Luth, 2009, Springer.",
-      "Solid State Physics, Rita John, John, 2014, McGraw Hill.",
-      "Elementary Solid State Physics, 1/e M. Ali Omar, 1999, 1999, Pearson India.",
-      "Solid State Physics, M.A. Wahab, 2011, Narosa Publications.",
-      "Solid state Physics, S.O. Pillai, New age publisher.",
+      "Solid State Physics, Rita John, 2014, McGraw Hill.",
+      "Elementary Solid State Physics, 1/e M. Ali Omar, 1999, Pearson India.",
+      "Solid State Physics, M. A. Wahab, 2011, Narosa Publications.",
+      "Solid state Physics, S. O. Pillai, New age publisher.",
     ],
   },
-  {
+    {
     paper_code: "PHYDSC354P",
     paper_name: "Lab.: (Part A: Solid State Physics + Part B: Digital Creditics)",
     semester: 6,
@@ -1350,35 +1384,35 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     programme: "FYUGP",
     university: "Assam University",
     category: "DSC",
+    course_objective:
+      "In this course, the students will learn to use various instruments, estimate various physical parameters for every experiment performed and report the result of experiments related to solid state physics and digital electronics.",
+    learning_outcomes:
+      "For demonstrating comprehensive knowledge and understanding, at the end of the above course, the students will have the hands-on experience of using various instruments to carry out experiments based on the theory that they have learned to measure the magnetic susceptibility, dielectric constant, to trace hysteresis loop, hall coefficient, Planck’s constant. The students are also expected to verify the fundamental and universal logic gates, construct both combinational circuits and sequential circuits by employing logic gates and demonstrate adders, multiplexers and flip flops.",
     units: [
       {
         unit: 0,
         name: "Practical",
         topics: [
-          "Two Experiments are to be performed – * one from each part Part-A: Solid State Physics",
-          "To measurement the susceptibility of paramagnetic solution by (Quinck`s (Quinck’s Tube Method)/suitable method.",
-          "VF Ye",
+          "Two Experiments are to be performed – one from each part-A: Solid State Physics",
+          "To measurement the susceptibility of paramagnetic solution by (Quinck`s Tube Method)/suitable method.",
           "To measure the Magnetic susceptibility of Solids.",
           "To measure the Dielectric Constant of a dielectric Material by suitable method.",
           "To study the P-E Hysteresis loop of a Ferroelectric Crystal.",
           "To draw the B-H curve of Fe using Solenoid/transformer & determine energy loss from Hysteresis.",
-          "To measure the resistivity of aa semiconductor (Ge) with temperature by four-probe method o (room temperature to 150 C) and to determine its band gap.",
-          "150 °C)",
-          "To determine the Hall coefficient of aa semiconductor sample.",
+          "To measure the resistivity of a semiconductor (Ge) with temperature by four-probe method (room temperature to 150 oC) and to determine its band gap.",
+          "To determine the Hall coefficient of a semiconductor sample.",
           "To determine magnetic field as a function of the resonance frequency for studying electron spin resonance",
           "To Study the Zeeman effect: with external magnetic field",
           "Hyperfine splitting.",
           "To determine Planck’s constant using LEDs of at least 4 different colours.",
           "To determine Boltzmann’s constant using V-I characteristics of PN junction diode.",
-          "Page | 28 Part-B: Digital Electronics PF YeYN PF",
+          "Part-B: Digital Electronics",
           "To verify the truth tables of AND, OR, NOT, NOR and NAND gates.",
           "To study and verify NAND and NOR gates as a universal gate.",
           "To design a combinational logic system for a specified Truth Table using breadboard.",
           "To convert a Boolean expression (SOP/POS) into logic circuit and design it using logic gate ICs.",
-          "ny",
           "To design and verify the De Morgan’s theorem.",
           "To design and verify Half Adder and Full Adder.",
-          "Coen",
           "To design and verify the truth tables of S-R flip-flop using NOR/NAND gates.",
           "To design and verify the truth tables of D flip-flop using NOR/NAND gates.",
           "To verify the truth tables of the multiplexer 74150 and demultiplexer 74154.",
@@ -1386,16 +1420,17 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       },
     ],
     reference_books: [
-      "Advanced level Physics Practicals, Michael Nelson and Jon M. Ogborn, 4\"th Edition, reprinted 1985, 1985, Heinemann Educational Publishers. FF YN Aw",
-      "th 2. A Text Book of Practical Physics, I.Prakash & Ramakrishna, 11\" Ed., 2011, Kitab Mahal. nd 3. Elements of Solid State Physics, J.P. Srivastava, 2™ Ed., 2006, Prentice-Hall of India.",
-      "Advanced Practical Physics Vol II — – B. Ghosh (Shreedhar Publishers).",
+      "Advanced level Physics Practicals, Michael Nelson and Jon M. Ogborn, 4th Edition, reprinted 1985, Heinemann Educational Publishers.",
+      "A Text Book of Practical Physics, I. Prakash & Ramakrishna, 11th Ed., 2011, Kitab Mahal.",
+      "Elements of Solid State Physics, J. P. Srivastava, 2nd Ed., 2006, Prentice-Hall of India.",
+      "Advanced Practical Physics Vol II – B. Ghosh (Shreedhar Publishers).",
       "Experiments in Digital Electronics, Dr. V. S. Bist, Neel Kamal Prakashan.",
       "Practical Digital Electronics: Lab Manual, Nigel P. Cook.",
     ],
   },
 
   // Semester VII
-  {
+    {
     paper_code: "PHYDSC401T",
     paper_name: "Mathematical Physics - III",
     semester: 7,
@@ -1405,79 +1440,83 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     programme: "FYUGP",
     university: "Assam University",
     category: "DSC",
+    course_objective:
+      "The emphasis of this course is on applications in on mathematical methods essential for solving the advanced problems in physics. It would be helpful in the development of the ability to apply the mathematical concepts and techniques to solve the problems in theoretical and experimental physics. The knowledge of this course on mathematical physics would be beneficial in further research and development as it serves as a tool in almost every branch of science and engineering Course.",
+    learning_outcomes:
+      "At the end of this course the students are expected to learn the basics of linear vector spaces, group theory, tensors and their applications in various physical problems. Moreover, the students are expected to gain the knowledge of various mathematical tools like complex analysis, integral transform which will equip the students with skills to solving a given ODE, PDE.",
     units: [
       {
         unit: 1,
-        name: "Linear Vector Space,",
+        name: "Linear Vector Space and Matrices",
         lectures: 12,
         topics: [
-          "Linear Vector Space, Matrices and Tensors Vectors in n-dimension, Linear independence, Basis and Dimension, Scalar product, Norm and Orthogonality, Schwarz inequality, Gram-Schmidt orthogonalization technique.",
+          "Linear Vector Space and Matrices Vectors in n-dimension, Linear independence, Basis and Dimension, Scalar product, Norm and Orthogonality, Schwarz inequality, Gram-Schmidt orthogonalization technique.",
           "Linear operators and their Matrix representation, Eigenvalues and Eigenvectors of a matrix, Cayley-Hamilton theorem, Orthogonal, Unitary and Hermitian matrices.",
           "Infinite dimensional space, Hilbert space.",
-          "Definition of Tensor, Covariant and Contravariant tensor, Fundamental operation with tensors, Metric tensor, Covariant differentiation and Christoffel symbols.",
         ],
       },
       {
         unit: 2,
-        name: "Differential Equations & Special functions",
+        name: "Partial Differential Equations & Special functions",
         lectures: 12,
         topics: [
-          "Differential Equations & Special functions Second order linear differential equations, Series solution, Ordinary and Singular points.",
-          "Partial differential equations: Classification.",
-          "Boundary value problems.",
-          "Concept of well posedness.",
-          "Green’s function technique for solution of Differential equations.",
-          "Legendre, Hermite, Laguerre of and Bessel Functions.",
+          "Partial Differential Equations & Special functions Solutions of partial differential equations using separation of variables: Laplace's Equation in problems of rectangular, cylindrical and spherical symmetry.",
+          "Wave equation and its solution for vibrational modes of a stretched string, rectangular and circular membranes, diffusion Equation.",
+          "Hermite Polynomials and Recurrence Relation, Laguerre Polynomials.",
         ],
       },
       {
         unit: 3,
-        name: "Complex",
+        name: "Complex analysis",
         lectures: 12,
         topics: [
-          "Complex Variables and Integral Transforms Analytic functions, Cauchy-Riemann conditions, Cauchy integral theorem for simply and multiply connected regions, Cauchy integral formula, Taylor and Laurent series, Poles, Residue theorem, Evaluation of integrals.",
-          "Fourier transforms and its applications, convolution theorem, Parseval’s relation, Laplace transforms, Laplace transform of derivatives, Inverse Laplace transform and Convolution theorem, use of (12 Lectures) of Laplace’s transform in solving differential equations.",
+          "Complex analysis Brief Revision of Complex Numbers and their Graphical Representation.",
+          "Euler's formula, De Moivre's theorem, Roots of Complex Numbers.",
+          "Functions of complex variables.",
+          "Analytic functions, Cauchy-Riemann conditions, Cauchy integral theorem for simply and multiply connected regions, Cauchy integral formula, Taylor and Laurent series, Poles, Residue theorem, Evaluation of integrals.",
         ],
       },
       {
         unit: 4,
-        name: "Theory of Probability and Statistics and Numerical methods Random Variables, Binomial,",
+        name: "Theory of Probability, Errors and Tensors",
         lectures: 12,
         topics: [
-          "Theory of Probability and Statistics and Numerical methods Random Variables, Binomial, Poisson and Normal Distributions.",
+          "Theory of Probability, Errors and Tensors Random Variables, Binomial, Poisson and Normal Distributions.",
           "Central Limit Theorem, Law of Large numbers.",
           "Hypothesis Testing.",
-          "Finite difference, Interpolation and extrapolation (forward, backward and central), Roots of functions, Integration by trapezoidal and Simpson’s nd rule, Solution of 1st order differential equation using Euler and 2nd order Runge-Kutta method.",
-          "1st",
+          "Systematic and Random Errors.",
+          "Propagation of Errors.",
+          "Standard and Probable Error.",
+          "Least-squares fit.",
+          "Definition of Tensor, Covariant and Contravariant tensor, Fundamental operation with tensors, Metric tensor, Covariant differentiation and Christoffel symbols.",
         ],
       },
       {
         unit: 5,
-        name: "Group Theory",
+        name: "Group Theory and Numerical methods",
         lectures: 12,
         topics: [
-          "Group Theory Abstract groups: subgroups, classes, cosets, factor groups, normal subgroups, direct product of groups",
+          "Group Theory and Numerical methods Abstract groups: subgroups, classes, cosets, factor groups, normal subgroups, direct product of groups",
           "Homomorphism & Isomorphism.",
-          "Representations: reducible and irreducible, unitary representations, Schur's lemma and orthogonality theorems, characters of representation, direct product of representations.",
-          "Introduction to continuous groups: Lie groups, rotation and unitary groups.",
-          "Representation of (12 Lectures) of SO(3), SU(2).",
+          "Solution of Algebraic and Transcendental equations by Bisection and Newton Raphson method.",
+          "Solution of 1st order differential equation using Euler and 2nd order Runge-Kutta method.",
         ],
       },
     ],
     reference_books: [
-      "Murry RR Spiegel, Vector Analysis McGraw Hill.",
+      "Murry R Spiegel, Vector Analysis McGraw Hill.",
       "Murry R Spiegel, Complex variables McGraw Hill.",
       "A W Joshi, Elements of Group Theory for Physicists New Age International.",
       "A W Joshi, Matrices and tensors in physics New Age International.",
       "I Snedden, Elements of partial differential equations McGraw Hill.",
-      "G B Arfken, Mathematical Methods for Physicists Academic Press. GB",
-      "Corte S.D. and de Boor, Elementary Numerical analysis, 3rd Ed, McGraw Hill, 1980. 1980.",
+      "G B Arfken, Mathematical Methods for Physicists Academic Press.",
+      "Corte S.D. and de Boor, Elementary Numerical analysis, 3rd Ed, McGraw Hill, 1980.",
       "James B. Scarborough, Numerical Mathematical Analysis, Oxford.",
-      "F.B. F.B. Hildebrand, Introduction to Numerical Analysis, McGraw Hill, 1956. 1956.",
-      "A. Pipes and L.R. Harwill, Applied Mathematics for Physicists and Engineers, McGraw Hill.",
+      "F. B. Hildebrand, Introduction to Numerical Analysis, McGraw Hill, 1956.",
+      "L. A. Pipes and L. R. Harwill, Applied Mathematics for Physicists and Engineers, McGraw Hill.",
     ],
   },
-  {
+    {
     paper_code: "PHYDSC402T",
     paper_name: "Classical Mechanics",
     semester: 7,
@@ -1487,22 +1526,27 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     programme: "FYUGP",
     university: "Assam University",
     category: "DSC",
+    course_objective:
+      "The objective of this course is to build the concepts of classical mechanics with problems involving central force motion, small oscillations, rigid body dynamics and methods of formulations of Lagrangian and Hamiltonian and their applications.",
+    learning_outcomes:
+      "At the end of this course the students are expected to learn the Lagrangian and the Hamiltonian formulations of classical mechanics and their applications in appropriate physical problems. Students are also expected to have the idea of Hamilton Jacobi theory, Kepler problem in action-angle variables, Euler’s angles, Euler’s equations of motion and small oscillations.",
     units: [
       {
         unit: 1,
-        name: "Mechanics of a system of particles",
+        name: "Central force motion",
         lectures: 12,
         topics: [
-          "Mechanics of a system of particles: Centre of mass, conservation of linear and angular momentum, energy conservation.",
-          "Two-body central force problem: reduction to one body problem, equations of motion, classification of orbits, differential equation of the orbit, Kepler’s laws.",
+          "Central force motion Central Force and its properties, conservative nature of Central Force, central orbit, differential equation of motion of a particle moving under central force in plane polar co-ordinate system.",
+          "Two-body central force problem: reduction to one body problem, equations of motion, Deduction of Kepler’s laws of planetary motion and differential equation of the orbit.",
+          "Effective potential energy and radial motion, Stability of circular orbits, classification of orbits.",
         ],
       },
       {
         unit: 2,
-        name: "Constraints, generalized coordinates, principle of virtual work, D’Alembert’s principle,",
+        name: "Lagrangian Mechanics",
         lectures: 12,
         topics: [
-          "Constraints, generalized coordinates, principle of virtual work, D’Alembert’s principle, Lagrange’s equations.",
+          "Lagrangian Mechanics Constraints, generalized coordinates, principle of virtual work, D’Alembert’s principle, Lagrange’s equations.",
           "Velocity dependent potential and dissipation function.",
           "First integrals of motion and cyclic coordinates.",
           "Hamilton’s principle, Lagrange’s equations from Hamilton’s principle, Hamilton’s principle for non-holonomic systems.",
@@ -1511,10 +1555,10 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       },
       {
         unit: 3,
-        name: "Hamilton’s equations of motion,",
+        name: "Hamiltonian Formulation",
         lectures: 12,
         topics: [
-          "Hamilton’s equations of motion, Hamilton’s equations from variational principle.",
+          "Hamiltonian Formulation Hamilton’s equations of motion, Hamilton’s equations from variational principle.",
           "Integrals of Hamilton’s equations.",
           "Principle of least action.",
           "Canonical transformation, infinitesimal canonical transformation, Poisson brackets, fundamental properties of Poisson brackets, equations of motion in Poisson bracket form.",
@@ -1523,40 +1567,39 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       },
       {
         unit: 4,
-        name: "Hamilton-Jacobi theory,",
+        name: "Hamilton-Jacobi Theory and Action-Angle Variables",
         lectures: 13,
         topics: [
-          "Hamilton-Jacobi theory, Hamilton’s characteristic function, Harmonic oscillator in HamiltonJacobi method, separation of variables in Hamilton-Jacobi equation.",
+          "Hamilton-Jacobi Theory and Action-Angle Variables Hamilton-Jacobi theory, Hamilton’s characteristic function, Harmonic oscillator in Hamilton- Jacobi method, separation of variables in Hamilton-Jacobi equation.",
           "Action and angle variables, Kepler problem in action-angle variables.",
         ],
       },
       {
         unit: 5,
-        name: "Motion of rigid bodies",
+        name: "Rigid Body Dynamics and the Theory of Small Oscillations",
         lectures: 11,
         topics: [
-          "Motion of rigid bodies: Angular momentum and kinetic energy, inertia tensor, principal axes and principalaxes moments of inertia.",
+          "Rigid Body Dynamics and the Theory of Small Oscillations Motion of rigid bodies: Angular momentum and kinetic energy, inertia tensor, principal axes and moments of inertia.",
           "Euler’s angles, Euler’s equations of motion.",
           "Coriolis force.",
-          "Force- free motion of a symmetrical top.",
-          "of Small oscillations: equilibrium and potential energy, frequencies of free vibration and normal coordinates.",
-          "Longitudinal vibration of (11 Lectures) of linear triatomic molecule.",
+          "Force-free motion of a symmetrical top.",
+          "Small oscillations: equilibrium and potential energy, frequencies of free vibration and normal coordinates.",
+          "Longitudinal vibration of linear triatomic molecule.",
         ],
       },
     ],
     reference_books: [
       "Goldstein, Classical Mechanics Narosa Publishing, Delhi,",
       "Landau & Lifshitz, Course of theoretical Physics, Vol-10, Oxford University, Press.",
-      "Joag& Rana, Classical Mechanics, Mc Graw Hill.",
-      "Berger, Classical Mechanics A modern Perspective, Mc Graw Hill International.",
-      "Awqhmare, Awghmare, Classical Mechanics, Prentice Hall.",
-      "Sommerfield, Lectures on theoretical Physics. Vol-I, Academic Press, NY 1952. 1952.",
+      "Joag & Rana, Classical Mechanics, McGraw Hill.",
+      "Berger, Classical Mechanics A modern Perspective, McGraw Hill International.",
+      "Sommerfield, Lectures on theoretical Physics. Vol-I, Academic Press, NY1952.",
       "Hestness, New foundations for classical Mechanics, Kluwer Academic Publisher.",
-      "R. Resnik, Introductions of Relativity, Wiley Eastern 1967. 1967.",
-      "Corben & Stehle, Classical Mechanics, Wiley NY 1974. 1974. Page | 32",
+      "R. Resnik, Introductions of Relativity, Wiley Eastern1967.",
+      "Corben & Stehle, Classical Mechanics, Wiley NY1974.",
     ],
   },
-  {
+    {
     paper_code: "PHYDSC403T",
     paper_name: "Quantum Mechanics - I",
     semester: 7,
@@ -1566,72 +1609,77 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     programme: "FYUGP",
     university: "Assam University",
     category: "DSC",
+    course_objective:
+      "In continuation with modern physics this course gives emphasis on stationary states, Ehrenfest theorem, Dirac’s bra ket notations with their operations and applications of Schrodinger equation to various quantum mechanical problems. This course gives fair idea of symmetry transformations, time-independent Perturbation theory and its applications.",
+    learning_outcomes:
+      "At the end of this course the students are expected to learn the mathematical formalism of hermitian operators, eigen values, eigen states and unitary operators, which form the fundamental basis of quantum theory. Application to simple harmonic oscillators, hydrogen-like atoms and angular momentum operators will teach the students how to obtain eigen values and eigen states for such systems elegantly.",
     units: [
       {
         unit: 1,
-        name: "Wave functions,",
-        lectures: 11,
+        name: "Schrodinger equation and Operators",
+        lectures: 10,
         topics: [
-          "Wave functions, Observables and Operator Wave functions and Operators in co-ordinate and momentum representations, Stationary states, Ehrenfest theorem.",
-          "Dynamical variables and linear operators.",
-          "Ladder operator, Commutation relations of various operators.",
-          "Compatible and incompatible Observable..",
-          "Generalized uncertainty principle and its applications.",
-          "Introduction of Hilbert space.",
-          "Dirac’s bra and ket notation and their operations.",
+          "Schrodinger equation and Operators Probability and probability current densitiy.",
+          "Equation of continuity and conservation of probability.",
+          "Quantum mechanical Operators and their algebra, Linear operator, Commutation relations.",
+          "Simultaneous eigen function.",
+          "Compatible and incompatible Observable.",
+          "Eigen value and eigen function, Position operator, Hamiltonian operator, Kinetic energy operator, linear momentum operator.",
+          "Hermitian operators and their properties.",
         ],
       },
       {
         unit: 2,
-        name: "Applications of Schrodinger's Equation",
-        lectures: 13,
+        name: "General formalism of quantum mechanics",
+        lectures: 12,
         topics: [
-          "Applications of Schrodinger's Equation Applications of Schrӧdinger Schrédinger Equation: Free particle in one dimensional infinite potential well and calculation of its eigen values and eigen functions, Particle in three-dimensional box concept of degeneracy, Calculation for transmission and reflection coefficient for particle of encountering step potential, Particle inside finite rectangular potential barrier - Phenomenon of quantum tunneling",
-          "Linear harmonic oscillator: Energy eigen value and eigen function of linear harmonic oscillator, ground state wave function.",
+          "General formalism of quantum mechanics Expectation value of dynamical variables, Ehrenfest theorem.",
+          "Stationary states, Generalized uncertainty principle.",
+          "Matrix representation of an operator, normalization and orthogonality of wave function in matrix form.",
+          "Co-ordinate and momentum representations, Wave functions in co-ordinate and momentum representations, Schrodinger wave equation in momentum representation, Momentum eigen function, Significance of momentum wave function.",
+          "Dirac’s bra and ket notation and their operations.",
         ],
       },
       {
         unit: 3,
-        name: "Matrix",
-        lectures: 14,
+        name: "Applications of Schrodinger's Equation",
+        lectures: 13,
         topics: [
-          "Matrix Representations of operators, Operator method to Harmonic Oscillator, Hydrogen atom Representation of states and dynamical variables, completeness and closure property.",
-          "Schrӧdinger, Schrédinger, Heisenberg and interaction pictures.",
-          "Matrix representation of an operator, change of basis, unitary transformation.",
-          "Eigen values and eigen functions of simple harmonic oscillator of by operator method.",
-          "Application of Schrodinger Equation to find energy eigen value and eigen function of hydrogen atom using spherical harmonics and Laguerre polynomials.",
+          "Applications of Schrodinger's Equation Applications of Schrӧdinger Equation: Free particle in one dimensional infinite potential well and calculation of its eigen values and normalized eigen functions, Particle in one dimensional and three-dimensional box - concept of degeneracy, Calculation for transmission and reflection coefficient for particle encountering step potential, Particle inside finite rectangular potential barrier - Phenomenon of quantum tunneling.",
         ],
       },
       {
         unit: 4,
-        name: "Conservation laws and Angular Momentum Algebra",
-        lectures: 10,
+        name: "Hydrogen atom and linear harmonic oscillator",
+        lectures: 12,
         topics: [
-          "Conservation laws and Angular Momentum Algebra Symmetry transformations: Space — – time translations and rotations, Invariance under the transformations and conservation laws.",
-          "Central force problem, orbital angular momentum, angular momentum algebra, spin, Addition of angular momenta, Clebsch Gordon coefficients.",
+          "Hydrogen atom and linear harmonic oscillator Wave equation for motion of electron, ground state of hydrogen atom, most probable position of electron in the ground state, application of Schrodinger Equation to find energy eigen value and eigen function of hydrogen atom using spherical harmonics and Laguerre polynomials.",
+          "Degeneracy of energy levels of hydrogen atom.",
+          "Linear harmonic oscillator: Energy eigen value and eigen function of linear harmonic oscillator, ground state wave function.",
         ],
       },
       {
         unit: 5,
-        name: "Time-Independent Perturbation Theory Time-independent",
-        lectures: 14,
+        name: "Angular momentum operators and symmetry transformations",
+        lectures: 13,
         topics: [
-          "Time-Independent Perturbation Theory Time-independent Perturbation theory (non-degenerate and degenerate) and applications to fine structure splitting, Zeeman effect (Normal and anomalous), Stark effect, and other simple cases.",
-          "Variational method and applications to helium atom and simple cases.",
+          "Angular momentum operators and symmetry transformations Angular momentum operators, Commutation rules for angular momentum operators, Eigen value and eigen functions of 2ˆL and ˆ ZL .",
+          "Eigen value of total angular momentum, Ladder operator and their different commutation relations.",
+          "Symmetry transformations: Space – time translations and rotations, Invariance under the transformations and conservation laws.",
         ],
       },
     ],
     reference_books: [
-      "Introduction to Quantum Mechanics, David J. Griffith, 2005, Pearson Education. Education.",
-      "nd Edn., 2002, Wiley. | Quantum Mechanics, Robert Eisberg and Robert Resnick, 2nd",
-      "Quantum Mechanics, G. Aruldhas, 2\"! Edn. 2002, PHI Learning of India.",
-      "Introductory Quantum Mechanics, Pearson Education (2006), R.L.Liboff.",
-      "Quantum Mechanics, Macmillan (2000), A.K. Ghatak and S. Lokanathan.",
+      "Introduction to Quantum Mechanics, David J. Griffith, 2005, Pearson Education.",
+      "Quantum Mechanics, Robert Eisberg and Robert Resnick, 2nd Edn., 2002, Wiley.",
+      "Quantum Mechanics, G. Aruldhas, 2ndEdn. 2002, PHI Learning of India.",
+      "Introductory Quantum Mechanics, Pearson Education (2006), R. L. Liboff.",
+      "Quantum Mechanics, Macmillan (2000), A. K. Ghatak and S. Lokanathan.",
       "Modern Quantum Mechanics, Addison-Wesley (1990), J.J. Sakurai.",
       "Quantum Mechanics, John Wiley & Sons (1999), E. Merzbacher.",
     ],
   },
-  {
+    {
     paper_code: "PHYDSC404P",
     paper_name: "Lab.: (Part A: Numerical Techniques & Programming including Quantum Mechanics + Part B: Simulation & Software based learning of credits i.e. virtual Labs)",
     semester: 7,
@@ -1641,12 +1689,16 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     programme: "FYUGP",
     university: "Assam University",
     category: "DSC",
+    course_objective:
+      "In this course, the students will learn various aspects of computational techniques and train themselves with skills of writing codes for numerical scientific computation and simulations. Moreover, this course also will also develop the skills of the students in designing and analyzing electrical/electronic circuits through exposure of virtual lab which, will intern enable the students to achieve the knowledge of working with various electronic devices and circuits without physically visiting the laboratory.",
+    learning_outcomes:
+      "For demonstrating comprehensive knowledge and understanding, at the end of the above course, the students are expected to have thorough familiarity with computing softwares and developing skills of writing codes for various numerical computations. The Online Virtual Lab Experiments are expected to give an insight in simulation techniques and provide a basis for modelling of electronic circuits.",
     units: [
       {
         unit: 0,
         name: "Practical",
         topics: [
-          "Two Experiments are to be performed – * one from each part Part-A: Numerical Techniques Use C/C++/FORTRAN/ C/C++/FORTRAN/ Scilab/ Scilab/ Python/Matlab/Mathematica/others to solve the following problems:",
+          "Two Experiments are to be performed irrespective of parts Part-A: Numerical Techniques Use C/C++/FORTRAN/ Scilab/ Python/Matlab/Mathematica/others to solve the following problems:",
           "To add, multiply two matrices and find transpose of a given matrix.",
           "To find inverse, eigen values and eigen vectors of a given matrix.",
           "To solve algebraic equations by:",
@@ -1654,31 +1706,30 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
           "Newton-Raphson method.",
           "Secant method.",
           "To solve transcendental equations by suitable approximate numerical method.",
-          "To evaluate trigonometric functions sinθ, cosθ and tanθ using Newton Gregory Forward and Backward difference formula.",
-          "Forward and Backward difference formula.",
-          "To find the value of R from a given current (I) (/) with voltage (V) data using least square fitting, assuming that the Ohm’s law is obeyed.",
-          "To measure spring constant using Hooke's law (neglecting negative sign) from a given displacement (x) with applied force (F) data using least square fitting.",
-          "Using Rodrigues’ formula as a user-defined function, evaluate and plot the first six Legendre polynomials from x ==—-1 * 1 to + +1.",
-          "Using Rodrigues’ formula as a user-defined function, evaluate and plot the first six Hermite functions of the first kind from x ==-1 * 1 to + +1.",
-          "Solve differential equations i.1.",
-          "dy d _ e- x with y=0 for xx ==00 y = 0 for & = =e dx",
-          "il, dy - x * e \"y=x y = x2 +e dx Page | 35",
-          "d²y/dt² + e^(-t) dy/dt = -y",
-          "d²y/dt² + 2 dy/dt = -y",
-          "Solve the s-wave Schrodinger equation for the ground state and the first excited state of the hydrogen atom: d²u(r)/dr² = A(r)u(r), A(r) = (2m/ħ²)[V(r) - E], where V(r) = -e²/r Where, m is the reduced mass of the electron.",
+          "To evaluate trigonometric functions , sin cos  and tan using Newton Gregory Forward and Backward difference formula.",
+          "To find the value of R from a given current(I) with voltage(V) data using least square fitting, assuming that the Ohm’s law is obeyed.",
+          "To measure spring constant using Hooke's law (neglecting negative sign) from a given displacement(x) with applied force(F) data using least square fitting.",
+          "Using Rodrigues’ formula as a user-defined function, evaluate and plot the first six Legendre polynomials from 1 to 1x    .",
+          "Using Rodrigues’ formula as a user-defined function, evaluate and plot the first six Hermite functions of the first kind from 1 to 1x    .",
+          "Solve differential equations",
+          "xdy edx  with 0y for 0x ",
+          "2xdy e y xdx  ",
+          "2 2 td y dye ydt dt  ",
+          "2 2 2d y dy ydt dt  ",
+          "Solve the s-wave Schrodinger equation for the ground state and the first excited state of the hydrogen atom:             2 2 2 2 2, , where d u r m eA r u r A r V r E V rdr r      Where, m is the reduced mass of the electron.",
           "Obtain the energy eigenvalues and plot the corresponding wave-functions.",
-          "Remember that the ground state energy of the hydrogen atom is -13.6 eV.",
-          "Take e = 3.795(eVÅ)^(1/2), ħc = 1973(eVÅ) and m = 0.511×10⁶ eV/c².",
-          "Solve the s-wave radial Schrodinger equation for an atom: d²u(r)/dr² = A(r)u(r), A(r) = (2m/ħ²)[V(r) - E] where m is the reduced mass of the system (which can be chosen to be the mass of an electron) for the screened coulomb potential V(r) = -(e²/r)e^(-r/a).",
+          "Remember that the ground state energy of the hydrogen atom is 13.6 eV .",
+          "Take   0 1/2 3.795 eVAe , 01973( )c eVA and 260.511 10 /m eV c  .",
+          "Solve the s-wave radial Schrodinger equation for an atom:           2 2 2 2, d u r mA r u r A r V r Edr      where m is the reduced mass of the system (which can be chosen to be the mass of an electron) for the screened coulomb potential  2 /r aeV r r e .",
           "Also, find the energy (in eV) of the ground state of the atom to an accuracy of three significant digits.",
           "Also, plot the corresponding wavefunction.",
-          "Take e = 3.795(eVÅ)^(1/2), m = 0.511×10⁶ eV/c² and a = 3Å, 5Å, 7Å.",
-          "In these units ħc = 1973(eVÅ).",
-          "The ground state energy is expected to be above -12 eV in all three cases.",
+          "Take  0 1/2 3.795 eVAe , 260.511 10 /m eV c  and 0 0 03 , 5 , 7a A A A .",
+          "In these units 01973( )c eVA .",
+          "The ground state energy is expected to be above 12 eV in all three cases.",
           "Part-B: Virtual Lab.",
-          "Use Multi-sim/ LT Spice/ Tinkercad/ TINA/Proteus/ Dcalab/ 123D circuits/ Circuitlab/ Other softwares or websites to perform the following experiments:",
+          "Use Multi-sim/ LT Spice/ Tinkercad/ TINA/Proteus/ Dca lab/ 123D circuits/ Circuit lab/ Other softwares or websites to perform the following experiments:",
           "To study the characteristics of a p-n diode and find its knee voltage.",
-          "To study the characteristics of a zener diode and find the breakdown voltage.",
+          "To study the characteristics of a zener diode find the breakdown voltage.",
           "To study the characteristics of a npn transistor in CE mode to find the various h-parameters.",
           "To design and study OPAMP as adder and subtractor.",
           "To design and study OPAMP as differentiator and integrator.",
@@ -1686,32 +1737,31 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
           "To verify the truth tables of AND, OR, NOT, NOR and NAND gates.",
           "To study the truth tables of NAND and NOR gates as a universal gate.",
           "To study the truth table of various combinational logic circuits.",
-          "To simplify a given Boolean expression (SOP/POS) and realize the corresponding truth table.",
-          "Page | 36",
+          "To simplify a given Boolean expression (SOP/POS)and realize the corresponding truth table.",
           "To design and verify the De Morgan’s theorem.",
           "To design and verify Half Adder and Full Adder.",
-          "To verify the truth table of RS, JK and DD flip-flops using NAND and NOR gates.",
+          "To verify the truth table of RS, JK and D flip-flops using NAND and NOR gates.",
         ],
       },
     ],
     reference_books: [
-      "Introduction to Numerical Analysis, S.S. Sastry, 5th Edn. , 2012, PHI Learning Pvt. Ltd.",
-      "Schaum's Outline of Programming with C++. J. Hubbard, 2000, McGraw‐Hill McGraw-Hill Pub.",
+      "Introduction to Numerical Analysis, S. S. Sastry, 5th Edn. , 2012, PHI Learning Pvt. Ltd.",
+      "Schaum's Outline of Programming with C++. J. Hubbard, 2000, McGraw‐Hill Pub.",
       "Computer Programming in FORTRAN 90 and 95, 19th Edn., 2019, PHI Learning Pvt. Ltd.",
       "Numerical Recipes in C: The Art of Scientific Computing, W.H. Pressetal, 3rd Edn., 2007, Cambridge University Press.",
-      "A first course in Numerical Methods, U.M. Ascher & C. Greif, 2012, PHI Learning.",
-      "Elementary Numerical Analysis, K.E. Atkinson, 3 r3rdd E dEdn.,2007, n . , 2 0 7 , Wiley India Edition.",
-      "An Introduction to computational Physics, T.Pang, 2nd Edn. , 2006,Cambridge Univ. Press",
+      "A first course in Numerical Methods, U. M. Ascher & C. Greif, 2012, PHI Learning.",
+      "Elementary Numerical Analysis, K.E. Atkinson, 3 r d E d n . , 2 0 0 7 , Wiley India Edition.",
+      "An Introduction to computational Physics, T. Pang, 2nd Edn. , 2006,Cambridge Univ. Press",
       "Scientific Computing in Python, A K Gupta, 2018, TECHNO WORLD.",
-      "A Guide to MATLAB, B.R. Hunt, R.L. Lipsman, J.M. Rosenberg, 2014, 3rd Edn., Cambridge University Press.",
-      "Scilab (A free software to Matlab): H.Ramchandran, A.S.Nair. 2011 S.Chand & Company.",
-      "Virtual Labs at Amrita Vishwa Vidyapeetham, https://vlab.amrita.edu/?sub=1&brch=74 https://vlab.amrita.edu/?sub=1 &brch=74",
-      "https://de-iitr.vlabs.ac.in/List%20of%20experiments.html https://de-iitr.vlabs.ac.in/List%200f%20experiments.htm]",
+      "A Guide to MATLAB, B.R. Hunt, R. L. Lipsman, J.M. Rosenberg, 2014, 3rd Edn., Cambridge University Press.",
+      "Scilab (A free software to Matlab): H. Ramchandran, A. S. Nair. 2011 S.Chand& Company.",
+      "Virtual Labs at Amrita Vishwa Vidyapeetham, https://vlab.amrita.edu/?sub=1&brch=74",
+      "https://de-iitr.vlabs.ac.in/List%20of%20experiments.html",
     ],
   },
 
   // Semester VIII
-  {
+    {
     paper_code: "PHYDSC451T",
     paper_name: "Quantum Mechanics - II",
     semester: 8,
@@ -1721,168 +1771,28 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     programme: "FYUGP",
     university: "Assam University",
     category: "DSC",
+    course_objective:
+      "This course gives emphasis on providing the platform for understanding the origin and evolution of the Universe. The topics covered in this course gives a comprehensive introduction on the measurement of basic astronomical parameters such as astronomical scales, luminosity, astronomical quantities and astronomical techniques. The course also reviews the formation of planetary system and its evolution with time including stellar and interstellar components of our Milky Way galaxy.",
+    learning_outcomes:
+      "At the end of this course the students are expected to learn basic concepts of positional astronomy, astronomical techniques, telescope optics and instrument detectors. Students are also expected to gather knowledge on the formation of planetary system and its evolution with time, the physical properties of Sun and the components of the solar system with special reference to our Milky Way galaxy. On successful completion of this course, the students will also have the knowledge to understand the physical laws that enable us to know the origin and evolution of galaxies, presence of dark matter and large-scale structures of the Universe.",
     units: [
       {
         unit: 1,
-        name: "Time dependent perturbation theory",
+        name: "Basic concepts of positional astronomy",
         lectures: 12,
         topics: [
-          "Time dependent perturbation theory The pictures of quantum mechanics - Schrӧdinger, Schrédinger, Heisenberg and interaction pictures.",
-          "Time dependent perturbation theory - Fermi Golden rule, Transition probabilities for constant and harmonic perturbation.",
-          "Adiabatic and sudden approximations.",
-          "Interaction of atoms with radiation: Absorption and emission of Radiation, Einstein’s A, B coefficients, selection rules, transition rates within dipole approximation, Spontaneous Emission.",
-        ],
-      },
-      {
-        unit: 2,
-        name: "WKB approximation and others WKB approximation, connection with classical limits, connection",
-        lectures: 10,
-        topics: [
-          "WKB approximation and others WKB approximation, connection with classical limits, connection formula, validity of WKB approximation, Alpha emission (Barrier penetration and tunnelling.).",
-          "Variational technique –— examples of hydrogen atom, helium atom and harmonic oscillator.",
-        ],
-      },
-      {
-        unit: 3,
-        name: "Scattering Theory Scattering Theory",
-        lectures: 12,
-        topics: [
-          "Scattering Theory Scattering Theory: Amplitude and cross-section, CM and Laboratory frame, Scattering by spherically symmetric potentials, partial waves and phase shifts, Scattering by an attractive square well potential, Breit-Wigner formula.",
-          "Born approximation and its validity, Coulomb scattering.",
-        ],
-      },
-      {
-        unit: 4,
-        name: "Relativistic Quantum Mechanics",
-        lectures: 14,
-        topics: [
-          "Relativistic Quantum Mechanics Attempt for relativistic formulation of Quantum Mechanics, Klein-Gordon equation and its significance, Klein Gordon equation in presence of electromagnetic field and its non-relativistic reduction, Dirac equation for a free particle, properties of Dirac.",
-          "Solution of the free particle, orthogonality and completeness relation for Dirac spinors, fine structure of hydrogen atom, interpretation of (14 Lectures) of negative energy solution.",
-        ],
-      },
-      {
-        unit: 5,
-        name: "Scalar field Theory",
-        lectures: 12,
-        topics: [
-          "Scalar field Theory Concept of systems with infinite degrees of freedom, Classical fields, Equations of motion, Hamiltonian.",
-          "Symmetries and invariance principles — – Noether’s Theorem.",
-          "Page | 38 Canonical quantization of scalar field: Creation, annihilation operators, Commutation relations.",
-          "Interpretation of – number operator, connection with harmonic oscillator.",
-          "of the quantized field —",
-        ],
-      },
-    ],
-    reference_books: [
-      "Introduction to Quantum Mechanics, David J. Griffiths, Cambridge India.",
-      "R. R. L. Liboff, Introductory Quantum Mechanics, Pearson Education (2006).",
-      "Quantum Mechanics, Vol. 11 and 2: Claude Cohen-Tannoudji, Bernard Diu, Frank Laloe.",
-      "Schiff, Quantum Mechanics, McGraw Hill (1998).",
-      "A.K. A.K. Ghatak and S. Lokanathan: Quantum Mechanics, Macmillan (2000).",
-      "J.J. Sakurai, Modern Quantum Mechanics, Addison-Wesley (1990).",
-      "E. Merzbacher, Quantum Mechanics, John Wiley & Sons (1999).",
-      "Satya Prakash, Advanced Quantum Mechanics, Kedar Nath (1990).",
-      "K. Thankappan, Quantum Mechanics, New Age Intl. Pub (1996).",
-      "S. Gasiorowiz, Quantum Mechanics, Wiley (1995).",
-      "P M Mathews and S Venkateswan, Quantum Mechanics, Tata McGraw Hill (1976). PM",
-      "N Zettili, Quantum Mechanics, John Wiley (2001).",
-      "John L Powell and B Crasemann, Quantum Mechanics, Narosa (1991).",
-    ],
-  },
-  {
-    paper_code: "PHYDSC452T",
-    paper_name: "Electromagnetic Theory",
-    semester: 8,
-    subject: "Physics",
-    credits: 4,
-    full_marks: 100,
-    programme: "FYUGP",
-    university: "Assam University",
-    category: "DSC",
-    units: [
-      {
-        unit: 1,
-        name: "Covariant formalism of electromagnetism",
-        lectures: 12,
-        topics: [
-          "Covariant formalism of electromagnetism Minkowski space-time, Four vector, Lorentz Transformation matrix, Lorentz transformation of electric and magnetic fields, Lorentz invariant quantities involving E⃗ and B⃗ (i.e.",
-          "E² - B² and E⃗·B⃗), Electromagnetic field tensor, current density 4-vector, 4-vector potential, Maxwell's equations in terms of field tensor.",
-        ],
-      },
-      {
-        unit: 2,
-        name: "Motion of a charge particle in electromagnetic field",
-        lectures: 12,
-        topics: [
-          "Motion of a charge particle in electromagnetic field Motion of charged particle in a) uniform electric field b) uniform magnetic field and c) combined uniform electric and magnetic field.",
-          "Grad B drift, curvature drift.",
-          "Particle in a nonuniform magnetic field, Particle in a non-uniform electric field and uniform magnetic field, Particle in time varying electric and magnetic fields.",
-        ],
-      },
-      {
-        unit: 3,
-        name: "Fluid description of plasma",
-        lectures: 12,
-        topics: [
-          "Fluid description of plasma Saha’s equation of ionization (No derivation), Fluid description of plasma: Equation of motion for fluid, Equation of continuity, Plasma approximation, Plasma oscillations, Electron plasma wave, Ion wave, Magneto Sonic and Alfven waves, Collision parameters and diffusion parameters in the diffusion process of plasma, ambipolar diffusion and its coefficient.",
-        ],
-      },
-      {
-        unit: 4,
-        name: "Radiation from an accelerated charge",
-        lectures: 12,
-        topics: [
-          "Radiation from an accelerated charge Retarded potentials, Lienard-Wiechert potentials, field of a system of charges at large distances.",
-          "Electric Dipole radiation, Quadrupole and magnetic dipole radiation.",
-          "Derivation of Larmor formula of (12 Lectures) of radiation for accelerated charged particles.",
-        ],
-      },
-      {
-        unit: 5,
-        name: "Scattering: coulomb collision due to a harmonically bound charge,",
-        lectures: 12,
-        topics: [
-          "Scattering: coulomb collision due to a harmonically bound charge, Thomson scattering, Rayleigh scattering, Mie Scattering and phase function formulation — – consideration of a large considerationof particle - Other scattering formulations (expressions only): T-matrix, Discrete Dipole Approximation.",
-        ],
-      },
-    ],
-    reference_books: [
-      "J.D. Jackson, Classical Electrodynamics, Wiley Eastern, 1989. 1989.",
-      "Griffiths, Introduction of Electrodynamics, Prentice Hall.",
-      "Landau & E. M Lifshitz, The classical theory of Oxford. of fields, Butterworth Heinemann Ltd.Oxford.",
-      "Miah M.A.W, Fundamentals of MiahM.A.W, of Electromagnetic, Tata Mc Graw Hill.",
-      "Cook D.M, Theory of Electromagnetic Fluids, Prentice Hall.",
-      "Lorrain & Corson, Electromagnetic field and waves, Freeman & Company Sanfrancisco.",
-    ],
-  },
-  {
-    paper_code: "PHYDSC453AT",
-    paper_name: "Astronomy, Astrophysics and Cosmology",
-    semester: 8,
-    subject: "Physics",
-    credits: 4,
-    full_marks: 100,
-    programme: "FYUGP",
-    university: "Assam University",
-    category: "DSC",
-    units: [
-      {
-        unit: 1,
-        name: "Basic concepts of positional astronomy Celestial Sphere,",
-        lectures: 12,
-        topics: [
-          "Basic concepts of positional astronomy Celestial Sphere, Geometry on a Sphere (Spherical Triangle), Astronomical Coordinate Systems, Geographical Coordinate Systems, Measurement of Time, Sidereal Time, Apparent Solar Time, Mean Solar Time, Equation of Time, Calendar.",
+          "Basic concepts of positional astronomy Celestial Sphere, Geometry on a Sphere(Spherical Triangle), Astronomical Coordinate Systems, Geographical Coordinate Systems, Measurement of Time, Sidereal Time, Apparent Solar Time, Mean Solar Time, Equation of Time, Calendar.",
           "Basic Parameters of Stars: Determination of Distance by Parallax Method",
           "Brightness, Radiant Flux and Luminosity, Apparent and Absolute magnitude scale, Distance Modulus",
-          "Determination of Temperature and Radius of aa star.",
+          "Determination of Temperature and Radius of a star.",
         ],
       },
       {
         unit: 2,
-        name: "Astronomical techniques Basic Optical",
+        name: "Astronomical techniques",
         lectures: 12,
         topics: [
-          "Astronomical techniques Basic Optical Definitions for Astronomy (Magnification Light Gathering Power, Resolving Power and Diffraction Limit, Atmospheric Windows), Optical Telescopes (Types of Reflecting Telescopes, Telescope Mountings, Space Telescopes, Detectors and Their Use with Telescopes (Types of (12 Lectures) of Detectors, detection Limits with Telescopes).",
+          "Astronomical techniques Basic Optical Definitions for Astronomy (Magnification Light Gathering Power, Resolving Power and Diffraction Limit, Atmospheric Windows), Optical Telescopes (Types of Reflecting Telescopes, Telescope Mountings, Space Telescopes, Detectors and Their Use with Telescopes (Types of Detectors, detection Limits with Telescopes).",
         ],
       },
       {
@@ -1898,29 +1808,191 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       },
       {
         unit: 4,
-        name: "The Milky Way Galaxy Morphology, Hubble’s",
+        name: "The Milky Way",
         lectures: 12,
         topics: [
-          "The Milky Way Galaxy Morphology, Hubble’s Classification of Galaxies, Basic Structure and Properties of the Milky Way, Nature of Rotation of the Milky Way (Qualitative ideas only), Stars and Star Clusters of (12 Lectures) of the Milky Way, Properties of and around the Galactic Nucleus.",
+          "The Milky Way Galaxy Morphology, Hubble’s Classification of Galaxies, Basic Structure and Properties of the Milky Way, Nature of Rotation of the Milky Way (Qualitative ideas only), Stars and Star Clusters of the Milky Way, Properties of and around the Galactic Nucleus.",
         ],
       },
       {
         unit: 5,
-        name: "Large scale structure & expanding universe Cosmic Distance Ladder (An",
+        name: "Large scale structure & expanding universe",
         lectures: 12,
         topics: [
-          "Large scale structure & expanding universe Cosmic Distance Ladder (An Example from Terrestrial Physics, Distance Measurement using Cepheid Variables), Hubble’s Law (Distance- Velocity Relation), Galaxy clusters, Virial theorem and introduction to dark Matter, Big-bang theory (Qualitative ideas).",
+          "Large scale structure & expanding universe Cosmic Distance Ladder (An Example from Terrestrial Physics, Distance Measurement using Cepheid Variables), Hubble’s Law (Distance-Velocity Relation), Galaxy clusters, Virial theorem and introduction to dark Matter, Big-bang theory (Qualitative ideas).",
         ],
       },
     ],
     reference_books: [
-      "Modern Astrophysics, B.W. Carroll & D.A. Ostlie, Addison-Wesley Publishing Co.",
-      "Introductory Astronomy and Astrophysics, M. Zeilik and S.A. Gregory, 4th Edition, Saunders College Publishing. iii. Modern Astrophysics, B.W. Carroll & D.A. Ostlie, Addison-Wesley Publishing Co. iv. Introductory Astronomy and Astrophysics, M. Zeilik and S.A. Gregory, 4th Edition, Saunders College Publishing.",
-      "The physical universe: An introduction to astronomy, F.Shu, Mill Valley: University Science Books.",
-      "Fundamental of Astronomy (Fourth Edition), H. Karttunen et al. Springer. vii. Baidyanath Basu, ‘An introduction to Astro physics’, Second printing, Prentice -Hall of India Private limited, New Delhi, 2001. Privatelimited, viii. Textbook of Astronomy and Astrophysics with elements of cosmology, V.B. Bhatia, Narosa Publication.",
+      "Modern Astrophysics, B. W. Carroll & D. A. Ostlie, Addison-Wesley Publishing Co.",
+      "Introductory Astronomy and Astrophysics, M. Zeilik and S.A. Gregory, 4th Edition, Saunders College Publishing.",
+      "Modern Astrophysics, B. W. Carroll & D. A. Ostlie, Addison-Wesley Publishing Co.",
+      "Introductory Astronomy and Astrophysics, M. Zeilik and S.A. Gregory, 4th Edition, Saunders College Publishing.",
+      "The physical universe: An introduction to astronomy, F. Shu, Mill Valley: University Science Books.",
+      "Fundamental of Astronomy (Fourth Edition), H. Karttunenetal. Springer.",
+      "Baidyanath Basu, ‘An introduction to Astrophysics’, Second printing, Prentice-Hall of India Private limited, NewDelhi,2001.",
+      "Textbook of Astronomy and Astrophysics with elements of cosmology, V.B. Bhatia, Narosa Publication.",
     ],
   },
-  {
+    {
+    paper_code: "PHYDSC452T",
+    paper_name: "Electromagnetic Theory",
+    semester: 8,
+    subject: "Physics",
+    credits: 4,
+    full_marks: 100,
+    programme: "FYUGP",
+    university: "Assam University",
+    category: "DSC",
+    course_objective:
+      "This course gives emphasis on Electromagnetic field tensor, Motion of a charged particle in electromagnetic field, Saha’s equation of ionization, Plasma oscillations, Plasma Parameters, Radiation from an accelerated point charge, Retarded potentials, Dipole radiation and magnetic dipole radiation and electromagnetic scattering formulations.",
+    learning_outcomes:
+      "At the end of this course the students are expected to learn Lorentz transformation in 4-dimensional Space, Covariant formalism of electromagnetism, Motion of a charged particle in electromagnetic field, Saha’s equation of ionization, Plasma oscillations, Plasma Parameters, Radiation from an accelerated point charge, Retarded potentials, dipole radiations and electromagnetic scattering formulations.",
+    units: [
+      {
+        unit: 1,
+        name: "Introduction to Relativistic Electrodynamics",
+        lectures: 12,
+        topics: [
+          "Introduction to Relativistic Electrodynamics Consequences of Lorentz transformation equations, Invariance of charge, Transformation of charge density, Electric field measured in different frames of reference, Lorentz transformation of electric and magnetic fields, Lorentz invariant quantities involving E  and B    2 2i.e.",
+          "and .E B E B   .",
+          "Minkowski space-time, Four vector, Lorentz Transformation matrix, Electromagnetic field tensor, 4-vector potential, Invariance of D' Alembertian Operator.",
+          "Lorentz transformation of electromagnetic potentials.",
+        ],
+      },
+      {
+        unit: 2,
+        name: "Motion of a charge particle in electromagnetic field",
+        lectures: 12,
+        topics: [
+          "Motion of a charge particle in electromagnetic field Motion of charged particle in a) uniform electric field b) uniform magnetic field and c) combined uniform electric and magnetic field.",
+          "Grad B drift, curvature drift.",
+          "Particle in a non- uniform magnetic field, Particle in a non-uniform electric field and uniform magnetic field, Particle in time varying electric and magnetic fields.",
+        ],
+      },
+      {
+        unit: 3,
+        name: "Fluid description of plasma",
+        lectures: 12,
+        topics: [
+          "Fluid description of plasma Saha’s equation of ionization(No derivation), Fluid description of plasma: Equation of motion for fluid, Equation of continuity, Conditions for Plasma Existence, Plasma approximation, Plasma oscillations, Electron plasma wave, Ion wave, Magneto Sonic and Alfven waves, Collision parameters and diffusion parameters in the diffusion process of plasma, ambipolar diffusion and its coefficient.",
+        ],
+      },
+      {
+        unit: 4,
+        name: "Radiation from an accelerated charge",
+        lectures: 12,
+        topics: [
+          "Radiation from an accelerated charge EM Fields of Uniformly Moving Point Charge.",
+          "Retarded potentials, Lienard-Wiechert potentials.",
+          "The electromagnetic Fields produced by a charge in uniform and accelerated motion, field of a system of charges at large distances.",
+          "Electric Dipole radiation and magnetic dipole radiation.",
+          "Derivation of Larmor formula of radiation for accelerated charged particles.",
+        ],
+      },
+      {
+        unit: 5,
+        name: "Applications of electromagnetic waves",
+        lectures: 12,
+        topics: [
+          "Applications of electromagnetic waves Boundary conditions at the surface of discontinuity, Reflection and Refraction of electromagnetic waves at the interface of non - conducting medium.",
+          "Plane electromagnetic wave in aniosotropic non-conducting medium.",
+          "Scattering and it's parameters, Theory of Scattering of electromagnetic waves: Thomson scattering and Rayleigh scattering.",
+          "Polarization of Scattered light.",
+          "Coherence and incoherence of scattered light.",
+        ],
+      },
+    ],
+    reference_books: [
+      "J. D. Jackson, Classical Electrodynamics, Wiley Eastern,1989.",
+      "Griffiths, Introduction of Electrodynamics, Prentice Hall.",
+      "L. D. Landau & E. M Lifshitz, The classical theory of fields, Butterworth Heinemann Ltd. Oxford.",
+      "Miah M. A.W, Fundamentals of Electromagnetic, Tata Mc Graw Hill.",
+      "Cook D.M, Theory of Electromagnetic Fluids, Prentice Hall.",
+      "Lorrain & Corson, Electromagnetic field and waves, Freeman & Company Sanfrancisco.",
+    ],
+  },
+    {
+    paper_code: "PHYDSC453AT",
+    paper_name: "Astronomy, Astrophysics and Cosmology",
+    semester: 8,
+    subject: "Physics",
+    credits: 4,
+    full_marks: 100,
+    programme: "FYUGP",
+    university: "Assam University",
+    category: "DSC",
+    course_objective:
+      "To train the students on advanced mathematical techniques required to pursue higher studies in theoretical physics.",
+    learning_outcomes:
+      "On completion of the course, the students should be able to understand the concepts of topology and topological groups and apply them in solving physical problems.",
+    units: [
+      {
+        unit: 1,
+        name: "Second order differential equations",
+        lectures: 12,
+        topics: [
+          "Second order differential equations Second order differential equations: Homogeneous equations, Singular points – regular and irregular singular points",
+          "Frobenius method, Linear independence of solutions, Wronskian, second solution, Sturm-Liouville theory, Inhomogeneous equations – Green’s functions.",
+        ],
+      },
+      {
+        unit: 2,
+        name: "Special functions",
+        lectures: 11,
+        topics: [
+          "Special functions Special functions: Gamma and beta functions, Dirac δ-function, Hermite and Legendre polynomials, Bessel functions.",
+        ],
+      },
+      {
+        unit: 3,
+        name: "Partial differential equations",
+        lectures: 11,
+        topics: [
+          "Partial differential equations Partial differential equations: linear and nonlinear, diffusive and dispersive",
+          "boundary value problems",
+          "methods of separation of variables, characteristics.",
+          "Introduction to Solitons: Periodic, cnoidal and solitary wave solutions of Korteweg-de Vries equation.",
+          "Introduction to Nonlinear Schroedinger equation and sine-Gordon equation.",
+        ],
+      },
+      {
+        unit: 4,
+        name: "Finite discrete Groups",
+        lectures: 11,
+        topics: [
+          "Finite discrete Groups Finite discrete Groups: Cyclic, symmetric matrix groups, (cyclic, symmetric, matrix groups, etc), Mappings: homomorphism, isomorphism.",
+          "Reducible and irreducible representation, unitary representations, Schur's lemma and orthogonality theorems, characters of representation, direct product of representations.",
+          "Continuous Group: Liegroups, rotation and unitary groups.",
+          "Applications: point groups, translation and space groups, representation of point groups",
+          "SO(3), SU(2), SU(3).",
+        ],
+      },
+      {
+        unit: 5,
+        name: "Nonlinear systems, Dynamical flow, Fixed points and stability",
+        lectures: 15,
+        topics: [
+          "Nonlinear systems, Dynamical flow, Fixed points and stability Nonlinear systems, Dynamical flow, Fixed points and stability, Periodic solutions: The Poincare-Bendixon Theorem.",
+          "Conservative versus dissipative systems, invariant curves and quasi periodicity, review of KAM theorem, integrable and non-integrable systems.Phase space analysis & Bifurcations: Phase portrait, linear stability, fixed points, periodic orbits, limit cycles, Poincaré-Bendixson theorem, Lyapunov functions, gradient systems.",
+          "Saddle-node, transcritical, pitchfork, Hopf, period doubling, intermittency, local and global bifurcations",
+          "center manifold and normal form, structural stability.",
+          "Discrete systems, Strange attractors & Coupled systems.",
+        ],
+      },
+    ],
+    reference_books: [
+      "Lectures on Advanced Mathematical Methods for Physicists, S Mukhi and N Mukunda, Wold Scientific",
+      "Mathematical Methods for Physicists, G B Arfken et al, Academic Press.",
+      "Mathematical Physics: Advanced Topics, S D Joglekar, Universities Press.",
+      "Solitons: An Introduction, P. G. Drazin& R. S. Johnson (Cambridge University Press, 1989).",
+      "Elements of Group Theory for Physicists, A W Joshi, New Age International.",
+      "Nonlinear Dynamics and Chaos: With Applications to Physics, Biology, Chemistry and Engineering, S. H. Strogatz (Westview Press, 2001).",
+      "Advanced Methods of Mathematical Physics, R. S. Kaushal and D. Parashar (Narossa, 2008).",
+      "Nonlinear dynamics: Integrability, Chaos and Patterns, M. Lakshmanan and S. Rajasekar, (Springer-Verlag, 2003)",
+    ],
+  },
+    {
     paper_code: "PHYDSC453BT",
     paper_name: "Nano Science and Material Science",
     semester: 8,
@@ -1930,13 +2002,22 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     programme: "FYUGP",
     university: "Assam University",
     category: "DSC",
+    course_objective:
+      "This course introduces the essence of nano materials, their synthesis, and characterization. On successful completion of this course students should also be able to understand the various optical properties of nanomaterials along with few important applications of nano materials used in this technological era.",
+    learning_outcomes:
+      "At the end of this course the students are expected to learn basic concepts of nano scale systems, Role of particle size, Nanostructures, Quantum confinement, Synthesis and characterization of nano materials along with applications of nanoparticles, quantum dots, nanowires and thin films and Nanomaterial Devices. On successful completion of this course, the students are expected to know the methods of creating many new materials and devices with a range of applications, such as nanoelectronics, biomaterials energy production and consumer products.",
     units: [
       {
         unit: 1,
         name: "Nanoscale systems",
         lectures: 12,
         topics: [
-          "Nanoscale systems Introduction to Nanoscience: Emergence of Nanoscience with special reference to Feynman and Drexler, Length scales in physics, Role of particle size , Nanostructures: 1D, 1D, 2D and 3D nanostructures (nanodots, thin films, nanowires, nanorods), surface effect, Band structure and density of states of materials at nanoscale, Size Effects in nano systems, Quantum confinement: Applications of Schrodinger equation- Infinite potential well, potential step, potential box, quantum confinement of carriers in 3D, 2D, 1D nanostructures and its consequences.",
+          "Nanoscale systems Introduction to Nanoscience and Nanotechnology, history of nanotechnology.",
+          "Comparison between Nanomaterials and Bulk Materials.",
+          "Nano materials and their classifications based on origin, dimensions and their structural configuration.",
+          "Length scales in physics, Role of particle size, Nanostructures: 1D, 2D and 3D nanostructures (nanodots, thin films, nanowires, nanorods).",
+          "Surface to volume ratio, Quantum confinement effect in nano systems and its importance.",
+          "Effect of Nanotechnology on Human Health.",
         ],
       },
       {
@@ -1944,49 +2025,39 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         name: "Synthesis of nanostructure materials",
         lectures: 13,
         topics: [
-          "Synthesis of nanostructure materials Top down and Bottom-up approach, Photolithography.",
+          "Synthesis of nanostructure materials Top down and Bottom-up approach, Lithographic process and its limitations.",
           "Ball milling.",
           "Gas phase condensation.",
           "Vacuum deposition.",
-          "Physical vapor deposition (PVD): Thermal evaporation, E-beam evaporation, Pulsed Laser deposition.",
-          "Chemical vapor deposition (CVD).",
-          "Sol-Gel.",
-          "Electro deposition.",
-          "Spray pyrolysis.",
+          "Physical vapor deposition (PVD) and Chemical vapor deposition (CVD).",
+          "Sol-Gel method.",
+          "Ion beam technique (Ion implantation).",
           "Hydrothermal synthesis.",
           "Preparation through colloidal methods.",
-          "MBE growth of quantum dots.",
-          "Basic Idea about Buckyballs, Carbon nano tubes, Graphene, Zeolites Porous Materials, Metal (13 Lectures) Nanocrystals, Semiconductor nanomaterials.",
+          "Synthesis of gold and silver nano particles.",
+          "Biological methods of synthesis of nano materials using microorganisms, plant extracts and DNA.",
         ],
       },
       {
         unit: 3,
-        name: "Characterization X-Ray Diffraction. UV",
+        name: "Characterization",
         lectures: 11,
         topics: [
-          "Characterization X-Ray Diffraction.",
-          "UV Visible spectroscopy.",
-          "Scanning Electron Microscopy.",
-          "Transmission Electron Microscopy.",
-          "Atomic Force Microscopy.",
-          "Scanning Tunneling Microscopy.",
-          "Electron transport: Carrier transport in nanostructures.",
+          "Characterization Structural characterization (XRD, Raman), morphological characterization (Scanning Electron Microscopy, Transmission Electron Microscopy & Atomic Force Microscopy), optical characterization (UV spectroscopy and photo luminescence).",
           "Coulomb blockade effect, thermionic emission, tunneling and hoping conductivity.",
-          "Defects and impurities: Deep level and surface defects.",
         ],
       },
       {
         unit: 4,
-        name: "Optical properties",
+        name: "Special nanomaterials",
         lectures: 12,
         topics: [
-          "Optical properties: Coulomb interaction in nanostructures.",
-          "Concept of dielectric constant for nanostructures and charging of nanostructure.",
-          "Quasi-particles and excitons.",
-          "Excitons in direct and indirect band gap semiconductor nanocrystals.",
-          "Quantitative treatment of quasi-particles and excitons, charging effects.",
-          "Radiative Processes: General formalization-absorption, emission and luminescence.",
-          "Optical properties of (12 Lectures) of Nano materials.",
+          "Special nanomaterials Carbon Nanomaterials: Fullerenes, Carbon Nanotubes (CNTs), Types of Carbon Nanotubes, Synthesis of Carbon Nanotubes.",
+          "Basic idea about Graphene.",
+          "Basic Idea about Buckyballs, Nanodiamond, Metal Nanocrystals, Semiconductor nanomaterials.",
+          "Aerogels, types of Aerogels, Properties & applications of Aerogels.",
+          "Zeolites and their properties.",
+          "Bioinspired Materials, Lotus Effect (Self Cleaning) and Gecko Effect (Adhesive Materials).",
         ],
       },
       {
@@ -1994,29 +2065,29 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         name: "Applications",
         lectures: 12,
         topics: [
-          "Applications: Applications of nanoparticles, quantum dots, nanowires and thin films for photonic devices, Surface Acoustic Wave (SAW), Sensor applications, Single electron transfer devices (no derivation).",
+          "Applications Nano painting, Nano coating, Nanomaterials for Renewable Energy, Quantum wire and dots for advance lasers & LEDs.",
+          "Sensor applications, Single electron transfer devices (no derivation).",
           "CNT based transistors.",
           "Nanomaterial Devices: Quantum dots heterostructure lasers, optical switching and optical data storage.",
-          "Magnetic quantum well",
-          "magnetic dots - magnetic data storage.",
-          "Micro Electromechanical Systems (MEMS), Nano Electromechanical Systems (NEMS).",
+          "Magnetic dots and magnetic data storage.",
+          "Drug delivery systems, Principle of nanomedicine for drug delivery (design, encapsulation, targeted delivery, cellular uptake etc.).",
+          "Applications of nano particle based drug delivery systems.",
         ],
       },
     ],
     reference_books: [
-      "P. CP. Poole, Jr. Frank J. Owens, Introduction to Nanotechnology (Wiley India Pvt. Ltd.).",
-      "S.K. Kulkarni, Nanotechnology: Principles & Practices (Capital Publishing Company).",
-      "K.K. Chattopadhyay and A.N. Banerjee, Introduction to Nanoscience & Technology (PHI Learning Private Limited).",
+      "C. P. Poole, Jr. Frank J. Owens, Introduction to Nanotechnology (Wiley India Pvt. Ltd.).",
+      "S. K. Kulkarni, Nanotechnology: Principles & Practices (Capital Publishing Company).",
+      "K. K. Chattopadhyay and A. N. Banerjee, Introduction to Nanoscience & Technology (PHI Learning Private Limited).",
       "Richard Booker, Earl Boysen, Nanotechnology (John Wiley and Sons).",
-      "Hosokawa, K. Nogi, M. Naita, T. Yokoyama, Nanoparticle Technology Handbook (Elsevier, 2007). vi. Vi.",
-      "Introduction to Nanoelectronics, V.V. Mitin, V.A. Kochelap and M.A. Stroscio, 2011, Cambridge University Press.",
+      "M. Hosokawa, K. Nogi, M. Naita, T. Yokoyama, Nanoparticle Technology Handbook (Elsevier, 2007).",
+      "Introduction to Nanoelectronics, V. V. Mitin, V. A. Kochelap and M. A. Stroscio, 2011, Cambridge University Press.",
       "Bharat Bhushan, Springer Handbook of Nanotechnology (Springer-Verlag, Berlin, 2004).",
-      "Guozhong Cao, Wang, Ying, Nanostructures And Nanomaterials: Synthesis, Properties, And",
-      "Applications (2nd Edition) (World Scientific Series in Nanoscience and Nanotechnology), January 2011",
+      "Guozhong Cao, Wang, Ying, Nanostructures And Nanomaterials: Synthesis, Properties, And Applications (2nd Edition) (World Scientific Series in Nanoscience and Nanotechnology), January 2011",
       "Sulabha K. Kulkarni, Nanotechnology: Principles and Practices, November 2014, Springer.",
     ],
   },
-  {
+    {
     paper_code: "PHYDSC454T",
     paper_name: "Atomic and Molecular Physics",
     semester: 8,
@@ -2026,22 +2097,26 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     programme: "FYUGP",
     university: "Assam University",
     category: "DSC",
+    course_objective:
+      "This course introduces students to the basic physics of atoms, molecules, their spectra and the interaction of light with matter including the study of influence of electric and magnetic fields on atoms with the help of understanding Stark effect and Zeeman effect.",
+    learning_outcomes:
+      "At the end of this course the students are expected to learn concepts various atomic models with their limitations, space quantization, Effect of nuclear motion on atomic spectra, the atomic spectra of one and two valance electron atoms, L-S and J-J couplings, Origin of molecular spectra and Raman effect.",
     units: [
       {
         unit: 1,
-        name: "Review of atomic models and concepts,",
+        name: "Review of atomic models and concepts",
         lectures: 12,
         topics: [
-          "Review of atomic models and concepts, Hydrogen spectrum from the Bohr and BohrSommerfeld theories, Variation of the Rydberg constant, Unquantized states and continuous spectra, Larmor’s precession, Space quantization, Electron spin, Stern-Gerlach experiment.",
+          "Review of atomic models and concepts Review of atomic models and concepts, Hydrogen spectrum from the Bohr and Bohr- Sommerfeld theories, Variation of the Rydberg constant, Unquantized states and continuous spectra, Larmor’s precession, Space quantization, Electron spin, Stern-Gerlach experiment.",
           "Magnetic moment of atom (one and two electrons system), Quantization of magnetic moment.",
         ],
       },
       {
         unit: 2,
-        name: "Excitation & Ionization potentials,",
+        name: "Excitation & Ionization potentials, Frank and Hertz experiment",
         lectures: 12,
         topics: [
-          "Excitation & Ionization potentials, Frank and Hertz experiment.",
+          "Excitation & Ionization potentials, Frank and Hertz experiment Excitation & Ionization potentials, Frank and Hertz experiment.",
           "Characteristics X-ray spectra, Moseley’s law, Difference between continuous & characteristics X-ray spectra.",
           "Moseley’s law.",
           "Effect of nuclear motion on atomic spectra.",
@@ -2054,26 +2129,25 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       },
       {
         unit: 3,
-        name: "Paschen-Back effect,",
+        name: "Paschen-Back effect, Stark effect",
         lectures: 12,
         topics: [
-          "Paschen-Back effect, Stark effect.",
+          "Paschen-Back effect, Stark effect Paschen-Back effect, Stark effect.",
           "Spin orbit coupling - LS and JJ coupling schemes.",
           "Spectral notations for atomic states.",
           "Lande Interval rule.",
           "Normal and inverted multiplets.",
-          "Spectra of alkali Page | 44 atoms: Characteristic features, term value, Selection and intensity rules.",
-          "Pauli’s exclusion principle and its explanation.",
+          "Spectra of alkali atoms: Characteristic features, term value, Selection and intensity rules.Pauli’s exclusion principle and its explanation.",
           "Justification of Periodic arrangement of atoms by Pauli’s exclusion conclusion.",
           "Hund’s rule.",
         ],
       },
       {
         unit: 4,
-        name: "Born-Oppenheimer approximation,",
+        name: "Born-Oppenheimer approximation, Origin of molecular spectra",
         lectures: 12,
         topics: [
-          "Born-Oppenheimer approximation, Origin of molecular spectra, Fluorescence and phosphorescence, Rotational Spectra (Rigid and non-rigid rotator approximations).",
+          "Born-Oppenheimer approximation, Origin of molecular spectra Born-Oppenheimer approximation, Origin of molecular spectra, Fluorescence and phosphorescence, Rotational Spectra (Rigid and non-rigid rotator approximations).",
           "Vibration Rotational levels in a vibrating and rotating diatomic molecule.",
           "Rotational spectra of Polyatomic molecules, Isotopic effect on rotational spectra, Vibrational spectra (Harmonic and anharmonic approximations), Rotational-Vibrational spectra.",
         ],
@@ -2083,10 +2157,10 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         name: "UV Spectroscopy",
         lectures: 12,
         topics: [
-          "UV Spectroscopy: Electronic spectra in emission and absorption, Vibrational and rotational structures of electronic bands, Frank-Condon Principle and its applications.",
+          "UV Spectroscopy UV Spectroscopy: Electronic spectra in emission and absorption, Vibrational and rotational structures of electronic bands, Frank-Condon Principle and its applications.",
           "Isotopic effect on electronic spectra, Molecular electronic states.",
           "Raman Effect and Raman spectroscopy.",
-          "Classical theory of Raman effect, Vibrational Raman spectrum, selection rules, Stokes & anti-Stokes lines, intensity of anti-stokes line.",
+          "Classical theory of Raman effect, Vibrational Raman spectrum, selection rules, Stokes &anti-Stokes lines, intensity of anti-stokes line.",
         ],
       },
     ],
@@ -2095,14 +2169,14 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Atomic & Molecular Spectroscopy, Rita Kakkar, Cambridge Univ. Press.",
       "Atomic & molecular Physics, R. K. Tripathi, Crescent Publishing.",
       "Atomic & Molecular Spectra Laser, Raj Kumar, Kedar Nath Ram Nath Publisher.",
-      "Atomic and Molecular Spectra and Lasers, A. K. Saxena, CBS Publisher. vi. | Atomic spectra and atomic structure, Herzberg, Dover Publication.",
-      "________________",
+      "Atomic and Molecular Spectra and Lasers, A. K. Saxena, CBS Publisher.",
+      "Atomic spectra and atomic structure, Herzberg, Dover Publication. SYLLABI OF PHYSICS DSM PAPERS",
     ],
   },
 
   // ── DSM (Discipline Specific Minor) ────────────────────────────────────
 
-  {
+    {
     paper_code: "PHYDSM101T",
     paper_name: "Mechanics, Relativity and Math Physics",
     semester: 1,
@@ -2112,6 +2186,10 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     programme: "FYUGP",
     university: "Assam University",
     category: "DSM",
+    course_objective:
+      "The emphasis of the course is on various tools required for solving problems of interest to physicists. The course will teach the students to model a physics problem mathematically. This course also aims to review few concepts of mechanics learnt earlier from a more advanced perspective and utilize those to build new concepts.",
+    learning_outcomes:
+      "After completing this course, the students will be able to understand the concepts of vector algebras and differential equations. Moreover, upon completion of this course, the students will be able to learn the concepts rotational dynamics, gravitation, elasticity, fluids and the Special Theory of Relativity including Lorentz transformations and its consequences.",
     units: [
       {
         unit: 1,
@@ -2122,7 +2200,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
           "Scalar and vector triple products.",
           "Introduction to Gradient, divergent and curl and their significance.",
           "Line, surface and volume integrals of Vector fields, Gauss-divergence theorem and Stoke's theorem of vectors (statement only).",
-          "nd Ordinary Differential Equations: 1st order homogeneous differential equations.",
+          "Ordinary Differential Equations: 1st order homogeneous differential equations.",
           "2nd order homogeneous differential equations with constant coefficients.",
         ],
       },
@@ -2131,7 +2209,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         name: "Momentum and Energy",
         lectures: 8,
         topics: [
-          "Momentum and Energy: Conservation of momentum, Conservation of energy.",
+          "Momentum and Energy Momentum and Energy: Conservation of momentum, Conservation of energy.",
           "Work energy theorem, Centre of Mass and centre of gravity.",
           "Rotational Motion: Angular velocity and angular momentum.",
           "Torque.",
@@ -2142,7 +2220,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       },
       {
         unit: 3,
-        name: "Gravitation: Newton’s",
+        name: "Gravitation",
         lectures: 9,
         topics: [
           "Gravitation: Newton’s Law of Gravitation.",
@@ -2158,13 +2236,13 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         name: "Elasticity",
         lectures: 9,
         topics: [
-          "Elasticity: Hooke’s law - Stress-strain diagram - Elastic moduli-Relation between elastic constants - Poisson’s Ratio-Expression for Poisson’s ratio in terms of elastic constants - Work done in stretching and work done in twisting a wire - Twisting couple on aa cylinder, Torsional pendulum.",
-          "Cantilever, bending of (9 Lectures) of beams.",
+          "Elasticity: Hooke’s law - Stress-strain diagram - Elastic moduli-Relation between elastic constants - Poisson’s Ratio-Expression for Poisson’s ratio in terms of elastic constants - Work done in stretching and work done in twisting a wire - Twisting couple on a cylinder, Torsional pendulum.",
+          "Cantilever, bending of beams.",
         ],
       },
       {
         unit: 5,
-        name: "Fluids: Surface Tension,",
+        name: "Fluids",
         lectures: 10,
         topics: [
           "Fluids: Surface Tension, Excess of pressure - Application to spherical and cylindrical drops and bubbles - variation of surface tension with temperature -.",
@@ -2175,15 +2253,14 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       },
     ],
     reference_books: [
-      "University Physics. FW Sears, MW Zemansky and HD Young13/e, Young]13/e, 1986. 1986. Addison Wesley.",
-      "Mechanics Berkeley Physics course, v.1: Charles Kittel, et. Al. 2007, Tata McGraw-Hill.",
-      "Physics –— Resnick, Halliday & Walker 9/e, 2010, Wiley.",
-      "nd Engineering Mechanics, Basudeb Bhattacharya, 22\"! edn., 2015, Oxford University Press.",
+      "University Physics. FW Sears, MW Zemansky and HD Young13/e, 1986. Addison Wesley.",
+      "Mechanics Berkeley Physics course, Vol.1: Charles Kittel, et. Al. 2007, Tata McGraw-Hill.",
+      "Physics – Resnick, Halliday & Walker 9/e, 2010, Wiley.",
+      "Engineering Mechanics, Basudeb Bhattacharya, 2ndedn., 2015, Oxford University Press.",
       "University Physics, Ronald Lane Reese, 2003, Thomson Brooks/Cole.",
-      "SEMESTER-II",
     ],
   },
-  {
+    {
     paper_code: "PHYDSM151T",
     paper_name: "Mechanics, Relativity and Math Physics",
     semester: 2,
@@ -2192,6 +2269,11 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     programme: "FYUGP",
     university: "Assam University",
     category: "DSM",
+    full_marks: 100,
+    course_objective:
+      "The emphasis of the course is on various tools required for solving problems of interest to physicists. The course will teach the students to model a physics problem mathematically. This course also aims to review few concepts of mechanics learnt earlier from a more advanced perspective and utilize those to build new concepts.",
+    learning_outcomes:
+      "After completing this course, the students will be able to understand the concepts of vector algebras and differential equations. Moreover, upon completion of this course, the students will be able to learn the concepts rotational dynamics, gravitation, elasticity, fluids and the Special Theory of Relativity including Lorentz transformations and its consequences.",
     units: [
       {
         unit: 1,
@@ -2202,7 +2284,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
           "Scalar and vector triple products.",
           "Introduction to Gradient, divergent and curl and their significance.",
           "Line, surface and volume integrals of Vector fields, Gauss-divergence theorem and Stoke's theorem of vectors (statement only).",
-          "nd Ordinary Differential Equations: 1st order homogeneous differential equations.",
+          "Ordinary Differential Equations: 1st order homogeneous differential equations.",
           "2nd order homogeneous differential equations with constant coefficients.",
         ],
       },
@@ -2211,7 +2293,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         name: "Momentum and Energy",
         lectures: 8,
         topics: [
-          "Momentum and Energy: Conservation of momentum, Conservation of energy.",
+          "Momentum and Energy Momentum and Energy: Conservation of momentum, Conservation of energy.",
           "Work energy theorem, Centre of Mass and centre of gravity.",
           "Rotational Motion: Angular velocity and angular momentum.",
           "Torque.",
@@ -2222,7 +2304,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       },
       {
         unit: 3,
-        name: "Gravitation: Newton’s",
+        name: "Gravitation",
         lectures: 9,
         topics: [
           "Gravitation: Newton’s Law of Gravitation.",
@@ -2238,31 +2320,31 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         name: "Elasticity",
         lectures: 9,
         topics: [
-          "Elasticity: Hooke’s law - Stress-strain diagram - Elastic moduli-Relation between elastic constants - Poisson’s Ratio-Expression for Poisson’s ratio in terms of elastic constants - Work done in stretching and work done in twisting a wire - Twisting couple on aa cylinder, Torsional pendulum.",
+          "Elasticity: Hooke’s law - Stress-strain diagram - Elastic moduli-Relation between elastic constants - Poisson’s Ratio-Expression for Poisson’s ratio in terms of elastic constants - Work done in stretching and work done in twisting a wire - Twisting couple on a cylinder, Torsional pendulum.",
           "Cantilever, bending of beams.",
         ],
       },
       {
         unit: 5,
-        name: "Fluids: Surface Tension,",
+        name: "Fluids",
         lectures: 10,
         topics: [
           "Fluids: Surface Tension, Excess of pressure - Application to spherical and cylindrical drops and bubbles - variation of surface tension with temperature -.",
-          "Viscosity: Rate flow of liquid in a of capillary tube - Poiseuille’s formula and Variations of viscosity of a liquid with temperature.",
+          "Viscosity: Rate flow of liquid in a capillary tube - Poiseuille’s formula and Variations of viscosity of a liquid with temperature.",
           "Special Theory of Relativity: Frames of reference, Galilean transformation, Postulates of Special Theory of Relativity.",
           "Lorentz Transformation (derivation), Length contraction & time dilation.",
         ],
       },
     ],
     reference_books: [
-      "University Physics. FW Sears, MW Zemansky and HD Young13/e, 1986. 1986. AddisonWesley.",
-      "Mechanics Berkeley Physics course, v.1: Charles Kittel, et. Al. 2007, Tata McGraw-Hill. iii. – Resnick, Halliday & Walker 9/e, 2010, Wiley. ili. | Physics —",
-      "nd Engineering Mechanics, Basudeb Bhattacharya, 2nd edn., 2015, Oxford University Press.",
+      "University Physics. FW Sears, MW Zemansky and HD Young13/e, 1986. Addison Wesley.",
+      "Mechanics Berkeley Physics course,v.1: Charles Kittel, et. Al. 2007, Tata McGraw-Hill.",
+      "Physics – Resnick, Halliday & Walker 9/e, 2010, Wiley.",
+      "Engineering Mechanics, Basudeb Bhattacharya, 2ndedn., 2015, Oxford University Press.",
       "University Physics, Ronald Lane Reese, 2003, Thomson Brooks/Cole.",
-      "SEMESTER-III",
     ],
   },
-  {
+    {
     paper_code: "PHYDSM201T",
     paper_name: "Electricity, Magnetism and Creditics",
     semester: 3,
@@ -2272,10 +2354,14 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     programme: "FYUGP",
     university: "Assam University",
     category: "DSM",
+    course_objective:
+      "The objective of this course is to review the concepts of electrostatics and electromagnetism learnt earlier from a more advanced perspective and to build new concept on their basis. The course also intends to cover the basics of analog and digital electronics and their applications.",
+    learning_outcomes:
+      "After completing this course, the students will be able to apply Gauss’s law of electrostatics to distribution of charges, understand the applications of Biot-Savart’s law to calculate magnetic field, understand the classification of magnetic materials and understand the process of electromagnetic induction. The students are also expected to learn the introductory ideas of analog and digital electronics.",
     units: [
       {
         unit: 1,
-        name: "Electrostatics Electrostatic",
+        name: "Electrostatics",
         lectures: 12,
         topics: [
           "Electrostatics Electrostatic Field, electric flux, Gauss's theorem of electrostatics.",
@@ -2288,9 +2374,10 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       },
       {
         unit: 2,
-        name: "Electromagnetism Biot-Savart's law & its applications- straight conductor, circular coil, solenoid carrying current",
+        name: "Electromagnetism",
         lectures: 12,
         topics: [
+          "Electromagnetism Biot-Savart's law & its applications- straight conductor, circular coil, solenoid carrying current.",
           "Divergence and curl of magnetic field.",
           "Magnetic vector potential.",
           "Ampere's circuital law and its application for Solenoid and toroidal coils.",
@@ -2300,19 +2387,20 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       },
       {
         unit: 3,
-        name: "Electromagnetic",
+        name: "Electromagnetic Induction and Maxwell’s equations",
         lectures: 12,
         topics: [
           "Electromagnetic Induction and Maxwell’s equations Faraday's laws of electromagnetic induction, Lenz's law, self and mutual inductance, L of single coil, M of two coils.",
           "Energy stored in magnetic Field.",
-          "Transformer, different losses of transformer, Maxwell`s Maxwell's equations, Equation of continuity of current, Displacement current, Electromagnetic wave propagation: Poynting vector.",
+          "Transformer, different losses of transformer, Maxwell`s equations, Equation of continuity of current, Displacement current, Electromagnetic wave propagation: Poynting vector.",
         ],
       },
       {
         unit: 4,
-        name: "Analogue electronics Semiconductor Diodes: P and N type semiconductors",
+        name: "Analogue electronics",
         lectures: 13,
         topics: [
+          "Analogue electronics Semiconductor Diodes: P and N type semiconductors.",
           "Conductivity and Mobility, Concept of Drift velocity.",
           "Characteristics of PN Junction diode.",
           "Static and Dynamic Resistance.",
@@ -2320,7 +2408,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
           "Half-wave and Full-wave Rectifiers (Circuit diagram & working), Zener Diode and Voltage Regulation.",
           "Transistors: NPN and PNP transistors.",
           "Characteristics of CB, CE and CC Configurations.",
-          "Current gains αa and β, (13 Lectures) B, Relations between α a and β.",
+          "Current gains α and β, Relations between α and β.",
         ],
       },
       {
@@ -2336,24 +2424,24 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
           "NAND and NOR Gates as Universal Gates.",
           "XOR and XNOR Gates.",
           "Half adder and full adder.",
-          "Binary addition and subtraction using 1’s 1’s complement.",
+          "Binary addition and subtraction using 1’s complement.",
         ],
       },
     ],
     reference_books: [
-      "Electricity and Magnetism, Edward M. Purcell, 1986, 1986, McGraw-Hill Education.",
-      "Electricity and Magnetism, J.H. Fewkes & J. Yarwood. Vol. I, 1991, 1991, Oxford Univ. Press.",
-      "Electricity and Magnetism, D C Tayal, 1988, 1988, Himalaya Publishing House.",
+      "Electricity and Magnetism, Edward M. Purcell, 1986, McGraw-Hill Education.",
+      "Electricity and Magnetism, J.H. Fewkes& J. Yarwood. Vol. I, 1991, Oxford Univ. Press.",
+      "Electricity and Magnetism, D C Tayal, 1988, Himalaya Publishing House.",
       "University Physics, Ronald Lane Reese, 2003, Thomson Brooks/Cole.",
-      "J. D.J. Griffiths, Introduction to Electrodynamics, 3rd Edn, 1998, 1998, Benjamin Cummings.",
+      "D.J. Griffiths, Introduction to Electrodynamics, 3rd Edn, 1998, Benjamin Cummings.",
       "Digital Principles & Applications, A.P. Malvino, D.P.Leach and Saha, 7th Ed., 2011, Tata McGraw.",
       "Fundamentals of Digital Circuits, Anand Kumar, 2nd Edn, 2009, PHI Learning Pvt. Ltd.",
       "Digital Circuits and systems, Venugopal, 2011, Tata McGraw Hill.",
-      "Semiconductor Devices: Physics and Technology, S.M. Sze, 2nd Ed., 2002, Wiley India. x. Xx.",
-      "Integrated Electronics, J. Millman and C.C. Halkias, 1991, 1991, Tata Mc-Graw Hill.",
+      "Semiconductor Devices: Physics and Technology, S.M. Sze, 2nd Ed., 2002, Wiley India.",
+      "Integrated Electronics, J. Millman and C.C. Halkias, 1991, Tata Mc-Graw Hill.",
     ],
   },
-  {
+    {
     paper_code: "PHYDSM251P",
     paper_name: "Lab. (Mechanics + Optics) and (Electricity + Creditics)",
     semester: 4,
@@ -2362,28 +2450,32 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     programme: "FYUGP",
     university: "Assam University",
     category: "DSM",
+    full_marks: 100,
+    course_objective:
+      "In this course, the students will learn to use various instruments, estimate various physical parameters for every experiment performed and report the result of experiment related to mechanics, optics, electricity and electronics.",
+    learning_outcomes:
+      "At the end of the above course the students will have hands-on knowledge and overview of various experiments related to various key aspects of mechanics, optics, electricity and electronics.",
     units: [
       {
         unit: 0,
         name: "Practical",
         topics: [
-          "Two Experiments are to be performed – * one from each part To determine the Moment of Inertia of a regular body by torsional pendulum.",
-          "DS To determine the Young's Modulus of a Wire by Searle’s Method.",
+          "Two Experiments are to be performed – one from each part-A: Mechanics + Optics",
+          "To determine the Moment of Inertia of a regular body by torsional pendulum.",
+          "To determine the Young's Modulus of a Wire by Searle’s Method.",
           "To determine the Modulus of Rigidity of a Wire by Statistical method.",
           "To determine g by Bar Pendulum.",
           "To study the Motion of a Spring and calculate (a) Spring Constant (b) Value of g.",
-          "To determine the focal length of convex mirror with the help of convex lens by optical NM",
-          "FY Part-A: Mechanics + Optics bench.",
+          "To determine the focal length of convex mirror with the help of convex lens by optical bench.",
           "Determination of the refractive index of the material of a convex lens by measuring its focal length and radii of curvatures.",
+          "To determine the focal length of a given convex lens by displacement method.",
           "To determine the refractive index of a given liquid by travelling microscope.",
           "To determine the angle of minimum deviation of the angle of the given prism with the help of spectrometer & hence to find the refractive index of the material of the prism.",
           "To determine wavelength of sodium light using Newton’s Rings.",
           "Part-B: Electricity + Electronics",
           "To determine the specific resistance by metre bridge.",
           "To determine the strength of the magnetic field produced at the centre of the tangent galvanometer coil due to a current flowing in it and hence to determine horizontal component of earth’s magnetic field.",
-          "field",
           "To determine the self-inductance of a coil and its internal resistance in an L-R circuit.",
-          "Page | 52",
           "To study the series LCR circuit and determine its (a) Resonant Frequency, (b) Quality Factor.",
           "To determine the resistance of a galvanometer by half deflection method.",
           "To determine a resistance per unit length of metre bridge wire by Carey Foster’s method.",
@@ -2398,15 +2490,17 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       },
     ],
     reference_books: [
-      "Advanced Practical Physics for students, B.L.Flint and H.T.Worsnop, 1971, 1971, Asia Publishing House.",
-      "Advanced level Physics Practicals, Michael Nelson and Jon M. Ogborn, 4th Edition, reprinted 1985, 1985, Heinemann Educational Publishers.",
-      "Engineering Practical Physics, S.Panigrahi & B.Mallick,2015, Cengage Learning India Pvt. Ltd.",
+      "Advanced Practical Physics for students, B. L. Flint and H. T. Worsnop, 1971, Asia Publishing House.",
+      "Advanced level Physics Practicals, Michael Nelson and Jon M. Ogborn, 4th Edition, reprinted 1985, Heinemann Educational Publishers.",
+      "Engineering Practical Physics, S. Panigrahi & B.Mallick,2015, Cengage Learning India Pvt. Ltd.",
       "A Text Book of Practical Physics, Indu Prakash and Ramakrishna, 11th Edition, 2011, Kitab Mahal, New Delhi.",
-      "Advanced Practical Physics for students, B.L.Flint & H.T.Worsnop, 1971, 1971, Asia Publishing House.",
-      "Engineering Practical Physics, S.Panigrahi & B.Mallick, 2015, Cengage Learning India Pvt. Ltd.",
+      "Advanced Practical Physics for students, B.L.Flint & H. T. Worsnop, 1971, Asia Publishing House.",
+      "A Text Book of Practical Physics, Indu Prakash and Ramakrishna, 11th Edition, 2011, Kitab Mahal, New Delhi.",
+      "Engineering Practical Physics, S. Panigrahi & B. Mallick, 2015, Cengage Learning India Pvt. Ltd.",
+      "Advanced level Physics Practicals, Michael Nelson and Jon M. Ogborn, 4th Edition, reprinted 1985, Heinemann Educational Publishers.",
     ],
   },
-  {
+    {
     paper_code: "PHYDSM252T",
     paper_name: "Electricity, Magnetism and Creditics",
     semester: 4,
@@ -2416,10 +2510,14 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     programme: "FYUGP",
     university: "Assam University",
     category: "DSM",
+    course_objective:
+      "The objective of this course is to review the concepts of electrostatics and electromagnetism learnt earlier from a more advanced perspective and to build new concept on their basis. The course also intends to cover the basics of analog and digital electronics and their applications.",
+    learning_outcomes:
+      "After completing this course, the students will be able to apply Gauss’s law of electrostatics to distribution of charges, understand the applications of Biot-Savart’s law to calculate magnetic field, understand the classification of magnetic materials and understand the process of electromagnetic induction. The students are also expected to learn the introductory ideas of analog and digital electronics.",
     units: [
       {
         unit: 1,
-        name: "Electrostatics Electrostatic",
+        name: "Electrostatics",
         lectures: 12,
         topics: [
           "Electrostatics Electrostatic Field, electric flux, Gauss's theorem of electrostatics.",
@@ -2432,9 +2530,10 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       },
       {
         unit: 2,
-        name: "Electromagnetism Biot-Savart's law and its applications - straight conductor, circular coil, solenoid carrying current",
+        name: "Electromagnetism",
         lectures: 12,
         topics: [
+          "Electromagnetism Biot-Savart's law and its applications- straight conductor, circular coil, solenoid carrying current.",
           "Divergence and curl of magnetic field.",
           "Magnetic vector potential.",
           "Ampere's circuital law and its application for Solenoid and toroidal coils.",
@@ -2444,19 +2543,20 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       },
       {
         unit: 3,
-        name: "Electromagnetic",
+        name: "Electromagnetic Induction and Maxwell’s equations",
         lectures: 12,
         topics: [
           "Electromagnetic Induction and Maxwell’s equations Faraday's laws of electromagnetic induction, Lenz's law, self and mutual inductance, L of single coil, M of two coils.",
           "Energy stored in magnetic Field.",
-          "Transformer, different losses of transformer, Maxwell`s Maxwell's equations, Equation of continuity of current, Displacement current, Electromagnetic wave propagation: Poynting vector.",
+          "Transformer, different losses of transformer, Maxwell`s equations, Equation of continuity of current, Displacement current, Electromagnetic wave propagation: Poynting vector.",
         ],
       },
       {
         unit: 4,
-        name: "Analogue electronics Semiconductor Diodes: P and N type semiconductors",
+        name: "Analogue electronics",
         lectures: 13,
         topics: [
+          "Analogue electronics Semiconductor Diodes: P and N type semiconductors.",
           "Conductivity and Mobility, Concept of Drift velocity.",
           "Characteristics of PN Junction diode.",
           "Static and Dynamic Resistance.",
@@ -2464,7 +2564,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
           "Half-wave and Full-wave Rectifiers (Circuit diagram & working), Zener Diode and Voltage Regulation.",
           "Transistors: NPN and PNP transistors.",
           "Characteristics of CB, CE and CC Configurations.",
-          "Current gains αa and β, (13 Lectures) B, Relations between α a and β.",
+          "Current gains α and β, Relations between α and β.",
         ],
       },
       {
@@ -2472,7 +2572,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         name: "Digital electronics",
         lectures: 13,
         topics: [
-          "Digital electronics Page | 54 Difference between Analog and Digital Circuits.",
+          "Digital electronics Difference between Analog and Digital Circuits.",
           "Binary Numbers.",
           "Decimal to Binary and Binary to Decimal Conversion.",
           "BCD, Octal and Hexadecimal numbers.",
@@ -2480,24 +2580,24 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
           "NAND and NOR Gates as Universal Gates.",
           "XOR and XNOR Gates.",
           "Half adder and full adder.",
-          "Binary addition and subtraction using 1’s 1’s complement.",
+          "Binary addition and subtraction using 1’s complement.",
         ],
       },
     ],
     reference_books: [
-      "Electricity and Magnetism, Edward M. Purcell, 1986, 1986, McGraw-Hill Education.",
-      "— Electricity and Magnetism, J.H. Fewkes & J. Yarwood. Vol. I, 1991, 1991, Oxford Univ. Press.",
-      "Electricity and Magnetism, D C Tayal, 1988, 1988, Himalaya Publishing House.",
+      "Electricity and Magnetism, Edward M. Purcell, 1986, McGraw-Hill Education.",
+      "Electricity and Magnetism, J. H. Fewkes & J. Yarwood. Vol. I, 1991, Oxford Univ. Press.",
+      "Electricity and Magnetism, D C Tayal, 1988, Himalaya Publishing House.",
       "University Physics, Ronald Lane Reese, 2003, Thomson Brooks/Cole.",
-      "J. Griffiths, Introduction to Electrodynamics, 3rd Edn, 1998, 1998, Benjamin Cummings.",
-      "Digital Principles & Applications, A.P. Malvino, D.P.Leach and Saha, 7th Ed., 2011, Tata McGraw.",
+      "D.J. Griffiths, Introduction to Electrodynamics, 3rd Edn, 1998, Benjamin Cummings.",
+      "Digital Principles & Applications, A.P. Malvino, D. P. Leach and Saha, 7th Ed., 2011, Tata McGraw.",
       "Fundamentals of Digital Circuits, Anand Kumar, 2nd Edn, 2009, PHI Learning Pvt. Ltd.",
       "Digital Circuits and systems, Venugopal, 2011, Tata McGraw Hill.",
-      "Semiconductor Devices: Physics and Technology, S.M. Sze, 2nd Ed., 2002, Wiley India.",
-      "Integrated Electronics, J. Millman and C.C. Halkias, 1991, 1991, Tata Mc-Graw Hill.",
+      "Semiconductor Devices: Physics and Technology, S. M. Sze, 2nd Ed., 2002, Wiley India.",
+      "Integrated Electronics, J. Millman and C. C. Halkias, 1991, Tata Mc-Graw Hill.",
     ],
   },
-  {
+    {
     paper_code: "PHYDSM301T",
     paper_name: "Waves and Oscillations, Optics and Thermal Physics",
     semester: 5,
@@ -2507,6 +2607,10 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     programme: "FYUGP",
     university: "Assam University",
     category: "DSM",
+    course_objective:
+      "The course aims at reviewing the concepts of waves and oscillations from a more progressive perspective and goes on to build new concepts. This course also aims at reviewing the basic concepts of thermodynamics, kinetic theory of gases, radiation and basic concepts of physical optics.",
+    learning_outcomes:
+      "On successful completion of this course, the students will havethe skill and knowledge to, understand simple harmonic motion, phenomena of interference, diffraction, polarization, various thermodynamical processes, thermodynamical potentials, kinetic theory of gases and the process of blackbody radiation.",
     units: [
       {
         unit: 1,
@@ -2515,7 +2619,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         topics: [
           "Oscillation: Superposition of Two Collinear Harmonic Oscillations: Linearity and Superposition Principle, (1) Oscillations having equal frequencies and (2) Oscillations having different frequencies (Beats).",
           "Superposition of Two Perpendicular Harmonic Oscillations: Graphical and Analytical Methods, Lissajous Figures with equal and unequal frequency and their uses.",
-          "Wave Motion: Transverse waves on aa string, Travelling and standing waves on a string, Normal modes of a string, Group velocity, Phase velocity.",
+          "Wave Motion: Transverse waves on a string, Travelling and standing waves on a string, Normal modes of a string, Group velocity, Phase velocity.",
         ],
       },
       {
@@ -2543,11 +2647,11 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       },
       {
         unit: 4,
-        name: "Thermodynamic",
+        name: "Thermodynamic Description of system",
         lectures: 10,
         topics: [
-          "Thermodynamic Description of system: Various thermo dynamical processes, Applications of First law",
-          "General relation between C v, Work done during Isothermal and Adiabatic Cpp and C Cy, processes, Reversible & Irreversible processes, Second law & Entropy, Entropy changes in reversible & irreversible processes, Carnot’s theorem (Statement only) Thermodynamic Potentials: Enthalpy, Gibbs, Helmholtz and Internal energy functions, Maxwell’s relations & applications.",
+          "Thermodynamic Description of system Thermodynamic Description of system: Various thermo dynamical processes, Applications of First law",
+          "General relation between Cp and Cv, Work done during Isothermal and Adiabatic processes, Reversible & Irreversible processes, Second law & Entropy changes in reversible & irreversible processes, Carnot’s theorem (Statement only) Thermodynamic Potentials: Enthalpy, Gibbs, Helmholtz and Internal energy functions, Maxwell’s relations & applications.",
         ],
       },
       {
@@ -2555,23 +2659,24 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         name: "Kinetic theory of Gases",
         lectures: 8,
         topics: [
-          "Kinetic theory of Gases: Derivation of Maxwell’s law of distribution of velocities and its experimental verification, Mean Free path, Transport Phenomena: Viscosity, Thermal Conductivity and Diffusion.",
-          "Theory of Radiation: Black body radiation, spectral distribution, concept of energy density, Derivation of Planck’s law, Deduction of Wien’s distribution law, Rayleigh-Jeans law, StefanBoltzmann law.",
+          "Kinetic theory of Gases Kinetic theory of Gases: Derivation of Maxwell’s law of distribution of velocities and its experimental verification, Mean Free path, Transport Phenomena: Viscosity, Thermal Conductivity and Diffusion.",
+          "Theory of Radiation: Black body radiation, spectral distribution, concept of energy density, Derivation of Planck’s law, Deduction of Wien’s distribution law, Rayleigh-Jeans law, Stefan- Boltzmann law.",
           "Wien’s displacement law from Planck’s law.",
         ],
       },
     ],
     reference_books: [
-      "Fundamental of Optics, F. A. Jenkins and H. E. White,1976¸McGraw-Hill White, 1976 McGraw-Hill",
-      "Principles of Optics, B.K. Mathur, 1995, 1995, Gopal Printing",
-      "Fundamentals of Optics, H.R. Gulati and D. R. Khanna, 1991, 1991, R. Chand Publication",
-      "University Physics, F. W. Sears, M. W. Zemansky and H D Young13/e, Young]13/e, 1986, 1986, AddisonWesley",
-      "Thermal Physics, S Garg, R.Bansal and C. Ghosh,1993,Tata Ghosh, 1993,TataMcGraw-Hill",
-      "A Treatise on Heat, Meghnad Saha and B.N.Srivastava, 1969, 1969, Indian Press",
-      "University Physics, Ronald Lane Reese, 2003, Thomson Books/Cole viii. | Thermal Physics, A. Kumar and S. P. Taneja, 2014, R. Chand Publications.",
+      "Fundamental of Optics, F. A. Jenkins and H. E. White,1976¸McGraw-Hill",
+      "Principles of Optics, B.K. Mathur, 1995, Gopal Printing",
+      "Fundamentals of Optics, H.R. Gulati and D. R. Khanna, 1991, R. Chand Publication",
+      "University Physics, F. W. Sears, M. W. Zemansky and H D Young13/e, 1986, Addison- Wesley",
+      "Thermal Physics, S Garg, R.Bansal and C. Ghosh,1993,Tata McGraw-Hill",
+      "A Treatise on Heat, Meghnad Saha and B.N.Srivastava, 1969, Indian Press",
+      "University Physics, Ronald Lane Reese, 2003, Thomson Books/Cole",
+      "Thermal Physics, A. Kumar and S. P. Taneja, 2014, R. Chand Publications.",
     ],
   },
-  {
+    {
     paper_code: "PHYDSM302T",
     paper_name: "Waves and Oscillations, Optics and Thermal Physics",
     semester: 5,
@@ -2581,6 +2686,10 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     programme: "FYUGP",
     university: "Assam University",
     category: "DSM",
+    course_objective:
+      "The course aims at reviewing the concepts of waves and oscillations from a more progressive perspective and goes on to build new concepts. This course also aims at reviewing the basic concepts of thermodynamics, kinetic theory of gases, radiation and basic concepts of physical optics.",
+    learning_outcomes:
+      "On successful completion of this course, the students will have the skill and knowledge to, understand simple harmonic motion, phenomena of interference, diffraction, polarization, various thermodynamical processes, thermodynamical potentials, kinetic theory of gases and the process of blackbody radiation.",
     units: [
       {
         unit: 1,
@@ -2589,7 +2698,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         topics: [
           "Oscillation: Superposition of Two Collinear Harmonic Oscillations: Linearity and Superposition Principle, (1) Oscillations having equal frequencies and (2) Oscillations having different frequencies (Beats).",
           "Superposition of Two Perpendicular Harmonic Oscillations: Graphical and Analytical Methods, Lissajous Figures with equal and unequal frequency and their uses.",
-          "Page | 57 Wave Motion: Transverse waves on aa string, Travelling and standing waves onaa string, Normal modes of a string, Group velocity, Phase velocity.",
+          "Wave Motion: Transverse waves on a string, Travelling and standing waves on a string, Normal modes of a string, Group velocity, Phase velocity.",
         ],
       },
       {
@@ -2617,11 +2726,11 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       },
       {
         unit: 4,
-        name: "Thermodynamic",
+        name: "Thermodynamic Description of system",
         lectures: 10,
         topics: [
-          "Thermodynamic Description of system: Various thermodynamical processes, Applications of First law",
-          "General relation between C v, Work done during Isothermal and Adiabatic Cpp and C Cy, processes, Reversible & Irreversible processes, Second law & Entropy, Entropy changes in reversible & irreversible processes, Carnot’s theorem (Statement only) Thermodynamic Potentials: Enthalpy, Gibbs, Helmholtz and Internal energy functions, Maxwell’s relations & applications.",
+          "Thermodynamic Description of system Thermodynamic Description of system: Various thermodynamical processes, Applications of First law",
+          "General relation between Cp and Cv, Work done during Isothermal and Adiabatic processes, Reversible & Irreversible processes, Second law & Entropy changes in reversible & irreversible processes, Carnot’s theorem (Statement only) Thermodynamic Potentials: Enthalpy, Gibbs, Helmholtz and Internal energy functions, Maxwell’s relations & applications.",
         ],
       },
       {
@@ -2629,24 +2738,24 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         name: "Kinetic theory of Gases",
         lectures: 8,
         topics: [
-          "Kinetic theory of Gases: Derivation of Maxwell’s law of distribution of velocities and its experimental verification, Mean Free path, Transport Phenomena: Viscosity, Thermal Conductivity and Diffusion.",
-          "Theory of Radiation: Black body radiation, spectral distribution, concept of energy density, Derivation of Planck’s law, Deduction of Wien’s distribution law, Rayleigh-Jeans law, StefanBoltzmann law.",
+          "Kinetic theory of Gases Kinetic theory of Gases: Derivation of Maxwell’s law of distribution of velocities and its experimental verification, Mean Free path, Transport Phenomena: Viscosity, Thermal Conductivity and Diffusion.",
+          "Theory of Radiation: Black body radiation, spectral distribution, concept of energy density, Derivation of Planck’s law, Deduction of Wien’s distribution law, Rayleigh-Jeans law, Stefan- Boltzmann law.",
           "Wien’s displacement law from Planck’s law.",
         ],
       },
     ],
     reference_books: [
-      "Fundamental of Optics, F. A. Jenkins and H. E. White,1976¸McGraw-Hill White, 1976 McGraw-Hill",
-      "Principles of Optics, B.K. Mathur, 1995, 1995, Gopal Printing Page | 58",
-      "Fundamentals of Optics, H.R. Gulati and D. R. Khanna, 1991, 1991, R. Chand Publication",
-      "University Physics, F. W. Sears, M. W. Zemansky and H D Young13/e, 1986, 1986, AddisonWesley",
+      "Fundamental of Optics, F. A. Jenkins and H. E. White,1976¸McGraw-Hill",
+      "Principles of Optics, B.K. Mathur, 1995, Gopal Printing",
+      "Fundamentals of Optics, H.R. Gulati and D. R. Khanna, 1991, R. Chand Publication",
+      "University Physics, F. W. Sears, M. W. Zemansky and H D Young13/e, 1986, Addison- Wesley",
       "Thermal Physics, S Garg, R.Bansal and C. Ghosh,1993,Tata McGraw-Hill",
-      "A Treatise on Heat, Meghnad Saha and B.N.Srivastava, 1969, 1969, Indian Press",
+      "A Treatise on Heat, Meghnad Saha and B.N.Srivastava, 1969, Indian Press",
       "University Physics, Ronald Lane Reese, 2003, Thomson Books/Cole",
       "Thermal Physics, A. Kumar and S. P. Taneja, 2014, R. Chand Publications.",
     ],
   },
-  {
+    {
     paper_code: "PHYDSM351P",
     paper_name: "Lab. (Mechanics + Optics) and (Electricity + Creditics)",
     semester: 6,
@@ -2655,28 +2764,32 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     programme: "FYUGP",
     university: "Assam University",
     category: "DSM",
+    full_marks: 100,
+    course_objective:
+      "In this course, the students will learn to use various instruments, estimate various physical parameters for every experiment performed and report the result of experiment related to mechanics, optics, electricity and electronics.",
+    learning_outcomes:
+      "At the end of the above course the students will have hands-on knowledge and overview of various experiments related to various key aspects of mechanics, optics, electricity and electronics.",
     units: [
       {
         unit: 0,
         name: "Practical",
         topics: [
-          "Two Experiments are to be performed – * one from each part To determine the Moment of Inertia of a regular body by torsional pendulum.",
-          "SN To determine the Young's Modulus of a Wire by Searle’s Method.",
+          "Two Experiments are to be performed – one from each part-A: Mechanics + Optics",
+          "To determine the Moment of Inertia of a regular body by torsional pendulum.",
+          "To determine the Young's Modulus of a Wire by Searle’s Method.",
           "To determine the Modulus of Rigidity of a Wire by Statistical method.",
           "To determine g by Bar Pendulum.",
           "To study the Motion of a Spring and calculate (a) Spring Constant (b) Value of g.",
-          "To determine the focal length of convex mirror with the help of convex lens by optical Nw",
-          "FY Part-A: Mechanics + Optics bench.",
+          "To determine the focal length of convex mirror with the help of convex lens by optical bench.",
           "Determination of the refractive index of the material of a convex lens by measuring its focal length and radii of curvatures.",
+          "To determine the focal length of a given convex lens by displacement method.",
           "To determine the refractive index of a given liquid by travelling microscope.",
           "To determine the angle of minimum deviation of the angle of the given prism with the help of spectrometer & hence to find the refractive index of the material of the prism.",
           "To determine wavelength of sodium light using Newton’s Rings.",
           "Part-B: Electricity + Electronics",
           "To determine the specific resistance by metre bridge.",
           "To determine the strength of the magnetic field produced at the centre of the tangent galvanometer coil due to a current flowing in it and hence to determine horizontal component of earth’s magnetic field.",
-          "field",
           "To determine the self-inductance of a coil and its internal resistance in an L-R circuit.",
-          "Page | 60",
           "To study the series LCR circuit and determine its (a) Resonant Frequency, (b) Quality Factor.",
           "To determine the resistance of a galvanometer by half deflection method.",
           "To determine a resistance per unit length of metre bridge wire by Carey Foster’s method.",
@@ -2691,15 +2804,17 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       },
     ],
     reference_books: [
-      "Advanced Practical Physics for students, B.L.Flint and H.T.Worsnop, 1971, 1971, Asia Publishing House.",
-      "Advanced level Physics Practicals, Michael Nelson and Jon M. Ogborn, 4th Edition, reprinted 1985, 1985, Heinemann Educational Publishers.",
-      "Engineering Practical Physics, S.Panigrahi & B.Mallick,2015, Cengage Learning India Pvt. Ltd.",
+      "Advanced Practical Physics for students, B. L. Flint and H. T. Worsnop, 1971, Asia Publishing House.",
+      "Advanced level Physics Practicals, Michael Nelson and Jon M. Ogborn, 4th Edition, reprinted 1985, Heinemann Educational Publishers.",
+      "Engineering Practical Physics, S. Panigrahi& B. Mallick, 2015, Cengage Learning India Pvt. Ltd.",
       "A Text Book of Practical Physics, Indu Prakash and Ramakrishna, 11th Edition, 2011, Kitab Mahal, New Delhi.",
-      "Advanced Practical Physics for students, B.L.Flint & H.T.Worsnop, 1971, 1971, Asia Publishing House.",
+      "Advanced Practical Physics for students, B. L. Flint & H. T. Worsnop, 1971, Asia Publishing House.",
+      "A Text Book of Practical Physics, Indu Prakash and Ramakrishna, 11th Edition, 2011, Kitab Mahal, New Delhi.",
       "Engineering Practical Physics, S.Panigrahi & B.Mallick, 2015, Cengage Learning India Pvt. Ltd.",
+      "Advanced level Physics Practicals, Michael Nelson and Jon M. Ogborn, 4th Edition, reprinted 1985, Heinemann Educational Publishers.",
     ],
   },
-  {
+    {
     paper_code: "PHYDSM401T",
     paper_name: "Modern Physics and Solid State Physics",
     semester: 7,
@@ -2709,6 +2824,10 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     programme: "FYUGP",
     university: "Assam University",
     category: "DSM",
+    course_objective:
+      "The emphasis of course is on building basic knowledge in the field of Modern physics which have utmost importance at both undergraduate and postgraduate level. Starting from failure of Classical mechanics, it develops the idea of wave particle duality followed by Heisenberg Uncertainty Relation with its applications. This course also aims to introduce the basic concepts of Solid State Physics along with Radioactivity.",
+    learning_outcomes:
+      "At the end of this course the students are expected to develop a comprehensive idea of the introductory quantum mechanics and ability to discuss and interpret the facts that reveal the dual nature of matter and the Uncertainty Principle with its applications. Students are also expected to have the basic idea of crystal structure and physics of lattice dynamics in addition to Radioactivity covering various properties of nuclei and their decay processes.",
     units: [
       {
         unit: 1,
@@ -2717,14 +2836,15 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         topics: [
           "Matter wave & Uncertainty Principle Failure of classical Mechanics and origin of quantum mechanics, Photoelectric effect, Compton Effect, Wave-particle duality, De-Broglie concept of matter waves, De-Broglie relation, properties of matter waves.",
           "wave velocity and group velocity.",
-          "Heisenberg’s uncertainty principle its proof and its application in the non-existence of electrons in the nucleus, ground state energy of (10 Lectures) of electron in Hydrogen atom, radius of Bohr orbit, complementary principle.",
+          "Heisenberg’s uncertainty principle its proof and its application in the non-existence of electrons in the nucleus, ground state energy of electron in Hydrogen atom, radius of Bohr orbit, complementary principle.",
         ],
       },
       {
         unit: 2,
-        name: "Structure of atom Aston Mass Spectrograph",
+        name: "Structure of atom",
         lectures: 15,
         topics: [
+          "Structure of atom Aston Mass Spectrograph.",
           "Bohr’s theory of hydrogen atom, expression of radii of electrons, expression of energies and hydrogen atom spectrum.",
           "Effect of nuclear motion on atomic spectra, reduced mass, modified Rydberg constant and wave number, Evidences in favour of Bohr’s theory, correspondence principle, fine structure of special lines and Sommerfield’s relativistic atom model (qualitative idea).",
           "Excitation and Ionisation potentials, Frank and Hertz experiment, characteristic X-ray spectra, Moseley’s law, Bragg’s law.",
@@ -2735,9 +2855,9 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         name: "Radioactivity",
         lectures: 15,
         topics: [
-          "Radioactivity Law of successive disintegration, secular and transient equilibrium, Alpha ray spectrum, GeigerNuttal law.",
+          "Radioactivity Law of successive disintegration, secular and transient equilibrium, Alpha ray spectrum, Geiger- Nuttal law.",
           "Beta ray spectrum and Pauli’s neutrino hypothesis.",
-          "Nuclei and their properties charge, mass, size, density, angular momentum, nuclear magnetic moment, binding energy curve, packing fraction and nuclear stability.",
+          "Nuclei and their properties - charge, mass, size, density, angular momentum, nuclear magnetic moment, binding energy curve, packing fraction and nuclear stability.",
           "Nuclear fission and sustained chain reaction.",
           "Linear accelerator and cyclotron.",
           "Cosmic rays and composition, altitude effect, cosmic ray showers.",
@@ -2748,8 +2868,8 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         name: "Crystal Structure",
         lectures: 10,
         topics: [
-          "Crystal Structure Amorphous and crystalline materials, Lattice translation vectors, unit cell, primitive cell, basis, basis, Miller indices and representation of crystal planes, interplanar spacing, symmetry consideration, of symmetry group, space group, different types of crysta1 crystal structures, classification of crystals based on nature of structures, Bravias lattice, reciprocal lattice, Theory of Laue Spots.",
-          "Bragg’s of law, diffraction of X-ray, measurement of (10 Lectures) of Lattice parameter for cubic lattices.",
+          "Crystal Structure Amorphous and crystalline materials, Lattice translation vectors, unit cell, primitive cell, basis, Miller indices and representation of crystal planes, interplanar spacing, symmetry consideration, symmetry group, space group, different types of crysta1 structures, classification of crystals based on nature of structures, Bravias lattice, reciprocal lattice, Theory of Laue Spots.",
+          "Bragg’s law, diffraction of X-ray, measurement of Lattice parameter for cubic lattices.",
         ],
       },
       {
@@ -2757,26 +2877,26 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         name: "Lattice Vibrations",
         lectures: 10,
         topics: [
-          "Lattice Vibrations Linear monatomic chains, Acoustical and optical phonons, Qualitative description of the phonon 3 spectrum, Brillouin Zones, Einstein and Debye theories of specific heat of solid T* Law.",
-          "Qualitative description of free electron theory and its inadequacies with reference to Hall effect and specific heat of (10 Lectures) of electrons in metals.",
+          "Lattice Vibrations Linear monatomic chains, Acoustical and optical phonons, Qualitative description of the phonon spectrum, Brillouin Zones, Einstein and Debye theories of specific heat of solid T3 Law.",
+          "Qualitative description of free electron theory and its inadequacies with reference to Hall effect and specific heat of electrons in metals.",
         ],
       },
     ],
     reference_books: [
-      "Concepts of Modern Physics, Arthur Beiser, 2002, McGraw-Hill. ii. li. — Introduction to Modern Physics, Rich Meyer, Kennard, Coop, 2002, Tata McGraw Hill",
-      "Introduction ‘Introduction to Quantum Mechanics, David J. Griffith, 2005, Pearson Education.",
-      "Physics for scientists and Engineers with Modern Physics, Jewett and Serway, 2010, Cengage Learning. CengageLearning.",
-      "Quantum Mechanics: Theory & Applications, A.K.Ghatak & S.Lokanathan, 2004, Macmillan.",
-      "Modern Physics, J.R. Taylor, C.D. Zafiratos, M.A. Dubson, 2004, PHI Learning.",
-      "nd Theory and Problems of Modern Physics, Schaum`s Edn, Schaum's outline, R. Gautreau and W. Savin, 22\"",
-      "Tata McGraw-Hill Publishing Co. Ltd. TataMcGraw-Hill",
-      "Quantum Physics, Berkeley Physics, Vol.4. E.H.Wichman, 1971, 1971, Tata McGraw-Hill Co.",
-      "Basic ideas and concepts in Nuclear Physics, K.Heyde, 33\"rd Edn., Institute of Physics Pub.",
-      "Introduction to Solid State Physics, Kittel C. 55th Ed, John Wiley.",
+      "Concepts of Modern Physics, Arthur Beiser, 2002,McGraw-Hill.",
+      "Introduction to Modern Physics, Rich Meyer,Kennard,Coop,2002,Tata McGraw Hill",
+      "Introduction to Quantum Mechanics, David J. Griffith,2005, Pearson Education.",
+      "Physics for scientists and Engineers with Modern Physics, Jewett and Serway, 2010, Cengage Learning.",
+      "Quantum Mechanics: Theory & Applications, A. K. Ghatak & S. Lokanathan, 2004, Macmillan.",
+      "Modern Physics, J. R. Taylor, C.D. Zafiratos, M.A. Dubson, 2004, PHI Learning.",
+      "Theory and Problems of Modern Physics, Schaum`s outline, R. Gautreau and W. Savin, 2ndEdn, Tata Mc Graw-Hill Publishing Co. Ltd.",
+      "Quantum Physics, Berkeley Physics,Vol.4.E.H.Wichman, 1971,TataMcGraw-HillCo.",
+      "Basic ideas and concepts in Nuclear Physics, K. Heyde,3rdEdn., Institute of Physics Pub.",
+      "Introduction to Solid State Physics, Kittel C. 5th Ed, John Wiley.",
       "Solid State Physics by Dekker A.J., Prentice Hall.",
     ],
   },
-  {
+    {
     paper_code: "PHYDSM451T",
     paper_name: "Modern Physics and Solid State Physics",
     semester: 8,
@@ -2786,6 +2906,10 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     programme: "FYUGP",
     university: "Assam University",
     category: "DSM",
+    course_objective:
+      "The emphasis of course is on building basic knowledge in the field of Modern physics which have utmost importance at both undergraduate and postgraduate level. Starting from failure of Classical mechanics, it develops the idea of wave particle duality followed by Heisenberg Uncertainty Relation with its applications. This course also aims to introduce the basic concepts of Solid State Physics along with Radioactivity.",
+    learning_outcomes:
+      "At the end of this course the students are expected to develop a comprehensive idea of the introductory quantum mechanics and ability to discuss and interpret the facts that reveal the dual nature of matter and the Uncertainty Principle with its applications. Students are also expected to have the basic idea of crystal structure and physics of lattice dynamics in addition to Radioactivity covering various properties of nuclei and their decay processes.",
     units: [
       {
         unit: 1,
@@ -2794,15 +2918,15 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         topics: [
           "Matter wave & Uncertainty Principle Failure of classical Mechanics and origin of quantum mechanics, Photoelectric effect, Compton Effect, Wave-particle duality, De-Broglie concept of matter waves, De-Broglie relation, properties of matter waves.",
           "wave velocity and group velocity.",
-          "Heisenberg’s uncertainty principle of its proof and its application in the non-existence of electrons in the nucleus, ground state energy of electron in Hydrogen atom, radius of Bohr orbit, complementary principle.",
-          "(10 Lectures) of",
+          "Heisenberg’s uncertainty principle its proof and its application in the non-existence of electrons in the nucleus, ground state energy of electron in Hydrogen atom, radius of Bohr orbit, complementary principle.",
         ],
       },
       {
         unit: 2,
-        name: "Structure of atom Aston Mass Spectrograph",
+        name: "Structure of atom",
         lectures: 15,
         topics: [
+          "Structure of atom Aston Mass Spectrograph.",
           "Bohr’s theory of hydrogen atom, expression of radii of electrons, expression of energies and hydrogen atom spectrum.",
           "Effect of nuclear motion on atomic spectra, reduced mass, modified Rydberg constant and wave number, Evidences in favour of Bohr’s theory, correspondence principle, fine structure of special lines and Sommerfield’s relativistic atom model (qualitative idea).",
           "Excitation and Ionisation potentials, Frank and Hertz experiment, characteristic X-ray spectra, Moseley’s law, Bragg’s law.",
@@ -2813,9 +2937,9 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         name: "Radioactivity",
         lectures: 15,
         topics: [
-          "Radioactivity Law of successive disintegration, secular and transient equilibrium, Alpha ray spectrum, GeigerNuttal law.",
+          "Radioactivity Law of successive disintegration, secular and transient equilibrium, Alpha ray spectrum, Geiger- Nuttal law.",
           "Beta ray spectrum and Pauli’s neutrino hypothesis.",
-          "Nuclei and their properties charge, mass, size, density, angular momentum, nuclear magnetic moment, binding energy curve, packing fraction and nuclear stability.",
+          "Nuclei and their properties - charge, mass, size, density, angular momentum, nuclear magnetic moment, binding energy curve, packing fraction and nuclear stability.",
           "Nuclear fission and sustained chain reaction.",
           "Linear accelerator and cyclotron.",
           "Cosmic rays and composition, altitude effect, cosmic ray showers.",
@@ -2826,9 +2950,8 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         name: "Crystal Structure",
         lectures: 10,
         topics: [
-          "Crystal Structure Amorphous and crystalline materials, Lattice translation vectors, unit cell, primitive cell, basis, Miller indices and representation of crystal planes, interplanar spacing, symmetry consideration, symmetry group, space group, different types of crysta1 crystal structures, classification of crystals based on nature of structures, Bravias lattice, reciprocal lattice, Theory of Laue Spots.",
+          "Crystal Structure Amorphous and crystalline materials, Lattice translation vectors, unit cell, primitive cell, basis, Miller indices and representation of crystal planes, interplanar spacing, symmetry consideration, symmetry group, space group, different types of crysta1 structures, classification of crystals based on nature of structures, Bravias lattice, reciprocal lattice, Theory of Laue Spots.",
           "Bragg’s law, diffraction of X-ray, measurement of Lattice parameter for cubic lattices.",
-          "(10 Lectures) of",
         ],
       },
       {
@@ -2836,25 +2959,23 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         name: "Lattice Vibrations",
         lectures: 10,
         topics: [
-          "Lattice Vibrations Linear monatomic chains, Acoustical and optical phonons, Qualitative description of the phonon 3 spectrum, Brillouin Zones, Einstein and Debye theories of specific heat of solid T* Law.",
-          "Qualitative description of free electron theory and its inadequacies with reference to Hall effect and specific heat of (10 Lectures) of electrons in metals.",
+          "Lattice Vibrations Linear monatomic chains, Acoustical and optical phonons, Qualitative description of the phonon spectrum, Brillouin Zones, Einstein and Debye theories of specific heat of solid T3 Law.",
+          "Qualitative description of free electron theory and its inadequacies with reference to Hall effect and specific heat of electrons in metals.",
         ],
       },
     ],
     reference_books: [
-      "Concepts of Modern Physics, Arthur Beiser, 2002, McGraw-Hill.",
-      "Introduction to Modern Physics, Rich Meyer, Kennard, Coop, 2002, Tata McGraw Hill",
-      "Introduction to Quantum Mechanics, David J. Griffith, 2005, Pearson Education.",
-      "Physics for scientists and Engineers with Modern Physics, Jewett and Serway, 2010, Cengage Learning. CengageLearning.",
-      "Quantum Mechanics: Theory & Applications, A.K.Ghatak & S.Lokanathan, 2004, Macmillan.",
-      "Modern Physics, J.R. Taylor, C.D. Zafiratos, M.A. Dubson, 2004, PHI Learning.",
-      "nd vii. | Theory and Problems of Modern Physics, Schaum`s Edn, Schaum's outline, R. Gautreau and W. Savin, 22\"!",
-      "Tata McGraw-Hill Publishing Co. Ltd. TataMcGraw-Hill",
-      "Quantum Physics, Berkeley Physics, Vol.4. E.H.Wichman, 1971, 1971, Tata McGraw-Hill Co.",
-      "rd Basic ideas and concepts in Nuclear Physics, K.Heyde, 33\"! Edn., Institute of Physics Pub.",
-      "Introduction to Solid State Physics, Kittel C. 55th Ed, John Wiley.",
-      "Solid State Physics by Dekker A.J., Prentice Hall.",
-      "________________",
+      "Concepts of Modern Physics, Arthur Beiser, 2002,McGraw-Hill.",
+      "Introduction to Modern Physics, Rich Meyer,Kennard,Coop,2002,Tata McGraw Hill",
+      "Introduction to Quantum Mechanics, David J. Griffith,2005, Pearson Education.",
+      "Physics for scientists and Engineers with Modern Physics, Jewett and Serway, 2010, Cengage Learning.",
+      "Quantum Mechanics: Theory & Applications, A. K. Ghatak & S.Lokanathan, 2004, Macmillan.",
+      "Modern Physics, J. R. Taylor, C. D. Zafiratos, M. A. Dubson, 2004, PHI Learning.",
+      "Theory and Problems of Modern Physics, Schaum`s outline, R. Gautreau and W. Savin, 2ndEdn, Tata Mc Graw-Hill Publishing Co. Ltd.",
+      "Quantum Physics, Berkeley Physics,Vol.4.E.H.Wichman, 1971,TataMcGraw-HillCo.",
+      "Basic ideas and concepts in Nuclear Physics, K. Heyde,3rdEdn., Institute of Physics Pub.",
+      "Introduction to Solid State Physics, Kittel C. 5th Ed, John Wiley.",
+      "Solid State Physics by Dekker A.J., Prentice Hall. SYLLABI OF PHYSICS SEC PAPERS",
     ],
   },
 
@@ -2893,7 +3014,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
 
   // ── IDC (Interdisciplinary Course) ─────────────────────────────────────
 
-  {
+    {
     paper_code: "PHYIDC101T",
     paper_name: "Physics in Daily Life",
     semester: 1,
@@ -2903,10 +3024,14 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     programme: "FYUGP",
     university: "Assam University",
     category: "IDC",
+    course_objective:
+      "This course is intended for students of disciplines other than Physics. Through this course, students can understand their surroundings by understanding the basic rules of Nature and able to connect some daily life observations to Physics and Biophysics principles.",
+    learning_outcomes:
+      "At the end of this course the students are expected to connect their surroundings by understanding the basic rules of Nature and able to connect some daily life observations to Physics principles. Moreover, this course expects students to have some ideas on various commonly used appliances and various Bio-imaging techniques which in inevitable for present day therapeutics.",
     units: [
       {
         unit: 1,
-        name: "Quantities,",
+        name: "Quantities, Energy and Power",
         lectures: 10,
         topics: [
           "Quantities, Energy and Power Physical quantities, Standards and Units, International system of Units, Standards of time, length and mass, Precision and significant figures, errors.",
@@ -2936,7 +3061,6 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
           "Hot air and helium balloons.",
           "Ice skater spin and planet orbiting around sun (application of conservation of angular momentum).",
           "Swing of cricket ball (application of Bernoulli’s theorem).",
-          "(8 Lectures) Bemoulli’s",
         ],
       },
       {
@@ -2949,9 +3073,10 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       },
       {
         unit: 4,
-        name: "Vision, sound and radiation Radioactivity",
+        name: "Vision, sound and radiation",
         lectures: 10,
         topics: [
+          "Vision, sound and radiation Radioactivity",
           "Elements and isotopes",
           "Radiation and rays",
           "The radiation poisoning",
@@ -2965,25 +3090,26 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       },
       {
         unit: 5,
-        name: "Bio-imaging: Ultrasound, MRI imaging, CT scan and X-ray",
+        name: "Bio-imaging",
         lectures: 9,
         topics: [
+          "Bio-imaging: Ultrasound, MRI imaging, CT scan and X-ray.",
           "Radiation effect on biological systems: High doses received in a short time, Low-level doses limits, direct ionization of DNA, radiation damage to DNA, Biological effects (Genetic, Somatic, Cancer and sterility).",
         ],
       },
     ],
     reference_books: [
       "Physics for future presidents by Richard A. Muller.",
-      "Nuclei and Radioactivity by G.R. Choppin (W. A. Bejamin, N.Y. York).",
-      "Space, Time and Gravitation by A.S. Eddington (Cambridge University Press).",
-      "S. S. Martellucci and A. N. Chester, Laser Photobiology and Photomedicine, Plenum Press, New S.S. York, 1985. 1985.",
-      "The Casual Sky Observer’s Guide by Rony De Laet Springer 2012. vi. | Fundamentals of Physics with Applications (Schaum's Outline Series) by Arthur Beiser.",
+      "Nuclei and Radioactivity by G. R. Choppin (W.A. Bejamin, N.Y. York).",
+      "Space, Time and Gravitation by A. S. Eddington (Cambridge University Press).",
+      "S. S. Martellucci and A. N. Chester, Laser Photobiology and Photomedicine, Plenum Press, New York, 1985.",
+      "The Casual Sky Observer’s Guide by Rony De Laet Springer 2012.",
+      "Fundamentals of Physics with Applications (Schaum's Outline Series) by Arthur Beiser.",
       "Essentials of Biophysics: P. Narayanan, New age international publisher, 2009.",
-      "A Text Book of Biophysics, R.N. Roy, New Central Book Agency (P) Ltd. 2005 Edition.",
-      "SEMESTER-II SEMESTER-T",
+      "A Text Book of Biophysics, R. N. Roy, New Central Book Agency (P) Ltd. 2005 Edition.",
     ],
   },
-  {
+    {
     paper_code: "PHYIDC151T",
     paper_name: "Understanding the Climate",
     semester: 2,
@@ -2992,10 +3118,15 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     programme: "FYUGP",
     university: "Assam University",
     category: "IDC",
+    full_marks: 100,
+    course_objective:
+      "This course introduces students to Earth-Atmosphere and Meteorology including environmental pollution and climate change etc. This course is useful for the students who want to work in Meteorological department or intend to gather more knowledge in the field of environmental science.",
+    learning_outcomes:
+      "At the end of this course the students are expected to learn basic concepts of earth atmospheric composition, meteorological processes, weather and climate, climate change and ways of mitigating the issues of climate change along with various types of environmental pollutions.",
     units: [
       {
         unit: 1,
-        name: "Introduction to Earth",
+        name: "Introduction to Earth Atmosphere and Meteorology",
         lectures: 10,
         topics: [
           "Introduction to Earth Atmosphere and Meteorology Elementary concept of atmosphere and its composition.",
@@ -3007,6 +3138,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       {
         unit: 2,
         name: "Climate Science",
+        lectures: 8,
         topics: [
           "Climate Science Weather and climate.",
           "Biodiversity and climate change, Impact of deforestation, fossil fuel burning, industrialization.",
@@ -3014,7 +3146,6 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
           "Cloud seeding, lightning and discharge.",
           "Formation of trade winds, local winds, monsoons, fogs, clouds, Cyclones, anti-cyclones, thunderstorms, droplet growth and condensation.",
           "humidity and humidity parameters.",
-          "(8 L ectures) Lectures)",
         ],
       },
       {
@@ -3047,18 +3178,17 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
           "Environmental pollution and Mitigation of Climate change Atmospheric pollution, type of pollutants, various sources of emissions, Trace gages, Production and loss processes of stratosphere ozone, Tropospheric ozone.",
           "International legal and policy framework for climate change, the Kyoto protocol, Main issues.",
           "Climate change adaption and developmental planning, Climate change mitigation, Geo-engineering as a tool to mitigate global warming.",
-          "Concept of (9 Lectures) of Panchamrit.",
+          "Concept of Panchamrit.",
         ],
       },
     ],
     reference_books: [
-      "Basics of – A Chndrashekar, PHI Leaving Private Ltd. New Delhi, 2010. of Atmospheric Science —",
-      "Fundamental of Atmospheric Modelling –— Mark Z Jacbson, Cambridege University Press, 2000.",
-      "Atmosphere: An Introduction to meteorology — – Frederik K Lutgens and Edward J Tarbuck, Pearson, 2013",
-      "SEMESTER-III",
+      "Basics of Atmospheric Science – A Chandrashekar, PHI Leaving Private Ltd. New Delhi, 2010.",
+      "Fundamental of Atmospheric Modelling – Mark Z Jacbson, Cambridege University Press, 2000.",
+      "Atmosphere: An Introduction to meteorology–Frederik K Lutgens and Edward J Tarbuck, Pearson, 2013",
     ],
   },
-  {
+    {
     paper_code: "PHYIDC201T",
     paper_name: "Renewable Energy and Energy Harvesting",
     semester: 3,
@@ -3067,13 +3197,18 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     programme: "FYUGP",
     university: "Assam University",
     category: "IDC",
+    full_marks: 100,
+    course_objective:
+      "The aim of this course is to impart theoretical knowledge on various energy sources and cause of environmental degradation due to energy production and utilization along with few energy harvesting techniques.",
+    learning_outcomes:
+      "At the end of this course the students are expected to acquire basic knowledge on various energy sources such as Fossil fuels, Solar energy, Wind energy, Ocean Energy, and cause of environmental degradation due to energy production and utilization along with few energy harvesting techniques.",
     units: [
       {
         unit: 1,
         name: "Energy sources",
         lectures: 10,
         topics: [
-          "Energy sources: Concept of work and energy, definition and units of energy, power, sources of energy in general, its significance & necessity, Classification of energy sources: Primary and Secondary energy, Commercial and Non-commercial energy, Renewable and Non-renewable energy, Importance of renewable energy resources.",
+          "Energy sources Energy sources: Concept of work and energy, definition and units of energy, power, sources of energy in general, its significance & necessity, Classification of energy sources: Primary and Secondary energy, Commercial and Non-commercial energy, Renewable and Non-renewable energy, Importance of renewable energy resources.",
         ],
       },
       {
@@ -3081,7 +3216,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         name: "Conventional energy sources",
         lectures: 10,
         topics: [
-          "Conventional energy sources: Energy consumption in various sectors, Fossil fuels (coal, oil, natural gas).",
+          "Conventional energy sources Conventional energy sources: Energy consumption in various sectors, Fossil fuels (coal, oil, natural gas).",
           "Nuclear energy- production & extraction, usage rate and limitations.",
           "Impact on environment and their issues & challenges, Overview of Indian & world energy scenario with latest statistics- consumption & necessity.",
           "Need of eco-friendly & green energy.",
@@ -3092,18 +3227,18 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         name: "Renewable energy sources",
         lectures: 9,
         topics: [
-          "Renewable energy sources: Need of renewable energy, non-conventional energy sources.",
+          "Renewable energy sources Renewable energy sources: Need of renewable energy, non-conventional energy sources.",
           "An overview of developments in offshore Wind Energy, Tidal Energy, Wave energy systems, Ocean Thermal Energy Conversion, solar energy, biomass, biochemical conversion, biogas generation, geothermal energy tidal energy, principle of generation of Hydroelectric power.",
         ],
       },
       {
         unit: 4,
-        name: "Solar energy: Solar Energy-Key features and its importance, Merits & demerits of solar energy,",
+        name: "Solar energy",
         lectures: 9,
         topics: [
-          "Solar energy: Solar Energy-Key features and its importance, Merits & demerits of solar energy, Applications of solar energy.",
-          "Solar water heater, solar cooker, solar green houses, solar cell brief discussion of each.",
-          "Importance and characteristics of photovoltaic (PV) systems and Suntracking systems.",
+          "Solar energy Solar energy: Solar Energy-Key features and its importance, Merits & demerits of solar energy, Applications of solar energy.",
+          "Solar water heater, solar cooker, solar green houses, solar cell - brief discussion of each.",
+          "Importance and characteristics of photovoltaic (PV) systems and Sun tracking systems.",
         ],
       },
       {
@@ -3111,19 +3246,18 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         name: "Environmental Effects",
         lectures: 7,
         topics: [
-          "Environmental Effects: Environmental degradation due to energy production and utilization, air and water pollution, depletion of ozone layer, global warming, biological damage due to environmental degradation.",
+          "Environmental Effects Environmental Effects: Environmental degradation due to energy production and utilization, air and water pollution, depletion of ozone layer, global warming, biological damage due to environmental degradation.",
           "Environmental effects of thermal power station, nuclear power generation, hydroelectric power, Geothermal power, Ocean energy harvesting, Wind energy harvesting, Solar energy harvesting.",
         ],
       },
     ],
     reference_books: [
-      "Non-conventional energy sources - G.D Rai - Khanna Publishers, New Delhi",
-      "Solar energy - MM P Agarwal - S Chand and Co. Ltd.",
+      "Non-conventional energy sources - G. D Rai - Khanna Publishers, New Delhi",
+      "Solar energy - M P Agarwal - S Chand and Co. Ltd.",
       "Solar energy - Suhas P Sukhative Tata McGraw - Hill Publishing Company Ltd.",
       "Godfrey Boyle, “Renewable Energy, Power for a sustainable future”, 2004, Oxford University Press, in association with The Open University.",
       "Dr. P Jayakumar, Solar Energy: Resource Assessment Handbook, 2009",
       "J. Balfour, M.Shaw and S. Jarosek, Photovoltaics, Lawrence J Goodrich (USA).",
-      "________________",
     ],
   },
 
@@ -3980,7 +4114,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
 
   // ── Semester I ─────────────────────────────────────────────────────────
 
-  {
+    {
     paper_code: "BOTDSC101T",
     paper_name: "Microbiology",
     semester: 1,
@@ -3990,6 +4124,8 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     university: "Assam University",
     category: "DSC",
     full_marks: 100,
+    learning_outcomes:
+      "The course will provide comprehensive overview on microbial world and its applications in diverse fields.",
     units: [
       {
         unit: 1,
@@ -4043,7 +4179,6 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
           "microbes in biodegradation of hydrocarbons.",
           "Microbial diseases (Aspergillosis, Tuberculosis, Tetanus, Gonorrhea, Syphilis, Leprosy), causes and preventive measures",
           "probiotics.",
-          "Course Outcome: The course will provide comprehensive overview on microbial world and its applications in diverse fields.",
         ],
       },
     ],
@@ -4058,7 +4193,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Reddy, S. M.; Girisham, S.; Babu, G. N. & Reddy, B. V. (2017): Applied Microbiology (Agricultural, Environmental, Food and Industrial Microbiology). Scientific Publishers, Jaipur.",
     ],
   },
-  {
+    {
     paper_code: "BOTDSC102T",
     paper_name: "Phycology and Mycology",
     semester: 1,
@@ -4068,6 +4203,8 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     university: "Assam University",
     category: "DSC",
     full_marks: 100,
+    learning_outcomes:
+      "The course will provide detailed understanding of algae and fungi",
     units: [
       {
         unit: 1,
@@ -4103,7 +4240,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
           "Range of thallus organization",
           "Cell structure",
           "Reproduction of Chlorophyta.",
-          "Morphology and life-cycles of Chlamydomonas Volvox, Oedogonium,Coleochaete, Chara.",
+          "Morphology and life-cycles of Chlamydomonas Volvox, Oedogonium, Coleochaete, Chara.",
           "Evolutionary significance of Prochloron.",
           "Characteristics",
           "Occurrence",
@@ -4163,7 +4300,6 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
           "Biological control (Mycofungicides, Mycoherbicides, Mycoinsecticides, Myconematicides)",
           "Medical mycology.",
           "Mushroom cultivation.",
-          "Course Outcome: The course will provide detailed understanding of algae and fungi",
         ],
       },
     ],
@@ -4179,7 +4315,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Sethi, I.K. and Walia, S.K. (2011). Text book of Fungi and Their Allies, Macmillan Publishers India Ltd.",
     ],
   },
-  {
+    {
     paper_code: "BOTDSM101T",
     paper_name: "Biodiversity (Microbes, Cryptogams & gymnosperms)",
     semester: 1,
@@ -4189,10 +4325,12 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     university: "Assam University",
     category: "DSM",
     full_marks: 100,
+    learning_outcomes:
+      "The course will highlight the diversity of microbial world along with cryptogams and gymnosperms.",
     units: [
       {
         unit: 1,
-        name: "Microbes Viruses",
+        name: "Microbes Viruses ",
         topics: [
           "Microbes Viruses - Characteristics and economic importance, T Phage Virus and TMV, Lytic and Lysogenic cycle.",
           "Bacteria - Characteristics and economic importance, Cell structure, Reproduction of bacteria- vegetative, asexual and recombination (Conjugation, Transformation and Transduction).",
@@ -4235,7 +4373,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       },
       {
         unit: 5,
-        name: "Pteridophytes and Gymnosperms Pteridophytes",
+        name: "Pteridophytes and Gymnosperms Pteridophytes ",
         topics: [
           "Pteridophytes and Gymnosperms Pteridophytes - General characteristics",
           "Classification (upto orders) and economic importance",
@@ -4246,7 +4384,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
           "Morphology and reproduction of Lycopodium and Selaginella.",
           "Gymnosperma - General characteristics",
           "classification and economic importance",
-          "Morphology, anatomy and reproduction of Cycas, Pinus, Gingko and Gentum Course Outcome: The course will highlight the diversity of microbial world along with cryptogams and gymnosperms.",
+          "Morphology, anatomy and reproduction of Cycas, Pinus, Gingko and Gentum",
         ],
       },
     ],
@@ -4264,7 +4402,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Vashishta, B. R. (2017). Botany for Degree Students – Gymnosperms S. Chand Publishing",
     ],
   },
-  {
+    {
     paper_code: "BOTIDC101T",
     paper_name: "Gardening and Nursery Management",
     semester: 1,
@@ -4274,6 +4412,8 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     university: "Assam University",
     category: "IDC",
     full_marks: 100,
+    learning_outcomes:
+      "The course will help to empower students to take up gardening and nursery management as career option.",
     units: [
       {
         unit: 1,
@@ -4325,11 +4465,10 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         unit: 5,
         name: "Landscaping of Public Places, Indoor",
         topics: [
-          "Landscaping of Public Places, Indoor Gardening and Famous Gardens in India General recommendations of Landscaping, Landscaping of Highways, Home Landscaping/Residential Landscaping, Landscaping of public parks and Landscaping of Educational institutes.",
+          "Landscaping of Public Places, Indoor Gardening and Famous Gardens in India General recommendations of Landscaping of Highways, Home Landscaping/Residential Landscaping of public parks and Landscaping of Educational institutes.",
           "Indoor Gardening: Definition, areas suitable for placing indoor plants, factors affecting growth of indoor plants, pot plants, foliage plants, Hanging Baskets, Terrariums, Vertical gardens, Dish garden and Bonsai.",
           "Plants suitable for landscaping and Indoor Gardening (Flowering annuals, Herbaceous perennials, ornamental shrubs, Ornamental climbers, Ornamental trees, Bulbous plants, Palms and Cycads).",
           "Shalimar Garden (Kashmir), Lal Bagh (Bengaluru), Rashtrapati Bhavan Garden (New Delhi), Brindavan Garden (Mysore), Yadvindra Garden (Pinjore), Indian Botanic Garden (Howrah), The Ramoji Film City Garden (Hyderabad), Tulip Garden (Srinagar).",
-          "Course Outcome: The course will help to empower students to take up gardening and nursery management as career option.",
         ],
       },
     ],
@@ -4342,7 +4481,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Janick Jules. 1979. Horticultural Science. (3rd Ed.), W.H. Freeman and Co., San Francisco, USA.",
     ],
   },
-  {
+    {
     paper_code: "BOTSEC101T",
     paper_name: "Medicinal Plants & Herbal Technology",
     semester: 1,
@@ -4352,6 +4491,8 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     university: "Assam University",
     category: "SEC",
     full_marks: 100,
+    learning_outcomes:
+      "The course will provide a comprehensive understanding on the importance of medicinal plants and herbal technology in health care.",
     units: [
       {
         unit: 1,
@@ -4378,7 +4519,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         topics: [
           "Pharmacognosy Systematic position, distinguishing features and uses of following herbs in curing various ailments- Tulsi, Ginger, Fenugreek, Indian Goose berry, Ashoka, Arjun",
           "Future of pharmacognosy.",
-          "Herbs as health food (Alfa alfa, Chicory, Garlic, Ginseng, Ashwagandha and Spirulina).",
+          "Herbs as health food (Alfa, Chicory, Garlic, Ginseng, Ashwagandha and Spirulina).",
         ],
       },
       {
@@ -4395,7 +4536,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
           "Patenting and Regulatory Authorities of Natural Products Definition of common terms-Patent, IPR, Traditional Knowledge, Farmer’s right, Breeder’s right, Bioprospecting, and Biopiracy.",
           "Turmeric patent and Neem patent",
           "Drugs Technical Advisory Board (DTAB), Plant based medicinal and aromatic industries and institutions in India",
-          "Good manufacturing practice (GMP) of Indian system of medicine Course outcome: The course will provide a comprehensive understanding on the importance of medicinal plants and herbal technology in health care.",
+          "Good manufacturing practice (GMP) of Indian system of medicine",
         ],
       },
     ],
@@ -4424,7 +4565,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
 
   // ── Semester II ────────────────────────────────────────────────────────
 
-  {
+    {
     paper_code: "BOTDSC151T",
     paper_name: "Cell Biology",
     semester: 2,
@@ -4434,6 +4575,8 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     university: "Assam University",
     category: "DSC",
     full_marks: 100,
+    learning_outcomes:
+      "The course will provide a detailed understanding of cellular organisation of prokaryotic and eukaryotic organism.",
     units: [
       {
         unit: 1,
@@ -4475,7 +4618,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         topics: [
           "Nucleic acids: DNA and RNA-composition, structure of DNA",
           "A, B and Z forms of DNA",
-          "Replication of DNA, Denaturation of DNA, DNA polymerases",
+          "Replication of DNA, Denaturation of DNA polymerases",
           "Different types of RNA and their role.",
         ],
       },
@@ -4504,7 +4647,6 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
           "HPLC",
           "Autoradiography and its applications",
           "Centrifugation.",
-          "Course Outcome: The course will provide a detailed understanding of cellular organisation of prokaryotic and eukaryotic organism.",
         ],
       },
     ],
@@ -4520,7 +4662,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Becker, W.M., Kleinsmith, L.J., Hardin. J. and Bertoni, G. P. (2009) The World of the Cell. 7th edition. Pearson Benjamin Cummings Publishing, San Francisco",
     ],
   },
-  {
+    {
     paper_code: "BOTDSC152P",
     paper_name: "Practical - I",
     semester: 2,
@@ -4530,6 +4672,8 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     university: "Assam University",
     category: "DSC",
     full_marks: 100,
+    learning_outcomes:
+      "The course will provide a detailed picture of cellular organisation of lower cryptogam and eukaryotes.",
     units: [
       {
         unit: 1,
@@ -4577,12 +4721,11 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
           "Viva / Practical Record Books / Field study.",
           "Botanical Excursion: visit to institute of microbial technology / visit to local vegetation to understood about lower cryptogams and submission of excursion report.",
           "Viva-voce covering entire syllabus by External Examiners Submission of Practical Record Books.",
-          "Course outcome: The course will provide a detailed picture of cellular organisation of lower cryptogam and eukaryotes.",
         ],
       },
     ],
   },
-  {
+    {
     paper_code: "BOTDSM151T",
     paper_name: "Angiosperm Morphology and Taxonomy",
     semester: 2,
@@ -4592,6 +4735,8 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     university: "Assam University",
     category: "DSM",
     full_marks: 100,
+    learning_outcomes:
+      "The course will give a comprehensive understanding of morphological features of angiosperms and direct the taxonomic datasets of angiosperms.",
     units: [
       {
         unit: 1,
@@ -4644,7 +4789,6 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         topics: [
           "Angiosperm Families Distinguishing characters, range of vegetative and floral characters and economically important plants of Magnoliaceae, Asteraceae, Solanaceae, Lamiaceae, Euphorbiaceae, Moraceae, Orchidaceae, Liliaceae, Musaceae and Poaceae.",
           "Flower morphology of Orchids.",
-          "Course outcome: The course will give a comprehensive understanding of morphological features of angiosperms and direct the taxonomic datasets of angiosperms.",
         ],
       },
     ],
@@ -4660,7 +4804,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Vasishta, P. C. (1974): Taxonomy of Angiosperms. 2nd edition. R. Chand & Co. New Delhi.",
     ],
   },
-  {
+    {
     paper_code: "BOTIDC151T",
     paper_name: "Biodiversity Conservation",
     semester: 2,
@@ -4670,6 +4814,8 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     university: "Assam University",
     category: "IDC",
     full_marks: 100,
+    learning_outcomes:
+      "The course will provide a comprehensive overview on the conservation and management aspects of biodiversity and the importance of biodiversity conservation in the era of climate change.",
     units: [
       {
         unit: 1,
@@ -4732,7 +4878,6 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
           "Environmental Impact Assessment (EIA)",
           "Role of important NGOs in Environmental protection in India",
           "India’s initiative for mitigating climate change.",
-          "Course outcome: The course will provide a comprehensive overview on the conservation and management aspects of biodiversity and the importance of biodiversity conservation in the era of climate change.",
         ],
       },
     ],
@@ -4744,7 +4889,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Singh, J.S; Singh S.P. and Gupta S. R. (2008): Ecology and Environmental Science. S. Chand and Company Ltd., Ram Nagar, New Delhi",
     ],
   },
-  {
+    {
     paper_code: "BOTSEC151T",
     paper_name: "Mushroom cultivation",
     semester: 2,
@@ -4754,6 +4899,8 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     university: "Assam University",
     category: "SEC",
     full_marks: 100,
+    learning_outcomes:
+      "The course will provide the basis to understand the diverse aspects of mushroom cultivation and its importance.",
     units: [
       {
         unit: 1,
@@ -4795,7 +4942,6 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         topics: [
           "Food Preparation Food Preparation: Types of foods prepared from mushroom.Research Centres - National level and Regional level.",
           "Cost benefit ratio - Marketing in India and abroad, Export Value.",
-          "Course outcome: The course will provide the basis to understand the diverse aspects of mushroom cultivation and its importance.",
         ],
       },
     ],
@@ -4819,16 +4965,18 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
 
   // ── Semester III ───────────────────────────────────────────────────────
 
-  {
+    {
     paper_code: "BOTDSC201T",
     paper_name: "Archegoniate/Vascular Cryptogams",
     semester: 3,
     subject: "Botany",
-    credits: 4,
+    credits: 3,
     programme: "FYUGP",
     university: "Assam University",
     category: "DSC",
     full_marks: 100,
+    learning_outcomes:
+      "To have a comprehensive understanding about various archegoniate plants, their morphology, ecology and economic importances.",
     units: [
       {
         unit: 1,
@@ -4875,7 +5023,6 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
           "Gymnosperms Distinguishing features, Classification, structure and reproduction (excluding developmental features) of Cycas, Pinus, Ginkgo and Gnetum.",
           "Economic importance.",
           "Various forms of fossils, theories of fossilization, Geological Time Scale, fossil flora of India.",
-          "Course Outcome: To have a comprehensive understanding about various archegoniate plants, their morphology, ecology and economic importances.",
         ],
       },
     ],
@@ -4887,16 +5034,18 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Vanderpoorten, A. & Goffinet, B. (2009) Introduction to Bryophytes. Cambridge University Press.",
     ],
   },
-  {
+    {
     paper_code: "BOTDSC202T",
     paper_name: "Genetics, Molecular Biology and Plant Breeding",
     semester: 3,
     subject: "Botany",
-    credits: 4,
+    credits: 3,
     programme: "FYUGP",
     university: "Assam University",
     category: "DSC",
     full_marks: 100,
+    learning_outcomes:
+      "To have a comprehensive understanding about the fundamentals of genetics, its components and various nuclear functions and processes. To understand plant breeding and its applications.",
     units: [
       {
         unit: 1,
@@ -4963,7 +5112,6 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
           "Hybridization, advantages and limitations",
           "Concept of quantitative inheritance, mechanism,",
           "Inbreeding depression, genetic basis of inbreeding depression, heterosis and its applications.",
-          "Course Outcome: To have a comprehensive understanding about the fundamentals of genetics, its components and various nuclear functions and processes.",
           "To understand plant breeding and its applications.",
         ],
       },
@@ -4980,16 +5128,18 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Acquaah, G. (2007). Principles of Plant Genetics & Breeding.Blackwell Publishing.",
     ],
   },
-  {
+    {
     paper_code: "BOTDSM201T",
     paper_name: "Plant anatomy and embryology",
     semester: 3,
     subject: "Botany",
-    credits: 4,
+    credits: 3,
     programme: "FYUGP",
     university: "Assam University",
     category: "DSM",
     full_marks: 100,
+    learning_outcomes:
+      "To have a comprehensive understanding of plant anatomy, its morphological characters, embryo and its development.",
     units: [
       {
         unit: 1,
@@ -5003,7 +5153,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         unit: 2,
         name: "Tissue",
         topics: [
-          "Tissue System and adaptation Tissue systems: Epidermal, Ground, Vascular, Vascular cambium–structure and function, seasonal activity.",
+          "Tissue System and adaptation Tissue systems: Epidermal, Ground, Vascular cambium–structure and function, seasonal activity.",
           "Secondary grow thin root and stem, heart wood and sapwood, Anatomical adaptations in xerophytes and hydrophytes.",
         ],
       },
@@ -5031,7 +5181,6 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
           "Embryo and endosperm Embryo: Structure development & Types, Endosperm types, structure and functions",
           "Dicot and monocot embryo",
           "Embryo-endosperm relationship, Apomixis and polyembryony: Causes and application.",
-          "Course outcome: To have a comprehensive understanding of plant anatomy, its morphological characters, embryo and its development.",
         ],
       },
     ],
@@ -5040,7 +5189,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Mauseth, J.D.(1988).Plant Anatomy. The Benjamin/ Cummings Publisher, USA.",
     ],
   },
-  {
+    {
     paper_code: "BOTIDC201T",
     paper_name: "Plants and Traditional Knowledge",
     semester: 3,
@@ -5050,6 +5199,8 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     university: "Assam University",
     category: "IDC",
     full_marks: 100,
+    learning_outcomes:
+      "To have a comprehensive understanding of traditional knowledge systems, its significance and conservation.",
     units: [
       {
         unit: 1,
@@ -5094,7 +5245,6 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
           "India as a vast reservoir of Traditional Knowledge: documentation and scientific validation.",
           "Need for Conservation of Traditional Knowledge, Policy implications.",
           "Application of modern tools and techniques in Conservation of TK.",
-          "Course outcome: To have a comprehensive understanding of traditional knowledge systems, its significance and conservation.",
         ],
       },
     ],
@@ -5116,16 +5266,18 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
 
   // ── Semester IV ────────────────────────────────────────────────────────
 
-  {
+    {
     paper_code: "BOTDSC251T",
     paper_name: "Economic Botany",
     semester: 4,
     subject: "Botany",
-    credits: 4,
+    credits: 3,
     programme: "FYUGP",
     university: "Assam University",
     category: "DSC",
     full_marks: 100,
+    learning_outcomes:
+      "To understand the economical importance of plants and their products.",
     units: [
       {
         unit: 1,
@@ -5176,7 +5328,6 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
           "Forest Products Forest and Forest products",
           "Listing of important species, their families and parts used.",
           "Timber and Non-timber Forest Products (NTFP) with special reference to bamboo and wild fruits.",
-          "Course outcome: To understand the economical importance of plants and their products.",
         ],
       },
     ],
@@ -5187,16 +5338,18 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Hill, A. F. (2012). Economic Botany: A Textbook of Useful Plants and Plant Products, Surjeet Publications, Ashok Vihar 2, New Delhi.",
     ],
   },
-  {
+    {
     paper_code: "BOTDSC252T",
     paper_name: "Plant Systematics",
     semester: 4,
     subject: "Botany",
-    credits: 4,
+    credits: 3,
     programme: "FYUGP",
     university: "Assam University",
     category: "DSC",
     full_marks: 100,
+    learning_outcomes:
+      "To have a comprehensive understanding of plant taxonomy, its components and various tools to study the plant systematics.",
     units: [
       {
         unit: 1,
@@ -5252,12 +5405,11 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
           "Numerical Taxonomy (Taxometrics).",
           "Origin and evolution of angiosperms",
           "Co- evolution of angiosperms and animals.",
-          "Course outcome: To have a comprehensive understanding of plant taxonomy, its components and various tools to study the plant systematics.",
         ],
       },
     ],
   },
-  {
+    {
     paper_code: "BOTDSC253P",
     paper_name: "Practical - II",
     semester: 4,
@@ -5267,6 +5419,8 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     university: "Assam University",
     category: "DSC",
     full_marks: 100,
+    learning_outcomes:
+      "This course will provide detailed practical knowledge on archegoniate, genetics, molecular biology, plant breeding, plant taxonomy and economic importance. This paper will also emprise on preparation herbarium preparation and visit to different BSI.",
     units: [
       {
         unit: 0,
@@ -5297,13 +5451,12 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
           "Field visit to familiarize with vegetation of an area (Forest Area) and identification of species / Visit to an Institute of Botanical Interest: Botanical Garden/ Herbarium Institute/ Rice Research Institutes- KVK/ ICAR/ NBPGR etc.",
           "Filed Report to be submitted.",
           "Practical Record Book submission and Viva covering entire theory and Practical syllabus.",
-          "Course Outcome: This course will provide detailed practical knowledge on archegoniate, genetics, molecular biology, plant breeding, plant taxonomy and economic importance.",
           "This paper will also emprise on preparation herbarium preparation and visit to different BSI.",
         ],
       },
     ],
   },
-  {
+    {
     paper_code: "BOTDSM251P",
     paper_name: "Practical",
     semester: 4,
@@ -5313,6 +5466,8 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     university: "Assam University",
     category: "DSM",
     full_marks: 100,
+    learning_outcomes:
+      "This course will provide detailed practical knowledge on biodiversity, anatomy and embryology.",
     units: [
       {
         unit: 0,
@@ -5322,7 +5477,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
           "Gram staining techniques in bacteria through Curd/ Root nodules.",
           "Algae: Identification and study of vegetative / reproductive structures of the following genera through temporary preparation of slides / permanent slides – Nostoc, Chlamydomonas, Volvox and Chara",
           "Ectocarpus, Polysiphonia",
-          "Fungi & Lichen:Identification and study of vegetative / reproductive structures of the following genera through temporary preparation of slides (by Lactophenol Cotton Blue methods) – Rhizopus, Penicillium, Ustilago and Puccinia.",
+          "Fungi & Lichen: Identification and study of vegetative / reproductive structures of the following genera through temporary preparation of slides (by Lactophenol Cotton Blue methods) – Rhizopus, Penicillium, Ustilago and Puccinia.",
           "Study of Crustose, Foliose and Fruticose Lichen.",
           "Archegoniate: Bryophytes: Identification and study of vegetative/reproductive structures of the following genera through temporary preparation of slides/ permanent slides - Marchantia, Anthoceros and Polytrichum.",
           "Pteridophytes: Identification and study of vegetative/reproductive structures of the following genera through temporary preparation of slides/ permanent slides - Lycopodium, Selaginella and Marsilea.",
@@ -5331,12 +5486,11 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
           "Embryology: Study of types of ovules though permanent slides or photographs",
           "Female gametophyte: Polygonum monosporic types of embryo sac development though permanent slides and photographs",
           "Ultrastructure of mature egg apparatus cells through electron micrographs.",
-          "Course Outcome: This course will provide detailed practical knowledge on biodiversity, anatomy and embryology.",
         ],
       },
     ],
   },
-  {
+    {
     paper_code: "BOTDSM252T",
     paper_name: "Plant Physiology",
     semester: 4,
@@ -5346,12 +5500,14 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     university: "Assam University",
     category: "DSM",
     full_marks: 100,
+    learning_outcomes:
+      "The course will highlight the mechanism and action of various physiological processes which maintain a plants life.",
     units: [
       {
         unit: 1,
         name: "Plant-water relations",
         topics: [
-          "Plant-water relations Importance of water, water potential and its components",
+          "Plant-water relations Importance of water potential and its components",
           "Pathway of water movement, symplast, apoplast, transmembrane pathways",
           "Transpiration and its significance",
           "Factors affecting transpiration",
@@ -5398,7 +5554,6 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
           "Plant response to light and temperature Photoperiodism (SDP, LDP, Day neutral plants)",
           "Phytochrome (discovery and structure), red and far-red light responses on photomorphogenesis",
           "Vernalization.",
-          "Course Outcome: The course will highlight the mechanism and action of various physiological processes which maintain a plants life.",
         ],
       },
     ],
@@ -5411,16 +5566,18 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
 
   // ── Semester V ─────────────────────────────────────────────────────────
 
-  {
+    {
     paper_code: "BOTDSC301T",
     paper_name: "Advance morphology and taxonomy",
     semester: 5,
     subject: "Botany",
-    credits: 4,
+    credits: 3,
     programme: "FYUGP",
     university: "Assam University",
     category: "DSC",
     full_marks: 100,
+    learning_outcomes:
+      "This course will provide understanding on anatomical features of plants, vascular characteristics and plant adaptations.",
     units: [
       {
         unit: 1,
@@ -5469,7 +5626,6 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         name: "Adaptive and protective anatomy",
         topics: [
           "Adaptive and protective anatomy Epidermal tissue system: Cuticule, waxes, trichomes, Stomata, Hydathodes, Cavities, Lithocysts, laticifers, periderm, rhytidome, lenticels and ergastic substances, Anatomical features of Hydrophytes and xerophytes.",
-          "Course Outcome: This course will provide understanding on anatomical features of plants, vascular characteristics and plant adaptations.",
         ],
       },
     ],
@@ -5483,16 +5639,18 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Advance Morphology: Eames",
     ],
   },
-  {
+    {
     paper_code: "BOTDSC302T",
     paper_name: "Plant Physiology",
     semester: 5,
     subject: "Botany",
-    credits: 4,
+    credits: 3,
     programme: "FYUGP",
     university: "Assam University",
     category: "DSC",
     full_marks: 100,
+    learning_outcomes:
+      "This course will provide a detailed understanding on Mineral nutrition, transport of minerals from soil by plants, photosynthesis, mode of action of plant hormone and various impacts of biotic and abiotic stress on plants.",
     units: [
       {
         unit: 1,
@@ -5567,7 +5725,6 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
           "Reactive oxygen species (ROS), Oxidative stress",
           "ROS scavenging system",
           "Molecular physiology of stress tolerance in plants.",
-          "Course Outcome: This course will provide a detailed understanding on Mineral nutrition, transport of minerals from soil by plants, photosynthesis, mode of action of plant hormone and various impacts of biotic and abiotic stress on plants.",
         ],
       },
     ],
@@ -5578,16 +5735,18 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Plant Physioloy, P. Stewert, S. Globig, CRC Press, Boca Raton, FL",
     ],
   },
-  {
+    {
     paper_code: "BOTDSC303P",
     paper_name: "Practical - III",
     semester: 5,
     subject: "Botany",
-    credits: 4,
+    credits: 3,
     programme: "FYUGP",
     university: "Assam University",
     category: "DSC",
     full_marks: 100,
+    learning_outcomes:
+      "To have a comprehensive practical knowledge about morphological characters, internal structures of plants along with physiology of plant metabolism.",
     units: [
       {
         unit: 0,
@@ -5608,7 +5767,6 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
           "To calculate the area of an open stoma and percentage of leaf area open through stomata in a mesophyte and xerophyte (both surfaces).",
           "To study the phenomenon of seed germination (effect of light).",
           "To study the induction of amylase activity in germinating seeds.",
-          "Course Outcome: To have a comprehensive practical knowledge about morphological characters, internal structures of plants along with physiology of plant metabolism.",
         ],
       },
     ],
@@ -5622,7 +5780,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Bajracharya D. (1999). Experiments in Plant Physiology-A Laboratory Manual. Narosa Publishing House, New Delhi.",
     ],
   },
-  {
+    {
     paper_code: "BOTDSM301T",
     paper_name: "Plant Biochemistry",
     semester: 5,
@@ -5632,6 +5790,8 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     university: "Assam University",
     category: "DSM",
     full_marks: 100,
+    learning_outcomes:
+      "The course will provide students with a comprehensive understanding of the molecular foundations of life. By the end of the course, students will be able to describe the structure and properties of biomolecules. Furthermore, students will have a comprehensive understanding of the major pathways of metabolism.",
     units: [
       {
         unit: 1,
@@ -5701,7 +5861,6 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
           "prosthetic groups",
           "enzyme kinetics",
           "ribozymes.",
-          "Course Outcome: The course will provide students with a comprehensive understanding of the molecular foundations of life.",
           "By the end of the course, students will be able to describe the structure and properties of biomolecules.",
           "Furthermore, students will have a comprehensive understanding of the major pathways of metabolism.",
         ],
@@ -5715,7 +5874,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Salisbury, F.B. and Ross, C.W. (1991) Plant Physiology, Wadsworth Publishing Co. Ltd.",
     ],
   },
-  {
+    {
     paper_code: "BOTDSM302T",
     paper_name: "Plant Ecology and environmental Biology",
     semester: 5,
@@ -5725,6 +5884,8 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     university: "Assam University",
     category: "DSM",
     full_marks: 100,
+    learning_outcomes:
+      "This course will provide a detailed understanding on ecology and ecosystems, interactions, ecosystem processes, adaptations and biogeogrqaphical aspects",
     units: [
       {
         unit: 1,
@@ -5745,7 +5906,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         unit: 3,
         name: "Population and community ecology",
         topics: [
-          "Population and community ecology Characteristics of population, Population regulation, Dynamics, Ecological Speciation, Concept of Ecological amplitude, habitat and niche, Ecotone and edge effect, Nature of plant community, Community structure and attributes, Keystone species and control of Community structure, Plant succession and types.",
+          "Population and community ecology Characteristics of population regulation, Dynamics, Ecological Speciation, Concept of Ecological amplitude, habitat and niche, Ecotone and edge effect, Nature of plant community structure and attributes, Keystone species and control of Community structure, Plant succession and types.",
         ],
       },
       {
@@ -5760,7 +5921,6 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         name: "Adaptive ecology and biogeography Variations,",
         topics: [
           "Adaptive ecology and biogeography Variations, Adaptation of plants to their variation, Theory of Tolerance, Continental drift, Endemism, Biomass and major bio geographical zones in India, Phyto geographical divisions of India with emphasis of local vegetation.",
-          "Course Outcome: This course will provide a detailed understanding on ecology and ecosystems, interactions, ecosystem processes, adaptations and biogeogrqaphical aspects",
         ],
       },
     ],
@@ -5780,16 +5940,18 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
 
   // ── Semester VI ────────────────────────────────────────────────────────
 
-  {
+    {
     paper_code: "BOTDSC351T",
     paper_name: "Ecology and Phytogeography",
     semester: 6,
     subject: "Botany",
-    credits: 4,
+    credits: 3,
     programme: "FYUGP",
     university: "Assam University",
     category: "DSC",
     full_marks: 100,
+    learning_outcomes:
+      "This course will provide a detailed understanding on ecology and ecosystems, biotic and abiotic interactions, ecosystem processes, population and community interactions and plant distribution.",
     units: [
       {
         unit: 1,
@@ -5836,7 +5998,6 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
           "Brief description of major terrestrial biomes (one each from tropical, temperate & tundra)",
           "Phytogeographical division of India",
           "Vegetation types of NE India with special reference to Assam.",
-          "Course Outcome: This course will provide a detailed understanding on ecology and ecosystems, biotic and abiotic interactions, ecosystem processes, population and community interactions and plant distribution.",
         ],
       },
     ],
@@ -5853,16 +6014,18 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Smith TM, Smith RL (2015) Elements of ecology. Pearson publishers., London. 9th Edition",
     ],
   },
-  {
+    {
     paper_code: "BOTDSC352T",
     paper_name: "Plant Metabolism and Biochemistry",
     semester: 6,
     subject: "Botany",
-    credits: 4,
+    credits: 3,
     programme: "FYUGP",
     university: "Assam University",
     category: "DSC",
     full_marks: 100,
+    learning_outcomes:
+      "the course enable students to learn diverse types of biomolecules, their mode of action and role in maintaining metabolic balance.",
     units: [
       {
         unit: 1,
@@ -5907,7 +6070,6 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
           "Biological nitrogen fixation (leguminous and non-leguminous)",
           "Nitrate assimilation, biochemistry of nitrogen fixation",
           "Ammonia assimilation.",
-          "Course Outcome: the course enable students to learn diverse types of biomolecules, their mode of action and role in maintaining metabolic balance.",
         ],
       },
     ],
@@ -5920,16 +6082,18 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Sinha RK (2004). Modern Plant Physiology.Narosa Publishing House.",
     ],
   },
-  {
+    {
     paper_code: "BOTDSC353T",
     paper_name: "Plant Biotechnology",
     semester: 6,
     subject: "Botany",
-    credits: 4,
+    credits: 3,
     programme: "FYUGP",
     university: "Assam University",
     category: "DSC",
     full_marks: 100,
+    learning_outcomes:
+      "Upon successful completion of this course, the students will be able to explain the fundamentals of plant tissue culture, gene cloning and various applications of plant biotechnology. This knowledge will equip them to work in various areas of plant biotechnology.",
     units: [
       {
         unit: 1,
@@ -5993,7 +6157,6 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
           "edible vaccines",
           "Gentically Engineered Products–Human Growth Hormone, Humulin",
           "Biosafety concerns.",
-          "Course Outcome: Upon successful completion of this course, the students will be able to explain the fundamentals of plant tissue culture, gene cloning and various applications of plant biotechnology.",
           "This knowledge will equip them to work in various areas of plant biotechnology.",
         ],
       },
@@ -6006,16 +6169,18 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Stewart, C.N. Jr. (2008). Plant Biotechnology & Genetics: Principles, Techniques and Applications.John Wiley & Sons Inc. U.S.A.",
     ],
   },
-  {
+    {
     paper_code: "BOTDSC354P",
     paper_name: "Practical - IV",
     semester: 6,
     subject: "Botany",
-    credits: 4,
+    credits: 3,
     programme: "FYUGP",
     university: "Assam University",
     category: "DSC",
     full_marks: 100,
+    learning_outcomes:
+      "By the end of this course, the students will acquire practical skills in laboratory techniques. These practical competencies will equip students for careers in connection with ecology, plant metabolism and biochemistry and plant biotechnology.",
     units: [
       {
         unit: 0,
@@ -6041,7 +6206,6 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
           "Isolation of Protoplasts (Demonstration).",
           "Viva-voce covering entire syllabus by External and Internal Examiners.",
           "Submission of Practical Record Books.",
-          "Course outcome: By the end of this course, the students will acquire practical skills in laboratory techniques.",
           "These practical competencies will equip students for careers in connection with ecology, plant metabolism and biochemistry and plant biotechnology.",
         ],
       },
@@ -6061,16 +6225,18 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Dutta Gupta, S., & Prakash, Y. S. S. (2013). Plant Tissue Culture and Biotechnology: Emerging Trends. Springer.",
     ],
   },
-  {
+    {
     paper_code: "BOTDSM351P",
     paper_name: "Practical",
     semester: 6,
     subject: "Botany",
-    credits: 4,
+    credits: 3,
     programme: "FYUGP",
     university: "Assam University",
     category: "DSM",
     full_marks: 100,
+    learning_outcomes:
+      "To study the basic Practical aspects of plant morphology, taxonomy, physiology and ecology.",
     units: [
       {
         unit: 0,
@@ -6091,7 +6257,6 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
           "Study of morphological and anatomical adaptations of hydrophytes and Xerophytes (4 each)",
           "Determination of density and frequency of herbaceous vegetation in the College campus by Quadrat method.",
           "Excursion or field visit to familiarize students with floristically rich areas / educational research institutes of ecological significance.",
-          "Course Outcome: To study the basic Practical aspects of plant morphology, taxonomy, physiology and ecology.",
         ],
       },
     ],
@@ -6099,16 +6264,18 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
 
   // ── Semester VII ───────────────────────────────────────────────────────
 
-  {
+    {
     paper_code: "BOTDSC401T",
     paper_name: "Reproductive biology of angiosperm",
     semester: 7,
     subject: "Botany",
-    credits: 4,
+    credits: 3,
     programme: "FYUGP",
     university: "Assam University",
     category: "DSC",
     full_marks: 100,
+    learning_outcomes:
+      "This course will provide a detailed understanding reproduction of angiosperm.",
     units: [
       {
         unit: 1,
@@ -6161,9 +6328,8 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         name: "Embryo,",
         topics: [
           "Embryo, Endosperm and Seed Endosperm-types, structure and functions, development of dicot and monocot embryo.",
-          "Embryo-endosperm relationship, nutrition of embryo, embryo development in Paeonia, Apomixis and Polyembryony and its practical application.",
+          "Embryo-endosperm relationship, nutrition of embryo development in Paeonia, Apomixis and Polyembryony and its practical application.",
           "Seed structure and dispersal mechanisms.",
-          "Course Outcome: This course will provide a detailed understanding reproduction of angiosperm.",
         ],
       },
     ],
@@ -6172,16 +6338,18 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Raghavan, V. (2000). Developmental Biology of Flowering Plants, Sringer, Netherlands. 3.Maheshwari P. (2020). An Introduction to the Embryology of Angiosperms, Alpha Edition. 4.Singh V., Pande, P. C., Jain, D. K. (2018). Embryology of Angiosperms (Including: Morphology & Morphogenesis), Rastogi Publications, Meerut, Uttar Pradesh.",
     ],
   },
-  {
+    {
     paper_code: "BOTDSC402T",
     paper_name: "Plant Pathology",
     semester: 7,
     subject: "Botany",
-    credits: 4,
+    credits: 3,
     programme: "FYUGP",
     university: "Assam University",
     category: "DSC",
     full_marks: 100,
+    learning_outcomes:
+      "This course will provide a detailed understanding on plant disease, microbes involved, and control of diseases.",
     units: [
       {
         unit: 1,
@@ -6233,7 +6401,6 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         topics: [
           "Fungal Pathology Fungal diseases: Causal organisms, symptoms, disease cycle and control measures of Blast and brown spot of Rice, Rust and smuts of Wheat, Downy mildew of Bajra, White rust of Crucifers, Late Blight of Potato, Wilt of Pigeon Pea, Damping off seedlings, Tikka disease of Ground nut, Red rot of Sugarcane, Grey Blight of Tea",
           "Application of information technology in plant pathology.",
-          "Course Outcome: This course will provide a detailed understanding on plant disease, microbes involved, and control of diseases.",
         ],
       },
     ],
@@ -6249,16 +6416,18 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Trigiano Robert, N. 2007: Plant Pathology Concepts and Laboratory Exercises, 2nd Edition , CRC",
     ],
   },
-  {
+    {
     paper_code: "BOTDSC403T",
     paper_name: "Ethnobotany, Biostatistics and Bioinformatics",
     semester: 7,
     subject: "Botany",
-    credits: 4,
+    credits: 3,
     programme: "FYUGP",
     university: "Assam University",
     category: "DSC",
     full_marks: 100,
+    learning_outcomes:
+      "Students will acquire the skills on ethnobiological research, statistical analysis of biological data and utilisation of bioinformatics tools. They will also proficiently utilize biological databases for research and applications.",
     units: [
       {
         unit: 1,
@@ -6314,14 +6483,13 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         unit: 5,
         name: "Basics of Bioinformatics",
         topics: [
-          "Basics of Bioinformatics Bioinformatics tools and uses, Biological database GENBANK, NCBI",
+          "Basics of Bioinformatics tools and uses, Biological database GENBANK, NCBI",
           "PDB",
           "BLAST Sequence homology",
           "Detecting open reading frames",
           "Global and local alignment",
           "Multiple sequence analysis",
           "Phylogenetic analysis.",
-          "Course Outcome: Students will acquire the skills on ethnobiological research, statistical analysis of biological data and utilisation of bioinformatics tools.",
           "They will also proficiently utilize biological databases for research and applications.",
         ],
       },
@@ -6340,7 +6508,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Campbell A. M., Heyer L. J. (2006) Discovering Genomics, Proteomics and Bioinformatics. II Edition. Benjamin Cummings.",
     ],
   },
-  {
+    {
     paper_code: "BOTDSC404P",
     paper_name: "Practical - V",
     semester: 7,
@@ -6350,6 +6518,8 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     university: "Assam University",
     category: "DSC",
     full_marks: 100,
+    learning_outcomes:
+      "Upon completing this course the students will develop practical skill on reproductive Biology of Angiosperms, management of plant diseases, Ethno biological aspects, statistical data analysis and Bioinformatics tools.",
     units: [
       {
         unit: 0,
@@ -6375,7 +6545,6 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
           "18.Exploring Biological database",
           "Viva-voce covering entire syllabus by External and Internal Examiners.",
           "Submission of Practical Record Books.",
-          "Course outcome: Upon completing this course the students will develop practical skill on reproductive Biology of Angiosperms, management of plant diseases, Ethno biological aspects, statistical data analysis and Bioinformatics tools.",
         ],
       },
     ],
@@ -6394,7 +6563,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Felsenstein, J. (2004). Inferring Phylogenies.Sinauer Associates.",
     ],
   },
-  {
+    {
     paper_code: "BOTDSM401T",
     paper_name: "Cell & Molecular Biology",
     semester: 7,
@@ -6404,12 +6573,14 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     university: "Assam University",
     category: "DSM",
     full_marks: 100,
+    learning_outcomes:
+      "This course will provide a detailed understanding on structure of cell, types, organelles and molecular mechanism of metabolism.",
     units: [
       {
         unit: 1,
         name: "The Cell, Cell",
         topics: [
-          "The Cell, Cell Organelles and Cell Division Characteristics of prokaryotic and eukaryotic cells",
+          "The Cell Organelles and Cell Division Characteristics of prokaryotic and eukaryotic cells",
           "Origin of eukaryotic cell (Endosymbiotic theory)",
           "Overview of membrane function",
           "fluid mosaic model",
@@ -6424,7 +6595,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         topics: [
           "Nucleic acid Historical perspective",
           "DNA as the carrier of genetic information (Griffith’s, Hershey & Chase, Avery, McLeod & McCarty, Fraenkel- Conrat’s experiment.",
-          "DNA Structure: structure of DNA, cot curves",
+          "DNA Structure of DNA, cot curves",
           "Organization of DNA-Prokaryotes, Viruses, Eukaryotes.",
           "RNA Structure mitochondria and chloroplast DNA.",
           "The Nucleosome",
@@ -6459,7 +6630,6 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
           "Translation Ribosome structure and assembly, mRNA",
           "Charging of tRNA, aminoacyl tRNA synthetases",
           "Various steps in protein synthesis, Post-translational modifications of proteins.",
-          "Course Outcome: This course will provide a detailed understanding on structure of cell, types, organelles and molecular mechanism of metabolism.",
         ],
       },
     ],
@@ -6475,22 +6645,24 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
 
   // ── Semester VIII ──────────────────────────────────────────────────────
 
-  {
+    {
     paper_code: "BOTDSC451P",
     paper_name: "Practical with Research",
     semester: 8,
     subject: "Botany",
-    credits: 4,
+    credits: 3,
     programme: "FYUGP",
     university: "Assam University",
     category: "DSC",
     full_marks: 100,
+    learning_outcomes:
+      "The paper will enable to gather knowledge about basic research methodologies, research ethics and data presentation.",
     units: [
       {
         unit: 1,
         name: "Basic concepts of research",
         topics: [
-          "Basic concepts of research Research-definition and types of research (Descriptive vs analytical",
+          "Basic concepts of research-definition and types of research (Descriptive vs analytical",
           "applied vs fundamental",
           "quantitative vs qualitative",
           "conceptual vs empirical).Research methods vs methodology.",
@@ -6539,7 +6711,6 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         name: "Overview of Biological Problems History",
         topics: [
           "Key biology research areas, Model organisms in biology (A brief overview): Genetics, Physiology, Biochemistry, Molecular Biology, Cell Biology, Genomics, Proteomics.",
-          "Course Outcome: The paper will enable to gather knowledge about basic research methodologies, research ethics and data presentation.",
         ],
       },
     ],
@@ -6547,16 +6718,18 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Research Methodology – C.R.Kothari",
     ],
   },
-  {
+    {
     paper_code: "BOTDSC452T",
     paper_name: "Applied Botany",
     semester: 8,
     subject: "Botany",
-    credits: 4,
+    credits: 3,
     programme: "FYUGP",
     university: "Assam University",
     category: "DSC",
     full_marks: 100,
+    learning_outcomes:
+      "Students will acquire the skills on applied Botany. They will able to explore about employment opportunities in the field of Botany.",
     units: [
       {
         unit: 1,
@@ -6644,7 +6817,6 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
           "kitchen gardens",
           "vertical gardens",
           "landscaping of educational institutions.",
-          "Course Outcome: Students will acquire the skills on applied Botany.",
           "They will able to explore about employment opportunities in the field of Botany.",
         ],
       },
@@ -6660,23 +6832,25 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Sathe, T.V. 2004 Vermiculture and Organic Farming. Daya publishers.",
     ],
   },
-  {
+    {
     paper_code: "BOTDSC453T",
     paper_name: "Biodiversity and climate change",
     semester: 8,
     subject: "Botany",
-    credits: 4,
+    credits: 3,
     programme: "FYUGP",
     university: "Assam University",
     category: "DSC",
     full_marks: 100,
+    learning_outcomes:
+      "This course will provide a detailed understanding on various concepts and issues concerning biodiversity and conservation at local, regional and global levels, understanding of climate change concepts.",
     units: [
       {
         unit: 1,
         name: "Introduction Introduction- Definition,",
         topics: [
-          "Introduction Introduction- Definition, Genetic diversity, Species diversity, Ecosystem diversity: Structural and functional aspects.",
-          "Bio-geographic classification of India, Basic concepts of conservation biology, history of conservation biology, the value of biodiversity and conservation, current practice in conservation, conservation of genetic diversity, species diversity, ecosystem diversity.",
+          "Introduction- Definition, Genetic diversity, Species diversity, Ecosystem diversity: Structural and functional aspects.",
+          "Bio-geographic classification of India, Basic concepts of conservation biology, history of conservation biology, the value of biodiversity and conservation, current practice in conservation of genetic diversity, species diversity, ecosystem diversity.",
         ],
       },
       {
@@ -6726,7 +6900,6 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         topics: [
           "Climate Change Climate change: Basic concepts",
           "global warming, causes and consequences (Rise in Sea levels, Glacier melting, Biodiversity Loss), Adaptation, Mitigation, Global and National Efforts, Sustainable Development Goals (SDGs), Role of NGO in climate change mitigation.",
-          "Course Outcome: This course will provide a detailed understanding on various concepts and issues concerning biodiversity and conservation at local, regional and global levels, understanding of climate change concepts.",
         ],
       },
     ],
@@ -6739,16 +6912,18 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Singh, J. S., Singh, S.P. & Gupta, S. 2006. Ecology, Envionment and Resource Conservation.Anamaya Publications, New Delhi.",
     ],
   },
-  {
+    {
     paper_code: "BOTDSC454T",
     paper_name: "Analytical techniques in plant science",
     semester: 8,
     subject: "Botany",
-    credits: 4,
+    credits: 3,
     programme: "FYUGP",
     university: "Assam University",
     category: "DSC",
     full_marks: 100,
+    learning_outcomes:
+      "This course will provide a detailed understanding on various concepts of techniques used in plant science.",
     units: [
       {
         unit: 1,
@@ -6785,11 +6960,10 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         unit: 5,
         name: "Biostatistics: Biostatistics,",
         topics: [
-          "Biostatistics: Biostatistics, Data, samples, representation of data: tabular and graphical",
+          "Biostatistics, Data, samples, representation of data: tabular and graphical",
           "measures of central tendency: arithmetic mean, median and mode",
           "measures of dispersion: mean deviation, standard deviation and standard error",
           "chi square test.",
-          "Course Outcome: This course will provide a detailed understanding on various concepts of techniques used in plant science.",
         ],
       },
     ],
@@ -6799,16 +6973,18 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Dutta, S. (2022). Analytical Techniques in Plant Sciences, Biostatistics and Dissertations (Theory and Practice). Kalyani Publishers, Ludhiana.",
     ],
   },
-  {
+    {
     paper_code: "BOTDSM451T",
     paper_name: "Applied Botany",
     semester: 8,
     subject: "Botany",
-    credits: 4,
+    credits: 3,
     programme: "FYUGP",
     university: "Assam University",
     category: "DSM",
     full_marks: 100,
+    learning_outcomes:
+      "This course will provide a detailed understanding on Algae, fungi, bryophytes and phanerogams.",
     units: [
       {
         unit: 1,
@@ -6864,7 +7040,6 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
           "Ecological role of gymnosperms in regional climate, soil and vegetation",
           "Angiosperms in medicine: general account, significance and therapeutical potential",
           "Commercial utility of angiosperms as timbre, fibres, rubber, and dyes.",
-          "Course Outcome: This course will provide a detailed understanding on Algae, fungi, bryophytes and phanerogams.",
         ],
       },
     ],
@@ -6884,7 +7059,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
 
   // ── Semester I ─────────────────────────────────────────────────────────
 
-  {
+    {
     paper_code: "ZOODSC101T",
     paper_name: "Diversity of Non-chordates",
     semester: 1,
@@ -6894,6 +7069,8 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     university: "Assam University",
     category: "DSC",
     full_marks: 100,
+    learning_outcomes:
+      "Students will be able to classify and describe the diverse groups of nonchordate animals.",
     units: [
       {
         unit: 1,
@@ -6923,7 +7100,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         topics: [
           "General characters and classification of Platyhelminthes up to classes",
           "Life cycle and pathogenicity of Taenia solium",
-          "General characters and classification of Nemathelminthes up to classes, Life cycle and pathogenicity of Ascaris lumbricoides, lumbricoides, Concept of pseudocoelom",
+          "General characters and classification of Nemathelminthes up to classes, Life cycle and pathogenicity of Ascaris lumbricoides, Concept of pseudocoelom",
           "General characteristics and classification of Annelids up to classes",
           "Evolution of coelom and metamerism, Digestion in Annelida with special reference to Leech",
         ],
@@ -6945,7 +7122,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
           "General characters and classification of Mollusca up to classes",
           "Respiration in Mollusca with reference to Pila, Torsion and detorsion in gastropods",
           "General characters and classification of Echinodermata up to classes",
-          "Water-vascular system in Asteroidea Course Outcome: Students will be able to classify and describe the diverse groups of nonchordate animals.",
+          "Water-vascular system in Asteroidea",
           "animals.",
         ],
       },
@@ -6956,7 +7133,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "* Barrington, E.J.W. (1979). Invertebrate Structure and Functions. II I Edition, E.L.B.S. and Nelson * Ganguly, Sinha and Adhikari — – Biology of Animals Vol. I, New Central th * Kotpal RL. Modern text book of Zoology: Invertebrates. 12\" Edition. Rastogi Publications. * Jordan EL, Verma PS. Invertebrate Zoology. S. Chand TH * Parker and Haswell. Textbook of Zoology Invertebrates. Vol I. 88'\" Edition",
     ],
   },
-  {
+    {
     paper_code: "ZOODSC102T",
     paper_name: "Diversity of Chordates",
     semester: 1,
@@ -6966,6 +7143,8 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     university: "Assam University",
     category: "DSC",
     full_marks: 100,
+    learning_outcomes:
+      "Students will be able to classify and describe the diverse groups of chordate animals.",
     units: [
       {
         unit: 1,
@@ -7006,7 +7185,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
           "5: Aves and Mammals",
           "General characteristics and classification of Aves up to order Archaeopteryx: general characteristics and phylogenetic importance Migration in birds",
           "Flying and perching mechanism in birds General characters and classification of mammals up to order",
-          "Echolocation of Bats Course Outcome: Students will be able to classify and describe the diverse groups of chordate animals.",
+          "Echolocation of Bats",
           "animals.",
         ],
       },
@@ -7025,7 +7204,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Jordan EL, Verma PS. Chordate Zoology. S. Chand",
     ],
   },
-  {
+    {
     paper_code: "ZOODSM101T",
     paper_name: "Animal Diversity",
     semester: 1,
@@ -7035,6 +7214,8 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     university: "Assam University",
     category: "DSM",
     full_marks: 100,
+    learning_outcomes:
+      "Students will be able to classify and describe the diverse groups of nonchordate and chordate animals.",
     units: [
       {
         unit: 1,
@@ -7090,7 +7271,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
           "General features and Classification of Aves up to orders",
           "Flight adaptations in birds",
           "Classification of – their of Mammals up to orders",
-          "Monotremata, Marsupials and Placentals — characteristic features Course Outcome: Students will be able to classify and describe the diverse groups of nonchordate and chordate animals.",
+          "Monotremata, Marsupials and Placentals — characteristic features",
           "animals.",
         ],
       },
@@ -7100,7 +7281,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "* Young, J. Z. (2004). The Life of Vertebrates. III Edition. Oxford university press. * Pough H. Vertebrate life, VIII VII Edition, Pearson International. * Ganguly, Sinha and Adhikari –— Biology of Animals Vol. I, New Central * Ganguly, Sinha and Adhikari –— Biology of Animals, Vol II th * Kotpal RL. Modern text book of Zoology: Vertebrates. 12\" Edition. Rastogi Publications. * Jordan EL, Verma PS. Invertebrate Zoology. S. Chand * Jordan EL, Verma PS. Chordate Zoology. S. Chand",
     ],
   },
-  {
+    {
     paper_code: "ZOOIDC101T",
     paper_name: "Understanding Life Processes",
     semester: 1,
@@ -7110,6 +7291,8 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     university: "Assam University",
     category: "IDC",
     full_marks: 100,
+    learning_outcomes:
+      "Students will be able to demonstrate a comprehensive understanding of the diverse life processes, their interconnections to sustain life.",
     units: [
       {
         unit: 1,
@@ -7145,7 +7328,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         unit: 5,
         name: "Reproduction WP wn >",
         topics: [
-          "Male reproductive system of human Female reproductive system of human Gametogenesis, Human sperm and human ovum Menstrual cycle Fertilisation Course Outcome: Students will be able to demonstrate a comprehensive understanding of the diverse life processes, processes, their interconnections to sustain life.",
+          "Male reproductive system of human Female reproductive system of human Gametogenesis, Human sperm and human ovum Menstrual cycle Fertilisation",
           "life.",
         ],
       },
@@ -7157,7 +7340,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Biology – — XI and XII, XI, NCERT, New Delhi",
     ],
   },
-  {
+    {
     paper_code: "ZOOSEC101T",
     paper_name: "Apiculture",
     semester: 1,
@@ -7167,6 +7350,8 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     university: "Assam University",
     category: "SEC",
     full_marks: 100,
+    learning_outcomes:
+      "Students will be able to apply their knowledge and skills in apiculture to establish and manage their own beekeeping operations successfully.",
     units: [
       {
         unit: 1,
@@ -7203,7 +7388,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         name: "Entrepreneurship in Apiculture",
         topics: [
           "Bee Keeping Industry – — Govt initiatives and recent efforts",
-          "Modern methods in employing artificial Beehives for cross pollination in horticultural gardens Course Outcome: Students will be able to apply their knowledge and skills in apiculture to establish and manage their own beekeeping operations successfully.",
+          "Modern methods in employing artificial Beehives for cross pollination in horticultural gardens",
           "successfully.",
         ],
       },
@@ -7220,7 +7405,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
 
   // ── Semester II ────────────────────────────────────────────────────────
 
-  {
+    {
     paper_code: "ZOODSC151T",
     paper_name: "Cell Biology",
     semester: 2,
@@ -7230,6 +7415,8 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     university: "Assam University",
     category: "DSC",
     full_marks: 100,
+    learning_outcomes:
+      "Students will be able to apply their knowledge of cell biology to explain cellular processes and their implications in the broader context of biological systems.",
     units: [
       {
         unit: 1,
@@ -7265,7 +7452,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         topics: [
           "Mitosis and Meiosis",
           "Cell cycle and its regulation",
-          "GPCR and Role of second messenger (cAMP) (CAMP) Course Outcome: Students will be able to apply their knowledge of cell biology to explain cellular processes and their implications in the broader context of biological systems.",
+          "GPCR and Role of second messenger (cAMP) (CAMP)",
           "systems.",
         ],
       },
@@ -7278,7 +7465,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "De Robertis, E.D.P. and De Robertis, E.M.F. (2006). Cell and Molecular Biology. VIII Edition. Lippincott Williams and Wilkins, Philadelphia..",
     ],
   },
-  {
+    {
     paper_code: "ZOODSC152P",
     paper_name: "Practical - I",
     semester: 2,
@@ -7288,6 +7475,8 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     university: "Assam University",
     category: "DSC",
     full_marks: 100,
+    learning_outcomes:
+      "Students will have a comprehensive understanding of non-chordates, and cell biology, enabling them to analyze and interpret the biological aspects of animals at the cellular and organismal levels.",
     units: [
       {
         unit: 0,
@@ -7300,18 +7489,17 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
           "Mount of mouth parts and digestive system and nervous system of Periplaneta Chordates: Study of museum specimen from Protochordates, hemichordate and Cephalochordata Sections of Balanoglossus through, proboscis and branchiogenital regions Sections of Amphioxus through pharyngeal, intestinal and caudal regions.",
           "Study of museum specimens from Agnatha, Fishes, Amphibia, Reptilia and Mammalia.",
           "of Key for Identification of poisonous and non-poisonous snakes Study of six common birds from different orders.",
-          "Types of beaks and claws Mount of Weberian ossicles, ossicles, pecten from Fowl head Cell Biology:",
+          "Types of beaks and claws Mount of Weberian ossicles, pecten from Fowl head Cell Biology:",
           "Preparation of temporary stained squash of onion root tip to study various stages of mitosis",
           "Study of various stages of meiosis.",
           "Preparation of permanent slide to show the presence of Barr body in human female exfoliated cells from the cheek.",
-          "Course outcome: Students will have a comprehensive understanding of non-chordates, non-chordates, chordates, chordates, and cell biology, biology, enabling them to analyze and interpret the biological aspects of animals at the cellular and organismal levels.",
           "levels.",
           "13",
         ],
       },
     ],
   },
-  {
+    {
     paper_code: "ZOODSM151T",
     paper_name: "Cell Biology & Histology",
     semester: 2,
@@ -7321,6 +7509,8 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     university: "Assam University",
     category: "DSM",
     full_marks: 100,
+    learning_outcomes:
+      "Students will be able to apply their knowledge of cell biology and histology to explain cellular processes and their implications in the broader context of biological systems.",
     units: [
       {
         unit: 1,
@@ -7356,7 +7546,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         unit: 5,
         name: "Muscular and Nervous Tissues YN",
         topics: [
-          "Muscular and Nervous Tissues YN Types and functions of muscles, Ultra structure of skeletal muscle Neurons: Structure, types and functions Glia Cells: Structure, types and functions Synapse: Structure and types Course Outcome: Students will be able to apply their knowledge of cell biology and histology to explain cellular processes and their implications in the broader context of biological systems.",
+          "Muscular and Nervous Tissues YN Types and functions of muscles, Ultra structure of skeletal muscle Neurons: Structure, types and functions Glia Cells: Structure, types and functions Synapse: Structure and types",
           "Systems.",
         ],
       },
@@ -7370,7 +7560,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Pushpalatha K and Bhat D (2022). IInderbir Singh's Textbook of H Human H Histology. Jaypee Brothers Medical Publishers",
     ],
   },
-  {
+    {
     paper_code: "ZOOIDC151T",
     paper_name: "Economic Zoology",
     semester: 2,
@@ -7380,6 +7570,8 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     university: "Assam University",
     category: "IDC",
     full_marks: 100,
+    learning_outcomes:
+      "Students will be able to apply economic zoology concepts and techniques to address practical challenges in areas such as animal husbandry, and sustainable resource management.",
     units: [
       {
         unit: 1,
@@ -7419,17 +7611,16 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         topics: [
           "Poultry farming, common diseases and preventive measures",
           "Selection criteria for dairy animals, milking techniques, Managing reproductive cycles and lactation in dairy cows",
-          "Ethical considerations in using animals for animal husbandry practices Course Outcome: Students will be able to apply economic zoology concepts and techniques to address practical challenges in areas such as animal husbandry, husbandry, and sustainable resource management.",
+          "Ethical considerations in using animals for animal husbandry practices",
           "15",
         ],
       },
     ],
     reference_books: [
-      "VV Vv",
       "Shukla GS and Upadhyay VB (2016). Economic Zoology. Rastogi Publications. 55\"th Edition Islam A (2020). A Textbook of Economic Zoology. Dreamtech Press th Chatterjee KD (2019). Parasitology (Protozoology and Helminthology). CBS, 13\" Edition M x y Extension x Mathialagan P (2020). Textbook of Animal H Husbandry: Education. CBS Publishers & th Distributors; 44\" Edition",
     ],
   },
-  {
+    {
     paper_code: "ZOOSEC151T",
     paper_name: "Medical Diagnostics",
     semester: 2,
@@ -7439,6 +7630,8 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     university: "Assam University",
     category: "SEC",
     full_marks: 100,
+    learning_outcomes:
+      "Students will be able to apply knowledge of medical diagnostic techniques for disease identification and management. for management.",
     units: [
       {
         unit: 1,
@@ -7479,7 +7672,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         name: "Medical Imaging Techniques",
         topics: [
           "2",
-          "X-Ray: Basic principle and applications CT Scan: Basic principle, types and applications MRI: Basic principle, types and applications Sonography: Basic principle and applications Course Outcome: Students will be able to apply knowledge of medical diagnostic techniques for disease identification and management.",
+          "X-Ray: Basic principle and applications CT Scan: Basic principle, types and applications MRI: Basic principle, types and applications Sonography: Basic principle and applications",
           "for management.",
         ],
       },
@@ -7488,7 +7681,6 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Kumar V, Abul K. Abbas AK, Jon C. Aster JC, JC, Singh MK (2020). Robbins and Cortan, Disease X Edition, Elsevier Health Science; South ASIA edition. Pathologic Basis of Disease,",
       "* Park, K. (2007), Preventive and Social Medicine, B.B. Publishers * Godkar P.B. and Godkar D.P. Textbook of ofMedical Laboratory Technology, II I Edition, Bhalani Publishing House * Cheesbrough M., A Laboratory Manual for Rural Tropical Hospitals, Hospitals, A Basis for Training Courses * Guyton A.C. and Hall J.E. Textbook of Medical Physiology, Saunders * Prakash, G. (2012), Lab Manual on Blood Analysis and Medical Diagnostics, S. Chand and Co. Ltd.",
       "SEC – 151: SEC — 151: PRACTICAL Credit: 1|",
-      "we wWN",
       "Contact Hours: 30",
       "Marks: 30",
       "Identifications of different cellular components of blood. Identifications of different types of vials used in medical diagnosis. Determination of Rh factor of blood. Differential Leucocyte Count (DLC) using Leishman's stain. Detection of pH, sugar and protein in a sample of human urine.",
@@ -7498,7 +7690,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
 
   // ── Semester III ───────────────────────────────────────────────────────
 
-  {
+    {
     paper_code: "ZOODSC201T",
     paper_name: "Principles of Genetics",
     semester: 3,
@@ -7508,6 +7700,8 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     university: "Assam University",
     category: "DSC",
     full_marks: 100,
+    learning_outcomes:
+      "Students will be able to apply principles of ofgenetics to explain inheritance patterns and analyze various genetic disorders patterns",
     units: [
       {
         unit: 1,
@@ -7543,7 +7737,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         unit: 5,
         name: "Important Concepts in Genetics II",
         topics: [
-          "Types of chromosomal aberrations Giant chromosome (Polytene and Lampbrush): Structure and functions Genetic disorders and Pedigree analysis Course Outcome: Students will be able to apply principles of ofgenetics to explain inheritance patterns and analyze various genetic disorders patterns",
+          "Types of chromosomal aberrations Giant chromosome (Polytene and Lampbrush): Structure and functions Genetic disorders and Pedigree analysis",
         ],
       },
     ],
@@ -7555,7 +7749,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Russel PJ (2016). iGenetics AA molecular Approach. III II Edition. Pearson Education India",
     ],
   },
-  {
+    {
     paper_code: "ZOODSC202T",
     paper_name: "Principles of Ecology",
     semester: 3,
@@ -7565,6 +7759,8 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     university: "Assam University",
     category: "DSC",
     full_marks: 100,
+    learning_outcomes:
+      "Students will be able to explain ecological concepts and apply them to t real-world scenarios, contributing to sustainable practices and ecosystem conservation.",
     units: [
       {
         unit: 1,
@@ -7611,7 +7807,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         unit: 5,
         name: "Applied Ecology WP WN>",
         topics: [
-          "Concept of sanctuary, national park, biosphere reserve Ecology in Wildlife Conservation and Management Causes of depletion of wildlife Project Tiger, Project Rhino Application of GIS and remote sensing in wildlife biology 19 Course Outcome: Students will be able to explain ecological concepts and apply them to t real-world scenarios, scenarios, contributing to sustainable practices and ecosystem conservation.",
+          "Concept of sanctuary, national park, biosphere reserve Ecology in Wildlife Conservation and Management Causes of depletion of wildlife Project Tiger, Project Rhino Application of GIS and remote sensing in wildlife biology 19",
           "conservation.",
         ],
       },
@@ -7620,7 +7816,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Colinvaux, P. A. (1993). Ecology. II Edition. Wiley, John and Sons, Inc. Krebs, C. J. (2001). Ecology. VI Edition. Benjamin Cummings. Odum, E.P., (2008). Fundamentals of Ecology. Indian Edition. Brooks/Cole Robert Leo Smith Ecology and field biology Harper and Row publisher Ricklefs, R.E., (2000). Ecology. V Edition. Chiron Press Curningham and Curingham — – Environmental Science, Mc Graw Hill Verma and Agarwal — – Environmental Biology, SS Chand Sharma PD (204). Ecology and Environment. XIII XII Edition. Rastogi Publications",
     ],
   },
-  {
+    {
     paper_code: "ZOODSM201T",
     paper_name: "Physiology & Biochemistry",
     semester: 3,
@@ -7630,6 +7826,8 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     university: "Assam University",
     category: "DSM",
     full_marks: 100,
+    learning_outcomes:
+      "Students will be able to explain the physiological and biochemical basis of animal functions and demonstrate the application of field of zoology. of this knowledge in the field ofzoology.",
     units: [
       {
         unit: 1,
@@ -7673,7 +7871,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         topics: [
           "Classification and nomenclature of enzymes, Mechanism of action, Enzyme Kinetics",
           "Glycolysis, Krebs Cycle, Pentose phosphate pathway, Electron transport chain",
-          "β-oxidation B-oxidation of fatty acid, Transamination, Deamination and Urea Cycle Course Outcome: Students will be able to explain the physiological and biochemical basis of animal functions and demonstrate the application of field of zoology.",
+          "β-oxidation B-oxidation of fatty acid, Transamination, Deamination and Urea Cycle",
           "of this knowledge in the field ofzoology.",
         ],
       },
@@ -7687,7 +7885,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Murray, R.K., Granner, D.K., Mayes, P.A. and Rodwell, V.W. (2009). Harper’s Illustrated Biochemistry. XXVIII XXVIU Edition. Lange Medical Books/Mc Graw Hill.",
     ],
   },
-  {
+    {
     paper_code: "ZOOIDC201T",
     paper_name: "Public Health & Hygiene",
     semester: 3,
@@ -7697,6 +7895,8 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     university: "Assam University",
     category: "IDC",
     full_marks: 100,
+    learning_outcomes:
+      "Students will gain a comprehensive understanding of public health and of public hygiene, enabling them to contribute to disease prevention and promote healthier hygiene, communities.",
     units: [
       {
         unit: 1,
@@ -7716,7 +7916,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         unit: 3,
         name: "Health & Diseases",
         topics: [
-          "Health-Education: Health dynamicity – — definition, factors influencing health, health and socio-economic development.",
+          "Health-Education: Health dynamicity – — definition, factors influencing health and socio-economic development.",
           "Communicable diseases and prevention: Malaria, Typhoid, Hepatitis (Jaundice) and, Diarrhea",
           "Other vector borne diseases: Dengue, chikunguniya: causes and prevention methods.",
           "21",
@@ -7740,7 +7940,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         topics: [
           "Ill effects of smoking, alcoholism, substance abuse and drug abuse",
           "Hygiene: Definition, personal hygiene- body odour, oral hygiene, grooming, feminine hygiene, hand washing, toiletry.",
-          "Community Hygiene, Environmental Sanitation and Sanitation in Public places occupational hygiene Course outcome: Students will gain a comprehensive understanding of public health and of public hygiene, enabling them to contribute to disease prevention and promote healthier hygiene, communities.",
+          "Community Hygiene, Environmental Sanitation and Sanitation in Public places occupational hygiene",
         ],
       },
     ],
@@ -7766,7 +7966,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
 
   // ── Semester IV ────────────────────────────────────────────────────────
 
-  {
+    {
     paper_code: "ZOODSC251T",
     paper_name: "Histology",
     semester: 4,
@@ -7776,6 +7976,8 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     university: "Assam University",
     category: "DSC",
     full_marks: 100,
+    learning_outcomes:
+      "Students will be able to analyze and classify animal tissues, comprehend their functions, and apply histological techniques for research and diagnostic purposes.",
     units: [
       {
         unit: 1,
@@ -7820,7 +8022,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         unit: 5,
         name: "Histology of Organs",
         topics: [
-          "Structural organization of gastrointestinal tract and functions of associated glands Structure of salivary glands, liver, pancreas and lungs Structural organisation of mammalian heart, histology of blood vessels Structure of kidney and its functional unit Course Outcome: Students will be able to analyze and classify animal tissues, tissues, comprehend their functions, functions, and apply histological techniques for research and diagnostic purposes.",
+          "Structural organization of gastrointestinal tract and functions of associated glands Structure of salivary glands, liver, pancreas and lungs Structural organisation of mammalian heart, histology of blood vessels Structure of kidney and its functional unit",
           "purposes.",
         ],
       },
@@ -7834,7 +8036,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Eric R. Kandel ER, Koester JD, Mack SH (2021). Principles of Neural Science. VI Edition, McGraw Hill Medical",
     ],
   },
-  {
+    {
     paper_code: "ZOODSC252T",
     paper_name: "Fundamentals of Biochemistry",
     semester: 4,
@@ -7844,6 +8046,8 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     university: "Assam University",
     category: "DSC",
     full_marks: 100,
+    learning_outcomes:
+      "Students will be able to comprehend the fundamental principles of biochemistry and apply them to analyze the biochemical processes and functions in living organisms.",
     units: [
       {
         unit: 1,
@@ -7888,7 +8092,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
           "Structure of Purines and Pyrimidines, Nucleosides, Nucleotides, Base pairing, Hoogsteen base pair",
           "Watson and Crick model of B-DNA, types of DNA",
           "Basic structure and functions of different types RNA",
-          "Denaturation and Renaturation of DNA, Cot curves, Hpyochromaticity and Hyperchromaticity of DNA 25 Course Outcome: Students will be able to comprehend the fundamental principles of biochemistry and apply them to analyze the biochemical processes and functions in living organisms.",
+          "Denaturation and Renaturation of DNA, Cot curves, Hpyochromaticity and Hyperchromaticity of DNA 25",
         ],
       },
     ],
@@ -7904,7 +8108,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Rastogi V VB (2020). Z Zubay’s",
     ],
   },
-  {
+    {
     paper_code: "ZOODSC253P",
     paper_name: "Practical - II",
     semester: 4,
@@ -7914,6 +8118,8 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     university: "Assam University",
     category: "DSC",
     full_marks: 100,
+    learning_outcomes:
+      "Students will have a comprehensive understanding of genetic, ecological, of the genetic, ecological, histological, and biochemical aspects of organisms and their interactions with the histological, of environment.",
     units: [
       {
         unit: 0,
@@ -7932,12 +8138,12 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
           "Demonstration of jerk of the unconditioned reflex action (Deep tendon reflex such as knee jer reflex)",
           "Study of permanent slides/micro-photographs of Mammalian skin, Cartilage, Bone, Spinal cord and brain tissue.",
           "Study of permanent slide/micro-photographs of mammalian Pituitary, Testis, Ovary, Adrenal, Thyroid and Parathyroid",
-          "Microtomy: Preparation of permanent slides of Goat/Fish tissues Biochemistry: Qualitative tests of functional groups in carbohydrates and proteins Paper chromatography of amino acids Action of salivary amylase under optimum conditions Effect of pH and temperature on the action of salivary amylase Course outcome: Students will have a comprehensive understanding of genetic, ecological, of the genetic, ecological, histological, and biochemical aspects of organisms and their interactions with the histological, of environment.",
+          "Microtomy: Preparation of permanent slides of Goat/Fish tissues Biochemistry: Qualitative tests of functional groups in carbohydrates and proteins Paper chromatography of amino acids Action of salivary amylase under optimum conditions Effect of pH and temperature on the action of salivary amylase",
         ],
       },
     ],
   },
-  {
+    {
     paper_code: "ZOODSM251P",
     paper_name: "Practical",
     semester: 4,
@@ -7947,6 +8153,8 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     university: "Assam University",
     category: "DSM",
     full_marks: 100,
+    learning_outcomes:
+      "Students will be able to demonstrate practical skills in animal identification, physiological and biochemical experimentation, identification, physiological experimentation, genetic and molecular analysis, and understand the role of evolution in shaping animal diversity.",
     units: [
       {
         unit: 0,
@@ -7966,13 +8174,13 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
           "Study of fossil evidences from plaster cast models or pictures 27",
           "Study of homology and analogy from suitable specimens/ pictures Molecular Biology:",
           "Study of Polytene chromosomes from Chironomous / Drosophila larvae",
-          "Quantitative estimation of DNA using colorimeter or spectrophotometer Course Outcome: Students will be able to demonstrate practical skills in animal identification, physiological and biochemical experimentation, identification, physiological experimentation, genetic and molecular analysis, analysis, and understand the role of evolution in shaping animal diversity.",
+          "Quantitative estimation of DNA using colorimeter or spectrophotometer",
           "diversity.",
         ],
       },
     ],
   },
-  {
+    {
     paper_code: "ZOODSM252T",
     paper_name: "Genetics & Molecular Biology",
     semester: 4,
@@ -7982,6 +8190,8 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     university: "Assam University",
     category: "DSM",
     full_marks: 100,
+    learning_outcomes:
+      "Students will able to demonstrate a comprehensive understanding of o genetics and molecular biology, including the ability to analyze genetic data. biology, data.",
     units: [
       {
         unit: 1,
@@ -7994,7 +8204,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         unit: 2,
         name: "Linkage, Crossing Over and Mutation",
         topics: [
-          "Linkage –— types of linkage, linkage groups and significance Crossing over –— types of crossing over, mechanism and significance Mutation –— Gene and chromosome mutations",
+          "Linkage –— types of linkage groups and significance Crossing over –— types of crossing over, mechanism and significance Mutation –— Gene and chromosome mutations",
         ],
       },
       {
@@ -8019,7 +8229,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         topics: [
           "DNA replication – — types and mechanism of DNA replication in Prokaryotes",
           "Mechanism of transcription in Prokaryotes",
-          "Genetic code, mechanism of translation in Prokaryotes 28 Course Outcome: Students will able to demonstrate a comprehensive understanding of o genetics and molecular biology, including the ability to analyze genetic data.",
+          "Genetic code, mechanism of translation in Prokaryotes 28",
           "biology, data.",
         ],
       },
@@ -8031,7 +8241,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
 
   // ── Semester V ─────────────────────────────────────────────────────────
 
-  {
+    {
     paper_code: "ZOODSC301T",
     paper_name: "Animal Physiology",
     semester: 5,
@@ -8041,6 +8251,8 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     university: "Assam University",
     category: "DSC",
     full_marks: 100,
+    learning_outcomes:
+      "Students will be able to comprehend and evaluate the diverse physiological processes, demonstrating a comprehensive understanding of Physiological of animal physiology.",
     units: [
       {
         unit: 1,
@@ -8091,7 +8303,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
           "Mechanism of Synaptic transmission, EPSPs and IPSPs",
           "Neurotransmitters: Types and functions",
           "Neurodegenerative disorders",
-          "EEG Course Outcome: Students will be able to comprehend and evaluate the diverse physiological processes, processes, demonstrating a comprehensive understanding of Physiological of animal physiology.",
+          "EEG",
           "30",
         ],
       },
@@ -8108,7 +8320,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Vander A, Sherman J. and Luciano D. (2014). Vander's Human Physiology: The Mechanism of Body Function. XIII Edition, McGraw Hills",
     ],
   },
-  {
+    {
     paper_code: "ZOODSC302T",
     paper_name: "Biochemistry of Metabolic Processes",
     semester: 5,
@@ -8118,6 +8330,8 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     university: "Assam University",
     category: "DSC",
     full_marks: 100,
+    learning_outcomes:
+      "Students will gain a comprehensive understanding of the biochemistry underlying metabolic processes, enabling them to analyze and explain metabolic phenomena.",
     units: [
       {
         unit: 1,
@@ -8156,7 +8370,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         unit: 5,
         name: "Bioenergetics",
         topics: [
-          "Concept of oxidative phosphorylation, Redox systems, concept of free energy Chemiosmotic theory and mitochondrial respiratory chain Inhibitors and un-couplers of Electron Transport System 31 Course outcome: Students will gain a comprehensive understanding of the biochemistry underlying metabolic processes, processes, enabling them to analyze and explain metabolic phenomena.",
+          "Concept of oxidative phosphorylation, Redox systems, concept of free energy Chemiosmotic theory and mitochondrial respiratory chain Inhibitors and un-couplers of Electron Transport System 31",
           "phenomena.",
         ],
       },
@@ -8168,7 +8382,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Watson, J.D., Baker, T.A., Bell, S.P., Gann, A., Levine, M. and Losick, R. (2008). Molecular Biology of the Gene, VI Edition, Cold Spring Harbor Lab. Press, Pearson Pub..",
     ],
   },
-  {
+    {
     paper_code: "ZOODSC303P",
     paper_name: "Practical - III",
     semester: 5,
@@ -8178,6 +8392,8 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     university: "Assam University",
     category: "DSC",
     full_marks: 100,
+    learning_outcomes:
+      "Students will demonstrate proficiency in applying physiological and biochemical principles to explain and interpret animal metabolic processes.",
     units: [
       {
         unit: 0,
@@ -8186,14 +8402,14 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
           ".",
           "Determination of ABO Blood group Enumeration of red blood cells and white blood cells using haemocytometer Estimation of haemoglobin using haemoglobinometer Preparation of haemin and haemochromogen crystals Recording of blood pressure using a sphygmomanometer Examination of sections of mammalian oesophagus, stomach, duodenum, ileum, rectum liver, pancreas, trachea, lung, kidney using permanent slides/ micro-photographs.",
           "Biochemistry of Metabolic Processes WPWNS",
-          "v solutions byy L w y’ method Estimation of total p protein in given Lowry’s To study the enzymatic activity of Trypsin and Lipase Detection of Alkaline Phosphatase assay from tissue Estimation of glucose Demonstration of effect of inhibitors on activity of Salivary amylase Course outcome: Students will demonstrate proficiency in applying physiological and biochemical principles to explain and interpret animal metabolic processes.",
+          "v solutions byy L w y’ method Estimation of total p protein in given Lowry’s To study the enzymatic activity of Trypsin and Lipase Detection of Alkaline Phosphatase assay from tissue Estimation of glucose Demonstration of effect of inhibitors on activity of Salivary amylase",
           "processes.",
           "32",
         ],
       },
     ],
   },
-  {
+    {
     paper_code: "ZOODSM301T",
     paper_name: "Genetics & Molecular Biology",
     semester: 5,
@@ -8203,6 +8419,8 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     university: "Assam University",
     category: "DSM",
     full_marks: 100,
+    learning_outcomes:
+      "Students will able to demonstrate a comprehensive understanding of genetics and molecular biology, including the ability to analyze genetic data. biology, data.",
     units: [
       {
         unit: 1,
@@ -8215,7 +8433,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         unit: 2,
         name: "Linkage, Crossing Over and Mutation",
         topics: [
-          "Linkage –— types of linkage, linkage groups and significance Crossing over –— types of crossing over, mechanism and significance Mutation –— Gene and chromosome mutations",
+          "Linkage –— types of linkage groups and significance Crossing over –— types of crossing over, mechanism and significance Mutation –— Gene and chromosome mutations",
         ],
       },
       {
@@ -8240,7 +8458,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         topics: [
           "DNA replication – — types and mechanism of DNA replication",
           "RNA polymerases, mechanism of transcription if Prokaryotes",
-          "Genetic code, mechanism of translation in Prokaryotes Course Outcome: Students will able to demonstrate a comprehensive understanding of genetics and molecular biology, including the ability to analyze genetic data.",
+          "Genetic code, mechanism of translation in Prokaryotes",
           "biology, data.",
         ],
       },
@@ -8255,7 +8473,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Bruce Alberts, Alexander Johnson, Julian Lewis, Martin Raff, Keith Roberts, Peter Walter: Molecular Biology of the Cell, IV [V Edition.",
     ],
   },
-  {
+    {
     paper_code: "ZOODSM302T",
     paper_name: "Evolution & Adaptation",
     semester: 5,
@@ -8265,6 +8483,8 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     university: "Assam University",
     category: "DSM",
     full_marks: 100,
+    learning_outcomes:
+      "Students will demonstrate a comprehensive understanding of evolutionary biology, its relevance to the study of life, and the ability to critically evaluate and explain biology, of life, evolutionary processes and patterns.",
     units: [
       {
         unit: 1,
@@ -8304,7 +8524,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         unit: 5,
         name: "Adaptations",
         topics: [
-          "Adaptations Adaptations –— physical, physiological and habitat adaptations and their significance Different types of adaptation: Aquatic, Volant, Cursorial, Fossorial, Arid, and Arboreal Colouration and mimicry Course Outcome: Students will demonstrate a comprehensive understanding of evolutionary biology, its relevance to the study of life, and the ability to critically evaluate and explain biology, of life, evolutionary processes and patterns.",
+          "Adaptations –— physical, physiological and habitat adaptations and their significance Different types of adaptation: Aquatic, Volant, Cursorial, Fossorial, Arid, and Arboreal Colouration and mimicry",
           "patterns.",
         ],
       },
@@ -8316,7 +8536,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
 
   // ── Semester VI ────────────────────────────────────────────────────────
 
-  {
+    {
     paper_code: "ZOODSC351T",
     paper_name: "Molecular Biology",
     semester: 6,
@@ -8326,6 +8546,8 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     university: "Assam University",
     category: "DSC",
     full_marks: 100,
+    learning_outcomes:
+      "Students will be able to demonstrate a comprehensive understanding of the molecular basis of biological processes. of processes.",
     units: [
       {
         unit: 1,
@@ -8361,7 +8583,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         topics: [
           "Mechanism of DNA Repair",
           "Types and mechanism of gene mutation, Mutagens",
-          "Basic concept of Transposons and Transposable element Course Outcome: Students will be able to demonstrate a comprehensive understanding of the molecular basis of biological processes.",
+          "Basic concept of Transposons and Transposable element",
           "of processes.",
         ],
       },
@@ -8374,7 +8596,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Watson, J.D., Baker, T.A., Bell, S.P., Gann, A., Levine, M. and Losick, R. (2008). Molecular Biology of the Gene, VI Edition, Cold Spring Harbor Lab. Press, Pearson Pub.",
     ],
   },
-  {
+    {
     paper_code: "ZOODSC352T",
     paper_name: "Evolutionary Biology",
     semester: 6,
@@ -8384,6 +8606,8 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     university: "Assam University",
     category: "DSC",
     full_marks: 100,
+    learning_outcomes:
+      "Students will demonstrate a comprehensive understanding of evolutionary biology, its relevance to the study of life, and the ability to critically evaluate and explain biology, of life, evolutionary processes and patterns. evolutionary processes and patterns.",
     units: [
       {
         unit: 1,
@@ -8427,7 +8651,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
           "Distribution of animals, types",
           "Continental drift",
           "Barriers: Extrinsic and intrinsic barriers",
-          "Animal Dispersal — – means of dispersal 36 Course Outcome: Students will demonstrate a comprehensive understanding of evolutionary biology, its relevance to the study of life, and the ability to critically evaluate and explain biology, of life, evolutionary processes and patterns.",
+          "Animal Dispersal — – means of dispersal 36",
           "evolutionary processes and patterns.",
         ],
       },
@@ -8436,7 +8660,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "* Douglas, J. Futuyma (2006). Evolutionary Biology. Sinauer Associates Inc.,US.; III Revised Edition * Ridley, M (2004). Evolution. III Edition Blackwell publishing * Hall, B.K. and Hallgrimson, B (2008). Evolution. IV Edition. Jones and Barlett Publishers. * Campbell, N.A. and Reece J.B (2011). Biology. IX Edition. Pearson, Benjamin, * Rastogi VB (2018). Organic Evolution. III Edition. MedTech * Pevsner, J (2009). Bioinformatics and Functional Genomics. II Edition Wiley-Blackwell * Darlington PJ (1980). Zoogeography: The Geographical Distribution of Animals. R. E. Krieger Publishing Company",
     ],
   },
-  {
+    {
     paper_code: "ZOODSC353T",
     paper_name: "Reproductive & Developmental Biology",
     semester: 6,
@@ -8446,6 +8670,8 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     university: "Assam University",
     category: "DSC",
     full_marks: 100,
+    learning_outcomes:
+      "Students will be able to comprehend and apply the knowledge of reproductive and developmental biology to analyze and explain the diverse reproductive strategies and developmental process.",
     units: [
       {
         unit: 1,
@@ -8485,7 +8711,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         topics: [
           "Metamorphosis: Changes, hormonal regulations in amphibians and insects",
           "Regeneration: Modes of regeneration, epimorphosis, morphallaxis and compensatory regeneration (with one example each)",
-          "Stem cell (ESC), Amniocentesis Course Outcome: Students will be able to comprehend and apply the knowledge of reproductive and developmental biology to analyze and explain the diverse reproductive strategies and developmental process.",
+          "Stem cell (ESC), Amniocentesis",
           "process.",
         ],
       },
@@ -8496,7 +8722,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "* Lewis Wolpert (2002). Principles of Development. II Edition, Oxford University Press * Knobil, E. et al. (eds). The Physiology of Reproduction. Raven Press Ltd. * Bolander FF (2004). Molecular Endocrinology. III Edition, Academic Press",
     ],
   },
-  {
+    {
     paper_code: "ZOODSC354P",
     paper_name: "Practical - IV",
     semester: 6,
@@ -8506,6 +8732,8 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     university: "Assam University",
     category: "DSC",
     full_marks: 100,
+    learning_outcomes:
+      "Students will be able to apply molecular biology techniques and principles to investigate evolutionary relationships, processes, and developmental relationships, reproductive processes, mechanisms in various organisms.",
     units: [
       {
         unit: 0,
@@ -8523,13 +8751,13 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
           "38 Developmental Biology:",
           "Study of whole mounts and sections of developmental stages of frog through permanent slides: Cleavage stages, blastula, gastrula",
           "Study of whole mounts of developmental stages of chick through permanent slides: Primitive streak (13 and 18 hours), 21, 24, 28, 33, 36, 48, 72, and 96 hours of 18 of incubation",
-          "Study of the developmental stages and life cycle of Drosophila through audio-visual aids Course outcome: Students will be able to apply molecular biology techniques and principles to investigate evolutionary relationships, processes, and developmental relationships, reproductive processes, mechanisms in various organisms.",
+          "Study of the developmental stages and life cycle of Drosophila through audio-visual aids",
           "organisms.",
         ],
       },
     ],
   },
-  {
+    {
     paper_code: "ZOODSM351P",
     paper_name: "Practical",
     semester: 6,
@@ -8539,6 +8767,8 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     university: "Assam University",
     category: "DSM",
     full_marks: 100,
+    learning_outcomes:
+      "Students will be able to apply their knowledge and skills to analyze and interpret biological phenomena at the cellular, genetic, molecular, cellular, histological, genetic, molecular, and evolutionary levels.",
     units: [
       {
         unit: 0,
@@ -8554,7 +8784,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
           "Study of fossil evidences from plaster cast models and pictures",
           "Study of homology and analogy from suitable specimens/ pictures Molecular Biology:",
           "Study of Polytene chromosomes from Chironomous / Drosophila larvae",
-          "Quantitative estimation of DNA using colorimeter or spectrophotometer Course Outcome: Students will be able to apply their knowledge and skills to analyze and interpret biological phenomena at the cellular, genetic, molecular, cellular, histological, histological, genetic, molecular, and evolutionary levels.",
+          "Quantitative estimation of DNA using colorimeter or spectrophotometer",
           "levels.",
           "39",
         ],
@@ -8564,7 +8794,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
 
   // ── Semester VII ───────────────────────────────────────────────────────
 
-  {
+    {
     paper_code: "ZOODSC401T",
     paper_name: "Immunology & Bio-technology",
     semester: 7,
@@ -8574,6 +8804,8 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     university: "Assam University",
     category: "DSC",
     full_marks: 100,
+    learning_outcomes:
+      "Students will be able to demonstrate a comprehensive understanding of immunology and biotechnology, and apply their knowledge to address challenges in animal biotechnology, health and biomedical research.",
     units: [
       {
         unit: 1,
@@ -8601,7 +8833,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         name: "Basics of Biotechnology",
         topics: [
           "Recombinant DNA Technology, Restriction enzymes, DNA ligase, Polymerase etc.",
-          "Principles of Gene Cloning, Cloning Vehicles: Plasmids, Cosmids, Lamda Lamda_ phage.",
+          "Principles of Gene Cloning Vehicles: Plasmids, Cosmids, Lamda Lamda_ phage.",
           "Selectable and Screening markers.",
           "Expression vector",
           "Genomic and cDNA library, Methods of gene delivery, DNA Fingerprinting and DNA microarrays, Blue-white screening.",
@@ -8611,7 +8843,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         unit: 4,
         name: "Applied Biotechnology I",
         topics: [
-          "Animal Tissue Culture: Culture media, Cell lines and applications, Transgenic animals, Gene therapy, Gene Knockout, Animal cloning",
+          "Animal Tissue Culture media, Cell lines and applications, Transgenic animals, Gene therapy, Gene Knockout, Animal cloning",
           "Gene Therapy.",
           "Production of recombinant proteins:",
         ],
@@ -8626,7 +8858,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
           "Drug discovery method (Basic concepts)",
           "Importance, Goal, Scope",
           "Genomics, Transcriptomics, Systems Biology, Functional Genomics, Metabolomics.",
-          "40 Course Outcome: Students will be able to demonstrate a comprehensive understanding of immunology and biotechnology, and apply their knowledge to address challenges in animal biotechnology, health and biomedical research.",
+          "40",
           "research.",
         ],
       },
@@ -8637,7 +8869,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "* Abbas, K. Abul and Lechtman H. Andrew (2003.) (2003-) Cellular and Molecular Immunology. V Edition. Saunders Publication. * Coico R., and Sunshine G (2015). Immunology: A short course, VII Edition. WILEY Blackwell * Brown T. A (2016). Gene Cloning & DNA Analysis: An Introduction, VIII Edition. WILEY Blackwell * Thieman WJ and Palladino MA (2015). Introduction To Biotechnology. III Edition. Pearson India * Glick BR, Patten CL (2022). Molecular Biotechnology: Principles and Applications of Recombinant DNA. VI Edition. ASM Press",
     ],
   },
-  {
+    {
     paper_code: "ZOODSC402T",
     paper_name: "Toxicology & Environmental Monitoring",
     semester: 7,
@@ -8647,6 +8879,8 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     university: "Assam University",
     category: "DSC",
     full_marks: 100,
+    learning_outcomes:
+      "Students will be able to assess and mitigate the impacts of toxins on the environment and understand the importance of environmental monitoring in maintaining ecosystem health.",
     units: [
       {
         unit: 1,
@@ -8683,17 +8917,17 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
           "Osmoregulation in freshwater and marine environment Digestive system adaptations for different diets",
           "Osmoregulation in terrestrial environment",
           "Temperature regulation in animals –— ectotherms and endotherms",
-          "Bioluminescence in animals Course Outcome: Students will be able to assess and mitigate the impacts of toxins on the environment and understand the importance of environmental monitoring in maintaining ecosystem health.",
+          "Bioluminescence in animals",
           "health.",
         ],
       },
     ],
     reference_books: [
-      "N. Samyer, P.L. McCarthy and G.E. Parkin, 2002. Chemistry for Environmental Engineering and Science. John Harvey Press",
+      "C.N. Samyer, P.L. McCarthy and G.E. Parkin, 2002. Chemistry for Environmental Engineering and Science. John Harvey Press",
       "* H.H. Ramp, 2000. Laboratory manual for the extinction of water, waste water and soil. Wiley-VCH * K. Pansey, J.P. Shukla and S.P. Trivedi, 2006. Fundamentals of Toxicology. New Central Book Agency(P) Ltd. * Krut Schmidt-Nielsen, 2002. Animal Physiology- Adaptation and Environment, Cambridge University Press * D. Randall, W ’ Animal Physiology: y M W. Burgger and K. F French, 2001. Eckert’s Mechnisms and Adaptations. W.H. Freeman & Co Ltd.",
     ],
   },
-  {
+    {
     paper_code: "ZOODSC403T",
     paper_name: "Animal Behaviour & Chronobiology",
     semester: 7,
@@ -8703,6 +8937,8 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     university: "Assam University",
     category: "DSC",
     full_marks: 100,
+    learning_outcomes:
+      "Students will be able to explain and predict animal behaviour patterns, and understand the importance of chronobiology in maintaining biological rhythms.",
     units: [
       {
         unit: 1,
@@ -8756,7 +8992,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
           "Types and characteristics of biological rhythms: Short- and Long- term rhythms",
           "Circadian rhythms, Tidal rhythms, Lunar rhythms, Circannual rhythms",
           "Concept of synchronization and masking",
-          "Photoperiod and regulation seasonal reproduction of vertebrates Course Outcome: Students will be able to explain and predict animal behaviour patterns, patterns, and understand the importance of chronobiology in maintaining biological rhythms.",
+          "Photoperiod and regulation seasonal reproduction of vertebrates",
           "rhythms.",
         ],
       },
@@ -8769,7 +9005,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Attenborough D (2022). The Trials of Life: AA Natural History of Animal Behaviour. William Collins",
     ],
   },
-  {
+    {
     paper_code: "ZOODSC404P",
     paper_name: "Practical - V",
     semester: 7,
@@ -8779,6 +9015,8 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     university: "Assam University",
     category: "DSC",
     full_marks: 100,
+    learning_outcomes:
+      "Students will be able to demonstrate proficiency in practical techniques of immunology, biotechnology, toxicology, environmental monitoring, and analyzing animal behavior data.",
     units: [
       {
         unit: 0,
@@ -8793,17 +9031,16 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
           "Demonstration of Leukocyte culture technique from peripheral blood cells.",
           "Toxicology and Environmental Monitoring:",
           "Determination of BOD and COD of water from different sources",
-          "Determination of LC50/LD50 of selected pollutants in suitable indicator aquatic species like fish, water flea of tadpoles Animal Behaviour: Behaviour: To study nests and nesting habits of the birds and social insects.",
+          "Determination of LC50/LD50 of selected pollutants in suitable indicator aquatic species like fish, water flea of tadpoles Animal Behaviour: To study nests and nesting habits of the birds and social insects.",
           "To study geotaxis behaviour in earthworm.",
           "To study the phototaxis behaviour in insect larvae.",
           "Visit to National Park/ Wildlife sanctuary/ Biodiversity park/Places of Zoological importance to study Animal behaviour and submission of an academic field report on such visits/Project work.",
-          "Course Outcome: Students will be able to demonstrate proficiency in practical techniques of immunology, immunology, biotechnology, biotechnology, toxicology, toxicology, environmental monitoring, monitoring, and analyzing animal behavior data.",
           "data.",
         ],
       },
     ],
   },
-  {
+    {
     paper_code: "ZOODSM401T",
     paper_name: "Evolution & Adaptation",
     semester: 7,
@@ -8813,6 +9050,8 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     university: "Assam University",
     category: "DSM",
     full_marks: 100,
+    learning_outcomes:
+      "Students will demonstrate a comprehensive understanding of evolutionary biology, its relevance to the study of life, and the ability to critically evaluate and explain evolutionary processes and patterns.",
     units: [
       {
         unit: 1,
@@ -8855,7 +9094,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
           "Adaptations – physical, physiological and habitat adaptations and their",
           "Introduction to adaptations — significance",
           "Different types of adaptation: Aquatic, Volant, Cursorial, Fossorial, Arid, and Arboreal",
-          "Colouration and mimicry Course Outcome: Students will demonstrate a comprehensive understanding of evolutionary biology, biology, its relevance to the study of life, life, and the ability to critically evaluate and explain evolutionary processes and patterns.",
+          "Colouration and mimicry",
           "patterns.",
         ],
       },
@@ -8868,7 +9107,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
 
   // ── Semester VIII ──────────────────────────────────────────────────────
 
-  {
+    {
     paper_code: "ZOODSC451T",
     paper_name: "Research Methodology / Bio-techniques & Biostatistics",
     semester: 8,
@@ -8878,6 +9117,8 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     university: "Assam University",
     category: "DSC",
     full_marks: 100,
+    learning_outcomes:
+      "Students will be able to effectively utilize biotechniques and biostatistics to conduct and analyze zoological research.",
     units: [
       {
         unit: 1,
@@ -8925,7 +9166,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         topics: [
           "Correlation, uses and interpretations",
           "Regression: Simple linear regression, lines of regression, interpretation of the regression coefficients",
-          "Testing of Hypothesis: Types of hypotheses, Types of error, Standard error of mean, Sampling distribution (t-test and Chi-square test, F-test) 46 Course outcome: Students will be able to effectively utilize biotechniques and biostatistics to conduct and analyze zoological research.",
+          "Testing of Hypothesis: Types of hypotheses, Types of error, Standard error of mean, Sampling distribution (t-test and Chi-square test, F-test) 46",
           "research.",
         ],
       },
@@ -8934,7 +9175,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "* Hofmann A, Clokie S (2018). Wilson and Walkers Principles and Techniques of Biochemistry and Molecular Biology. VIII VII Edition. Cambridge University Press. * Dillon PF (2012). Biophysics: A Physiological Approach. Cambridge University Press * Karp G. (2010) Cell and Molecular Biology: Concepts and Experiments. VI Edition. John Wiley and Sons. Inc. * Gupta PK (2022). Biotechnology, Immunology, Biotechniques & Biostatistics. II Edition. Medtech Science Press * Rana SVS (2018). Biotechniques (Theory & Practice). III Edition. Rastogi Publications * Zar JH (2014). Biostatistical Analysis. V Edition. Pearson Education India",
     ],
   },
-  {
+    {
     paper_code: "ZOODSC452T",
     paper_name: "Fish & Fisheries",
     semester: 8,
@@ -8944,6 +9185,8 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     university: "Assam University",
     category: "DSC",
     full_marks: 100,
+    learning_outcomes:
+      "Students will be able to analyze and evaluate fish populations, habitats, and fisheries, and propose sustainable strategies for their conservation and management.",
     units: [
       {
         unit: 1,
@@ -9006,7 +9249,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
           "Fish diseases: Bacterial, viral and parasitic",
           "EUS",
           "Preservation and processing of harvested fish",
-          "Fishery by-products Course Outcome: Students will be able to analyze and evaluate fish populations, populations, habitats, habitats, and fisheries, fisheries, and propose sustainable strategies for their conservation and management.",
+          "Fishery by-products",
           "management.",
         ],
       },
@@ -9014,14 +9257,14 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     reference_books: [
       "Q Bone and R Moore, Biology of Fishes, Talyor and Francis Group, CRC Press, U.K.",
       "H. Evans and J. D. Claiborne, The Physiology of",
-      "H. of Fishes, Taylor and Francis Group, CRC Press, UK",
+      "D.H. of Fishes, Taylor and Francis Group, CRC Press, UK",
       "von der Emde, R.J. Mogdans and B.G. Kapoor. The Senses of Fish: Adaptations for the Reception of Natural Stimuli, Springer, Netherlands",
-      "B.L. Srivastava, Fish Biology, Narendra Publishing House",
+      "C.B.L. Srivastava, Fish Biology, Narendra Publishing House",
       "J.R. Norman, A history of Fishes, Hill and Wang Publishers",
       "S.S. §.S. Khanna and H.R. Singh, A text book of Fish Biology and Fisheries, Narendra Publishing House",
     ],
   },
-  {
+    {
     paper_code: "ZOODSC453T",
     paper_name: "Applied Zoology",
     semester: 8,
@@ -9031,6 +9274,8 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     university: "Assam University",
     category: "DSC",
     full_marks: 100,
+    learning_outcomes:
+      "Students will be able to apply zoological concepts and techniques to address practical challenges in areas such as wildlife conservation, animal husbandry, and sustainable resource management.",
     units: [
       {
         unit: 1,
@@ -9071,7 +9316,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         name: "Tool and Techniques in Wildlife Conservation",
         topics: [
           "Tool and Techniques in Wildlife Conservation Methods for habitat assessment and mapping Habitat restoration techniques and approaches Wildlife monitoring — – Acoustic, Radio telemetry, GPS tracking, Conservation drones and Camera trapping",
-          "Geospatial analysis, Artificial intelligence and machine learning in conservation Course Outcome: Students will be able to apply zoological concepts and techniques to address practical challenges in areas such as wildlife conservation, conservation, animal husbandry, husbandry, and sustainable resource management.",
+          "Geospatial analysis, Artificial intelligence and machine learning in conservation",
           "management.",
         ],
       },
@@ -9082,7 +9327,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "* Chatterjee KD (2019). Parasitology (Protozoology and Helminthology). CBS, 13\" Edition nd * Selby C. Beekeeping: A Beginner's Guide to Backyard Beekeeping. 22™ Edition * Prost, P. J. (1962). Apiculture. Oxford and IBH, New Delhi. * Ullal SR, Narastmhanna Narasimhanna MN (1981). Handbook of practical sericulture. Central Silk Board, Bombay. * Shukla GS and Upadhyay VB (2016). Economic Zoology. Rastogi Publications. 55\"th Edition * Islam A (2020). A Textbook of Economic Zoology. Dreamtech Press * M x y Extension x Mathialagan P (2020). Textbook of Animal H Husbandry: Education. CBS Publishers & Distributors; 44\"th Edition * Banerjee GC (2019). Textbook of Animal Husbandry. Oxford; 8th Edition * Bookhout, T.A. (1996). Research and Management Techniques for Wildlife and Habitats, 5th Sth Edition. The Wildlife Society, Allen Press. * Sutherland WJ. (2000). The Conservation Handbook: Research, Management and Policy. Blackwell Sciences * Fang F, Tambe M, Dilkina B, Plumptre AJ (2019). Artificial Intelligence and Conservation. Cambridge University Press",
     ],
   },
-  {
+    {
     paper_code: "ZOODSC454T",
     paper_name: "Comparative Anatomy & Sense Organs of Vertebrates",
     semester: 8,
@@ -9092,6 +9337,8 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     university: "Assam University",
     category: "DSC",
     full_marks: 100,
+    learning_outcomes:
+      "Students will gain a comprehensive understanding of comparative anatomy and sense organs of vertebrates, enabling them to interpret and evaluate the of vertebrates, anatomical diversity and sensory adaptations in the animal kingdom.",
     units: [
       {
         unit: 1,
@@ -9128,7 +9375,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         unit: 5,
         name: "Sense Organs",
         topics: [
-          "Sense Organs Classification of receptors, chemoreceptors, mechanoreceptors and magnetoreception Brief account of visual receptors in human Brief account of auditory receptors in human Course Outcome: Students will gain a comprehensive understanding of comparative anatomy and sense organs of vertebrates, enabling them to interpret and evaluate the of vertebrates, anatomical diversity and sensory adaptations in the animal kingdom.",
+          "Sense Organs Classification of receptors, chemoreceptors, mechanoreceptors and magnetoreception Brief account of visual receptors in human Brief account of auditory receptors in human",
           "kingdom.",
         ],
       },
@@ -9141,7 +9388,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Hildebrand M (2001). Analysis of Vertebrate Structure. John Wiley & Sons Inc; 55\" Edition.",
     ],
   },
-  {
+    {
     paper_code: "ZOODSM451T",
     paper_name: "Biological Techniques",
     semester: 8,
@@ -9151,6 +9398,8 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     university: "Assam University",
     category: "DSM",
     full_marks: 100,
+    learning_outcomes:
+      "Students will be able to effectively utilize biotechniques and biostatistics to conduct and analyze zoological research.",
     units: [
       {
         unit: 1,
@@ -9200,7 +9449,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
           "5: Biostatistics II I",
           "Correlation, uses and interpretations",
           "Regression: Simple linear regression, lines of regression, interpretation of the regression coefficients",
-          "Testing of Hypothesis: Types of hypotheses, Types of error, Standard error of mean, Sampling distribution (t-test and Chi-square test, F-test) Course outcome: Students will be able to effectively utilize biotechniques and biostatistics to conduct and analyze zoological research.",
+          "Testing of Hypothesis: Types of hypotheses, Types of error, Standard error of mean, Sampling distribution (t-test and Chi-square test, F-test)",
           "research.",
           "51",
         ],
@@ -11209,7 +11458,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
   // Source: SYLLABUS.md (Assam University, NEP 2020 FYUGP)
   // ══════════════════════════════════════════════════════════════════════════
   // ── Semester 1 ─────────────────────────────────────────────────────────
-  {
+    {
     paper_code: "ASMDSC101T",
     paper_name: "অসমীয়া সাহিত্যৰ বুৰঞ্জী (প্ৰাচীন কালৰ পৰা মধ্যযুগলৈ)",
     semester: 1,
@@ -11261,7 +11510,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "অসমীয়া সাহিত্যত দৃষ্টিপাত : হেমন্ত কুমাৰ শৰ্মা অসমীয়া সাহিত্যৰ বুৰঞ্জী (দ্বিতীয় খণ্ড) : শিৱনাথ বৰ্মন অসমীয়া জনসাহিত্য : প্রফুল্ল দত্ত গোস্বামী অসমীয়া লোকসাহিত্য : প্রহ্লাদ কুমাৰ বৰুৱা (সম্পা) অসমীয়া লোকসাহিত্যৰ ৰূপৰেখা : লীলা গগৈ অসমীয়া লোকসাহিত্য : শশী শৰ্মা অসমীয়া সাহিত্যৰ পূৰ্ণ ইতিহাস : হৰিনাথ শৰ্মা দলৈ ঐতিহাসিক পটভূমিত মহাপুৰুষ শংকৰদেৱ : বাপচন্দ্ৰ মহন্ত বৈষ্ণৱ যুগৰ অসমীয়া সাহিত্য : ভূৱনেশ্বৰী বৈশ্য Aspects of Early Assamese Literature : Banikanta Kakati (Ed..) Studies in the Literature of Assam : Surjya Kumar Bhuyan",
     ],
   },
-  {
+    {
     paper_code: "ASMDSC102T",
     paper_name: "অসমীয়া ভাষাৰ ইতিহাস",
     semester: 1,
@@ -11314,7 +11563,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     ],
   },
   // ── Semester 2 ─────────────────────────────────────────────────────────
-  {
+    {
     paper_code: "ASMDSC151T",
     paper_name: "অসমীয়া সাহিত্যৰ বুৰঞ্জী (আধুনিক যুগৰ পৰা সাম্প্ৰতিকলৈ)",
     semester: 2,
@@ -11367,7 +11616,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "অসমীয়া সাহিত্যৰ ৰূপৰেখা : মহেশ্বৰ নেওগ অসমীয়া উপন্যাসৰ ইতিহাস : গোবিন্দ প্ৰসাদ শৰ্মা অসমীয়া সাহিত্যৰ বুৰঞ্জী (দ্বিতীয় খণ্ড) : শিৱনাথ বৰ্মন (সম্পা.) অসমীয়া চুটিগল্পৰ অধ্যয়ন : প্রহ্লাদ কুমাৰ বৰুৱা অসমীয়া উপন্যাসৰ গতিধাৰা : সত্যেন্দ্ৰনাথ শৰ্মা অসমীয়া উপন্যাসৰ ভূমিকা : সত্যেন্দ্ৰনাথ শৰ্মা প্ৰসংগ : উনবিংশ শতিকাৰ অসমীয়া সাহিত্য : উমেশ ডেকা আধুনিক অসমীয়া সাহিত্যৰ পৰিচয় : লীলা গগৈ(সম্পা.) অৰুনোদই : মহেশ্বৰ নেওগ(সম্পা.) উনবিংশ শতিকাৰ অসম সংবাদ : যোগেন্দ্ৰ নাৰায়ণ ভূঞা এশ বছৰৰ অসমীয়া উপন্যাস : নগেন ঠাকুৰ(সম্পা.) জোনাকী : নগেন শইকীয়া (সম্পা.) Background of Modern Assamese Literature : Nagen Saikia",
     ],
   },
-  {
+    {
     paper_code: "ASMDSC152T",
     paper_name: "ব্যাকৰণ আৰু অসমীয়া ভাষাৰ ব্যাকৰণ",
     semester: 2,
@@ -11420,7 +11669,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     ],
   },
   // ── Semester 3 ─────────────────────────────────────────────────────────
-  {
+    {
     paper_code: "ASMDSC201T",
     paper_name: "ভাষাৰ স্বৰূপ আৰু অসমীয়া ভাষা",
     semester: 3,
@@ -11473,7 +11722,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Assamese : Its Formation and Development : Banikanta Kakati The Origin and Growth of the Assamese Language : Dimbeswar Neog Studies in Assamese Vocabulary : Ramesh Pathak Language : Edward Sapir An Introduction to Descriptive Linguistics : H.A. Gleason উপভাষা আৰু অসমৰ উপভাষা : দীপ্তি ফুকন পাটগিৰি (সম্পা) ভাষা জিজ্ঞাসা : লীলাৱতী শইকীয়া বৰা আৰু দীপ্তি ফুকন পাটগিৰি (সম্পা)",
     ],
   },
-  {
+    {
     paper_code: "ASMDSC202T",
     paper_name: "অসমীয়া কবিতা (নতুন আৰু পুৰণি)",
     semester: 3,
@@ -11526,7 +11775,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     ],
   },
   // ── Semester 4 ─────────────────────────────────────────────────────────
-  {
+    {
     paper_code: "ASMDSC251T",
     paper_name: "ভাষাবিজ্ঞানৰ প্ৰাথমিক পৰিচয়",
     semester: 4,
@@ -11539,9 +11788,9 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     units: [
       {
         unit: 1,
-        name: "ভাষাবিজ্ঞানৰ সংজ্ঞা,ভাষাবিজ্ঞানৰ শাখা",
+        name: "ভাষাবিজ্ঞানৰ সংজ্ঞা, ভাষাবিজ্ঞানৰ শাখা",
         topics: [
-          "ভাষাবিজ্ঞানৰ সংজ্ঞা,ভাষাবিজ্ঞানৰ শাখা-প্রশাখা : বর্ণনাত্মক, ঐতিহাসিক, তুলনামূলক, বৈপৰীত্যমূলক,সমাজ-ভাষাবিজ্ঞান, মনো-ভাষাবিজ্ঞান, ভূ-ভাষাবিজ্ঞান, উপভাষা বিজ্ঞান",
+          "ভাষাবিজ্ঞানৰ সংজ্ঞা, ভাষাবিজ্ঞানৰ শাখা-প্রশাখা : বর্ণনাত্মক, ঐতিহাসিক, তুলনামূলক, বৈপৰীত্যমূলক, সমাজ-ভাষাবিজ্ঞান, মনো-ভাষাবিজ্ঞান, ভূ-ভাষাবিজ্ঞান, উপভাষা বিজ্ঞান",
         ],
       },
       {
@@ -11577,7 +11826,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "ভাষা বিজ্ঞান : উপেন্দ্ৰনাথ গোস্বামী ভাষা-সাহিত্যৰ বিবিধ চিন্তা : অপর্ণা কোঁৱৰ ভাষাবিজ্ঞান উপক্ৰমণিকা : অপর্ণা কোঁৱৰ ভাষাতত্ত্ব : দীপ্তি ফুকন পাটগিৰি ভাষাৰ ইতিবৃত্ত : ভীমকান্ত বৰুৱা আধুনিক ভাষা বিজ্ঞানৰ পৰিচয় : ফণীন্দ্ৰ নাৰায়ণ দত্তবৰুৱা ভাষা বিজ্ঞানৰ ভূমিকা : ৰমেশ পাঠক ভাষা বিজ্ঞানৰ প্ৰৱেশ : বসন্ত কুমাৰ ভট্টাচাৰ্য ধ্বনি বিজ্ঞানৰ ভূমিকা : গোলোক চন্দ্ৰ গোস্বামী Language : Edward Sapir Elements of the Science of Language : IJS Taraporewala A Course in Modern Linguistics : C.F. Hocket উপভাষা বিজ্ঞান : দীপংকৰ মৰল ভাষা-চিন্তা বিচিত্রা : লীলাৱতী শইকীয়া বৰা (সম্পা.) ভাষা আৰু ভাষা চিন্তা : নগেন ঠাকুৰ অসমীয়া ৰূপতত্ত্বৰ মৌলিক বিচাৰ : উপেন ৰাভা হাকাচাম সাধাৰণ ভাষাবিজ্ঞান আৰু অসমীয়া ভাষা : অনুৰাধা শৰ্মা ভাষা, ভাষাবিজ্ঞান আৰু উপভাষা : দীপ্তি ফুকন পাটগিৰি (সম্পা) অসমত ভাষা সম্পর্কীয় অধ্যয়নৰ গতি-প্ৰকৃতি : দীপকজ্যোতি মহন্ত",
     ],
   },
-  {
+    {
     paper_code: "ASMDSC252T",
     paper_name: "অসমীয়া নাটক (প্ৰাচীন আৰু আধুনিক)",
     semester: 4,
@@ -11629,7 +11878,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "অসমীয়া নাট্য সাহিত্য : সত্যেন্দ্ৰনাথ শৰ্মা জ্যোতি মনীষা : : প্ৰহ্লাদ কুমাৰ বৰুৱা অসমীয়া নাট্য সাহিত্যৰ জিলিকণি : হৰিচন্দ্ৰ ভট্টাচাৰ্য নাটক আৰু অভিনয় প্ৰসঙ্গ : সত্যপ্ৰসাদ বৰুৱা অসমীয়া সাহিত্যৰ সমীক্ষাত্মক ইতিবৃত্ত : সত্যেন্দ্ৰনাথ শৰ্মা মহাপুৰুষ শংকৰদেৱ আৰু মাধৱদেৱ : লক্ষ্মীনাথ বেজবৰুৱা নাটক আৰু অসমীয়া নাটক : শৈলেন ভৰালী নাটকৰ কথা : পোনা মহন্ত এবছাৰ্ড নাটক : মৃণাল জ্যোতি গোস্বামী স্বৰাজোত্তৰ কালৰ দুখন বিশেষ নাটক আহাৰ আৰু জন্ম : শৈলেন ভৰালী অৰুণ শৰ্মাৰ নাটক : সমীক্ষাত্মক বিশ্লেষণ : ৰঞ্জন ভট্টাচাৰ্য",
     ],
   },
-  {
+    {
     paper_code: "ASMDSC253T",
     paper_name: "অসমীয়া সংস্কৃতি",
     semester: 4,
@@ -11642,9 +11891,9 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     units: [
       {
         unit: 1,
-        name: "সংস্কৃতিৰ সংজ্ঞা,উপাদান আৰু স্বৰূপ",
+        name: "সংস্কৃতিৰ সংজ্ঞা, উপাদান আৰু স্বৰূপ",
         topics: [
-          "সংস্কৃতিৰ সংজ্ঞা,উপাদান আৰু স্বৰূপ",
+          "সংস্কৃতিৰ সংজ্ঞা, উপাদান আৰু স্বৰূপ",
         ],
       },
       {
@@ -11663,16 +11912,16 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       },
       {
         unit: 4,
-        name: "অসমৰ প্ৰাচীন ধৰ্মীয় পৰম্পৰা,অসমৰ নৱবৈষ্ণৱ ধৰ্ম আৰু সত্ৰীয়া সংস্কৃতি",
+        name: "অসমৰ প্ৰাচীন ধৰ্মীয় পৰম্পৰা, অসমৰ নৱবৈষ্ণৱ ধৰ্ম আৰু সত্ৰীয়া সংস্কৃতি",
         topics: [
-          "অসমৰ প্ৰাচীন ধৰ্মীয় পৰম্পৰা,অসমৰ নৱবৈষ্ণৱ ধৰ্ম আৰু সত্ৰীয়া সংস্কৃতি",
+          "অসমৰ প্ৰাচীন ধৰ্মীয় পৰম্পৰা, অসমৰ নৱবৈষ্ণৱ ধৰ্ম আৰু সত্ৰীয়া সংস্কৃতি",
         ],
       },
       {
         unit: 5,
-        name: "অসমৰ বিভিন্ন জনগোষ্ঠীৰ লোকাচাৰ আৰু লোকবিশ্বাস,পৰম্পৰাগত অসমৰ সাজপাৰ আৰু অয়",
+        name: "অসমৰ বিভিন্ন জনগোষ্ঠীৰ লোকাচাৰ আৰু লোকবিশ্বাস, পৰম্পৰাগত অসমৰ সাজপাৰ আৰু অয়",
         topics: [
-          "অসমৰ বিভিন্ন জনগোষ্ঠীৰ লোকাচাৰ আৰু লোকবিশ্বাস,পৰম্পৰাগত অসমৰ সাজপাৰ আৰু অয়-অলংকাৰ।",
+          "অসমৰ বিভিন্ন জনগোষ্ঠীৰ লোকাচাৰ আৰু লোকবিশ্বাস, পৰম্পৰাগত অসমৰ সাজপাৰ আৰু অয়-অলংকাৰ।",
           "(নিৰ্বাচিত জনগোষ্ঠী: কাৰ্বি, বড়ো, তিৱা, আদিবাসী)",
         ],
       },
@@ -11683,7 +11932,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     ],
   },
   // ── Semester 5 ─────────────────────────────────────────────────────────
-  {
+    {
     paper_code: "ASMDSC301T",
     paper_name: "সাহিত্য সমালোচনা: প্রাচ্য আৰু পাশ্চাত্য",
     semester: 5,
@@ -11734,7 +11983,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "নন্দনতত্ত্ব প্ৰাচ্য আৰু পাশ্চাত্য : ত্ৰৈলোক্যনাথ গোস্বামী সাহিত্য কলা আৰু তাৰ বিচাৰ : ত্ৰৈলোক্যনাথ গোস্বামী সাহিত্য সমালোচনা : ত্ৰৈলোক্যনাথ গোস্বামী সাহিত্য উপক্ৰমণিকা : মহেন্দ্ৰ বৰা কবিতাৰ ৰূপচ্ছায়া : কৰবী ডেকা হাজৰিকা কবিতাৰ সবিশেষ : ইমদাদ উল্লাহ কবিতাৰ দেহবিচাৰ : নৱকান্ত বৰুৱা সাহিত্য বিদ্যা পৰিক্ৰমা : তীৰ্থনাথ শৰ্মা ধ্বনি আৰু ৰসতত্ত্ব : মুকুন্দ মাধব শৰ্মা অসমীয়া কবিতাৰ ছন্দ : মহেন্দ্ৰ বৰা অসমীয়া ছন্দৰ শিল্পতত্ত্ব : মহেন্দ্ৰ বৰা অসমীয়া ছন্দশিল্পৰ ভূমিকা : নৱকান্ত বৰুৱা নাটক আৰু অসমীয়া নাটক : শৈলেন ভৰালী চুটিগল্প : উদয় দত্ত উপন্যাস : প্ৰ াদ কুমাৰ বৰুৱা উপন্যাস আৰু অসমীয়া উপন্যাস : গোবিন্দ প্ৰসাদ শৰ্মা সাহিত্যৰ সাজ : সোণাপতি দেৱশৰ্মা ট্ৰেজেদী বিচাৰ : শৈলেন ভৰালী",
     ],
   },
-  {
+    {
     paper_code: "ASMDSC302T",
     paper_name: "অসমীয়া চুটিগল্প আৰু উপন্যাস",
     semester: 5,
@@ -11787,7 +12036,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "সাহিত্য আলোচনা : ত্রৈলোক্যনাথ গোস্বামী উপন্যাস : বিচাৰ আৰু বিশ্লেষণ : শৈলেন ভৰালী চুটিগল্প : উদয় দত্ত",
     ],
   },
-  {
+    {
     paper_code: "ASMDSC303T",
     paper_name: "পালি-প্রাকৃত-অপভ্রংশ ভাষা, সাহিত্য আৰু ব্যাকৰণ",
     semester: 5,
@@ -11828,9 +12077,9 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       },
       {
         unit: 5,
-        name: "প্রাকৃত ব্যাকৰণ (বৰ্ণমালা, সন্ধি,শব্দৰূপ আৰু ধাতুৰূপ)",
+        name: "প্রাকৃত ব্যাকৰণ (বৰ্ণমালা, সন্ধি, শব্দৰূপ আৰু ধাতুৰূপ)",
         topics: [
-          "প্রাকৃত ব্যাকৰণ (বৰ্ণমালা, সন্ধি,শব্দৰূপ আৰু ধাতুৰূপ)",
+          "প্রাকৃত ব্যাকৰণ (বৰ্ণমালা, সন্ধি, শব্দৰূপ আৰু ধাতুৰূপ)",
         ],
       },
     ],
@@ -11845,7 +12094,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
   // Source: SYLLABUS.md (Assam University, NEP 2020 FYUGP)
   // ══════════════════════════════════════════════════════════════════════════
   // ── Semester 1 ─────────────────────────────────────────────────────────
-  {
+    {
     paper_code: "HISDSC101T",
     paper_name: "History of India from Earliest Times up to 300 BCE",
     semester: 1,
@@ -11855,6 +12104,8 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     programme: "FYUGP",
     university: "Assam University",
     category: "DSC",
+    learning_outcomes:
+      "After completing this course, the students will be able to understand about the historiographical trends, interpretation of the historical sources of ancient India, acquire knowledge about the Vedic Period, the rise of Jainism and Buddhism and about the history of our ancestors along with the cultural transitions.",
     units: [
       {
         unit: 1,
@@ -11919,7 +12170,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Thapar, Romilla: Early India from the Beginnings to 1300, London, 2002.",
     ],
   },
-  {
+    {
     paper_code: "HISDSC102T",
     paper_name: "History of India: From Mauryan ascendancy to Harsha Era",
     semester: 1,
@@ -11929,6 +12180,8 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     programme: "FYUGP",
     university: "Assam University",
     category: "DSC",
+    learning_outcomes:
+      "After completing this course, the students will be able to understand about the political achievements of the important dynasties of ancient India and their administration on the basis of some important sources.",
     units: [
       {
         unit: 1,
@@ -11996,7 +12249,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     ],
   },
   // ── Semester 2 ─────────────────────────────────────────────────────────
-  {
+    {
     paper_code: "HISDSC151T",
     paper_name: "History of Early Medieval India",
     semester: 2,
@@ -12006,6 +12259,8 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     programme: "FYUGP",
     university: "Assam University",
     category: "DSC",
+    learning_outcomes:
+      "After completing this course, the students will be able to understand about the political achievements of various dynasties of the early medieval period about the polity and culture, about the invasion by the Arabs from the northwest and the resistance made by the Indian rulers.",
     units: [
       {
         unit: 1,
@@ -12079,7 +12334,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Vaidya, C.V: History of Medieval Hindu India, Reprint, Gyan books, New Delhi, 2018.",
     ],
   },
-  {
+    {
     paper_code: "HISDSC152T",
     paper_name: "History of India from 1206 to 1526 CE",
     semester: 2,
@@ -12089,6 +12344,8 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     programme: "FYUGP",
     university: "Assam University",
     category: "DSC",
+    learning_outcomes:
+      "After completing this course, the students will be able to understand about political changes, career and achievements of the rulers and their administrations of the period and some understanding about the bhakti movement, Sufi movement, and their impact on the society.",
     units: [
       {
         unit: 1,
@@ -12156,7 +12413,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     ],
   },
   // ── Semester 3 ─────────────────────────────────────────────────────────
-  {
+    {
     paper_code: "HISDSC201T",
     paper_name: "History of India from 1526 to 1707 CE",
     semester: 3,
@@ -12166,6 +12423,8 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     programme: "FYUGP",
     university: "Assam University",
     category: "DSC",
+    learning_outcomes:
+      "After completing this course, the students will be able to understand about political and social dynamics of the period and their impact on society and politics of Medieval India. The students will also understand about the historical events, about foreign invasions and their resistances that shaped the political landscape of medieval India.",
     units: [
       {
         unit: 1,
@@ -12239,7 +12498,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "S.R. Sharma: The Crescent in India: A Study in Medieval History, Bhartiya Kala Prakashan, 2005",
     ],
   },
-  {
+    {
     paper_code: "HISDSC202T",
     paper_name: "History of India from 1707 to 1857 CE",
     semester: 3,
@@ -12249,6 +12508,8 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     programme: "FYUGP",
     university: "Assam University",
     category: "DSC",
+    learning_outcomes:
+      "After completing this course, the students will be able to understand about the disintegration of the Mughal Empire after Aurangzeb and about the history of the rise of Maratha power. Also, the students will be able to have a clear idea about the expansion of colonial powers, about their policies and about the resistance made by the Indians.",
     units: [
       {
         unit: 1,
@@ -12302,11 +12563,11 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "A.R. Desai, Social Background of Indian Nationalism",
       "B.D. Basu: Rise and Fall of Christian Power in India, Vol. II",
       "B.R Grover, A new look on Modern Indian History",
-      "A. Bayly: An Illustrated History of Modern India 1600-1947",
-      "Kumar: The Cambridge Economic History of India",
+      "C.A. Bayly: An Illustrated History of Modern India 1600-1947",
+      "D. Kumar: The Cambridge Economic History of India",
       "Dodwell: A Sketch of the History of India",
       "G.S Chabra: Advance History of Modern India",
-      "Prasad & Subedar: History of Modern India",
+      "I. Prasad & Subedar: History of Modern India",
       "J. N. Sarkar, Nadir Shah in India, Naya Prokash, 1973",
       "K. K Dutta: Social History of Modern India",
       "R. C Majumdar: History Of Bengal, Vol. 2",
@@ -12320,7 +12581,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     ],
   },
   // ── Semester 4 ─────────────────────────────────────────────────────────
-  {
+    {
     paper_code: "HISDSC251T",
     paper_name: "History of India from 1857 to 1947 CE",
     semester: 4,
@@ -12330,6 +12591,8 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     programme: "FYUGP",
     university: "Assam University",
     category: "DSC",
+    learning_outcomes:
+      "After completing this course, the students will be able to understand about the growth of nationalistic feelings in India and the struggle against British colonialism and also they will understand about the role played by the revolutionary, Satyagrahis and others and will understand about the various aspects of Indian National Movement.",
     units: [
       {
         unit: 1,
@@ -12387,15 +12650,15 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "A.C Banerjee: The New History of Modern India (1707-1947)",
       "B.D. Basu: Rise and Fall of Christian Power in India, Vol. II",
       "B.R Grover: A new look on Modern Indian History",
-      "A. Bayly: An Illustrated History of Modern India 1600-1947",
+      "C.A. Bayly: An Illustrated History of Modern India 1600-1947",
       "Chabra, G.S.: Advance History of Modern India",
-      "Agrow: Moderates and Extremists in the Indian National Movement",
-      "Kumar: The Cambridge Economic History of India",
+      "D. Agrow: Moderates and Extremists in the Indian National Movement",
+      "D. Kumar: The Cambridge Economic History of India",
       "Desai A.R.: Social Background of Indian Nationalism",
       "Dodwell: A Sketch of the History of India",
       "Dutta, K.K: Social History of Modern India",
       "Freedenberg, R.E: Land Control and Social Structure in India",
-      "Prasad & Subedar: History of Modern India (English or Hindi)",
+      "I. Prasad & Subedar: History of Modern India (English or Hindi)",
       "Mishra, B.B: Administrative History of Modern India",
       "Prasad, Bisheswar: Bondage and Freedom, Vol. 2",
       "R.C Majumdar: British Paramountcy and Indian Renaissance (Part I)",
@@ -12404,7 +12667,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Tara Chand: History of Freedom Movement in India, Vol. 3",
     ],
   },
-  {
+    {
     paper_code: "HISDSC252T",
     paper_name: "History of Assam from 1228 to 1826 CE",
     semester: 4,
@@ -12414,6 +12677,8 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     programme: "FYUGP",
     university: "Assam University",
     category: "DSC",
+    learning_outcomes:
+      "After completing this course, the students will be able to understand about political, social, and economic dynamics of Assam with special reference to the Ahom dynasty and their impact on society, culture, and politics.",
     units: [
       {
         unit: 1,
@@ -12421,7 +12686,6 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         lectures: 12,
         topics: [
           "Sources: a) Literary: Indigenous and Foreign b) Archaeological: Epigraphic, Numismatic and material remains.",
-          "(12 Lectures)",
           "Ahom tradition in writing history – Buranji",
         ],
       },
@@ -12466,19 +12730,19 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     reference_books: [
       "P. N. Dutta, Glimpses into the History of Assam",
       "S.L.Barua: A Comprehensive History of Assam",
-      "Devi: Ahom Tribal Relations",
+      "L.Devi: Ahom Tribal Relations",
       "P.Gogoi: The Tai and Tai Ahom Kingdoms (Relevant Chapters)",
       "H.K.Barpujari: The Comprehensive History of Assam, Vol. II-III",
       "R.G.Basak: History of North-East India",
       "N.N.Basu: Social History of Kamrupa Volumes I-III",
       "S.K.Bhuyan : Anglo-Assamese Relations",
       "J. N. Sarkar: Life of Mirjumla",
-      "Dutta: History of Assam",
+      "D.Dutta: History of Assam",
       "Priyam Goswami, A History of Assam (1826-1947)",
       "N. N. Acharyya, A Brief History of Assam",
     ],
   },
-  {
+    {
     paper_code: "HISDSC253T",
     paper_name: "History of Europe from 13th Century to 1789 CE",
     semester: 4,
@@ -12488,6 +12752,8 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     programme: "FYUGP",
     university: "Assam University",
     category: "DSC",
+    learning_outcomes:
+      "After completing this course, the students will be able to understand about the transformation of Europe from a theocratic society to a modern nation-state, about the Renaissance and its results on European Society, Economy, polity, and Culture of Europe.",
     units: [
       {
         unit: 1,
@@ -12560,7 +12826,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     ],
   },
   // ── Semester 5 ─────────────────────────────────────────────────────────
-  {
+    {
     paper_code: "HISDSC301T",
     paper_name: "Making of Contemporary India from 1947 to 1971 CE",
     semester: 5,
@@ -12570,6 +12836,8 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     programme: "FYUGP",
     university: "Assam University",
     category: "DSC",
+    learning_outcomes:
+      "After completing this course, the students will be able to understand about the post-Independent Developments of social, political, and economic progresses of India.",
     units: [
       {
         unit: 1,
@@ -12632,10 +12900,10 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Sarkar, Sumit, Modern India",
       "Satyamurti, T.V., India Since Independence",
       "Tara Chand: History of the Freedom Movement in India, Vol. IV",
-      "P. Menon: The Story of Integration of the Indian States",
+      "V.P. Menon: The Story of Integration of the Indian States",
     ],
   },
-  {
+    {
     paper_code: "HISDSC302T",
     paper_name: "History of Assam from 1826 to 1947 CE",
     semester: 5,
@@ -12645,6 +12913,8 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     programme: "FYUGP",
     university: "Assam University",
     category: "DSC",
+    learning_outcomes:
+      "After completing this course, the students will be able to understand about the political and social dynamics of Assam with special reference to South Assam and will understand the role of South Assam in the Freedom Movement of India and about the impact of Partition.",
     units: [
       {
         unit: 1,
@@ -12700,7 +12970,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     reference_books: [
       "A. Guha, Planter Raj to Swaraj 1826-1947",
       "A.C.Bhuyan and S.Dey (ed) : Political History of Assam Vol. II & III",
-      "Dutta: History of Assam",
+      "D.Dutta: History of Assam",
       "H.K.Barpujari (ed) : Political History of Assam, Vol. I",
       "H.K.Barpujari (ed) : The Comprehensive History of Assam Vol. IV & V",
       "H.K.Barpujari : Assam in the Days of the Company",
@@ -12714,7 +12984,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "T Bhattacharjee, The Sylhet Referendum & The Story of a Lost Territory.",
     ],
   },
-  {
+    {
     paper_code: "HISDSC303T",
     paper_name: "History of Europe from 1789 to 1914 CE",
     semester: 5,
@@ -12724,6 +12994,8 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     programme: "FYUGP",
     university: "Assam University",
     category: "DSC",
+    learning_outcomes:
+      "After completing this course, the students will be able to understand about the political development of modern Europe and will be able to locate historical developments of the socialist upsurge & the economic forces of the wars, and other ideological shifts.",
     units: [
       {
         unit: 1,
@@ -12777,9 +13049,9 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     ],
     reference_books: [
       "Anderson, M.S The Ascendancy of Europe: 1815-1914 (3rd Ed. 2003)",
-      "Hayes, Contemporary Europe since 1870",
-      "J.H.Hayes, M.W.Baldwin and C.W.Cole: History of Europe (Relevant Chapters)",
-      "K. Fieldhouse, The Colonial Empires-A comparative Survey from 18th Century",
+      "C. Hayes, Contemporary Europe since 1870",
+      "C.J.H.Hayes, M.W.Baldwin and C.W.Cole: History of Europe (Relevant Chapters)",
+      "D.K. Fieldhouse, The Colonial Empires-A comparative Survey from 18th Century",
       "Eric J. Hobsbawn, Industry and Empire: The Birth of the Industrial Revolution",
       "Euan Cameron (ed) : Early Modern Europe: An Oxford History",
       "H.A.L.Fisher : History of Europe Book II and Book III (Relevant Chapters)",
@@ -12796,7 +13068,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     ],
   },
   // ── Semester 6 ─────────────────────────────────────────────────────────
-  {
+    {
     paper_code: "HISDSC351T",
     paper_name: "History of Modern World from 1914 to 1945 CE",
     semester: 6,
@@ -12806,51 +13078,56 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     programme: "FYUGP",
     university: "Assam University",
     category: "DSC",
+    learning_outcomes:
+      "After completing this course, the students will be able to understand about the turbulent times when totalitarianism rose as an alternative to democratic and liberal ideals and the growing desire for peace through the formation of organizations such as the United Nations.",
     units: [
       {
         unit: 1,
         name: "Wilson’s Fourteen Points",
+        lectures: 13,
         topics: [
           "Paris Peace Conference: a) Treaty of Versailles: Provisions.",
           "b) Critical appraisal of the Treaty of Versailles.",
           "c) Other Peace Treaties.",
-          "(13 Lecturers)",
         ],
       },
       {
         unit: 2,
         name: "Russian Revolution 1917: Causes and Consequences",
+        lectures: 13,
         topics: [
           "League of Nations: Aims and Objectives, Organizations, Causes of failure.",
           "Mandate System.",
-          "French quest for security: i) Locarno Agreements ii) The Kellogg-Briand Pact (13 Lecturers)",
+          "French quest for security: i) Locarno Agreements ii) The Kellogg-Briand Pact",
         ],
       },
       {
         unit: 3,
         name: "Weimar Republic",
+        lectures: 12,
         topics: [
           "Rise of Nazism in Germany, Foreign Policy of Hitler",
           "Growth of Fascism in Italy, Foreign Policy of Mussolini",
-          "Soviet Foreign Policy under Lenin (12 Lecturers)",
+          "Soviet Foreign Policy under Lenin",
         ],
       },
       {
         unit: 4,
         name: "Economic Depression of 1929",
+        lectures: 11,
         topics: [
           "Spanish Civil War",
           "The British Policy of Appeasement and Munich Pact",
-          "Russo-German Non-Aggression Pact, 1939 (11 Lecturers)",
+          "Russo-German Non-Aggression Pact, 1939",
         ],
       },
       {
         unit: 5,
         name: "2nd World War: Causes, Consequences",
+        lectures: 11,
         topics: [
           "War-time Conferences.",
           "UNO: Aims and objectives, Organisations, achievements.",
-          "(11 Lecturers)",
         ],
       },
     ],
@@ -12872,7 +13149,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Jules Michelet, Mary Charlotte, Mair Simpson: A summary of Modern history",
     ],
   },
-  {
+    {
     paper_code: "HISDSC352T",
     paper_name: "History of Japan from 1852 to 1945 CE",
     semester: 6,
@@ -12882,6 +13159,8 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     programme: "FYUGP",
     university: "Assam University",
     category: "DSC",
+    learning_outcomes:
+      "After completing this course, the students will be able to understand about the about the process of Japan’s development, its imperial expansion, its participation in the Second World War, and finally its defeat and occupation by Allied forces.",
     units: [
       {
         unit: 1,
@@ -12943,7 +13222,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "W.G. Beasley: The Modern History of Japan. Praeger University Press, 1963",
     ],
   },
-  {
+    {
     paper_code: "HISDSC353T",
     paper_name: "History of Great Britain from 1688 to 1919 CE",
     semester: 6,
@@ -12953,6 +13232,8 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     programme: "FYUGP",
     university: "Assam University",
     category: "DSC",
+    learning_outcomes:
+      "After completing this course, the students will be able to understand about the History of the Great Britain from the Glorious Revolution to her entry into the 1st World War especially about the foreign policies of prominent leaders of England, their expansionist policies etc.",
     units: [
       {
         unit: 1,
@@ -13012,8 +13293,8 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     reference_books: [
       "A. Bhattacharjee: A Short History of Great Britain",
       "AD. Cross: A Shorter History of England and Great Britain",
-      "H.K. Marten & D.E.Muir: A Shorter History of England and Great Britain",
-      "Datta: Notes on British History",
+      "C.H.K. Marten & D.E.Muir: A Shorter History of England and Great Britain",
+      "D. Datta: Notes on British History",
       "G.M. Trevelyan: England under the Stuarts",
       "G.M. Trevelyan: English Social History",
       "G.R Elton: England under the Tudors",
@@ -13022,7 +13303,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "S.T. Warner: The New Groundwork of British History (Relevant Chapters)",
     ],
   },
-  {
+    {
     paper_code: "HISDSC354T",
     paper_name: "Historiography",
     semester: 6,
@@ -13032,6 +13313,8 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     programme: "FYUGP",
     university: "Assam University",
     category: "DSC",
+    learning_outcomes:
+      "After completing this course, the students will be able to understand the various features of History, its objectives, nature, scope and will be familiarized with the various Historical theories and methods used in historical research.",
     units: [
       {
         unit: 1,
@@ -13041,7 +13324,6 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
           "History: Definitions",
           "Nature and Scope.",
           "History as Science, History as Literature.",
-          "(12 Lectures)",
           "Sources of History: literature, archaeology, epigraphy, numismatics, foreign sources, archival sources",
         ],
       },
@@ -13094,7 +13376,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "E. Sreedharan, A Textbook of Historiography 500 BC Ad 2000.",
       "B.Sheikh Ali, History: Its Theory and Method.",
       "Keith Jenkins, Rethinking History",
-      "H.Phillips, Historians of India, Pakistan and Ceylon",
+      "C.H.Phillips, Historians of India, Pakistan and Ceylon",
       "Patrick Gardiner, Theories of History",
       "Michael Bentley, Companion to Historiography",
       "Aviezer Tucker, A Companion to the Philosophy of History and Historiography",
@@ -13102,7 +13384,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     ],
   },
   // ── Semester 7 ─────────────────────────────────────────────────────────
-  {
+    {
     paper_code: "HISDSC401T",
     paper_name: "Idea of Bharat",
     semester: 7,
@@ -13112,6 +13394,8 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     programme: "FYUGP",
     university: "Assam University",
     category: "DSC",
+    learning_outcomes:
+      "After completing this course, the students will be able to acquire knowledge regarding the primitive life and cultural status of the people of ancient India. They will gather knowledge about the society, culture, science, economic and political history of ancient India and they will also acquire the knowledge of changing socio- cultural scenarios of the ancient India.",
     units: [
       {
         unit: 1,
@@ -13119,7 +13403,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         lectures: 12,
         topics: [
           "Concept of Bharatvarsha:",
-          "Understanding of Bharatvarsha (12 Lectures)",
+          "Understanding of Bharatvarsha",
           "Indian Concept of Time and Space",
           "The glory of Indian Literature: Veda, Vedanga, Upanishads, Epics, Jain and Buddhist Literature, Smriti, Puranas etc.",
         ],
@@ -13141,7 +13425,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         lectures: 12,
         topics: [
           "Dharma, Philosophy and Vasudhaiva Kutumbakam:",
-          "Indian perception of Dharma and Darshan (12 Lectures)",
+          "Indian perception of Dharma and Darshan",
           "The concept of Vasudhaiva Kutumbakam: Man, Family, Society and World",
           "Polity and governance",
           "The concept of Janapada & Gram Swarajya",
@@ -13153,7 +13437,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         lectures: 12,
         topics: [
           "Science, Environment and Medical Science:",
-          "Science and Technology in Ancient India (12 Lectures)",
+          "Science and Technology in Ancient India",
           "Environmental conservation: Indian View",
           "Health Consciousness (Science of Life): Ayurveda, Yoga and Naturopathy",
           "Indian numeral system and Mathematics",
@@ -13165,7 +13449,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         lectures: 12,
         topics: [
           "Indian economic traditions:",
-          "Indian economic thoughts (12 Lectures)",
+          "Indian economic thoughts",
           "Concept of land, forest and agriculture",
           "Industry, inland trade commerce",
           "Maritime Trade",
@@ -13184,16 +13468,16 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Will Durant: The Story of Civilization, five communication, US, Jan. 1993(11 Vol)",
       "R.K Mookherjee: The Fundamental Unity of India",
       "G. R. Kaye, Indian Mathematics",
-      "N. Srinivasiengar, The History of Ancient Indian Mathematics",
-      "C Sircar (ed), The Bharata War and Puranic Genealogies",
-      "K Chakrabarti, Nationalism in the Study of Ancient Indian History.",
-      "K Chakrabarti The Oxford Companion to Indian Archaeology: The Archaeological Foundations of Ancient India: Stone Age to Ad 13th Century.",
-      "K Chakrabarti, The Geopolitical Orbits of Ancient India: The Geographical Frames of the Ancient Indian Dynasties.",
-      "K Chakrabarti, B D Chattapadhyaya, Studying Early India: Archaeology, Texts, and Historical Issues",
+      "C. N. Srinivasiengar, The History of Ancient Indian Mathematics",
+      "D. C Sircar (ed), The Bharata War and Puranic Genealogies",
+      "D. K Chakrabarti, Nationalism in the Study of Ancient Indian History.",
+      "D. K Chakrabarti The Oxford Companion to Indian Archaeology: The Archaeological Foundations of Ancient India: Stone Age to Ad 13th Century.",
+      "D. K Chakrabarti, The Geopolitical Orbits of Ancient India: The Geographical Frames of the Ancient Indian Dynasties.",
+      "D. K Chakrabarti, B D Chattapadhyaya, Studying Early India: Archaeology, Texts, and Historical Issues",
       "Hemchandra Raychaudhuri, Studies in Indian Antiquities",
     ],
   },
-  {
+    {
     paper_code: "HISDSC402T",
     paper_name: "History of Indian Art and Architecture",
     semester: 7,
@@ -13203,6 +13487,8 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     programme: "FYUGP",
     university: "Assam University",
     category: "DSC",
+    learning_outcomes:
+      "After completing this course, the students will be able to acquire knowledge regarding paintings, sculpture and architecture of India, progressed under various rulers and dynasties of India.",
     units: [
       {
         unit: 1,
@@ -13270,7 +13556,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Surendranath Bopparaju, Comprehensive Analysis & Interpretation of Temple Art",
     ],
   },
-  {
+    {
     paper_code: "HISDSC403T",
     paper_name: "History of Assam from 5th Century AD to 1228 CE",
     semester: 7,
@@ -13280,6 +13566,8 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     programme: "FYUGP",
     university: "Assam University",
     category: "DSC",
+    learning_outcomes:
+      "After completing this course, the students will be able to acquire knowledge about the political developments in of Assam during the period between the Fifth and the thirteenth century and about the changes in the field of society, literature, education, art, and architecture etc of the period.",
     units: [
       {
         unit: 1,
@@ -13338,7 +13626,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "S. L. Barua : A Comprehensive History of Assam",
     ],
   },
-  {
+    {
     paper_code: "HISDSC404T",
     paper_name: "An Introduction to Historical Research Method",
     semester: 7,
@@ -13394,7 +13682,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     ],
   },
   // ── Semester 8 ─────────────────────────────────────────────────────────
-  {
+    {
     paper_code: "HISDSC451T",
     paper_name: "Economic History of India from 1206 to 1707 CE",
     semester: 8,
@@ -13404,6 +13692,8 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     programme: "FYUGP",
     university: "Assam University",
     category: "DSC",
+    learning_outcomes:
+      "After completing this course, the students will be able to acquire knowledge about the economic conditions of Medieval India under some important dynasties and about the agriculture, trade, and commerce of that period.",
     units: [
       {
         unit: 1,
@@ -13477,7 +13767,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "I Habib, The Economic History of India, 1206-1526",
       "J. N. Sarkar, Shivaji and His Times.",
       "K. A. N. Sastri, A History of South India.",
-      "G. Ranade, Rise of the Maratha Power.",
+      "M. G. Ranade, Rise of the Maratha Power.",
       "N K Basu, Assam in the Ahom Age (1228-1826)",
       "N N Acharyya, The history of medieval Assam",
       "S Chandra, A History of Medieval India",
@@ -13489,7 +13779,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "T. V. Mahalingam, Economic Life in the Vijayanagar Empire",
     ],
   },
-  {
+    {
     paper_code: "HISDSC452T",
     paper_name: "Social History of India from 1757 to 1947 CE",
     semester: 8,
@@ -13499,13 +13789,15 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     programme: "FYUGP",
     university: "Assam University",
     category: "DSC",
+    learning_outcomes:
+      "After completing this course, the students will be able to acquire knowledge about the social condition of India in the colonial period and also, they will understand to know the forces that shaped Indian society during the period and ultimately developed a sense of nationalism, along with the emergence of new social classes, education system and social movements occurred during the period.",
     units: [
       {
         unit: 1,
         name: "Society in the 18th Century",
         lectures: 12,
         topics: [
-          "Emergence of New Social Classes: Zamindars, Peasants and Moneylenders (12 Lectures)",
+          "Emergence of New Social Classes: Zamindars, Peasants and Moneylenders",
           "Rise of the Middle Class",
           "Social Legislation – Abolition of Sati, Widow Remarriage Act and Ishwar Chandra Vidyasagar",
         ],
@@ -13551,10 +13843,10 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "A.C Banerjee: The New History of modern India (1707-1947)",
       "A.R. Desai, Social Background of Indian Nationalism",
       "B.R Grover : A new look on Modern Indian History",
-      "A. Bayly : An illustrated History of Modern India 1600-1947",
+      "C.A. Bayly : An illustrated History of Modern India 1600-1947",
       "Dutta,K.K : Social History of Modern India",
       "Freedenberg, R. E: Land Control and Social Structure in India",
-      "Prasad & Subedar: History of Modern India",
+      "I. Prasad & Subedar: History of Modern India",
       "Jain, M, Sati: Evangelicals Baptist Missionaries and the Changing Colonial Discourse, 2016",
       "K. K Dutta,: Social History of Modern India",
       "Kothari, Rajni: Democratic Policy and Socialist Change in India",
@@ -13566,7 +13858,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Thomas Metealf: Ideologies of the Raj",
     ],
   },
-  {
+    {
     paper_code: "HISDSC453T",
     paper_name: "Economic History of India from 1757 to 1947 CE",
     semester: 8,
@@ -13576,6 +13868,8 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     programme: "FYUGP",
     university: "Assam University",
     category: "DSC",
+    learning_outcomes:
+      "After completing this course, the students will be able to acquire knowledge about the economic history of India under colonial rule and the students will become familiar with the economic ideas, policies and structures of British Colonialism and its interface with the Indian realities.",
     units: [
       {
         unit: 1,
@@ -13583,7 +13877,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         lectures: 12,
         topics: [
           "Indian Economy on the Eve of colonial rule a) Rural Economy b) Urban Economy",
-          "Economic Transition: a) Commercialization of Agriculture, (12 Lectures) b) De-industrialization",
+          "Economic Transition: a) Commercialization of Agriculture, b) De-industrialization",
         ],
       },
       {
@@ -13610,7 +13904,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         name: "Rise of Modern Industries: Cotton Textiles, Jute Industry, Tea Plantation",
         lectures: 12,
         topics: [
-          "Trade and Tariff policy: Policy of Discriminating Protection.",
+          "Trade and Tariff policy of Discriminating Protection.",
           "Cooperative Movement in India",
           "Growth of Foreign Trade and Its Impact on Economy.",
         ],
@@ -13631,12 +13925,12 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "A.C Banerjee: The New History of Modern India (1707-1947)",
       "B.R Grover: A new look on Modern Indian History",
       "Bisheswar Prasad: Bondage and Freedom, Vol. 2",
-      "A. Bayly : An Illustrated History of Modern India 1600-1947",
-      "Kumar: The Cambridge Economic History of India",
+      "C.A. Bayly : An Illustrated History of Modern India 1600-1947",
+      "D. Kumar: The Cambridge Economic History of India",
       "Dodwell: A Sketch of the History of India",
       "Dadabhai Naoraji, Poverty and Un-British Rule in India",
       "G.S Chabra: Advance History of Modern India",
-      "Prasad & Subedar: History of Modern India",
+      "I. Prasad & Subedar: History of Modern India",
       "N. Jayapalan, Economic History of India.",
       "R. C Majumdar: History of Bengal, Vol. 2",
       "R. C Majumdar, An Advanced History of India, MacMillan India, 1974",
@@ -13649,7 +13943,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Tirthankar Roy, The Economic History of India 1857-1947",
     ],
   },
-  {
+    {
     paper_code: "HISDSC454T",
     paper_name: "Constitutional and Administrative History India from 1773 to 1947 CE",
     semester: 8,
@@ -13659,6 +13953,8 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     programme: "FYUGP",
     university: "Assam University",
     category: "DSC",
+    learning_outcomes:
+      "After completing this course, the students will be able to acquire knowledge about the development of the constitutional and administrative history of our country from 1773 to 1947 CE and about various measures taken by the colonial rulers, its provisions and its effects on the Freedom movement in India.",
     units: [
       {
         unit: 1,
@@ -13719,7 +14015,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     ],
   },
   // ── Semester 1 ─────────────────────────────────────────────────────────
-  {
+    {
     paper_code: "HISDSM101T",
     paper_name: "History of India from earliest times till the Mauryan period",
     semester: 1,
@@ -13729,6 +14025,8 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     programme: "FYUGP",
     university: "Assam University",
     category: "DSM",
+    learning_outcomes:
+      "After completing this course, the students will be able to understand about the historiographical trends, interpretation of the historical sources of ancient India, acquire knowledge about the Vedic Period, the rise of Jainism and Buddhism and about the history of our ancestors along with the cultural transitions.",
     units: [
       {
         unit: 1,
@@ -13781,8 +14079,8 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     ],
     reference_books: [
       "A. L. Basham: The Wonder that Was India. Sidgwick and Jackson, 1954",
-      "Kosambi: Culture and Civilization of Ancient India. Vikas Prakashan,1994",
-      "N.Jha: Ancient India: An Historical Outline. Manohar Publishers & Distributors, Delhi,1999.",
+      "D.D. Kosambi: Culture and Civilization of Ancient India. Vikas Prakashan,1994",
+      "D.N.Jha: Ancient India: An Historical Outline. Manohar Publishers & Distributors, Delhi,1999.",
       "Datta, D.: History of India, Sribhumi Publishing Company, Calcutta, 1991",
       "H.C. Raychoudhary: Political history of Ancient India: From the Accession of Parikshit to the Extinction of the Gupta Dynasty. University of Calcutta,1950",
       "Hasmukhlal Dhirajlal Sankalia: The Prehistory and Proto history of India and Pakistan.",
@@ -13802,7 +14100,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     ],
   },
   // ── Semester 2 ─────────────────────────────────────────────────────────
-  {
+    {
     paper_code: "HISDSM151T",
     paper_name: "History of India from Shunga to Pushyabhuti Dynasty",
     semester: 2,
@@ -13812,6 +14110,8 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     programme: "FYUGP",
     university: "Assam University",
     category: "DSM",
+    learning_outcomes:
+      "After completing this course, the students will be able to understand about the various sources that helps to reconstruct the Ancient Indian History, and about the virous political achievements of the important dynasties and their administration.",
     units: [
       {
         unit: 1,
@@ -13885,7 +14185,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     ],
   },
   // ── Semester 3 ─────────────────────────────────────────────────────────
-  {
+    {
     paper_code: "HISDSM201T",
     paper_name: "History of India from 650 to 1206 CE",
     semester: 3,
@@ -13895,6 +14195,8 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     programme: "FYUGP",
     university: "Assam University",
     category: "DSM",
+    learning_outcomes:
+      "After completing this course, the students will be able to understand about the transition from historic centuries to the early medieval period of India and will be able to understand about the changes in the realm of polity and culture, about the Islamic invasion of India and its resistance.",
     units: [
       {
         unit: 1,
@@ -13945,8 +14247,8 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     ],
     reference_books: [
       "A.K Majumdar, Bhakti Renaissance, Bhartiya Vidyabhawan, Calcutta.",
-      "V Vaidya, Early History of Rajputs (750 to 1000 A.D), Reprint, Gyanbooks, New Delhi, 2019.",
-      "V Vaidya, History of Medieval Hindu India, Reprint, Gyanbooks, New Delhi, 2018.",
+      "C.V Vaidya, Early History of Rajputs (750 to 1000 A.D), Reprint, Gyanbooks, New Delhi, 2019.",
+      "C.V Vaidya, History of Medieval Hindu India, Reprint, Gyanbooks, New Delhi, 2018.",
       "H.C Raychaudhury, Political History of Ancient India, Oxford University Press, 1997",
       "K.A Nilkanta Shastri, History of South India: from Prehistoric times to the Fall of Vijaynagar, IV Edition, 1975",
       "K.A. Nilkanta Shastri: Studies in Chola History and Administration, University of Madras, 1932.",
@@ -13963,7 +14265,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     ],
   },
   // ── Semester 4 ─────────────────────────────────────────────────────────
-  {
+    {
     paper_code: "HISDSM251T",
     paper_name: "History of India from 1206 to 1707 CE",
     semester: 4,
@@ -13973,6 +14275,8 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     programme: "FYUGP",
     university: "Assam University",
     category: "DSM",
+    learning_outcomes:
+      "After completing this course, the students will be able to understand about the political and social dynamics of the period and their impact on society and politics of that period and will understand about the historical events, including invasions and resistance that shaped the political landscape of medieval India.",
     units: [
       {
         unit: 1,
@@ -14042,7 +14346,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "R.P Tripathi: Rise and fall of the Mughal Empire (English or Hindi), Surjeet Publications, 2012 S.R. Sharma: The Crescent in India: A Study in Medieval History, Bhartiya Kala Prakashan, 2005",
     ],
   },
-  {
+    {
     paper_code: "HISDSM252T",
     paper_name: "History of Europe from 1789 to 1914 CE",
     semester: 4,
@@ -14052,6 +14356,8 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     programme: "FYUGP",
     university: "Assam University",
     category: "DSM",
+    learning_outcomes:
+      "After completing this course, the students will be able to understand about political development of modern Europe and the historical developments of the socialist upsurge & the economic forces of the wars, and other ideological shifts.",
     units: [
       {
         unit: 1,
@@ -14105,20 +14411,20 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     ],
     reference_books: [
       "Meenaxi Phukan: Rise of the Modern West",
-      "J.H.Hayes, M.W.Baldwin and C.W.Cole: History of Europe (Relevant Chapters)",
+      "C.J.H.Hayes, M.W.Baldwin and C.W.Cole: History of Europe (Relevant Chapters)",
       "H.A.L.Fisher: History of Europe Book II and Book III (Relevant Chapters)",
       "Euan Cameron (ed): Early Modern Europe: An Oxford History",
       "T.C.W.Blanning (ed): The Short Oxford History of Europe: The Eighteenth Century",
       "Perry Anderson, Lineages of the Absolutist State",
-      "K. Fieldhouse, The Colonial Empires-A Comparative Survey from 18th Century",
-      "Hayes, Contemporary Europe since 1870",
+      "D.K. Fieldhouse, The Colonial Empires-A Comparative Survey from 18th Century",
+      "C. Hayes, Contemporary Europe since 1870",
       "Eric J. Hobsbawm, Industry and Empire: The Birth of the Industrial Revolution",
       "James Joll, Europe since 1870: An International History.",
       "T. C. W. Blanning, The Oxford History of Modern Europe",
     ],
   },
   // ── Semester 5 ─────────────────────────────────────────────────────────
-  {
+    {
     paper_code: "HISDSM301T",
     paper_name: "History of India from 1707 to 1947 CE",
     semester: 5,
@@ -14128,6 +14434,8 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     programme: "FYUGP",
     university: "Assam University",
     category: "DSM",
+    learning_outcomes:
+      "After completing this course, the students will be able to understand about political and social dynamics of the period and understand the reasons behind the growth of nationalistic feelings among the people of India, about the different phases of the freedom struggle of India, role of different leaders in the freedom struggle.",
     units: [
       {
         unit: 1,
@@ -14180,14 +14488,14 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "• A.C Banerjee : The New History of modern India (1707-1947)",
       "B.D. Basu : Rise and Fall of Christian Power in India, Vol. II",
       "B. R Grover : A new look on Modern Indian History",
-      "A. Bayly : An illustrated History of Modern India 1600-1947",
+      "C.A. Bayly : An illustrated History of Modern India 1600-1947",
       "Chabra, G.S. : Advance History of Modern India",
-      "Kumar : The Cambridge Economic History of India",
+      "D. Kumar : The Cambridge Economic History of India",
       "Desai, A.R. : Social Background of Indian Nationalism",
       "• Dodwell : A Sketch of the History of India",
       "Dutta,K.K : Social History of Modern India",
       "Freedenberg, R.E: Land Control and Social Structure in India",
-      "Prasad & Subedar: History of Modern India (English or Hindi)",
+      "I. Prasad & Subedar: History of Modern India (English or Hindi)",
       "Mishra, B.B : Administrative History of modern India",
       "R.C Majumdar : British Paramountacy and Indian Renaissance (Part I)",
       "R.P. Tripathi: The Rise and Fall of Mughal Empire",
@@ -14199,7 +14507,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Prasad, Bisheswar: Bondage and Freedom, Vol. 2",
     ],
   },
-  {
+    {
     paper_code: "HISDSM302T",
     paper_name: "History of Europe from 1914 to 1961 CE",
     semester: 5,
@@ -14209,50 +14517,57 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     programme: "FYUGP",
     university: "Assam University",
     category: "DSM",
+    learning_outcomes:
+      "After completing this course, the students will be able to understand about shifting history from Euro-centric to World and they will understand about the turbulent times when totalitarianism rose as an alternative to democratic and liberal ideals and also the growing desire for peace through the formation of organizations such as the United Nations.",
     units: [
       {
         unit: 1,
         name: "Wilson’s Fourteen Points",
+        lectures: 9,
         topics: [
           "Treaty of Versailles",
-          "League of Nations: Aims & objectives, organization of the League, causes of its failure (9 Lecturers)",
+          "League of Nations: Aims & objectives, organization of the League, causes of its failure",
         ],
       },
       {
         unit: 2,
         name: "Russian Revolution of 1917: Causes & Results",
+        lectures: 9,
         topics: [
           "New Economic Policy of Lenin",
-          "Locarno Pact (1925) & Kellogg Briand Pact (1928) (9 Lecturers)",
+          "Locarno Pact (1925) & Kellogg Briand Pact (1928)",
         ],
       },
       {
         unit: 3,
         name: "Benito Mussolini: Home & Foreign Policy",
+        lectures: 9,
         topics: [
-          "Adolf Hitler: Home & Foreign Policy (9 Lecturers)",
+          "Adolf Hitler: Home & Foreign Policy",
         ],
       },
       {
         unit: 4,
         name: "World War II: Causes & Results",
+        lectures: 9,
         topics: [
-          "UNO: Aims & Objectives, organs of UNO, activities of UNO (9 Lecturers)",
+          "UNO: Aims & Objectives, organs of UNO, activities of UNO",
         ],
       },
       {
         unit: 5,
         name: "Origin of the Cold War",
+        lectures: 9,
         topics: [
           "Progress of the Cold War",
           "Non-Aligned Movement—Definition, Features",
-          "Progress of Non-Aligned Movement: Belgrade Conference (9 Lecturers)",
+          "Progress of Non-Aligned Movement: Belgrade Conference",
         ],
       },
     ],
     reference_books: [
-      "K. Fieldhouse, The Colonial Empires-A Comparative Survey from 18 Century th",
-      "Hayes, Contemporary Europe since 1870",
+      "D.K. Fieldhouse, The Colonial Empires-A Comparative Survey from 18 Century th",
+      "C. Hayes, Contemporary Europe since 1870",
       "James Joll, Europe since 1870: An International History.",
       "E.E.Rich & Wilson, C.H.Wilson (ed.), Cambridge Economic History of Europe Vol.V",
       "A.J.P. Taylor, Origins of the Second World War",
@@ -14260,13 +14575,13 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "David Thompson, Europe since Napoleon",
       "David Thompson, World History, 1914-1968",
       "Charles Downer Hazen, Modern Europe upto 1945",
-      "Ketelbey, A History of Modern times.",
+      "C.D.M. Ketelbey, A History of Modern times.",
       "H.M. Vinache, History of Far East",
       "Kenneth B. Pyle, The Making of Modern Japan",
     ],
   },
   // ── Semester 6 ─────────────────────────────────────────────────────────
-  {
+    {
     paper_code: "HISDSM351T",
     paper_name: "History of Assam from 1228 to 1826 CE",
     semester: 6,
@@ -14276,6 +14591,8 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     programme: "FYUGP",
     university: "Assam University",
     category: "DSM",
+    learning_outcomes:
+      "After completing this course, the students will be able to understand about the political, social, and economic dynamics of Assam with special reference to the Ahom dynasty and their impact on society, culture, and politics.",
     units: [
       {
         unit: 1,
@@ -14283,7 +14600,6 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         lectures: 12,
         topics: [
           "Sources: a) Literary: Indigenous and Foreign b) Archaeological: Epigraphic, Numismatic, and material remains.",
-          "(12 Lectures)",
           "Ahom tradition in writing history - Buranji",
         ],
       },
@@ -14319,7 +14635,6 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         lectures: 12,
         topics: [
           "The Ahom system of administration.",
-          "(12 Lectures)",
           "Vaisnava Reformation in Assam: Shrimanta Sandardev 3 Burmese Invasions",
           "Treaty of Yandaboo.",
         ],
@@ -14328,20 +14643,20 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     reference_books: [
       "P. N. Dutta, Glimpses into the History of Assam",
       "S.L.Barua: A Comprehensive History of Assam",
-      "Devi: Ahom Tribal Relations",
+      "L.Devi: Ahom Tribal Relations",
       "P.Gogoi: The Tai and Tai Ahom Kingdoms (Relevant Chapters)",
       "H.K.Barpujari: The Comprehensive History of Assam, Vol. II-III",
       "R.G.Basak: History of North-East India",
       "N.N.Basu: Social History of Kamrupa Volumes I-III",
       "S.K.Bhuyan : Anglo-Assamese Relations",
       "J.N. Sarkar: Life of Mirjumla",
-      "Dutta: History of Assam",
+      "D.Dutta: History of Assam",
       "Priyam Goswami, A History of Assam (1826-1947)",
       "N. N. Acharyya, A Brief History of Assam",
     ],
   },
   // ── Semester 7 ─────────────────────────────────────────────────────────
-  {
+    {
     paper_code: "HISDSM401T",
     paper_name: "History of Assam from 1826 to 1947 CE",
     semester: 7,
@@ -14351,6 +14666,8 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     programme: "FYUGP",
     university: "Assam University",
     category: "DSM",
+    learning_outcomes:
+      "After completing this course, the students will be able to understand about the major political developments in the History of Assam during the years 1826 to 1947 CE. and political changes and continuities with the role of Assam, especially of South Assam in the Freedom struggle.",
     units: [
       {
         unit: 1,
@@ -14404,7 +14721,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       },
     ],
     reference_books: [
-      "Dutta: History of Assam",
+      "D.Dutta: History of Assam",
       "H.K.Barpujari : Assam in the Days of the Company",
       "H.K.Barpujari (ed) : Political History of Assam, Vol. I",
       "S Choudhury, The Mutiny Period in Cachar.",
@@ -14421,7 +14738,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     ],
   },
   // ── Semester 8 ─────────────────────────────────────────────────────────
-  {
+    {
     paper_code: "HISDSM451T",
     paper_name: "Historiography",
     semester: 8,
@@ -14431,6 +14748,8 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     programme: "FYUGP",
     university: "Assam University",
     category: "DSM",
+    learning_outcomes:
+      "After completing this course, the students will be able to understand about the various features of History, its objectives, nature, scope etc. and will be to familiarize with the various Historical theories and methods used in historical research.",
     units: [
       {
         unit: 1,
@@ -14487,7 +14806,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "E. Sreedharan, A Textbook of Historiography 500 BC Ad 2000.",
       "B.Sheikh Ali, History: Its Theory and Method.",
       "Keith Jenkins, Rethinking History",
-      "H.Phillips, Historians of India, Pakistan and Ceylon",
+      "C.H.Phillips, Historians of India, Pakistan and Ceylon",
       "Patrick Gardiner, Theories of History",
       "Michael Bentley, Companion to Historiography",
       "Aviezer Tucker, A Companion to the Philosophy of history and Historiography",
@@ -14495,7 +14814,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     ],
   },
   // ── Semester 1 ─────────────────────────────────────────────────────────
-  {
+    {
     paper_code: "HISSEC101",
     paper_name: "Archaeology & Museology",
     semester: 1,
@@ -14505,6 +14824,8 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     programme: "FYUGP",
     university: "Assam University",
     category: "SEC",
+    learning_outcomes:
+      "After completing this course, the students will be able to understand about the various fields of archaeology & museum studies. It will acquaint them with concepts, theories, legislation, and methodologies related to archaeology and museums.",
     units: [
       {
         unit: 1,
@@ -14551,7 +14872,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
           "Definition of Museology",
           "Scope of Museology",
           "History of Museum in India.",
-          "Types of Museums—Specialized Museum & General Museum (6 Lectures)",
+          "Types of Museums—Specialized Museum & General Museum",
           "A study of Indian Museum, Kolkata",
           "National Museum, New Delhi & State Museum, Guwahati Part B: PROJECT/FIELD WORK: 20 hours",
         ],
@@ -14560,7 +14881,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     reference_books: [
       "K.V.Raman, Principles & Methods of Archaeology, 1998",
       "Archaeological Survey of Indian Archaeological Remains—Monuments & Museums (Part I & II),",
-      "K. Chakraborti, A History of Archaeology",
+      "D. K. Chakraborti, A History of Archaeology",
       "Glyn E Daniel, 150 years of Archaeology",
       "Glyn E. Daniel, A Short History of Archaeology",
       "J. P. Singh et al (eds), Archaeology of Northeastern India",
@@ -14568,18 +14889,18 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "F. Hole & R. Heizer, An Introduction to Pre-historic Archaeology",
       "G. David, A Short History of Archaeology",
       "K. Greene, Archaeology: An Introduction",
-      "Wheeler, Archaeology from the Earth",
-      "R. Binford, In pursuit of the past decoding the Archaeological Record.",
-      "R. Binford, An Archaeological Perspective",
+      "M. Wheeler, Archaeology from the Earth",
+      "L. R. Binford, In pursuit of the past decoding the Archaeological Record.",
+      "L. R. Binford, An Archaeological Perspective",
       "J. Hodder, Reading the Past: Current Approaches to Interpretation in Archaeology.",
-      "P. Bahn Renfrew, Archaeology: Theories and Methods and Practice",
+      "C.P. Bahn Renfrew, Archaeology: Theories and Methods and Practice",
       "Grace Morley: Museum Today",
       "Usha Agarwal, Directory of Museum in India, Sundeep Prakashan, New Delhi",
       "N.R. Banerjee, Museum & Cultural Heritage in India, Agam Kala Prakashan, Delhi.",
     ],
   },
   // ── Semester 2 ─────────────────────────────────────────────────────────
-  {
+    {
     paper_code: "HISSEC151",
     paper_name: "Evolution of Indian Culture",
     semester: 2,
@@ -14589,6 +14910,8 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     programme: "FYUGP",
     university: "Assam University",
     category: "SEC",
+    learning_outcomes:
+      "After completing this course, the students will be able to understand about cultural heritage and cultural diversity from a historical perspective and about the cultural forms and cultural expressions, performing arts, fairs, and festivals of our country.",
     units: [
       {
         unit: 1,
@@ -14642,7 +14965,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
           "Fairs and Festivals a.",
           "Rabindranath Tagore &Visva Bharati b.",
           "Fairs & Festivals: Baruni Mela, Ambubachi Mela, Jonbeel Mela, Karbi Youth Festivals c.",
-          "The Folk Culture of Barak Valley (6 Lectures) Part B: PROJECT/FIELD WORK: 20 hours",
+          "The Folk Culture of Barak Valley Part B: PROJECT/FIELD WORK: 20 hours",
         ],
       },
     ],
@@ -14665,14 +14988,14 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Syed Zarir Hussain, The Undying Maestro Bhupen Hazarika.",
       "Tarani Pathak and Manaomati, Dr Bhupen Hazarika – A Brief Analysis",
       "Traditional Indian Theatre: Multiple Streams, Hindi translation: Paramparik Bharatiya",
-      "S Agarwal, Indian Art, Varanasi, Prithvi Prakasahan, 1972",
+      "V.S Agarwal, Indian Art, Varanasi, Prithvi Prakasahan, 1972",
       "VaradpandeM.L.History of Indian Theatre: Invitation to Indian Theatre, New Delhi, 1987.",
       "Vatasayana Kapila; Indian Classical Dance, Publications Divisions, New Delhi, 1974",
       "Vijay Prakash Singha, An Introduction to Hindustani Classical Music",
     ],
   },
   // ── Semester 3 ─────────────────────────────────────────────────────────
-  {
+    {
     paper_code: "HISSEC201",
     paper_name: "Historical Tourism in India",
     semester: 3,
@@ -14682,6 +15005,8 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     programme: "FYUGP",
     university: "Assam University",
     category: "SEC",
+    learning_outcomes:
+      "After completing this course, the students will be able to understand about the importance of tourism, about its principles and its various aspects.",
     units: [
       {
         unit: 1,
@@ -14734,7 +15059,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         topics: [
           "a. Selected World Heritage Sites in India- Hampi, Ellora Caves, Taj Mahal., Unokuti b.",
           "Selected Tourist Sites in Barak Valley: Khaspur, Malegarh, Badarpur Fort c.",
-          "Fairs & Festivals in Barak Valley: Shivratri Festival at Bhuvan Pahar & Baruni Mela (6 Lectures) Part B: PROJECT / FIELD WORK: 20 hours",
+          "Fairs & Festivals in Barak Valley: Shivratri Festival at Bhuvan Pahar & Baruni Mela Part B: PROJECT / FIELD WORK: 20 hours",
         ],
       },
     ],
@@ -14758,7 +15083,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     ],
   },
   // ── Semester 1 ─────────────────────────────────────────────────────────
-  {
+    {
     paper_code: "HISIDC101T",
     paper_name: "History of Environment",
     semester: 1,
@@ -14768,6 +15093,8 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     programme: "FYUGP",
     university: "Assam University",
     category: "IDC",
+    learning_outcomes:
+      "After completing this course, the students will be able to understand about relation between ecology and human civilization and about various social movements emerged due to environmental factors in India.",
     units: [
       {
         unit: 1,
@@ -14832,7 +15159,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     ],
   },
   // ── Semester 2 ─────────────────────────────────────────────────────────
-  {
+    {
     paper_code: "HISIDC151T",
     paper_name: "Gender Studies",
     semester: 2,
@@ -14842,6 +15169,8 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     programme: "FYUGP",
     university: "Assam University",
     category: "IDC",
+    learning_outcomes:
+      "After completing this course, the students will be able to understand about the basic concepts and rules of gender studies and about various aspects of gender history, about various laws an organisation and will be interested to do research in this field.",
     units: [
       {
         unit: 1,
@@ -14922,7 +15251,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     ],
   },
   // ── Semester 3 ─────────────────────────────────────────────────────────
-  {
+    {
     paper_code: "HISIDC201T",
     paper_name: "Human Rights Education",
     semester: 3,
@@ -14932,6 +15261,8 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     programme: "FYUGP",
     university: "Assam University",
     category: "IDC",
+    learning_outcomes:
+      "After completing this course, the students will be able to understand about the basic Human Rights and their fundamental freedoms, about Social Justice, communal harmony, solidarity and friendship among people and nations and also about the activities of international understanding, tolerance, and non-violence.",
     units: [
       {
         unit: 1,
@@ -15866,7 +16197,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
   // Appended from verified parsed syllabus data (parsed_syllabus.json):
   // 361 courses that had no registry entry. Credits 0 = not stated
   // in the parsed syllabus for that course.
-  {
+    {
     paper_code: "ASMDSC351T",
     paper_name: "অসমীয়া গদ্য সাহিত্য",
     semester: 6,
@@ -15918,7 +16249,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "অসমীয়া গদ্যৰ গতিপথ : হৰিনাথ শৰ্মা দলৈ পুৰণি অসমীয়া সাহিত্য : বাণীকান্ত কাকতি অসমীয়া কথা সাহিত্য : বিৰিঞ্চি কুমাৰ বৰুৱা মধ্যযুগৰ অসমীয়া ভাষা-সাহিত্যৰ ৰেঙণি : দীপ্তি ফুকন পাটগিৰি প্ৰাচীন অসমীয়া গদ্যশৈলী : অপৰ্ণা কোঁৱৰ বুৰঞ্জী সাহিত্য : লীলা গগৈ গুৰুচৰিত কথা ( পাতনি) : মহেশ্বৰ নেওগ (সম্পা.) বুৰঞ্জী সাহিত্য : লীলা গগৈ",
     ],
   },
-  {
+    {
     paper_code: "ASMDSC352T",
     paper_name: "সাহিত্য মতবাদ আৰু অসমীয়া সাহিত্য",
     semester: 6,
@@ -15969,7 +16300,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "সাহিত্যৰ বাদ-বৈচিত্ৰ্য : নগেন শইকীয়া সাহিত্যৰ তত্ত্ব আৰু প্ৰয়োগ : বিমল মজুমদাৰ সাহিত্য তত্ত্ব আৰু সমালোচনাতত্ব : নাহেন্দ্ৰ পাদুন চিন্তা প্ৰবাহ : নাহেন্দ্ৰ পাদুন (সম্পা.) নাৰীবাদ আৰু অসমীয়া উপন্যাস : গোবিন্দ প্ৰসাদ শৰ্মা আধুনিক অসমীয়া সাহিত্যৰ পৰিচয় : লীলা গগৈ (সম্পা.) সাহিত্য ও সমালোচনাৰ ৰূপ-ৰীতি : উজ্জ্বল কুমাৰ মজুমদাৰ An Introduction to Study of Literature : W.H.Hudson A History of Literary Criticism : M.A.R. Habib",
     ],
   },
-  {
+    {
     paper_code: "ASMDSC353T",
     paper_name: "অসমীয়া লোকসংস্কৃতি",
     semester: 6,
@@ -15982,9 +16313,9 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     units: [
       {
         unit: 1,
-        name: "লোকসংস্কৃতিৰ সংজ্ঞা,স্বৰূপ আৰু পৰিসৰ",
+        name: "লোকসংস্কৃতিৰ সংজ্ঞা, স্বৰূপ আৰু পৰিসৰ",
         topics: [
-          "লোকসংস্কৃতিৰ সংজ্ঞা,স্বৰূপ আৰু পৰিসৰ",
+          "লোকসংস্কৃতিৰ সংজ্ঞা, স্বৰূপ আৰু পৰিসৰ",
         ],
       },
       {
@@ -16022,7 +16353,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "উত্তৰ পূৰ্বাঞ্চলৰ লোক পৰিবেশ্য কলা : নৱীন চন্দ্ৰ শৰ্মা অসমৰ লোক-সংস্কৃতি : বিৰিঞ্চি কুমাৰ বৰুৱা অসমৰ লোক সংস্কৃতি : নিৰ্মল প্ৰভা বৰদলৈ অসমীয়া লোকসাহিত্য : প্ৰহ্লাদ কুমাৰ বৰুৱা (সম্পা) অসমীয়া জনসাহিত্য : প্রফুল্লদত্ত গোস্বামী অসমৰ লোকসংস্কৃতি : চাও লোকেশ্বৰ গগৈ লোককৃষ্টিৰ উৎস : শিৱনাথ বৰ্মন অসমৰ জনগোষ্ঠীয় লোকসাহিত্য : সুবাসনা মহন্ত চৌধুৰী,পল্লৱী ডেকা বুজৰবৰুৱা (সম্পা) অসমীয়া কৃষ্টি : বিষ্ণু প্ৰসাদ ৰাভা জনকৃষ্টিৰ ৰূপৰেখা : নৱীন চন্দ্ৰ শৰ্মা লোকসংস্কৃতি : নৱীন চন্দ্ৰ শৰ্মা বৰ অসমৰ বৰ্ণিল সংস্কৃতি : উপেন ৰাভা হাকাচাম গোৱালপৰীয়া লোকগীত সংগ্ৰহ : বীৰেন্দ্ৰ নাথ দত্ত দৰঙী লোকসাহিত্যৰ ৰূপৰেখা : কনক চন্দ্ৰ চহৰীয়া গোৱালপৰীয়া লোকসাহিত্য আৰু লোকগীত : ভৈৰৱ অধিকারী Background of Assamese culture : Rajmohan Nath",
     ],
   },
-  {
+    {
     paper_code: "ASMDSC354T",
     paper_name: "তুলনামূলক ভাৰতীয় সাহিত্য",
     semester: 6,
@@ -16035,9 +16366,9 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     units: [
       {
         unit: 1,
-        name: "তুলনামূলক সাহিত্য : সংজ্ঞা,উৎপত্তি, স্বৰূপ আৰু বিকাশ তুলনামূলক ভাৰতীয় সাহিত্যৰ স্বৰূপ",
+        name: "তুলনামূলক সাহিত্য : সংজ্ঞা, উৎপত্তি, স্বৰূপ আৰু বিকাশ তুলনামূলক ভাৰতীয় সাহিত্যৰ স্বৰূপ",
         topics: [
-          "তুলনামূলক সাহিত্য : সংজ্ঞা,উৎপত্তি, স্বৰূপ আৰু বিকাশ তুলনামূলক ভাৰতীয় সাহিত্যৰ স্বৰূপ",
+          "তুলনামূলক সাহিত্য : সংজ্ঞা, উৎপত্তি, স্বৰূপ আৰু বিকাশ তুলনামূলক ভাৰতীয় সাহিত্যৰ স্বৰূপ",
         ],
       },
       {
@@ -16051,7 +16382,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         unit: 3,
         name: "অসমীয়া গল্প",
         topics: [
-          "অসমীয়া গল্প- ধোঁৱাখোৱা,পাতমুগী : লক্ষ্মীনাথ বেজবৰুৱা",
+          "অসমীয়া গল্প- ধোঁৱাখোৱা, পাতমুগী : লক্ষ্মীনাথ বেজবৰুৱা",
         ],
       },
       {
@@ -16074,7 +16405,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "ব্ৰজবুলি সাহিত্য মুকুৰ : ভূপেন্দ্ৰ ৰায়চৌধুৰী ব্ৰজবুলি ভাষা সাহিত্য : নাৰায়ণ দাস ভাৰতীয় সাহিত্য সংকলন : পৰাগ কুমাৰ ভট্টাচাৰ্য আৰু পৰমানন্দ ৰাজবংশী আধুনিক ভাৰতীয় সাহিত্য : শৈলেন ভৰালী বৈষ্ণৱ পদাৱলী সাহিত্য পশ্চাৎপট ও উৎস : দেৱীদাস ভট্টাচাৰ্য প্ৰেম ধৰ্ম আৰু বৈষ্ণৱ কাব্য : পৰাগ কুমাৰ ভট্টাচাৰ্য",
     ],
   },
-  {
+    {
     paper_code: "ASMDSC401T",
     paper_name: "বিশেষ এক সাহিত্যৰ অধ্যয়ন",
     semester: 7,
@@ -16126,7 +16457,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "ৰামায়ণৰ ইতিবৃত্ত : সত্যেন্দ্ৰনাথ শৰ্মা অসমীয়া ৰামায়ণ সাহিত্য : উপেন্দ্ৰ চন্দ্ৰ লেখাৰু অসমীয়া ৰামায়ণ সাহিত্য- কথাবস্তুৰ আতিগুৰি : কেশদা মহন্ত ৰামায়ণী সাহিত্যৰ অধ্যয়নঃ সমীক্ষাত্মক আলোচনা : ইন্দিৰা শইকীয়া বৰা আৰু কমলাকান্ত বৰা (সম্পাদিত) মাধৱ কন্দলিৰ ৰামায়ণ : শশী শৰ্মা মাধৱ কন্দলিৰ ৰামায়ণ : লীলাৱতী শইকীয়া বৰা ৰামায়ণঃ গঙ্গাৰ পৰা ব্ৰহ্মপুত্ৰলৈ : ইন্দিৰা গোস্বামী (অনু. পার্থপ্রতিম হাজৰিকা)",
     ],
   },
-  {
+    {
     paper_code: "ASMDSC402T",
     paper_name: "অসমৰ লোক পৰিবেশ্য-কলা",
     semester: 7,
@@ -16178,7 +16509,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "অসমৰ বিভিন্ন জনগোষ্ঠীৰ লোকনৃত্য : নবীন চন্দ্ৰ শৰ্মা সত্ৰীয়া নৃত্য আৰু সত্ৰীয়া নৃত্যৰ তাল : মহেশ্বৰ নেওগ অসমৰ নাট্য- নৃত্যকলা : সুৰেশ চন্দ্ৰ গোস্বামী অসমীয়া লোক নাট্যৰ পৰম্পৰা : শৈলেন ভৰালী",
     ],
   },
-  {
+    {
     paper_code: "ASMDSC403T",
     paper_name: "ৰূপতত্ত্ব আৰু অসমীয়া ভাষা",
     semester: 7,
@@ -16191,16 +16522,16 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     units: [
       {
         unit: 1,
-        name: "ৰূপতত্ত্ব :ৰূপ, প্ৰকৃতি, শব্দ, অক্ষৰ, আকৃতিৰ পৰা প্ৰকৃতি নিৰ্ণয়, উপাকৃতি,ৰূপধ্বনিগত পৰিবৰ্তন,",
+        name: "ৰূপতত্ত্ব : ৰূপ, প্ৰকৃতি, শব্দ, অক্ষৰ, আকৃতিৰ পৰা প্ৰকৃতি নিৰ্ণয়, উপাকৃতি, ৰূপধ্বনিগত পৰিবৰ্তন,",
         topics: [
-          "ৰূপতত্ত্ব :ৰূপ, প্ৰকৃতি, শব্দ, অক্ষৰ, আকৃতিৰ পৰা প্ৰকৃতি নিৰ্ণয়, উপাকৃতি,ৰূপধ্বনিগত পৰিবৰ্তন, মুক্তৰূপ আৰু বদ্ধৰূপ, প্ৰকৃতি আৰু সৰ্গ (উপসর্গ, অন্তঃসৰ্গ,পৰসৰ্গ), শব্দসাধন আৰু পদগঠন, ব্যাকৰণগত বিষয়",
+          "ৰূপতত্ত্ব : ৰূপ, প্ৰকৃতি, শব্দ, অক্ষৰ, আকৃতিৰ পৰা প্ৰকৃতি নিৰ্ণয়, উপাকৃতি, ৰূপধ্বনিগত পৰিবৰ্তন, মুক্তৰূপ আৰু বদ্ধৰূপ, প্ৰকৃতি আৰু সৰ্গ (উপসর্গ, অন্তঃসৰ্গ, পৰসৰ্গ), শব্দসাধন আৰু পদগঠন, ব্যাকৰণগত বিষয়",
         ],
       },
       {
         unit: 2,
-        name: "অসমীয়া ভাষাৰ প্ৰকৃতিৰ শ্ৰেণীবিভাজন : প্ৰকৃতি (নাম প্ৰকৃতি,ধাতু প্ৰকৃতি,অব্যয় প্ৰকৃতি), মূলাভাস প্ৰকৃতি আৰু সৰ্গ (উপসর্গ আৰু পৰসৰ্গ)",
+        name: "অসমীয়া ভাষাৰ প্ৰকৃতিৰ শ্ৰেণীবিভাজন : প্ৰকৃতি (নাম প্ৰকৃতি, ধাতু প্ৰকৃতি, অব্যয় প্ৰকৃতি), মূলাভাস প্ৰকৃতি আৰু সৰ্গ (উপসর্গ আৰু পৰসৰ্গ)",
         topics: [
-          "অসমীয়া ভাষাৰ প্ৰকৃতিৰ শ্ৰেণীবিভাজন : প্ৰকৃতি (নাম প্ৰকৃতি,ধাতু প্ৰকৃতি,অব্যয় প্ৰকৃতি), মূলাভাস প্ৰকৃতি আৰু সৰ্গ (উপসর্গ আৰু পৰসৰ্গ)",
+          "অসমীয়া ভাষাৰ প্ৰকৃতিৰ শ্ৰেণীবিভাজন : প্ৰকৃতি (নাম প্ৰকৃতি, ধাতু প্ৰকৃতি, অব্যয় প্ৰকৃতি), মূলাভাস প্ৰকৃতি আৰু সৰ্গ (উপসর্গ আৰু পৰসৰ্গ)",
         ],
       },
       {
@@ -16219,9 +16550,9 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       },
       {
         unit: 5,
-        name: "অসমীয়া ভাষাৰ ক্ৰিয়াপদৰ শ্ৰেণীবিভাজন,ধাতুৰূপ",
+        name: "অসমীয়া ভাষাৰ ক্ৰিয়াপদৰ শ্ৰেণীবিভাজন, ধাতুৰূপ",
         topics: [
-          "অসমীয়া ভাষাৰ ক্ৰিয়াপদৰ শ্ৰেণীবিভাজন,ধাতুৰূপ- মুখ্য আৰু গৌণ",
+          "অসমীয়া ভাষাৰ ক্ৰিয়াপদৰ শ্ৰেণীবিভাজন, ধাতুৰূপ- মুখ্য আৰু গৌণ",
         ],
       },
     ],
@@ -16230,7 +16561,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "অসমীয়া ব্যাকৰণ আৰু ভাষাতত্ত্ব : কালিৰাম মেধি অসমীয়া ভাষাৰ গঠন আৰু বিকাশ : (অনু) বিশ্বেশ্বৰ হাজৰিকা অসমীয়া ভাষাৰ উদ্ভৱ, সমৃদ্ধি আৰু বিকাশ : উপেন্দ্ৰ নাথ গোস্বামী ব্যাকৰণ আৰু প্ৰকৰণ বিজ্ঞান : ৰমেশ পাঠক অসমীয়া ব্যাকৰণৰ মৌলিক বিচাৰ : গোলোক চন্দ্ৰ গোস্বামী অসমীয়া ভাষাৰ পৰিচয় : উপেন্দ্ৰ নাথ গোস্বামী অসমীয়া ভাষাৰ ৰূপ-কথা : উপেন্দ্ৰ নাথ গোস্বামী অসমীয়া ভাষাৰ ব্যাকৰণ : উপেন্দ্ৰ নাথ গোস্বামী Structure of Assamese : Golok Ch. Goswami Assamese : Its Formation and Developement : Banikanta Kakati",
     ],
   },
-  {
+    {
     paper_code: "ASMDSC404T",
     paper_name: "অসমীয়া লিপি",
     semester: 7,
@@ -16282,7 +16613,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "অসমীয়া সাহিত্যৰ সমীক্ষাত্মক ইতিবৃত্ত : সত্যেন্দ্র নাথ শর্মা অসমীয়া সাহিত্যৰ ৰূপৰেখা : মহেশ্বৰ নেওগ বিশ্বলিপিৰ ভূমিকা : নাৰায়ণ দাস The Evolution of Assamese Script : Mahendra Bora অসমীয়া লিপিৰ পৰিচয় : কনক চন্দ্ৰ চহৰীয়া",
     ],
   },
-  {
+    {
     paper_code: "ASMDSC451T",
     paper_name: "বিদ্যায়তনিক লেখন",
     semester: 8,
@@ -16324,9 +16655,9 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       },
       {
         unit: 5,
-        name: "বিদ্যায়তনিক লেখনত অসমীয়া ভাষাৰ ব্যৱহাৰ,সংক্ষিপ্তকৃত শব্দ, পাৰিভাষিক শব্দ, সমার্থক শব্দ, বিপৰীত",
+        name: "বিদ্যায়তনিক লেখনত অসমীয়া ভাষাৰ ব্যৱহাৰ, সংক্ষিপ্তকৃত শব্দ, পাৰিভাষিক শব্দ, সমার্থক শব্দ, বিপৰীত",
         topics: [
-          "বিদ্যায়তনিক লেখনত অসমীয়া ভাষাৰ ব্যৱহাৰ,সংক্ষিপ্তকৃত শব্দ, পাৰিভাষিক শব্দ, সমার্থক শব্দ, বিপৰীত শব্দ, জতুৱা ঠাঁচ আৰু খণ্ডবাক্যৰ প্ৰয়োগ, বিষয়বস্তু অনুযায়ী শব্দ প্রয়োগৰ জ্ঞান।",
+          "বিদ্যায়তনিক লেখনত অসমীয়া ভাষাৰ ব্যৱহাৰ, সংক্ষিপ্তকৃত শব্দ, পাৰিভাষিক শব্দ, সমার্থক শব্দ, বিপৰীত শব্দ, জতুৱা ঠাঁচ আৰু খণ্ডবাক্যৰ প্ৰয়োগ, বিষয়বস্তু অনুযায়ী শব্দ প্রয়োগৰ জ্ঞান।",
         ],
       },
     ],
@@ -16335,7 +16666,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "গৱেষণা পদ্ধতি পৰিচয় : নগেন শইকীয়া সাহিত্য উপক্রমণিকা : মহেন্দ্র বৰা সাহিত্য বিচাৰ : ৰামমল ঠাকুৰীয়া প্রবন্ধ সাহিত্য আৰু গৱেষণা গ্রন্থৰ ৰচনা পদ্ধতি : নিখিলেশ পুৰকাইত আৰু হীৰেন গোঁহাই বিজ্ঞান লেখকৰ হাতপুথি : দীনেশ চন্দ্র গোস্বামী সাংবাদিকতা : মনোজ কুমাৰ গোস্বামী আৰু প্ৰশান্ত কুমাৰ মহন্ত (সম্পা.) জনসম্পর্ক : অংকুৰণ দত্ত আৰু অনামিকা ৰায় গণমাধ্যম আৰু সম্প্রচাৰ সাংবাদিকতা : অংকুৰণ দত্ত",
     ],
   },
-  {
+    {
     paper_code: "ASMDSC452T",
     paper_name: "শংকৰদেৱ আৰু শংকৰদেৱৰ চৰ্চা",
     semester: 8,
@@ -16387,7 +16718,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "মহাপুৰুষ শ্রী শংকৰদেৱ আৰু শ্রী মাধৱদেৱ : লক্ষ্মীনাথ বেজবৰুৱা শ্ৰী শ্ৰী শংকৰদেৱ : মহেশ্বৰ নেওগ ঐতিহাসিক পটভূমিত মহাপুৰুষ শংকৰদেৱ : বাপচন্দ্ৰ মহন্ত বিশ্বদৰবাৰত শ্ৰীমন্ত শংকৰদেৱ : উইলিয়াম এল স্মিথ আৰু প্ৰভাত চি দাস শংকৰদেৱ চৰ্চা : বিমল মজুমদাৰ মহাপুৰুষ শ্রীমন্ত শংকৰদেৱ : নবীন চন্দ্ৰ শৰ্মা আধুনিক অসমীয়া সাহিত্যত শংকৰদেৱ প্রসঙ্গ : প্রফুল্ল চন্দ্ৰ বৰা আধুনিক অসমীয়া সাহিত্যত শংকৰদেৱৰ সংগ্ৰহণ : সত্যকাম বৰঠাকুৰ (সম্পা.) শংকৰদেৱৰ অধ্যয়নৰ ঐতিহ্য আৰু সাম্প্ৰতিক চিন্তা-চৰ্চা : সম্পা. প্রফুল্ল চন্দ্ৰ বৰা অসমীয়া জাতীয় জীবনত মহাপুৰুষীয়া পৰম্পৰা : হীৰেন গোহাঁই প্ৰবন্ধগানৰ পৰম্পৰাত বৰগীত : বাপচন্দ্ৰ মহন্ত কীৰ্তন পুথিৰ ৰস বিচাৰ : হীৰেন গোহাঁই শ্ৰীমন্ত শংকৰদেৱ : কৃতি আৰু কৃতিত্ব : শিৱনাথ শর্মা",
     ],
   },
-  {
+    {
     paper_code: "ASMDSC453T",
     paper_name: "অসমীয়া বিজ্ঞান সাহিত্য",
     semester: 8,
@@ -16400,10 +16731,10 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     units: [
       {
         unit: 1,
-        name: "বিজ্ঞান আৰু সাহিত্য। বিজ্ঞান সাহিত্যৰ ধাৰণা,পৰিসৰ আৰু প্ৰকাৰ। অসমীয়া বিজ্ঞান সাহিত্যৰ সংক্ষিপ্ত ইতিহাস।",
+        name: "বিজ্ঞান আৰু সাহিত্য। বিজ্ঞান সাহিত্যৰ ধাৰণা, পৰিসৰ আৰু প্ৰকাৰ। অসমীয়া বিজ্ঞান সাহিত্যৰ সংক্ষিপ্ত ইতিহাস।",
         topics: [
           "বিজ্ঞান আৰু সাহিত্য।",
-          "বিজ্ঞান সাহিত্যৰ ধাৰণা,পৰিসৰ আৰু প্ৰকাৰ।",
+          "বিজ্ঞান সাহিত্যৰ ধাৰণা, পৰিসৰ আৰু প্ৰকাৰ।",
           "অসমীয়া বিজ্ঞান সাহিত্যৰ সংক্ষিপ্ত ইতিহাস।",
         ],
       },
@@ -16440,7 +16771,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "অসমীয়া বিজ্ঞান সাহিত্য : অৰবিন্দ ৰাজখোৱা(সম্পা.) অসমীয়া বিজ্ঞান সাহিত্য : অতীতৰ পৰা বৰ্তমানলৈ : ক্ষীৰধৰ বৰুৱা (সম্পা.) প্ৰাক স্বাধীনতা কালৰ অসমীয়া বিজ্ঞান সাহিত্য : পৰমানন্দ মহন্ত (সম্পা.) বিজ্ঞান সাহিত্য : অসমীয়া বিজ্ঞান সাহিত্যৰ বিভিন্ন ধাৰা : প্ৰমোদ চন্দ্ৰ নেওগ (সম্পা.)",
     ],
   },
-  {
+    {
     paper_code: "ASMDSC454T",
     paper_name: "অসমীয়া জীবনী সাহিত্য",
     semester: 8,
@@ -16492,7 +16823,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "জীৱনী আৰু আত্মজীৱনী : গোবিন্দ প্রসাদ শর্মা আলোচনা সাহিত্য : পৰীক্ষিত হাজৰিকা গুৰু-চৰিত-কথা অধ্যয়ন : মুকুল চক্রৱর্তী প্রসংগঃ উনবিংশ শতিকাৰ অসমীয়া সাহিত্য : উমেশ ডেকা সাহিত্যৰথী : প্রফুল্ল কটকী পদ্মনাথ গোহাঞিবৰুৱা : চন্দ্রপ্রসাদ শইকীয়া (সম্পা.) সদৰামীনৰ আত্মজীৱনী : সমীক্ষক -বসন্ত কুমাৰ ভট্টাচার্য The nature of Biography : John A. Garraty The Craft of Literary Biography : J. Meyers Development of Assamese Biography : Anjali Sarma Biographical Writings in Assamese, in Comparative Indian Literature, Vol II : Gobinda Prasad Sarma",
     ],
   },
-  {
+    {
     paper_code: "ASMDSC455",
     paper_name: "Research Project/Dissertation",
     semester: 8,
@@ -16521,7 +16852,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "ঃ গৱেষণা প্রণালী : নগেন শইকীয়া গৱেষণা প্রণালীতত্ত্ব : মহেন্দ্র বৰা Research Methodology in Social Science : C. R. Kothari MLA Handbook (8th Edition)",
     ],
   },
-  {
+    {
     paper_code: "ASMDSM101T",
     paper_name: "অসমীয়া সাহিত্যৰ পৰিচয় (প্ৰাচীন ভাগ)",
     semester: 1,
@@ -16573,7 +16904,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "শংকৰদেৱৰ নাট-ভাওনা : পোণা মহন্ত অসমীয়া নাট্য সাহিত্য : সত্যেন্দ্ৰনাথ শৰ্মা নাট্যকলা দেশী-বিদেশী : শৈলেন ভৰালী অসমীয়া গদ্য সাহিত্যৰ গতিপথ : হৰিনাথ শৰ্মা দলৈ অসমীয়া কথা সাহিত্য পুৰণি ভাগ : বিৰিঞ্চি কুমাৰ বৰুৱা বাণীকান্ত ৰচনাৱলী : মহেশ্বৰ নেওগ (সম্পা.) প্ৰবন্ধগানৰ পৰম্পৰাত বৰগীত : বাপচন্দ্ৰ মহন্ত অংকীয়া নাট : বিৰিঞ্চি কুমাৰ বৰুৱা অংকাৱলী : কালিৰাম মেধি (সম্পা.) মধ্যযুগৰ সাহিত্য : বসন্ত কুমাৰ ভট্টাচাৰ্য মধ্যযুগৰ অসমীয়া ভাষা-সাহিত্যৰ ৰেঙনি : দীপ্তি ফুকন পাটগিৰি তুংখুঙীয়া বুৰঞ্জী : সূৰ্য্য কুমাৰ ভূঞা (সম্পা.)",
     ],
   },
-  {
+    {
     paper_code: "ASMDSM151T",
     paper_name: "অসমীয়া ৰোমাণ্টিক আৰু আধুনিক কবিতা",
     semester: 2,
@@ -16625,7 +16956,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "অসমীয়া কবিতাৰ কাহিনী : ভৱানন্দ দত্ত কবিতাৰ কথা : নিৰ্মল প্ৰভা বৰদলৈ কবি চৌধাৰী আৰু চৌধাৰী দেৱৰ কবিতা : কমলেশ্বৰ শৰ্মা আধুনিক অসমীয়া কবিতা : চন্দ্ৰ কটকী আধুনিক অসমীয়া কবিতাৰ ৰূপান্তৰ পৰ্ব : ভৱেন বৰুৱা কবি আৰু কবিতা : নন্দ তালুকদাৰ ৰঘুনাথ চৌধাৰীৰ কাব্য বিচাৰ : উমেশ ডেকা আৰু নীল মোহন ৰয় অসমীয়া কবিতা : কৰবী ডেকা হাজৰিকা",
     ],
   },
-  {
+    {
     paper_code: "ASMDSM201T",
     paper_name: "অসমীয়া গল্প-উপন্যাসৰ পৰিচয়",
     semester: 3,
@@ -16677,7 +17008,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "আধুনিক গল্প সাহিত্য : ত্রৈলোক্য নাথ গোস্বামী অসমীয়া চুটিগল্পৰ অধ্যয়ন : প্রহ্লাদ কুমাৰ বৰুৱা অসমীয়া উপন্যাসৰ গতিধাৰা : সত্যেন্দ্র নাথ শর্মা অসমীয়া উপন্যাসৰ ভূমিকা : সত্যেন্দ্র নাথ শর্মা এশ বছৰৰ অসমীয়া উপন্যাস : নগেন ঠাকুৰ (সম্পা.) উপন্যাস আৰু অসমীয়া উপন্যাস : গোবিন্দ প্রসাদ শর্মা উপন্যাসঃ বিচাৰ আৰু বিশ্লেষণ : শৈলেন ভৰালী অসমীয়া উপন্যাসৰ ধাৰা : প্রফুল্ল কুমাৰ নাথ বাস্তৱতাৰ প্ৰেক্ষাপটত অসমীয়া উপন্যাস : উমেশ ডেকা অসমীয়া উপন্যাসৰ ইতিহাস : গোবিন্দ প্রসাদ শর্মা",
     ],
   },
-  {
+    {
     paper_code: "ASMDSM251T",
     paper_name: "অসমীয়া নাটকৰ পৰিচয়",
     semester: 4,
@@ -16729,7 +17060,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "নাট্যকলা দেশী আৰু বিদেশী : শৈলেন ভৰালী অসমীয়া নাটক পৰম্পৰা আৰু পৰিৱৰ্তন : (সম্পা.) পৰমানন্দ ৰাজবংশী অসমীয়া নাট্য সাহিত্য : সত্যেন্দ্ৰনাথ শৰ্মা অসমীয়া নাট্য সাহিত্যৰ জিলিকণি : হৰিচন্দ্ৰ ভট্টাচাৰ্য্য নাটক আৰু অভিনয় প্ৰসংগ : সত্যপ্ৰসাদ বৰুৱা অসমীয়া সাহিত্যৰ সমীক্ষাত্মক ইতিবৃত্ত : সত্যেন্দ্ৰনাথ শৰ্মা নাটক আৰু অসমীয়া নাটক : শৈলেন ভৰালী নাটকৰ কথা : পোনা মহন্ত শঙ্কৰদেৱৰ নাট-ভাওনা : পোনা মহন্ত",
     ],
   },
-  {
+    {
     paper_code: "ASMDSM252T",
     paper_name: "অসমীয়া ব্যাকৰণ",
     semester: 4,
@@ -16770,9 +17101,9 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       },
       {
         unit: 5,
-        name: "অসমীয়া ভাষাৰ বাক্য গঠন আৰু প্ৰকাৰ, জতুৱা ঠাঁচ,খণ্ডবাক্য",
+        name: "অসমীয়া ভাষাৰ বাক্য গঠন আৰু প্ৰকাৰ, জতুৱা ঠাঁচ, খণ্ডবাক্য",
         topics: [
-          "অসমীয়া ভাষাৰ বাক্য গঠন আৰু প্ৰকাৰ, জতুৱা ঠাঁচ,খণ্ডবাক্য",
+          "অসমীয়া ভাষাৰ বাক্য গঠন আৰু প্ৰকাৰ, জতুৱা ঠাঁচ, খণ্ডবাক্য",
         ],
       },
     ],
@@ -16780,7 +17111,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "অসমীয়া ভাষাৰ ৰূপতত্ত্ব : লীলাৱতী শইকীয়া বৰা অসমীয়া ব্যাকৰণ প্ৰবেশ : গোলোক চন্দ্ৰ গোস্বামী ধ্বনি বিজ্ঞানৰ ভূমিকা : গোলোক চন্দ্ৰ গোস্বামী অসমীয়া ভাষাৰ উচ্চাৰণ : গোলোক চন্দ্ৰ গোস্বামী অসমীয়া ব্যাকৰণ আৰু ভাষাতত্ত্ব : কালিৰাম মেধি অসমীয়া ভাষাৰ গঠন আৰু বিকাশ : বাণীকান্ত কাকতি অসমীয়া ভাষাৰ উদ্ভৱ সমৃদ্ধি আৰু বিকাশ : উপেন্দ্ৰ নাথ গোস্বামী ব্যাকৰণ আৰু প্ৰাকৃতি বিজ্ঞান : ৰমেশ পাঠক অসমীয়া ভাষাৰ ব্যাকৰণ : উপেন্দ্ৰ নাথ গোস্বামী অসমীয়া ভাষাৰ ৰূপ-কথা : উপেন্দ্ৰ নাথ গোস্বামী অসমীয়া ভাষাৰ ৰূপতত্ত্ব : লীলাৱতী শইকীয়া বৰা সাধাৰণ ভাষা বিজ্ঞান আৰু অসমীয়া ভাষা : অনুৰাধা শৰ্মা Structure of Assamese : Golok Ch. Goswami",
     ],
   },
-  {
+    {
     paper_code: "ASMDSM301T",
     paper_name: "নিৰ্বাচিত অসমীয়া গদ্য",
     semester: 5,
@@ -16832,7 +17163,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "অসমীয়া গদ্যৰ গতিপথ : হৰিনাথ শৰ্মা দলৈ পুৰণি অসমীয়া সাহিত্য : বাণীকান্ত কাকতি অসমীয়া কথা সাহিত্য : বিৰিঞ্চি কুমাৰ বৰুৱা মধ্যযুগৰ অসমীয়া ভাষা-সাহিত্যৰ ৰেঙণি : দীপ্তি ফুকন পাটগিৰি প্রাচীন অসমীয়া গদ্যশৈলী : অপর্ণা কোঁৱৰ বুৰঞ্জী সাহিত্য : লীলা গগৈ গুৰুচৰিত কথা ( পাতনি) : মহেশ্বৰ নেওগ (সম্পা.)",
     ],
   },
-  {
+    {
     paper_code: "ASMDSM302T",
     paper_name: "অসমীয়া সংস্কৃতিৰ পৰিচয়",
     semester: 5,
@@ -16866,9 +17197,9 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       },
       {
         unit: 4,
-        name: "লোকসংস্কৃতিৰ সংজ্ঞা ,স্বৰূপ আৰু উপাদান",
+        name: "লোকসংস্কৃতিৰ সংজ্ঞা , স্বৰূপ আৰু উপাদান",
         topics: [
-          "লোকসংস্কৃতিৰ সংজ্ঞা ,স্বৰূপ আৰু উপাদান",
+          "লোকসংস্কৃতিৰ সংজ্ঞা , স্বৰূপ আৰু উপাদান",
         ],
       },
       {
@@ -16884,7 +17215,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "অসমৰ লোক সংস্কৃতি : বিৰিঞ্চি কুমাৰ বৰুৱা অসমৰ মানুহৰ নৃ-বৈজ্ঞানিক পৰিচয় : ভূবন মোহন দাস অসমৰ লোক উৎসৱ : প্ৰমোদ চন্দ্ৰ ভট্টাচাৰ্য অসমীয়া জাতিৰ ইতিবৃত্ত : অসম সাহিত্য সভা অসমীয়া ভাষা আৰু সংস্কৃতি : বিৰিঞ্চি কুমাৰ বৰুৱা Cultural History of Assam : Birinchi Kumar Baruah পুৰণি অসমৰ সমাজ আৰু সংস্কৃতি : মহেশ্বৰ নেওগ বৰ অসমৰ বৰ্ণিল সংস্কৃতি : উপেন ৰাভা হাকাচাম সত্ৰ সংস্কৃতিৰ ৰূপৰেখা : কেশৱানন্দ দেৱ গোস্বামী লোক কৃষ্টিৰ উৎস : শিৱনাথ বৰ্মন Background of Assamese Culture : Rajmohan Nath",
     ],
   },
-  {
+    {
     paper_code: "ASMDSM351T",
     paper_name: "এগৰাকী বিশিষ্ট সাহিত্যিকৰ বিষয়ে অধ্যয়ন",
     semester: 6,
@@ -16936,7 +17267,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "সাহিত্যৰথী : প্রফুল্ল কটকী বেজবৰুৱাৰ সাহিত্য প্রতিভা : বাণীকান্ত শর্মা অসমীয়া আধুনিকতাৰ পথিকৃত : লক্ষ্মীনাথ বেজবৰুৱা : কুসুম্বৰ বৰুৱা (সম্পা.) বেজবৰুৱাৰ সাহিত্য প্রতিভা : বাণীকান্ত শর্মা কালান্তৰৰ দোমোজাত লক্ষ্মীনাথ বেজবৰুৱা : হীৰেন গোহাঁই লক্ষ্মীনাথ বেজবৰুৱা : চন্দ্রপ্রসাদ শইকীয়া(সম্পা.) লক্ষ্মীনাথ বেজবৰুৱা : সৃজন আৰু মনন : মদন শর্মা লক্ষ্মীনাথ বেজবৰুৱাৰ ভাষা : দীপ্তি ফুকন পাটগিৰি (সম্পা)",
     ],
   },
-  {
+    {
     paper_code: "ASMDSM401T",
     paper_name: "সৃজনীমূলক লেখন (Creative Writings)",
     semester: 7,
@@ -16949,9 +17280,9 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     units: [
       {
         unit: 1,
-        name: "সৃজনীমূলক সাহিত্যৰ ধাৰণা,পৰিচয় আৰু ভাগসমূহ। সৃজনীমূলক সাহিত্য ৰচনাৰ আৱশ্যকীয় যোগ্যতা। সৃজনীমূলক লেখকৰ সামাজিক দায়বদ্ধতা।",
+        name: "সৃজনীমূলক সাহিত্যৰ ধাৰণা, পৰিচয় আৰু ভাগসমূহ। সৃজনীমূলক সাহিত্য ৰচনাৰ আৱশ্যকীয় যোগ্যতা। সৃজনীমূলক লেখকৰ সামাজিক দায়বদ্ধতা।",
         topics: [
-          "সৃজনীমূলক সাহিত্যৰ ধাৰণা,পৰিচয় আৰু ভাগসমূহ।",
+          "সৃজনীমূলক সাহিত্যৰ ধাৰণা, পৰিচয় আৰু ভাগসমূহ।",
           "সৃজনীমূলক সাহিত্য ৰচনাৰ আৱশ্যকীয় যোগ্যতা।",
           "সৃজনীমূলক লেখকৰ সামাজিক দায়বদ্ধতা।",
         ],
@@ -16962,7 +17293,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         topics: [
           "সৃজনীমূলক সাহিত্য হিচাপে কবিতা।",
           "কবিতাৰ ৰূপ ভিন্নতা।",
-          "কবিতাৰ গঠন বিন্যাস-শব্দচয়ন, উপমা,প্ৰতীক আৰু চিত্ৰকল্প।",
+          "কবিতাৰ গঠন বিন্যাস-শব্দচয়ন, উপমা, প্ৰতীক আৰু চিত্ৰকল্প।",
           "কবিতাৰ ভাষা।",
         ],
       },
@@ -16983,7 +17314,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
           "সৃজনীমূলক সাহিত্য হিচাপে উপন্যাস।",
           "উপন্যাসৰ উপাদান।",
           "উপন্যাসৰ ৰচনাৰীতি আৰু ভাষা।",
-          "উপন্যাসৰ ৰূপ বৈচিত্র্য- ঐতিহাসিক,আঞ্চলিক,ৰাজনৈতিক,কাব্যধর্মী আৰু পত্ৰোপন্যাস।",
+          "উপন্যাসৰ ৰূপ বৈচিত্র্য- ঐতিহাসিক, আঞ্চলিক, ৰাজনৈতিক, কাব্যধর্মী আৰু পত্ৰোপন্যাস।",
         ],
       },
       {
@@ -17001,7 +17332,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "সাহিত্য নির্মাণ প্ৰসংগ : মুকুট ভট্টাচাৰ্য (সম্পা.) সৃজনশীলতা : হিল্লোল কুমাৰ পাঠক সৃজনশীল সাহিত্য : প্রফুল্ল কুমাৰ নাথ সৃজনীমূলক সাহিত্য : প্ৰেৰণা আৰ্হি : অতনু ভট্টাচাৰ্য সাহিত্য উপক্ৰমণিকা : মহেন্দ্ৰ বৰা সাহিত্য আলোচনা : ত্রৈলোক্যনাথ গোস্বামী সাহিত্য বিচাৰ : ৰামমল ঠাকুৰীয়া লেখক : দেৱজিত শৰ্মা (সম্পা.)",
     ],
   },
-  {
+    {
     paper_code: "ASMDSM451T",
     paper_name: "অসমীয়া লিপি আৰু ভাষাৰ পৰিচয়",
     semester: 8,
@@ -17053,7 +17384,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "ভাষা বিজ্ঞান : উপেন্দ্ৰ নাথ গোস্বামী অসমীয়া প্ৰাচীন লিপি : সৰ্বেশ্বৰ কটকী বিশ্বলিপিৰ ভূমিকা : নাৰায়ণ দাস পৃথিৱীৰ বিভিন্ন ভাষা : নগেন ঠাকুৰ অসমীয়া ভাষাৰ ইতিহাস : ৰমেশ পাঠক অসমীয়া ভাষাৰ মৌলিক বিচাৰ : দেৱানন্দ ভৰালী অসমীয়া ভাষা : ভীমকান্ত বৰুৱা পুৰণি অসমীয়া সাহিত্য : বাণীকান্ত কাকতি অসমীয়া কথা সাহিত্য (পুৰণি ভাগ) : বিৰিঞ্চি কুমাৰ বৰুৱা অসমীয়া গদ্য সাহিত্যৰ গতিপথ : হৰিনাথ শৰ্মা দলৈ অসমীয়া গদ্য সাহিত্য : উপেন বৰকটকী প্ৰাচীন অসমীয়া সাহিত্যৰ প্ৰাঞ্জলধাৰা : তিলক চন্দ্ৰ মজুমদাৰ মধ্যযুগত অসমীয়া ভাষা সাহিত্যৰ ৰেউণি : দীপ্তি ফুকন পাটগিৰি",
     ],
   },
-  {
+    {
     paper_code: "ASMIDC101T",
     paper_name: "পৰিবেশ আৰু অসমীয়া সাহিত্য",
     semester: 1,
@@ -17107,7 +17438,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "কবিতাৰ বিচাৰ আৰু নতুন সমালোচনা : হীৰেন গোহাঁই অসমীয়া কবিতা : কৰবী ডেকা হাজৰিকা সাহিত্য তত্ত্ব আৰু প্ৰয়োগ : বিমল মজুমদাৰ ৰঘুনাথ চৌধাৰীৰ কাব্য-বিচাৰ : উমেশ ডেকা আৰু নীলমোহন ৰায় অসমত সেউজ সংৰক্ষণ চেতনা আৰু সাহিত্য : নৱ কুমাৰ চমুৱা",
     ],
   },
-  {
+    {
     paper_code: "ASMIDC151T",
     paper_name: "অসমীয়া লেখন-কলা",
     semester: 2,
@@ -17159,7 +17490,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Development of Script of Ancient Kamrupa : T.P. Barma অসমীয়া প্রাচীন লিপি : সৰ্বেশ্বৰ কটকী কামরূপ শাসনাবলী : মহেশ্বৰ নেওগ অসমীয়া লিপি : উপেন্দ্র নাথ গোস্বামী পাঠ-সমীক্ষা : মহেশ্বৰ নেওগ পাঠ-সমীক্ষা : মালিনী গোস্বামী বিশ্বলিপিৰ ভূমিকা : নাৰায়ণ দাস অসমীয়া সংস্কৃতি : লীলা গগৈ আৰু হৰিপ্ৰসাদ নেওগ (সম্পা.) সম্পাদনা আৰু প্ৰকাশন সাঁচিপাতৰ পৰা ই-বুকলৈ : নৱ কুমাৰ চমুৱা",
     ],
   },
-  {
+    {
     paper_code: "ASMIDC201T",
     paper_name: "চলচ্চিত্ৰ আৰু সাহিত্য",
     semester: 3,
@@ -17212,7 +17543,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "চলচ্চিত্ৰ প্ৰসংগ : পদুম বৰুৱা অসমীয়া চলচ্ছিত্ৰৰ ছাঁ-পোহৰ : অপূৰ্ব শৰ্মা চলচ্ছিত্ৰ : অমৰ পাঠক জ্যোতিপ্ৰসাদ পৰা জাহ্নু জোৰাংদাউ আৰু অন্যান্য : মনোজ বৰপূজাৰী চলচ্ছিত্ৰত দৰ্শন, কবিতা আৰু ৰূপক : ভূপেন্দ্ৰ নাৰায়ণ ভট্টাচার্য Film and Literature : Timothy Corrigan Literature in Film : Theory and Practical Approaches : Linda Costanazo Cahir Literature and Film: A Guide to the Theory and Practices of Film : Adaptation Robert Stam & Alessandra Raengo বাঘে টাপুৰ ৰাতি : অপূৰ্ব শৰ্মা আশীৰ্বাদৰ ৰং : অৰুণ শৰ্মা জেতুকা পাতৰ দৰে : সৈয়দ আব্দুল মালিক মাছমৰীয়া ছোৱালীৰ লাজ : অৰুণ গোস্বামী সাহিত্যৰ চলচ্ছিত্ৰকৰণ আৰু অসমীয়া সাহিত্য : প্ৰদীপ বড়া",
     ],
   },
-  {
+    {
     paper_code: "ASMMIL101T",
     paper_name: "যোগাযোগৰ ভাষাৰূপে অসমীয়া",
     semester: 1,
@@ -17265,7 +17596,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "প্রণয়ন সমিতি, গুৱাহাটী বিশ্ববিদ্যালয় অসমীয়া ভাষাৰ সংবর্ষণ, সংবর্ধন আৰু সম্প্রচাৰ : অসম সাহিত্য সভা",
     ],
   },
-  {
+    {
     paper_code: "ASMMIL201T",
     paper_name: "আধুনিক অসমীয়া সাহিত্যৰ পৰিচয়",
     semester: 3,
@@ -17317,7 +17648,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "জ্যোতি মনীষা : : প্রহ্লাদ কুমাৰ বৰুৱা অসমীয়া গদ্য সাহিত্যৰ গতিপথ : হৰিনাথ শৰ্মা দলৈ অসমীয়া নাট্য-সাহিত্য : সত্যেন্দ্ৰনাথ শৰ্মা অসমীয়া নাট্য-সাহিত্যৰ জিলিঙণি : হৰিচন্দ্ৰ ভট্টাচাৰ্য অসমীয়া চুটিগল্পৰ অধ্যয়ন : প্রহ্লাদ কুমাৰ বৰুৱা অসমীয়া উপন্যাসৰ গতিধাৰা : সত্যেন্দ্ৰ নাথ শৰ্মা আধুনিক অসমীয়া কবিতা : চন্দ্ৰ কটকী",
     ],
   },
-  {
+    {
     paper_code: "ASMSEC101T",
     paper_name: "অভিনয় আৰু মঞ্চকলা",
     semester: 1,
@@ -17369,7 +17700,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "ঃ মঞ্চলেখা : অতুলচন্দ্ৰ হাজৰিকা অসমীয়া নাট্য-সাহিত্য : সত্যেন্দ্ৰনাথ শৰ্মা অসমীয়া নাট্য-সাহিত্যৰ জিলিঙণি : হৰিশ্চন্দ্ৰ ভট্টাচাৰ্য নাটক আৰু অভিনয় প্ৰসংগ : সত্যপ্ৰসাদ বৰুৱা অসমীয়া লোক-নাট্য পৰম্পৰা : শৈলেন ভৰালী দেশ দেশে নাট্যকলা : তড়িৎ চৌধুৰী অসমৰ ভ্ৰাম্যমাণ থিয়েটাৰৰ ইতিহাস : কিশোৰ কুমাৰ ডেকা ভ্ৰাম্যমাণ থিয়েটাৰ : পংকজ গোস্বামী (সম্পা.) ছশ বছৰীয়া অসমীয়া নাটক, পৰম্পৰা আৰু পৰিৱৰ্তন : অজিৎ শইকীয়া (সম্পা.) নাট্যকলা দেশী আৰু বিদেশী : শৈলেন ভৰালী শংকৰদেৱৰ নাট-ভাওনা : পোণা মহন্ত নাটকৰ কথা : পোণা মহন্ত Theory of Drama : A. Nichole",
     ],
   },
-  {
+    {
     paper_code: "ASMSEC151T",
     paper_name: "কম্পিউটাৰ আৰু অসমীয়া ভাষাৰ প্ৰয়োগ",
     semester: 2,
@@ -17412,7 +17743,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         unit: 5,
         name: "ডি.টি.পি",
         topics: [
-          "ডি.টি.পি-Word File, Page Maker, PDF, Unicode (ৱৰ্ড ফাইল, পেজমেকাৰ,পি ডি এফ, ইউনিক'ড, প্ৰুফ ৰিডিং (Proof Reading ), এডিটিং (Editing-Copy/Magazine Editing Journal Editing Books etc.)",
+          "ডি.টি.পি-Word File, Page Maker, PDF, Unicode (ৱৰ্ড ফাইল, পেজমেকাৰ, পি ডি এফ, ইউনিক'ড, প্ৰুফ ৰিডিং (Proof Reading ), এডিটিং (Editing-Copy/Magazine Editing Journal Editing Books etc.)",
         ],
       },
     ],
@@ -17421,7 +17752,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "H.Y. SHARAD PRASAD & OTHERS : Judith Butcher : দীনেশ চন্দ্র গোস্বামী : P.K Sinha",
     ],
   },
-  {
+    {
     paper_code: "ASMSEC201T",
     paper_name: "অনুবাদ কলা",
     semester: 3,
@@ -17472,7 +17803,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "অনুবাদ পৰিক্ৰমা : প্ৰফুল্ল কটকী অনুবাদ অধ্যয়ন তত্ত্ব আৰু প্ৰয়োগ : মদন শৰ্মা অনুবাদ : তত্ত্ব আৰু প্ৰয়োগ : নীৰাজনা মহন্ত বেজবৰা তুলনামূলক সাহিত্য আৰু অনুবাদ কলা : কৰবী ডেকা হাজৰিকা তুলনামূলক সাহিত্য আৰু অনুবাদ বিচাৰ : প্ৰফুল্ল কটকী Translation its Theory and Practice : Avadesh Singh Problems of Translation : H. Lakhan Translation and Understanding : Sukant Choudhury A Linguistics Theory of Translation : J.C Catford",
     ],
   },
-  {
+    {
     paper_code: "ASMSIC301",
     paper_name: "Internship with Industry/Community Engagement/Field Study",
     semester: 5,
@@ -17491,7 +17822,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       },
     ],
   },
-  {
+    {
     paper_code: "BENAEC101T",
     paper_name: "ভাষাতত্ত্ব এবং উনিশ শতকের বাংলা সাহিত্য",
     semester: 1,
@@ -17527,7 +17858,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         unit: 4,
         name: "উনবিংশ শতকের গীতিকবিতা সংকলন ( শ্রীকুমার বন্দ্যোপাধ্যায় ও অরুণকুমার মুখোপাধ্যায় সম্পাদিত)",
         topics: [
-          "উনবিংশ শতকের গীতিকবিতা সংকলন ( শ্রীকুমার বন্দ্যোপাধ্যায় ও অরুণকুমার মুখোপাধ্যায় সম্পাদিত) :নির্বাচিত কবিতা- মধুসূদন দত্ত- বঙ্গভাষা, রঙ্গলাল বন্দ্যোপাধ্যায়- স্বাধীনতা সঙ্গীত, রজনীকান্ত সেন- মায়ের দেওয়া মোটা কাপড়, মানকুমারী বসু- বাণীবন্দনা ।",
+          "উনবিংশ শতকের গীতিকবিতা সংকলন ( শ্রীকুমার বন্দ্যোপাধ্যায় ও অরুণকুমার মুখোপাধ্যায় সম্পাদিত) : নির্বাচিত কবিতা- মধুসূদন দত্ত- বঙ্গভাষা, রঙ্গলাল বন্দ্যোপাধ্যায়- স্বাধীনতা সঙ্গীত, রজনীকান্ত সেন- মায়ের দেওয়া মোটা কাপড়, মানকুমারী বসু- বাণীবন্দনা ।",
         ],
       },
       {
@@ -17549,7 +17880,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "পবিত্র সরকার- বাংলা বানান সংস্কার সমস্যা ও সম্ভাবনা, দে'জ পাবলিশিং, কলকাতা",
     ],
   },
-  {
+    {
     paper_code: "BENAEC201T",
     paper_name: "বিশ শতকের বাংলা সাহিত্য ও ভাষা",
     semester: 3,
@@ -17607,7 +17938,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "সুকুমার সেন- ভাষার ইতিবৃত্ত, আনন্দ পাবলিশার্স প্রাইভেট লিমিটেড, কলকাতা।",
     ],
   },
-  {
+    {
     paper_code: "BENDSC101T",
     paper_name: "বাংলা সাহিত্যের ইতিহাস (প্রাচীন ও মধ্যযুগ)",
     semester: 1,
@@ -17670,7 +18001,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "মাহবুবুল আলম—বাংলা সাহিত্যের ইতিহাস (খান ব্রাদার্স অ্যান্ড কো, ঢাকা)",
     ],
   },
-  {
+    {
     paper_code: "BENDSC102T",
     paper_name: "বাংলা সাহিত্যের ইতিহাস (উনিশ শতক)",
     semester: 1,
@@ -17727,7 +18058,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "মাহবুবুল আলম—বাংলা সাহিত্যের ইতিহাস (খান ব্রাদার্স অ্যান্ড কো, ঢাকা)",
     ],
   },
-  {
+    {
     paper_code: "BENDSC151T",
     paper_name: "বাংলা সাহিত্যের ইতিহাস (বিশ শতক)",
     semester: 2,
@@ -17783,7 +18114,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "অধীর দে–আধুনিক বাংলা প্রবন্ধ সাহিত্যের ধারা, সৃষ্টি প্রকাশনী, কলকাতা।",
     ],
   },
-  {
+    {
     paper_code: "BENDSC152T",
     paper_name: "মধ্যযুগের সাহিত্য পাঠ",
     semester: 2,
@@ -17846,7 +18177,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "জাহ্নবীকুমার চক্রবর্তী- শাক্ত পদাবলী ও শক্তিসাধনা, ডি এম লাইব্রেরি, কলকাতা।",
     ],
   },
-  {
+    {
     paper_code: "BENDSC201T",
     paper_name: "উনিশ শতকের বাংলা কবিতা ও নাটক",
     semester: 3,
@@ -17869,7 +18200,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         name: "শ্রীকুমার বন্দ্যোপাধ্যায় এবং অরুণকুমার মুখোপাধ্যায়া সম্পা. : উনবিংশ শতকের গীতিকবিতা সংকলন—",
         topics: [
           "শ্রীকুমার বন্দ্যোপাধ্যায় এবং অরুণকুমার মুখোপাধ্যায়া সম্পা.",
-          ": উনবিংশ শতকের গীতিকবিতা সংকলন— নির্বাচিত কবিতা- সুরবালা (বিহারীলাল চক্রবর্তী), হৃদয় সমুদ্র সম (অক্ষয়কুমার বড়াল), অশোকতরু (দেবেন্দ্রনাথ সেন), সখী (মানকুমারী বসু)",
+          "উনবিংশ শতকের গীতিকবিতা সংকলন— নির্বাচিত কবিতা- সুরবালা (বিহারীলাল চক্রবর্তী), হৃদয় সমুদ্র সম (অক্ষয়কুমার বড়াল), অশোকতরু (দেবেন্দ্রনাথ সেন), সখী (মানকুমারী বসু)",
         ],
       },
       {
@@ -17907,7 +18238,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "ক্ষেত্র গুপ্ত- মধুসূদনের কবি আত্মা ও কাব্য শিল্প, এ কে সরকার অ্যান্ড কো, কলকাতা",
     ],
   },
-  {
+    {
     paper_code: "BENDSC202T",
     paper_name: "উনিশ শতকের বাংলা গদ্যসাহিত্য",
     semester: 3,
@@ -17968,7 +18299,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "শ্রীকুমার বন্দ্যোপাধ্যায়- বঙ্গ সাহিত্যে উপন্যাসের ধারা, মডার্ণ বুক এজেন্সি প্রা. লি, কলকাতা",
     ],
   },
-  {
+    {
     paper_code: "BENDSC251T",
     paper_name: "বিশ শতকের বাংলা কবিতা ও নাটক",
     semester: 4,
@@ -18040,7 +18371,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "কুমার বিষ্ণু দে- নিবিড় পাঠে রবীন্দ্র পরবর্তী পাঁচ কবি ও কবিতা, নতুন দিগন্ত প্রকাশনী, শিলচর।",
     ],
   },
-  {
+    {
     paper_code: "BENDSC252T",
     paper_name: "বিশ শতকের বাংলা গদ্যসাহিত্য",
     semester: 4,
@@ -18069,14 +18400,14 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         unit: 3,
         name: "সমরেশ মজুমদার (সম্পা) : একশো বছরের সেরা গল্প (নির্বাচিত গল্প : শরৎচন্দ্র চট্টোপাধ্যায়- মহেশ,",
         topics: [
-          "সমরেশ মজুমদার (সম্পা) : একশো বছরের সেরা গল্প (নির্বাচিত গল্প : শরৎচন্দ্র চট্টোপাধ্যায়- মহেশ, বিভূতিভূষণ বন্দ্যোপাধ্যায়-পুঁইমাচা, বনফুল- দুধের দাম,রমাপদ চৌধুরী- ভারতবর্ষ",
+          "সমরেশ মজুমদার (সম্পা) : একশো বছরের সেরা গল্প (নির্বাচিত গল্প : শরৎচন্দ্র চট্টোপাধ্যায়- মহেশ, বিভূতিভূষণ বন্দ্যোপাধ্যায়-পুঁইমাচা, বনফুল- দুধের দাম, রমাপদ চৌধুরী- ভারতবর্ষ",
         ],
       },
       {
         unit: 4,
         name: "আশাপূর্ণা দেবীরগল্প (নির্বাচিত গল্প",
         topics: [
-          "আশাপূর্ণা দেবীরগল্প (নির্বাচিত গল্প- ছিন্নমস্তা, অভিনেত্রী) মহাশ্বেতা দেবী- শ্রেষ্ঠ গল্প (নির্বাচিত গল্প- পিণ্ডদান,বিছন)",
+          "আশাপূর্ণা দেবীরগল্প (নির্বাচিত গল্প- ছিন্নমস্তা, অভিনেত্রী) মহাশ্বেতা দেবী- শ্রেষ্ঠ গল্প (নির্বাচিত গল্প- পিণ্ডদান, বিছন)",
         ],
       },
       {
@@ -18098,7 +18429,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "অরুণ সান্যাল (সম্পাদিত)- প্রসঙ্গ : বাংলা উপন্যাস,ওয়েস্ট বেঙ্গল পাবলিশার্স, কলকাতা।",
     ],
   },
-  {
+    {
     paper_code: "BENDSC253T",
     paper_name: "বাংলা লোকসাহিত্য ও লোকসংস্কৃতি",
     semester: 4,
@@ -18164,7 +18495,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "রমাকান্ত দাস ও অনির্বাণ দত্ত- বাংলার লোকনাট্য, নাটমঞ্চ ও অন্যান্য প্রসঙ্গ, ক্রিয়েটিভ পাবলিকেশন, কলকাতা।",
     ],
   },
-  {
+    {
     paper_code: "BENDSC301T",
     paper_name: "রবীন্দ্র সাহিত্য",
     semester: 5,
@@ -18184,16 +18515,16 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       },
       {
         unit: 2,
-        name: "উপন্যাস :শেষের কবিতা",
+        name: "উপন্যাস : শেষের কবিতা",
         topics: [
-          "উপন্যাস :শেষের কবিতা",
+          "উপন্যাস : শেষের কবিতা",
         ],
       },
       {
         unit: 3,
-        name: "নাটক :রাজা",
+        name: "নাটক : রাজা",
         topics: [
-          "নাটক :রাজা",
+          "নাটক : রাজা",
         ],
       },
       {
@@ -18227,7 +18558,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "শান্তিকুমার দাশগুপ্ত- রবীন্দ্রনাথের রূপকনাট্য, বুকল্যান্ড প্রাইভেট লিমিটেড, কলকাতা।",
     ],
   },
-  {
+    {
     paper_code: "BENDSC302T",
     paper_name: "বাংলা জীবনী ও আত্মকথা",
     semester: 5,
@@ -18285,7 +18616,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "স্বামী লোকেশ্বরানন্দ- চিন্তানায়ক বিবেকানন্দ, রামকৃষ্ণ ইন্সটিটিউট অব কালচার।",
     ],
   },
-  {
+    {
     paper_code: "BENDSC303T",
     paper_name: "ভাষাবিজ্ঞান",
     semester: 5,
@@ -18341,7 +18672,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Suniti Kumar Chatterji – The Origin and Development of The Bengali Language, Calcutta University Press",
     ],
   },
-  {
+    {
     paper_code: "BENDSC351T",
     paper_name: "প্রাচ্য অলঙ্কারশাস্ত্র ও ছন্দ-অলঙ্কার",
     semester: 6,
@@ -18361,16 +18692,16 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       },
       {
         unit: 2,
-        name: "রবীন্দ্রনাথ :সাহিত্য (সাহিত্যের তাৎপর্য, সাহিত্যের সামগ্রী, সাহিত্যের বিচারক, সৌন্দর্যবোধ)",
+        name: "রবীন্দ্রনাথ : সাহিত্য (সাহিত্যের তাৎপর্য, সাহিত্যের সামগ্রী, সাহিত্যের বিচারক, সৌন্দর্যবোধ)",
         topics: [
-          "রবীন্দ্রনাথ :সাহিত্য (সাহিত্যের তাৎপর্য, সাহিত্যের সামগ্রী, সাহিত্যের বিচারক, সৌন্দর্যবোধ)",
+          "রবীন্দ্রনাথ : সাহিত্য (সাহিত্যের তাৎপর্য, সাহিত্যের সামগ্রী, সাহিত্যের বিচারক, সৌন্দর্যবোধ)",
         ],
       },
       {
         unit: 3,
-        name: "বাংলা ছন্দ :সংজ্ঞা, বৈশিষ্ট্য; তানপ্রধান, ধ্বনিপ্রধান, শ্বাসাঘাতপ্রধান, ছন্দের বৈশিষ্ট্য",
+        name: "বাংলা ছন্দ : সংজ্ঞা, বৈশিষ্ট্য; তানপ্রধান, ধ্বনিপ্রধান, শ্বাসাঘাতপ্রধান, ছন্দের বৈশিষ্ট্য",
         topics: [
-          "বাংলা ছন্দ :সংজ্ঞা, বৈশিষ্ট্য",
+          "বাংলা ছন্দ : সংজ্ঞা, বৈশিষ্ট্য",
           "তানপ্রধান, ধ্বনিপ্রধান, শ্বাসাঘাতপ্রধান, ছন্দের বৈশিষ্ট্য",
         ],
       },
@@ -18400,7 +18731,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "অমূল্যধন মুখোপাধ্যায়- বাংলা ছন্দের মূলসূত্র, কলিকাতা বিশ্ববিদ্যালয়।",
     ],
   },
-  {
+    {
     paper_code: "BENDSC352T",
     paper_name: "দেশভাগ ও বাংলা সাহিত্য",
     semester: 6,
@@ -18437,7 +18768,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       },
       {
         unit: 4,
-        name: "দেবেশ রায় (সম্পা.) রক্তমণির হারে (১ম খণ্ড) নির্বাচিত গল্প : নরেন্দ্রনাথ মিত্র : ভুবন ডাক্তার",
+        name: "দেবেশ রায় (সম্পা.) রক্তমণির হারে (১ম খণ্ড) নির্বাচিত গল্প : নরেন্দ্রনাথ মিত্র : ভুবন ডাক্তার ",
         topics: [
           "রমেশচন্দ্র সেন : পথের কাঁটা",
           "বিভূতিভূষণ মুখোপাধ্যায় : হারানো সুর",
@@ -18465,7 +18796,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "রমাকান্ত দাস, বরুণজ্যোতি চৌধুরী ও অনির্বাণ দত্ত (সম্পাদিত)-কথাসাহিত্যের উন্মুক্ত প্রাঙ্গণ, বহুস্বর, শিলচর",
     ],
   },
-  {
+    {
     paper_code: "BENDSC353T",
     paper_name: "বাংলা শিশু কিশোর সাহিত্য",
     semester: 6,
@@ -18524,7 +18855,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "বাসবী রায়, শুভ্র মজুমদার- নাটকের নানা রঙ, নাট্য শোধ সংস্থান, কলকাতা",
     ],
   },
-  {
+    {
     paper_code: "BENDSC354T",
     paper_name: "উত্তর পূর্বাঞ্চলের বাংলা সাহিত্য",
     semester: 6,
@@ -18567,7 +18898,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         unit: 5,
         name: "ছোটগল্প : অনুপ ভট্টাচার্য, শুভব্রত দেব (সম্পা.) : উত্তর পূর্বের নির্বাচিত বাংলা গল্প (অক্ষর)",
         topics: [
-          "ছোটগল্প : অনুপ ভট্টাচার্য, শুভব্রত দেব (সম্পা.) : উত্তর পূর্বের নির্বাচিত বাংলা গল্প (অক্ষর) নির্বাচিত গল্প : মলয়কান্তি দে : মনুসংহিতা,ভীষ্মদেব ভট্টাচার্য : বংশীর ভাতার মানবেন্দ্র ভট্টাচার্য : কাক্যরচনা,বদরুজ্জামান চৌধুরী : কেচ্ছা",
+          "ছোটগল্প : অনুপ ভট্টাচার্য, শুভব্রত দেব (সম্পা.) : উত্তর পূর্বের নির্বাচিত বাংলা গল্প (অক্ষর) নির্বাচিত গল্প : মলয়কান্তি দে : মনুসংহিতা, ভীষ্মদেব ভট্টাচার্য : বংশীর ভাতার মানবেন্দ্র ভট্টাচার্য : কাক্যরচনা, বদরুজ্জামান চৌধুরী : কেচ্ছা",
         ],
       },
     ],
@@ -18581,7 +18912,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "বর্ণমালা সাহিত্যপত্র,",
     ],
   },
-  {
+    {
     paper_code: "BENDSC401T",
     paper_name: "পাশ্চাত্য সাহিত্যতত্ত্ব ও সমালোচনা",
     semester: 7,
@@ -18644,7 +18975,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "শ্রীশ চন্দ্র দাশ -- সাহিত্যসন্দর্শন, দে'জ পাবলিশিং, কলকাতা",
     ],
   },
-  {
+    {
     paper_code: "BENDSC402T",
     paper_name: "বাংলার সামাজিক-সাংস্কৃতিক ইতিহাস",
     semester: 7,
@@ -18705,7 +19036,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "স্বপন বসু- সংবাদ- সাময়িকপত্রে উনিশ শতকের বাঙালি সমাজ, পুস্তক বিপণি, কলকাতা",
     ],
   },
-  {
+    {
     paper_code: "BENDSC403T",
     paper_name: "বাংলা কল্পবিজ্ঞান, ফ্যান্টাসি ও গোয়েন্দা সাহিত্য",
     semester: 7,
@@ -18763,7 +19094,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "ক্ষেত্র গুপ্ত- সত্যজিতের সাহিত্য, প্রসঙ্গ ফেলুদা, শঙ্কু, অন্যান্য গল্প ও চিওত্রনাট্য, অভিযান পাবলিশার্স, কলকাতা",
     ],
   },
-  {
+    {
     paper_code: "BENDSC404T",
     paper_name: "বাংলা অনুবাদে ভারতীয় সাহিত্য",
     semester: 7,
@@ -18826,7 +19157,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Jolly Das : Tracing Karnad's Theatrical Trajectory: An Integrated Approach to His Life and Creativity. New Delhi: Paragon, 2015.",
     ],
   },
-  {
+    {
     paper_code: "BENDSC451T",
     paper_name: "বাংলা সমালোচনা ও ভ্রমণ সাহিত্য",
     semester: 8,
@@ -18839,7 +19170,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     units: [
       {
         unit: 1,
-        name: "আবু সয়ীদ আইয়ুব : (আধুনিকতা ও রবীন্দ্রনাথ) : অমঙ্গলবোধ ও আধুনিক কবিতা; উজ্জ্বলকুমার মজুমদার",
+        name: "আবু সয়ীদ আইয়ুব : (আধুনিকতা ও রবীন্দ্রনাথ) : অমঙ্গলবোধ ও আধুনিক কবিতা; উজ্জ্বলকুমার মজুমদার ",
         topics: [
           "আবু সয়ীদ আইয়ুব : (আধুনিকতা ও রবীন্দ্রনাথ) : অমঙ্গলবোধ ও আধুনিক কবিতা",
           "উজ্জ্বলকুমার মজুমদার : (সাহিত্য ও সমালোচনার রূপরীতি) করির প্রেরণা : কবিতার ভাবগত দ্বন্দ্ব ও ঐক্য",
@@ -18885,7 +19216,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "ধ্রুব দাস- ভারতের লোকনাট্য, শ্রীভূমি পাবলিশিং, কলকাতা",
     ],
   },
-  {
+    {
     paper_code: "BENDSC452T",
     paper_name: "বিশেষ পাঠ- বাংলা কাব্য",
     semester: 8,
@@ -18914,7 +19245,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         unit: 3,
         name: "কবিতা সিংহ",
         topics: [
-          "কবিতা সিংহ -শ্রেষ্ঠ কবিতা(বৃক্ষ, সেই নারী, আন্তিগোনে,গর্জন সত্তর,অপমানের জন্য ফিরে আসা)",
+          "কবিতা সিংহ -শ্রেষ্ঠ কবিতা(বৃক্ষ, সেই নারী, আন্তিগোনে, গর্জন সত্তর, অপমানের জন্য ফিরে আসা)",
         ],
       },
       {
@@ -18928,7 +19259,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         unit: 5,
         name: "শক্তিপদ ব্রহ্মচারী",
         topics: [
-          "শক্তিপদ ব্রহ্মচারী - শ্রেষ্ঠ কবিতা (যখন ব্যক্তিগত কারণে চিন্তাগ্রস্ত, একান্ত ব্যক্তিগত, দুঃখী স্ত্রীলোকের কাছে,একটি গ্রামীণ পদ্য, মনসামঙ্গল)",
+          "শক্তিপদ ব্রহ্মচারী - শ্রেষ্ঠ কবিতা (যখন ব্যক্তিগত কারণে চিন্তাগ্রস্ত, একান্ত ব্যক্তিগত, দুঃখী স্ত্রীলোকের কাছে, একটি গ্রামীণ পদ্য, মনসামঙ্গল)",
         ],
       },
     ],
@@ -18942,7 +19273,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "কুমার বিষ্ণু দে- নিবিড় পাঠে রবীন্দ্র পরবর্তী পাঁচ কবি ও কবিতা, , নতুন দিগন্ত প্রকাশনী, শিলচর",
     ],
   },
-  {
+    {
     paper_code: "BENDSC453T",
     paper_name: "বিশেষ পাঠ- বাংলা নাটক ও আখ্যান",
     semester: 8,
@@ -19004,7 +19335,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Kirti Jain- Badal Sircar: Search for a Language of Theatre. Niyogi Books, New Delhi.",
     ],
   },
-  {
+    {
     paper_code: "BENDSC454T",
     paper_name: "বিশেষ পাঠ- বাংলা লোকসাহিত্য ও লোকসংস্কৃতি-২",
     semester: 8,
@@ -19061,7 +19392,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "নন্দলাল শর্মা- সিলেটের বারোমাসি গান, বাংলা একাডেমি, ঢাকা।",
     ],
   },
-  {
+    {
     paper_code: "BENDSC455T",
     paper_name: "Research Dissertation",
     semester: 8,
@@ -19080,7 +19411,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       },
     ],
   },
-  {
+    {
     paper_code: "BENDSM101T",
     paper_name: "বাংলা সাহিত্যের ইতিহাস (প্রাচীন ও মধ্যযুগ)",
     semester: 1,
@@ -19143,7 +19474,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "মাহবুবুল আলম—বাংলা সাহিত্যের ইতিহাস (খান ব্রাদার্স অ্যান্ড কো, ঢাকা)",
     ],
   },
-  {
+    {
     paper_code: "BENDSM151T",
     paper_name: "বাংলা সাহিত্যের ইতিহাস (প্রাচীন ও মধ্যযুগ)",
     semester: 2,
@@ -19206,7 +19537,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "মাহবুবুল আলম—বাংলা সাহিত্যের ইতিহাস (খান ব্রাদার্স অ্যান্ড কো, ঢাকা)",
     ],
   },
-  {
+    {
     paper_code: "BENDSM201T",
     paper_name: "বাংলা সাহিত্যের ইতিহাস (উনিশ শতক)",
     semester: 3,
@@ -19263,7 +19594,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "মাহবুবুল আলম—বাংলা সাহিত্যের ইতিহাস (খান ব্রাদার্স অ্যান্ড কো, ঢাকা)",
     ],
   },
-  {
+    {
     paper_code: "BENDSM251T",
     paper_name: "উনিশ শতকের বাংলা কবিতা ও নাটক",
     semester: 4,
@@ -19286,7 +19617,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         name: "শ্রীকুমার বন্দ্যোপাধ্যায় এবং অরুণকুমার মুখোপাধ্যায়া সম্পা. : উনবিংশ শতকের গীতিকবিতা সংকলন",
         topics: [
           "শ্রীকুমার বন্দ্যোপাধ্যায় এবং অরুণকুমার মুখোপাধ্যায়া সম্পা.",
-          ": উনবিংশ শতকের গীতিকবিতা সংকলন- নির্বাচিত কবিতা- সুরবালা (বিহারীলাল চক্রবর্তী, হৃদয় সমুদ্র সম (অক্ষয়কুমার বড়াল), অশোকতরু (দেবেন্দ্রনাথ সেন), সখী (মানকুমারী বসু)",
+          "উনবিংশ শতকের গীতিকবিতা সংকলন- নির্বাচিত কবিতা- সুরবালা (বিহারীলাল চক্রবর্তী, হৃদয় সমুদ্র সম (অক্ষয়কুমার বড়াল), অশোকতরু (দেবেন্দ্রনাথ সেন), সখী (মানকুমারী বসু)",
         ],
       },
       {
@@ -19324,7 +19655,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "ক্ষেত্র গুপ্ত- মধুসূদনের কবি আত্মা ও কাব্য শিল্প, এ কে সরকার অ্যান্ড কো, কলকাতা",
     ],
   },
-  {
+    {
     paper_code: "BENDSM252T",
     paper_name: "বাংলা সাহিত্যের ইতিহাস (উনিশ শতক)",
     semester: 4,
@@ -19381,7 +19712,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "মাহবুবুল আলম-বাংলা সাহিত্যের ইতিহাস (খান ব্রাদার্স অ্যান্ড কো, ঢাকা)",
     ],
   },
-  {
+    {
     paper_code: "BENDSM301T",
     paper_name: "রবীন্দ্র সাহিত্য",
     semester: 5,
@@ -19401,16 +19732,16 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       },
       {
         unit: 2,
-        name: "উপন্যাস :শেষের কবিতা",
+        name: "উপন্যাস : শেষের কবিতা",
         topics: [
-          "উপন্যাস :শেষের কবিতা",
+          "উপন্যাস : শেষের কবিতা",
         ],
       },
       {
         unit: 3,
-        name: "নাটক :রাজা",
+        name: "নাটক : রাজা",
         topics: [
-          "নাটক :রাজা",
+          "নাটক : রাজা",
         ],
       },
       {
@@ -19444,7 +19775,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "শান্তিকুমার দাশগুপ্ত- রবীন্দ্রনাথের রূপকনাট্য, বুকল্যান্ড প্রাইভেট লিমিটেড, কলকাতা",
     ],
   },
-  {
+    {
     paper_code: "BENDSM302T",
     paper_name: "উনিশ শতকের বাংলা কবিতা ও নাটক",
     semester: 5,
@@ -19467,7 +19798,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         name: "শ্রীকুমার বন্দ্যোপাধ্যায় এবং অরুণকুমার মুখোপাধ্যায়া সম্পা. : উনবিংশ শতকের গীতিকবিতা সংকলন—",
         topics: [
           "শ্রীকুমার বন্দ্যোপাধ্যায় এবং অরুণকুমার মুখোপাধ্যায়া সম্পা.",
-          ": উনবিংশ শতকের গীতিকবিতা সংকলন— নির্বাচিত কবিতা- সুরবালা (বিহারীলাল চক্রবর্তী), হৃদয় সমুদ্র সম (অক্ষয়কুমার বড়াল), অশোকতরু (দেবেন্দ্রনাথ সেন), সখী (মানকুমারী বসু)",
+          "উনবিংশ শতকের গীতিকবিতা সংকলন— নির্বাচিত কবিতা- সুরবালা (বিহারীলাল চক্রবর্তী), হৃদয় সমুদ্র সম (অক্ষয়কুমার বড়াল), অশোকতরু (দেবেন্দ্রনাথ সেন), সখী (মানকুমারী বসু)",
         ],
       },
       {
@@ -19505,7 +19836,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "ক্ষেত্র গুপ্ত- মধুসূদনের কবি আত্মা ও কাব্য শিল্প, এ কে সরকার অ্যান্ড কো, কলকাতা",
     ],
   },
-  {
+    {
     paper_code: "BENDSM351T",
     paper_name: "রবীন্দ্র সাহিত্য",
     semester: 6,
@@ -19568,7 +19899,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "শান্তিকুমার দাশগুপ্ত- রবীন্দ্রনাথের রূপকনাট্য, বুকল্যান্ড প্রাইভেট লিমিটেড, কলকাতা।",
     ],
   },
-  {
+    {
     paper_code: "BENDSM401T",
     paper_name: "বাংলা লোকসাহিত্য ও লোকসংস্কৃতি",
     semester: 7,
@@ -19633,7 +19964,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "সঞ্জীব নাথ- বাংলার লোকনাট্য : স্বরূপ ও বৈশিষ্ট্য, অপর্ণা বুক ডিস্ট্রিবিউটার্স, কলকাতা।",
     ],
   },
-  {
+    {
     paper_code: "BENDSM451T",
     paper_name: "বাংলা লোকসাহিত্য ও লোকসংস্কৃতি",
     semester: 8,
@@ -19698,7 +20029,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "সঞ্জীব নাথ- বাংলার লোকনাট্য : স্বরূপ ও বৈশিষ্ট্য, অপর্ণা বুক ডিস্ট্রিবিউটার্স, কলকাতা।",
     ],
   },
-  {
+    {
     paper_code: "BENIDC101T",
     paper_name: "উনিশ শতকের বাংলা সাহিত্য",
     semester: 1,
@@ -19757,7 +20088,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "অসিতকুমার বন্দ্যোপাধ্যায় -- বাংলা সাহিত্যের সম্পূর্ণ ইতিবৃত্ত, মডার্ণ বুক এজেন্সি, কলকাতা",
     ],
   },
-  {
+    {
     paper_code: "BENIDC151T",
     paper_name: "বিশ শতকের বাংলা সাহিত্য-১",
     semester: 2,
@@ -19817,7 +20148,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "অজিতকুমার চক্রবর্তী—কাব্য পরিক্রমা, মিত্র ও ঘোষ, কলকাতা।",
     ],
   },
-  {
+    {
     paper_code: "BENIDC201T",
     paper_name: "বিশ শতকের বাংলা সাহিত্য- ২",
     semester: 3,
@@ -19832,7 +20163,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         unit: 1,
         name: "নজরুল ইসলাম",
         topics: [
-          "নজরুল ইসলাম- সাম্যবাদী (নির্বাচিত কবিতা- মানুষ,সাম্যবাদী) জীবনানন্দ দাশ- রূপসী বাংলা (নির্বাচিত কবিতা- আবার আসিব ফিরে, বাংলার মুখ আমি দেখিয়াছি)",
+          "নজরুল ইসলাম- সাম্যবাদী (নির্বাচিত কবিতা- মানুষ, সাম্যবাদী) জীবনানন্দ দাশ- রূপসী বাংলা (নির্বাচিত কবিতা- আবার আসিব ফিরে, বাংলার মুখ আমি দেখিয়াছি)",
         ],
       },
       {
@@ -19879,7 +20210,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "জীবেন্দ্র সিংহরায়- প্রমথ চৌধুরী, মডার্ন বুক এজেন্সী, কলকাতা।",
     ],
   },
-  {
+    {
     paper_code: "BENSEC101T",
     paper_name: "সংযোগের রূপ-রীতি, পাণ্ডুলিপি প্রস্তুতি ও প্রতিবেদন লিখন",
     semester: 1,
@@ -19939,7 +20270,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "রমাকান্ত দাস ও অনির্বাণ দত্ত - অনুবাদতত্ত্ব ও গণজ্ঞাপনবিদ্যা, এশিয়ান প্রেস বুকস, কলকাতা",
     ],
   },
-  {
+    {
     paper_code: "BENSEC151T",
     paper_name: "ডি টি পি ও প্রুফ সংশোধন",
     semester: 2,
@@ -19996,7 +20327,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Priti Sinha, Pradip K Sinha–Computer Fundamentals, BPB Publications",
     ],
   },
-  {
+    {
     paper_code: "BENSEC201T",
     paper_name: "অনুবাদ ও গণজ্ঞাপন",
     semester: 3,
@@ -20054,7 +20385,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "রমাকান্ত দাস ও অনির্বাণ দত্ত- অনুবাদতত্ত্ব ও গণজ্ঞাপনবিদ্যা, এশিয়ান প্রেস বুকস, কলকাতা।",
     ],
   },
-  {
+    {
     paper_code: "BOTSEC201T",
     paper_name: "Horticulture",
     semester: 3,
@@ -20064,6 +20395,8 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     university: "Assam University",
     category: "SEC",
     full_marks: 50,
+    learning_outcomes:
+      "To have a comprehensive understanding of horticulture and its importance.",
     units: [
       {
         unit: 1,
@@ -20108,7 +20441,6 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
           "Entrepreneurships, Sustainable Production and extension programmes Entrepreneurships in Horticulture, Sustainable Production Practices for Local Fruit Production",
           "Grading, packing, storage and marketing of fruits.",
           "Agro Horticultural Societies, Krishi Vignan Kendras (KVK).",
-          "Course outcome: To have a comprehensive understanding of horticulture and its importance.",
         ],
       },
     ],
@@ -20126,7 +20458,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Viva-voce and submission of Practical Record book.",
     ],
   },
-  {
+    {
     paper_code: "CHMDSC101T",
     paper_name: "(Inorganic Chemistry -I) -I Atomic Structure, Chemical Bonding and Metallurgy Structure,",
     semester: 1,
@@ -20163,7 +20495,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
           "(d) Covalent radii (octahedral and tetrahedral) (e) Ionization enthalpy, Successive ionization enthalpies and factors affecting ionization energy.",
           "Applications of ionization enthalpy.",
           "(f) Electron gain enthalpy, trends of electron gain enthalpy.",
-          "(g) Electronegativity, Electronegativity, Pauling’s/ Mulliken’s/ Allred Rachow’s electronegativity scales.",
+          "(g) Electronegativity, Pauling’s/ Mulliken’s/ Allred Rachow’s electronegativity scales.",
           "Variation of electronegativity with bond order, partial charge, hybridization, group electronegativity.",
         ],
       },
@@ -20216,7 +20548,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Day, Day, M. C. and Selbin, J. Theoretical Inorganic Chemistry, ACS Publications 1962. 1962.",
     ],
   },
-  {
+    {
     paper_code: "CHMDSC102T",
     paper_name: "(Physical Chemistry -I) States of Matter and Solution",
     semester: 1,
@@ -20289,7 +20621,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "th Puri, Sharma, Pathania; Principles of Physical Chemistry, Vishal Publishing Co. 45 45th edition (2011) (2011) Atkins, P. W. & Paula, J. de Atkin’s Physical Chemistry Ed., Oxford University Press 13 (2006). (2006). Ball, D. W. Physical Chemistry Thomson Press, India (2007). (2007). Castellan, G. W. Physical Chemistry 4th Ed. Narosa (2004). (2004). Mortimer, R. G. Physical Chemistry 3rd Ed. Elsevier: NOIDA, UP (2009). (2009).",
     ],
   },
-  {
+    {
     paper_code: "CHMDSC151T",
     paper_name: "(Organic Chemistry -I) Introductory Organic Chemistry",
     semester: 2,
@@ -20322,7 +20654,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         topics: [
           "Aliphatic Hydrocarbon Formation of alkanes, Wurtz Reaction, Corey House synthesis, Free radical substitutions: Halogenation -relative reactivity and selectivity.",
           "Formation of alkenes and alkynes by elimination reactions, Mechanism of E1, El, E2, E1cb Elcb reactions.",
-          "Saytzeff Saytzeff and Hofmann eliminations.",
+          "Saytzeff and Hofmann eliminations.",
           "Electrophilic additions their mechanisms (Markownikoff (Markownikoff / Anti Markownikoff addition), ozonolysis, reduction (catalytic and chemical).",
           "1, 1, 2-and 1, 1, 4-addition reactions in conjugated dienes and, Diels-Alder reaction",
           "Allylic and benzylic bromination and mechanism, e.g.",
@@ -20376,7 +20708,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Kalsi, P. S. Stereochemistry Conformation and Mechanism; New Age International, 2005.",
     ],
   },
-  {
+    {
     paper_code: "CHMDSC152P",
     paper_name: "ractical (Inorganic,",
     semester: 2,
@@ -20415,7 +20747,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "• Vogel, A. I., L., A Textbook of Quantitative Inorganic Analysis, ELBS. ELBS. Nad, A.K., Mahapatra, B., Ghoshal, A., An Advanced Course in Practical Chemistry, New Central Book Agency (P) Ltd., Kolkata, India. India. Das, Subhas C, Advanced Practical Chemistry for 3-Year Honours Course. Course. Vogel, A. I., I, A Textbook of Qualitative Organic Analysis, ELBS. ELBS. Khosla, B. D.; Garg, V. C. & Gulati, A., Senior Practical Physical Chemistry, R. Chand & Co.: New Delhi (2011). (2011). Athawale, V. D. & Mathur, P. Experimental Physical Chemistry, New Age International: New Delhi (2001). (2001). Jadav, J. B., Advance Physical Practical Chemistry, Goel Publishing House, New Delhi (1981) (1981) Ahluwalia, V. K. & Aggarwal, R. Comprehensive Practical Organic Chemistry, Universities Press. Press.",
     ],
   },
-  {
+    {
     paper_code: "CHMDSC201T",
     paper_name: "(Inorganic Chemistry -II) (s-, p-block Elements, Elements, Coordination Chemistry and its Application)",
     semester: 3,
@@ -20501,7 +20833,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Shriver & Atkins, Inorganic Chemistry 5th Ed. Ed.",
     ],
   },
-  {
+    {
     paper_code: "CHMDSC202T",
     paper_name: "(Organic Chemistry -II) -ID) Functional Group Chemistry",
     semester: 3,
@@ -20577,7 +20909,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Finar, I. L. Organic Chemistry (Volume 2: Stereochemistry and the Chemistry of Natural Products), Dorling Kindersley (India) Pvt. Ltd. (Pearson Education). Education).",
     ],
   },
-  {
+    {
     paper_code: "CHMDSC251T",
     paper_name: "(Physical Chemistry -II) Chemical Thermodynamics & Equilibrium",
     semester: 4,
@@ -20640,7 +20972,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         unit: 5,
         name: "Ionic Equilibrium",
         topics: [
-          "Ionic Equilibrium Strong, moderate and weak electrolytes, degree of ionization, factors affecting degree of ionization, ionization constant and ionic product of water.",
+          "Ionic Equilibrium Strong, moderate and weak electrolytes, degree of ionization, factors affecting degree of ionization constant and ionic product of water.",
           "Ionization of weak acids and bases, pH scale, common ion effect.",
           "Salt hydrolysis-calculation of hydrolysis constant, degree of hydrolysis and pH for different salts.",
           "Buffer solutions",
@@ -20660,7 +20992,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Metz, C. R. 2000 Solved Problems in Chemistry, Schaum Series (2006) (2006)",
     ],
   },
-  {
+    {
     paper_code: "CHMDSC252T",
     paper_name: "(Inorganic Chemistry -III) -IID) Organometallic and Analytical Chemistry",
     semester: 4,
@@ -20725,7 +21057,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "• Puri, Sharma, Kalia; Principles of Inorganic Chemistry, Vishal Publishing Co. Co. Douglas, B.E; Mc Daniel, D.H. & Alexander, J.J., Concepts & Models of Ed., of Inorganic Chemistry 3rd 3rdEd., John Wiley Sons, N.Y. 1994. 1994. Lee, J.D. Concise Inorganic Chemistry, ELBS, 1991. 1991. Greenwood, N. & Earnshaw, Chemistry of the Elements, Butterworth Heinemann. 1997. 1997. Cotton, F. A. & Wilkinson, G., Advanced Inorganic Chemistry, Wiley, VCH, 1999. 1999. Miessler, G. L. & Donald, A. Tarr., Inorganic Chemistry 4th Ed., Pearson, 2010. 2010. Shriver & Atkins, Inorganic Chemistry 5th 5th Ed. Ed.",
     ],
   },
-  {
+    {
     paper_code: "CHMDSC253P",
     paper_name: "ractical (Inorganic,",
     semester: 4,
@@ -20767,7 +21099,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "• Vogel, A. I., A Textbook of Quantitative Inorganic Analysis, ELBS. Nad, A.K., Mahapatra, B., Ghoshal, A., An Advanced Course in Practical Chemistry, New Central Book Agency (P) Ltd., Kolkata, India. Das, Subhas C, Advanced Practical Chemistry for 3-Year Honours Course. Vogel, A. I., L., A Textbook of Qualitative Organic Analysis, ELBS. Khosla, B. D.; Garg, V. C. & Gulati, A., Senior Practical Physical Chemistry, R. Chand & Co.: New Delhi (2011). Athawale, V. D. & Mathur, P. Experimental Physical Chemistry, New Age International: New Delhi (2001). Jadav, J. B., Advance Physical Practical Chemistry, Goel Publishing House, New Delhi (1981) Ahluwalia, V. K. & Aggarwal, R. Comprehensive Practical Organic Chemistry, Universities Press.",
     ],
   },
-  {
+    {
     paper_code: "CHMDSC301T",
     paper_name: "Quantum and Photochemistry",
     semester: 5,
@@ -20811,7 +21143,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         unit: 4,
         name: "Hybridization and Shape",
         topics: [
-          "Hybridization and Shape Quantum mechanical approach of SP SP*,, SP SP* and SP hybridization and bond angle.",
+          "Hybridization and Shape Quantum mechanical approach of SP*,, SP* and SP hybridization and bond angle.",
           "The pielectron approximation, the Huckel MO approximation.",
           "Simple Huckel treatment of ethane, allyl and butadiene system.",
           "Huckel’s rule of aromaticity, delocalization energy of cyclic system.",
@@ -20830,7 +21162,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "• K. Chandra, Introductory Quantum Chemistry Tata McGraw-Hill rd B.K Sen , Quantum Chemistry including Spectroscopy 3rd edition, Kalyani Publishers. J. P. Lowe, & K. Peterson, Quantum Chemistry, Academic Press (2005). J. EE House, Fundamentals of Quantum Chemistry 2nd Ed. Elsevier: USA. D. A., Macqurre, Quantum Chemistry. Peter W. Atkins, and Friedman, S. Ronald, Molecular Quantum Mechanics 5th Sth Edition. R. Kakkar, Atomic & Molecular Spectroscopy, Cambridge University Press",
     ],
   },
-  {
+    {
     paper_code: "CHMDSC302T",
     paper_name: "(Organic Chemistry -III) -IIT) Heterocyclic, Biochemistry, Biochemistry, Natural products products & Photochemistry Heterocyclic,",
     semester: 5,
@@ -20909,7 +21241,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Singh §Singh J., Singh, J.; Photochemistry and pericyclic reactions; New Age International Publishers",
     ],
   },
-  {
+    {
     paper_code: "CHMDSC303P",
     paper_name: "ractical (Inorganic,",
     semester: 5,
@@ -20949,7 +21281,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "• Vogel, A. I., A Textbook of Quantitative Inorganic Analysis, ELBS. ELBS. Nad, A.K., Mahapatra, B., Ghoshal, A., An Advanced Course in Practical Chemistry, New Central inPractical Book Agency (P) Ltd., Kolkata, India. India. Das, Subhas C, Advanced Practical Chemistry for 3-Year Honours Course. Course. Vogel, A. I., A Textbook of Qualitative Organic Analysis, ELBS. ELBS. Khosla, B. D.; Garg, V. C. & Gulati, A., Senior Practical Physical Chemistry, R. Chand & Co.: New Delhi (2011). (2011). Athawale, V. D. & Mathur, P. Experimental Physical Chemistry, New Age International: New Delhi (2001). (2001). Jadav, J. B., Advance Physical Practical Chemistry, Goel Publishing House, New Delhi (1981) (1981) Ahluwalia, V. K. & Aggarwal, R. Comprehensive Practical Organic Chemistry, Universities Press. Press.",
     ],
   },
-  {
+    {
     paper_code: "CHMDSC351T",
     paper_name: "CHM-DSC-351 Advance Materials",
     semester: 6,
@@ -21009,7 +21341,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Peter Atkins, J. D. Paula; Atkins’ Physical Chemistry; 8th edition, Oxford University Press.",
     ],
   },
-  {
+    {
     paper_code: "CHMDSC352T",
     paper_name: "No.:CHM-DSC-352 Spectroscopy Theory and Applications",
     semester: 6,
@@ -21026,7 +21358,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         topics: [
           "Molecular Spectroscopy-I Interaction of electromagnetic radiation with molecules and various types of spectra",
           "Born Oppenheimer approximation.",
-          "Rotation spectroscopy: Rotational spectra of diatomic rigid rotator, Selection rules, intensities of spectral lines, determination of bond lengths of diatomic molecules, isotopic substitution, Vibrational Vibrational spectroscopy: Simple Harmonic Oscillator, computation of force constant, amplitude of diatomic molecular vibrations, anharmonicity, Morse potential energy curve, dissociation energies, fundamental frequencies, overtones, Selection rules, degrees of freedom for polyatomic molecules, modes of vibration, concept of group frequencies.",
+          "Rotation spectroscopy: Rotational spectra of diatomic rigid rotator, Selection rules, intensities of spectral lines, determination of bond lengths of diatomic molecules, isotopic substitution, Vibrational spectroscopy: Simple Harmonic Oscillator, computation of force constant, amplitude of diatomic molecular vibrations, anharmonicity, Morse potential energy curve, dissociation energies, fundamental frequencies, overtones, Selection rules, degrees of freedom for polyatomic molecules, modes of vibration, concept of group frequencies.",
           "Vibration-rotation spectroscopy: diatomic vibrating rotator, P, Q, R branches.",
         ],
       },
@@ -21043,7 +21375,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         unit: 3,
         name: "UV & IR Spectroscopy UV UV Spectroscopy",
         topics: [
-          "UV & IR Spectroscopy UV UV Spectroscopy: Chromophores and Auxochromes",
+          "UV & IR Spectroscopy UV Spectroscopy: Chromophores and Auxochromes",
           "Application of Woodward Rules for calculation of λ-max A-max for the following systems: α, a, βB- unsaturated aldehydes, ketones, carboxylic acids and esters",
           "Conjugated dienes: alicyclic, homoannular and heteroannular, Extended conjugated systems (aldehydes, ketones and dienes)",
           "distinction between cis and trans isomers.",
@@ -21082,7 +21414,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Jag Mohan, Organic Spectroscopy and Applications, Narosa Publishers, 2012. 2012.",
     ],
   },
-  {
+    {
     paper_code: "CHMDSC353T",
     paper_name: "No.:CHM-DSC-353 (Physical Chemistry —IIT) –III) Chemical Kinetics and Electrochemistry",
     semester: 6,
@@ -21120,7 +21452,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
           "Molar conductivity at infinite dilution.",
           "Kohlrausch law of independent migration of ions.",
           "Debye-Hückel-Onsager Debye-Hiickel-Onsager equation.",
-          "Transport number and their determination using Hittorf Hittorf and Moving Boundary methods, Conductometric titration, Ostwald’s dilution Law, hydrolysis constants of salts.",
+          "Transport number and their determination using Hittorf and Moving Boundary methods, Conductometric titration, Ostwald’s dilution Law, hydrolysis constants of salts.",
         ],
       },
       {
@@ -21151,7 +21483,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Kapoor, K. L., A Textbook of – Vol. 11 — – 6, 2nd Ed., Laxmi Publications-New Delhi of Physical Chemistry — (2011).",
     ],
   },
-  {
+    {
     paper_code: "CHMDSC354P",
     paper_name: "ractical (Inorganic,",
     semester: 6,
@@ -21171,11 +21503,11 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
           "Mixtures should preferably contain one interfering anion or insoluble component or combination of anions.",
           "Section-B (Organic Chemistry)",
           "Chromatographic separation 20 Marks i) Separation and identification of the monosaccharides present in the given mixture (glucose & fructose) by paper chromatography.",
-          "Reporting the Rf Rf values.",
-          "ii) Separate a mixture of o-nitrophenol and p-nitrophenol by TLC technique and identify them on the basis of their Rf Rf values.",
+          "Reporting the Rf values.",
+          "ii) Separate a mixture of o-nitrophenol and p-nitrophenol by TLC technique and identify them on the basis of their Rf values.",
           "iii) ii) Chromatographic separation of the active ingredients of plants, flowers and juices by TLC/ Paper chromatography.",
           "iv) Separation of 2,4-Dinitrophenyl hydrazones of any two carbonyl compounds (e.g., benzophenone and benzyl",
-          "p-nitrobenzaldehyde and benzaldehyde) from their mixture and determination of Rf Rf values (By Paper/ Thin layer chromatography) v) Paper chromatographic separation and determination of Rf Rf values of mixture of any three amino acids from their mixture (alanine, glycine and leucine or any other set).",
+          "p-nitrobenzaldehyde and benzaldehyde) from their mixture and determination of Rf values (By Paper/ Thin layer chromatography) v) Paper chromatographic separation and determination of Rf values of mixture of any three amino acids from their mixture (alanine, glycine and leucine or any other set).",
           "Spray reagent: Ninhydrin.",
           "Section-C (Physical Chemistry)",
           "Any one experiment out of following can set in examination of the following 20 Marks i)",
@@ -21194,7 +21526,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "• Vogel, A. I., A Textbook of Quantitative Inorganic Analysis, ELBS. Nad, A.K., Mahapatra, B., Ghoshal, A., An Advanced Course in Practical Chemistry, New Central Book Agency (P) Ltd., Kolkata, India. Das, Subhas C, Advanced Practical Chemistry for 3-Year Honours Course. Vogel, A. I., A Textbook of Qualitative Organic Analysis, ELBS. Khosla, B. D.; Garg, V. C. & Gulati, A., Senior Practical Physical Chemistry, R. Chand & Co.: New Delhi (2011). Athawale, V. D. & Mathur, P. Experimental Physical Chemistry, New Age International: New Delhi (2001). Jadav, J. B., Advance Physical Practical Chemistry, Goel Publishing House, New Delhi (1981) Ahluwalia, V. K. & Aggarwal, R. Comprehensive Practical Organic Chemistry, Universities Press.",
     ],
   },
-  {
+    {
     paper_code: "CHMDSC401T",
     paper_name: "Inorganic Chemistry-IV (Aspect of Inorganic Compounds)",
     semester: 7,
@@ -21247,14 +21579,14 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     reference_books: [
       "F. A. Cotton and G. Wilkinson, Advanced Inorganic Chemistry, Wiley Eastern Ltd., 3rd. Edn., 1972, 6th edn 1999.",
       "J. E. Huheey, E. A. Keiter and R. J. Keiter, Principles of Structure and reactivity, Harper Collins College Publishers, 4th Edn., 1993. Earnshaw, Introduction to Magnetochemistry, Academic Press, New York, 1968.",
-      "N. Hughes, The Inorganic Chemistry of Biological Processes, Wiley, 1981.",
+      "M. N. Hughes, The Inorganic Chemistry of Biological Processes, Wiley, 1981.",
       "E. I. Ochiai, Bioinorganic Chemistry – An Introduction, Allyn and Bacon, Inc., 1977.",
       "Asim K. Das, Bioinorganic Chemistry, Books & Allied (P) Ltd., Kolkata",
       "P K Bhattacharya, Metal ions in Biochemistry, Narosa, New Delhi",
       "N. Gupta, and Monal Singh, Essential of Bio-inorganic chemistry, Pragati Prakashan.",
     ],
   },
-  {
+    {
     paper_code: "CHMDSC402T",
     paper_name: "Organic Chemistry-IV (Organic reactions)",
     semester: 7,
@@ -21298,7 +21630,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         unit: 4,
         name: "Oxidation Reactions",
         topics: [
-          "Oxidation Reactions: Oxidation with Chromium and Manganese compounds: Oxidation of alcohol, aldehydes, carbon carbon double bonds and carbon–hydrogen bonds in organic molecules, pyridinium chloro chromates (PCC) oxidations., Oxidation with peracids and other peroxides: Oxidation of carbon-carbon double bonds Sharpless asymmetric oxidation, oxidation of carbonyl compounds, Baeyer–Villigar oxidation., Other methods of oxidation: Prevost and Woodward, Swern, Moffatt, DMSO-SO complex, Dess-Martin periodinane, 3 iodobenzene diacetate.",
+          "Oxidation Reactions: Oxidation with Chromium and Manganese compounds: Oxidation of alcohol, aldehydes, carbon double bonds and carbon–hydrogen bonds in organic molecules, pyridinium chloro chromates (PCC) oxidations., Oxidation with peracids and other peroxides: Oxidation of carbon-carbon double bonds Sharpless asymmetric oxidation of carbonyl compounds, Baeyer–Villigar oxidation., Other methods of oxidation: Prevost and Woodward, Swern, Moffatt, DMSO-SO complex, Dess-Martin periodinane, 3 iodobenzene diacetate.",
         ],
       },
       {
@@ -21318,7 +21650,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       },
     ],
     reference_books: [
-      "Finar, Organic Chemistry, Vol.II ELBS, 1986.",
+      "L. Finar, Organic Chemistry, Vol.II ELBS, 1986.",
       "F.A. Carry and R.J. Sundberg Advanced Organic chemistry Part B: Reactions and Synthesis, Springer",
       "Advanced Organic Chemistry-Reactions, Mechanism and structure, Jerry March, John Wiley",
       "Organic Chemistry, R.T. Morrison and R.N. Boyd, Prentice Hall.",
@@ -21330,7 +21662,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "J. Clayden, N. Greeves, S. Warren and P. Wothers, Organic Chemistry, OUP, New Delhi, 2001.",
     ],
   },
-  {
+    {
     paper_code: "CHMDSC403P",
     paper_name: "hysical Chemistry-IV (Cell Reaction & Surface Phenomenon)",
     semester: 7,
@@ -21394,7 +21726,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Principles and applications of electrochemistry DR Crow, 3rd edn Chapman and Hall 1988",
     ],
   },
-  {
+    {
     paper_code: "CHMDSC404P",
     paper_name: "ractical (Inorganic, Organic and Physical Chemistry)",
     semester: 7,
@@ -21446,7 +21778,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Food Safety and Standards Act, 2006. Bare ACT, November 2020, Commercial law publishers.",
     ],
   },
-  {
+    {
     paper_code: "CHMDSC451T",
     paper_name: "Research Methodology",
     semester: 8,
@@ -21468,14 +21800,14 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         unit: 2,
         name: "Research Fundamentals",
         topics: [
-          "Research Fundamentals Research: meaning, objectives, types, approaches, Criteria of good research, Research problems, Research design, Review of literature: meaning, objectives, principles, procedure, Report writing: meaning, significance, types, techniques, essentials of writing scientific article.",
+          "Research Fundamentals Research: meaning, objectives, types, approaches, Criteria of good research problems, Research design, Review of literature: meaning, objectives, principles, procedure, Report writing: meaning, significance, types, techniques, essentials of writing scientific article.",
         ],
       },
       {
         unit: 3,
         name: "Quantitative",
         topics: [
-          "Quantitative Methods of Research Quantitative methods of research: methods of data collection – experimental data, field data, data from secondary sources, Relation between variables: correlation (both continuous & binary data), regression (both linear & non-linear) for two variables, errors and analysis of errors.",
+          "Quantitative Methods of Research Quantitative methods of research: methods of data collection – experimental data, field data from secondary sources, Relation between variables: correlation (both continuous & binary data), regression (both linear & non-linear) for two variables, errors and analysis of errors.",
         ],
       },
       {
@@ -21505,7 +21837,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Indian national Science Academy (INSA), Ethics in Science Education, Research and Governance (2019), ISBN:978-81-939482-1-1. http://www.insaindia.res.in/pdf/Ethics_Book.pdf",
     ],
   },
-  {
+    {
     paper_code: "CHMDSC452T",
     paper_name: "Applied Chemistry",
     semester: 8,
@@ -21564,7 +21896,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         name: "Renewable Energy",
         topics: [
           "Renewable Energy Solar energy: Sun as a source of energy, Solar radiation, Importance, Storage of solar energy, Different types of Solar cells.",
-          "Bio-Energy: Energy from biomass Sources of biomass, Different species, Conversion of biomass into fuels, Energy through fermentation, Pyrolysis, and gasification.",
+          "Bio-Energy from biomass Sources of biomass, Different species, Conversion of biomass into fuels, Energy through fermentation, Pyrolysis, and gasification.",
           "Hydrogen Energy: Production and Storage, Applications.",
         ],
       },
@@ -21581,7 +21913,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Non-Conventional Energy Resources by Shobh Nath Singh, Pearson India., 2016.",
     ],
   },
-  {
+    {
     paper_code: "CHMDSC453T",
     paper_name: "Chemistry in Everyday Life",
     semester: 8,
@@ -21654,7 +21986,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "An elementary course of food chemistry, Zella P. Egdahl, Maxwell press.",
     ],
   },
-  {
+    {
     paper_code: "CHMDSC454T",
     paper_name: "Instrumental Techniques",
     semester: 8,
@@ -21678,7 +22010,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         name: "UV-Visible and IR Spectrometry",
         topics: [
           "UV-Visible and IR Spectrometry Origin of spectra, interaction of radiation with matter, fundamental laws of spectroscopy and selection rules, validity of Beer-Lambert’s law.",
-          "UV-Visible Spectrometry:Basic principles of instrumentation (choice of source, monochromator and detector) for single and double beam instrument",
+          "UV-Visible Spectrometry: Basic principles of instrumentation (choice of source, monochromator and detector) for single and double beam instrument",
           "Basic principles of quantitative analysis: estimation of metal ions from aqueous solution, geometrical isomers, keto-enol tautomers.",
           "Determination of composition of metal complexes using Job’s method of continuous variation and mole ratio method.",
           "Infrared Spectrometry: Basic principles of instrumentation (choice of source, monochromator & detector) for single and double beam instrument",
@@ -21709,7 +22041,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         name: "Separation techniques",
         topics: [
           "Separation techniques Solvent extraction: Classification, principle and efficiency of the technique.",
-          "Mechanism of extraction: extraction by solvation and chelation.",
+          "Mechanism of extraction by solvation and chelation.",
           "Technique of extraction: batch, continuous and counter current extractions.",
           "Chromatography: Classification, principle and efficiency of the technique.",
           "Mechanism of separation: adsorption, partition & ion exchange.",
@@ -21728,7 +22060,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Ditts, R.V. Analytical Chemistry – Methods of separation. Skoog, Douglas A., West, Donald M., Holler, F. James and Crouch, Stanley R., Fundamentals of Analytical Chemistry, 9th Edition.",
     ],
   },
-  {
+    {
     paper_code: "CHMDSM101T",
     paper_name: "(Fundamentals of Chemistry -I)",
     semester: 1,
@@ -21753,7 +22085,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
           "Radial distribution functions and the concept of the most probable distance with special reference to 1s 1s and 2s atomic orbitals.",
           "Significance of quantum numbers, orbital angular momentum and quantum numbers ml s, pp and d atomic orbitals, nodal planes.",
           "m/ and ms.",
-          "Shapes of's, Discovery of spin, spin quantum number (s) and magnetic spin quantum number (ms).",
+          "Shapes of's, Discovery of spin quantum number (s) and magnetic spin quantum number (ms).",
           "Rules for filling electrons in various orbitals, Electronic configurations of the atoms.",
           "Stability of half-filled and completely filled orbitals, concept of exchange energy.",
           "Relative energies of atomic orbitals, Anomalous electronic configurations.",
@@ -21777,7 +22109,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         unit: 3,
         name: "Gases Gases: Kinetic",
         topics: [
-          "Gases Gases: Kinetic Theory of Gases: Postulates of Kinetic Theory of Gases and derivation of the kinetic gas equation.",
+          "Gases: Kinetic Theory of Gases: Postulates of Kinetic Theory of Gases and derivation of the kinetic gas equation.",
           "Deviation of real gases from ideal behaviour, compressibility factor, causes of deviation.",
           "Vander Waals equation of state for real gases.",
           "Most probable, average and root mean square velocities (no derivation).",
@@ -21802,7 +22134,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
           "Cleavage of Bonds: Homolysis and Heterolysis.",
           "Structure, shape and reactivity of organic molecules: Nucleophiles and electrophiles.",
           "Reactive Intermediates: Carbocations, Carbanions and free radicals.",
-          "Strength of organic acids and bases: Comparative study with emphasis on factors affecting pK pK values.",
+          "Strength of organic acids and bases: Comparative study with emphasis on factors affecting pK values.",
           "Aromaticity: Benzenoids and Hückel’s Hiickel’s rule.",
         ],
       },
@@ -21815,7 +22147,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Jain, M. K., Sharma, S. C.; Modern Organic Chemistry; Vishal Publishing Co. Co.",
     ],
   },
-  {
+    {
     paper_code: "CHMDSM151T",
     paper_name: "(Fundamentals of Chemistry -I)",
     semester: 2,
@@ -21840,7 +22172,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
           "Radial distribution functions and the concept of the most probable distance with special reference to 1s 1s and 2s atomic orbitals.",
           "Significance of quantum numbers, orbital angular momentum and quantum numbers ml s, pp and d atomic orbitals, nodal planes.",
           "m/ and ms.",
-          "Shapes of's, Discovery of spin, spin quantum number (s) and magnetic spin quantum number (ms).",
+          "Shapes of's, Discovery of spin quantum number (s) and magnetic spin quantum number (ms).",
           "Rules for filling electrons in various orbitals, Electronic configurations of the atoms.",
           "Stability of half-filled and completely filled orbitals, concept of exchange energy.",
           "Relative energies of atomic orbitals, Anomalous electronic configurations.",
@@ -21864,7 +22196,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         unit: 3,
         name: "Gases Gases: Kinetic",
         topics: [
-          "Gases Gases: Kinetic Theory of Gases: Postulates of Kinetic Theory of Gases and derivation of the kinetic gas equation.",
+          "Gases: Kinetic Theory of Gases: Postulates of Kinetic Theory of Gases and derivation of the kinetic gas equation.",
           "Deviation of real gases from ideal behaviour, compressibility factor, causes of deviation.",
           "Vander-Waals equation of state for real gases.",
           "Most probable, average and root mean square velocities (no derivation).",
@@ -21889,7 +22221,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
           "Cleavage of Bonds: Homolysis and Heterolysis.",
           "Structure, shape and reactivity of organic molecules: Nucleophiles and electrophiles.",
           "Reactive Intermediates: Carbocations, Carbanions and free radicals.",
-          "Strength of organic acids and bases: Comparative study with emphasis on factors affecting pK pK values.",
+          "Strength of organic acids and bases: Comparative study with emphasis on factors affecting pK values.",
           "Aromaticity: Benzenoids and Hückel’s Hiickel’s rule.",
         ],
       },
@@ -21902,7 +22234,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Jain, M. K., Sharma, S. C.; Modern Organic Chemistry; Vishal Publishing Co. Co.",
     ],
   },
-  {
+    {
     paper_code: "CHMDSM201T",
     paper_name: "(Fundamentals of Chemistry -II) -ID)",
     semester: 3,
@@ -21960,7 +22292,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
           "Alkynes: Preparation: Acetylene from CaC2 and conversion into higher alkynes",
           "by dehalogenation oftetra halides and dehydrohalogenation of vicinal dihalides.",
           "Reactions: formation of metal acetylides, addition of 4, ozonolysis and oxidation with hot alk.",
-          "of bromine and alkaline KMnO KMnO,, KMnO",
+          "of bromine and alkaline KMnO,, KMnO",
           "KMn0Oa..",
         ],
       },
@@ -21988,7 +22320,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Jain, M. K., Sharma, S. C.; Modern Organic Chemistry; Vishal Publishing Co. Co.",
     ],
   },
-  {
+    {
     paper_code: "CHMDSM251P",
     paper_name: "ractical (Inorganic,",
     semester: 4,
@@ -22008,7 +22340,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
           "Section-B (Organic Chemistry) 2a.",
           "Systematic Qualitative Organic Analysis of Organic Compounds possessing monofunctional groups (-COOH, phenolic, aldehydic, ketonic, amide, nitro, amines).",
           "15marks 2b.",
-          "Organic Preparation and purification: 10 marks Organic preparation preparation and reactions (any one) i) Nitration of acetanilide/ nitrobenzene/ salicylic acid ii) Bromination of phenol/ aniline iii) ili) Oxime/ 2,4-dinitrophenylhydrazone of aldehyde/ ketone.",
+          "Organic Preparation and purification: 10 marks Organic preparation and reactions (any one) i) Nitration of acetanilide/ nitrobenzene/ salicylic acid ii) Bromination of phenol/ aniline iii) ili) Oxime/ 2,4-dinitrophenylhydrazone of aldehyde/ ketone.",
           "iv) Benzil from benzoin v) Benzilic acid from benzil vi) Benzoylation of Phenol/ aniline vii) Iodoform lodoform from acetone Purification of organic compounds i)",
           "Decolorization of crude sulphanilic acid (recrystallization using animal charcoal) ii) Recrystallization of benzoic acid from hot water/ ethanol.",
           "iii) Recrystallization of Acetanilide from boiling water iv) Purification of naphthalene/ camphor/phthalic acid (by sublimation) Section-C (Physical Chemistry)",
@@ -22031,7 +22363,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Vogel, A. I., A Textbook of Quantitative Inorganic Analysis, ELBS. 1978 1978 Khosla, B. D.; Garg, V. C. & Gulati, A., Senior Practical Physical Chemistry, R. Chand & Co.: New Delhi (2011). Practical Chemistry, New Central Nad, A.K., Mahapatra, B., Ghoshal, A., An Advanced Course in inPractical Book Agency (P) Ltd., Kolkata, India. Ahluwalia, V. K. & Aggarwal, R. Comprehensive Practical Organic Chemistry, Universities Press.",
     ],
   },
-  {
+    {
     paper_code: "CHMDSM252T",
     paper_name: "(Fundamentals of Chemistry -II) -ID)",
     semester: 4,
@@ -22088,7 +22420,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
           "Reactions: Free radical Substitution (Halogenation).",
           "Alkenes: Preparation: Elimination reactions: Dehydration of alkenes and dehydrohalogenation of 4) and of alkylhalides (Saytzeff’s (Saytzeff's rule).",
           "Reactions: cis-addition (alk.",
-          "KMnO KMnO,) and_ transaddition(bromine), Addition of HX (Markownikoff’s and anti Markownikoff’s addition), Hydration, Ozonolysis.",
+          "KMnO,) and_ transaddition(bromine), Addition of HX (Markownikoff’s and anti Markownikoff’s addition), Hydration, Ozonolysis.",
           "Alkynes: Preparation: Acetylene from CaC2 and conversion into higher alkynes",
           "by dehalogenation of tetra halides and dehydrohalogenation of vicinal dihalides.",
           "Reactions: formation of 4, ozonolysis and of metal acetylides, addition of bromine and alkaline KMnO KMnOs, oxidation with hot alk.",
@@ -22121,7 +22453,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Jain, M. K., Sharma, S. C.; Modern Organic Chemistry; Vishal Publishing Co.",
     ],
   },
-  {
+    {
     paper_code: "CHMDSM301T",
     paper_name: "(Fundamental of Chemistry-III) Chemistry-IID",
     semester: 5,
@@ -22163,7 +22495,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
           "Thermodynamic derivation of the law of chemical equilibrium.",
           "Distinction between ΔG AG and ΔG AG’,, Le Chatelier’s principle.",
           "Relationships between Kp, Kc and Kx for reactions involving ideal gases.",
-          "Ionic Equilibria: Strong, moderate and weak electrolytes, degree of Tonic of ionization, factors affecting degree of ionization, ionization constant and ionic product of water.",
+          "Ionic Equilibria: Strong, moderate and weak electrolytes, degree of Tonic of ionization, factors affecting degree of ionization constant and ionic product of water.",
           "Ionization of weak acids and bases, pH scale, common ion effect.",
           "Salt hydrolysis-calculation of hydrolysis constant, degree of hydrolysis and pH for different salts.",
           "Buffer solutions.",
@@ -22174,7 +22506,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         unit: 4,
         name: "Alcohols and Phenols",
         topics: [
-          "Alcohols and Phenols о Alcohols: Preparation: Preparation of 11°,, 22° and 33° alcohols: using Grignard reagent, Ester hydrolysis, Reduction of aldehydes, ketones, carboxylic acid and esters.",
+          "Alcohols and Phenols о Alcohols: Preparation of 11°,, 22° and 33° alcohols: using Grignard reagent, Ester hydrolysis, Reduction of aldehydes, ketones, carboxylic acid and esters.",
           "Reactions: With sodium, HX (Lucas test), esterification, oxidation (with PCC, alk.",
           "KMnO 4, acidic dichromate, conc.",
           "HNO 3).",
@@ -22193,7 +22525,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
           "Aldehydes, Ketones & Carboxylic acids Formaldehyde, acetaldehyde, Formaldehyde, acetaldehyde, acetone and benzaldehyde: Preparation: from acid chlorides and from nitriles.",
           "Reactions: Reaction with HCN, ROH, NaHSO3, NaHSO3, NH2-G NH2-G derivatives.",
           "Iodoform test, Aldol Condensation, Cannizzaro’s Reaction, Wittig Reaction, Benzoin Condensation.",
-          "Clemensen Reduction, Wolff Wolff Kishner Reduction, Meerwein-Pondorff Meerwein-Pondorff Verley Reduction.",
+          "Clemensen Reduction, Wolff Kishner Reduction, Meerwein-Pondorff Verley Reduction.",
           "Carboxylic acids (aliphatic and aromatic): Preparation: Acidic and Alkaline hydrolysis of esters.",
           "Reactions: Hell –— Vohlard - Zelinsky Reaction.",
         ],
@@ -22203,7 +22535,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "• Puri, Sharma, Kalia; Principles of Inorganic Chemistry, Vishal Publishing Co. Co. Puri, Sharma, Pathania; Principles of Physical Chemistry, Vishal Publishing Co. Co. Arun Bahl and B. S. Bahl: Advanced Organic Chemistry, S. Chand. Chand. Ghosh, Sachin Kumar; Advanced General Organic Chemistry: A Modern Approach (vol 11 & 2), NCBA NCBA Jain, M. K., Sharma, S. C.; Modern Organic Chemistry; Vishal Publishing Co. Co.",
     ],
   },
-  {
+    {
     paper_code: "CHMDSM302T",
     paper_name: "(Fundamental of Chemistry-III) Chemistry-II]",
     semester: 5,
@@ -22245,7 +22577,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
           "Thermodynamic derivation of the law of chemical equilibrium.",
           "Distinction between ΔG AG and ΔG AG’,, Le Chatelier’s principle.",
           "Relationships between Kp, Kc and Kx for reactions involving ideal gases.",
-          "Ionic Equilibria: Strong, moderate and weak electrolytes, degree of Tonic of ionization, factors affecting degree of ionization, ionization constant and ionic product of water.",
+          "Ionic Equilibria: Strong, moderate and weak electrolytes, degree of Tonic of ionization, factors affecting degree of ionization constant and ionic product of water.",
           "Ionization of weak acids and bases, pH scale, common ion effect.",
           "Salt hydrolysis-calculation of hydrolysis constant, degree of hydrolysis and pH for different salts.",
           "Buffer solutions.",
@@ -22256,7 +22588,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         unit: 4,
         name: "Alcohols and Phenols о",
         topics: [
-          "Alcohols and Phenols о о о Alcohols: Preparation: Preparation of Alcohols: of 11°,, 2 2° and 3 3° alcohols: using Grignard reagent, Ester hydrolysis, Reduction of aldehydes, ketones, carboxylic acid and esters.",
+          "Alcohols and Phenols о о о Alcohols: Preparation of Alcohols: of 11°,, 2 2° and 3 3° alcohols: using Grignard reagent, Ester hydrolysis, Reduction of aldehydes, ketones, carboxylic acid and esters.",
           "Reactions: With sodium, HX (Lucas test), esterification, oxidation (with PCC, alk.",
           "KMnO 4, acidic dichromate, conc.",
           "HNO 3).",
@@ -22275,7 +22607,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
           "Aldehydes, Ketones & Carboxylic acids Formaldehyde, acetaldehyde, Formaldehyde, acetaldehyde, acetone and benzaldehyde: Preparation: from acid chlorides and from nitriles.",
           "Reactions: Reaction with HCN, ROH, NaHSO NH2-G derivatives.",
           "Iodoform 3, NH2-G NaHSO3, test, Aldol Condensation, Cannizzaro’s Reaction, Wittig Reaction, Benzoin Condensation.",
-          "Clemensen Reduction, Wolff Wolff Kishner Reduction, Meerwein-Pondorff Meerwein-Pondorff Verley Reduction.",
+          "Clemensen Reduction, Wolff Kishner Reduction, Meerwein-Pondorff Verley Reduction.",
           "Carboxylic acids (aliphatic and aromatic): Preparation: Acidic and Alkaline hydrolysis of esters.",
           "Reactions: Hell –— Vohlard - Zelinsky Reaction.",
         ],
@@ -22289,7 +22621,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Jain, M. K., Sharma, S. C.; Modern Organic Chemistry; Vishal Publishing Co. Co.",
     ],
   },
-  {
+    {
     paper_code: "CHMDSM351P",
     paper_name: "ractical (Inorganic,",
     semester: 6,
@@ -22309,7 +22641,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
           "Section-B (Organic Chemistry) 2a.",
           "Systematic Qualitative Organic Analysis of Organic Compounds possessing monofunctional groups (-COOH, phenolic, aldehydic, ketonic, amide, nitro, amines).",
           "15marks 2b.",
-          "Organic Preparation and purification: 10 marks Organic preparation preparation and reactions i)",
+          "Organic Preparation and purification: 10 marks Organic preparation and reactions i)",
           "Nitration of acetanilide/ nitrobenzene/ salicylic acid ii) Bromination of phenol/ aniline iii) Oxime/ 2,4-dinitrophenylhydrazone of ili) of aldehyde/ ketone.",
           "iv) Benzil from benzoin v) Benzilic acid from benzil vi) Benzoylation of Phenol/ aniline vii) vit) Iodoform lodoform from acetone viii) Vill) Purification of organic compounds i) Decolorization of crude sulphanilic acid (recrystallization using animal charcoal) ii) Recrystallization of benzoic acid from hot water/ ethanol.",
           "iii) ii) Recrystallization of Acetanilide from boiling water iv) Purification of naphthalene/ camphor/phthalic acid (by sublimation) Section-C (Physical Chemistry)",
@@ -22333,7 +22665,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "________________",
     ],
   },
-  {
+    {
     paper_code: "CHMDSM401P",
     paper_name: "Fundamental of Chemistry-IV",
     semester: 7,
@@ -22357,7 +22689,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         name: "Renewable Energy",
         topics: [
           "Renewable Energy: Solar energy: Sun as a source of energy, Solar radiation, Importance, Storage of solar energy, Different types of Solar cells.",
-          "Bio-Energy: Energy from biomass Sources of biomass, Different species, Conversion of biomass into fuels, Energy through fermentation, Pyrolysis, and gasification.",
+          "Bio-Energy from biomass Sources of biomass, Different species, Conversion of biomass into fuels, Energy through fermentation, Pyrolysis, and gasification.",
           "Hydrogen Energy: Production and Storage, Applications.",
         ],
       },
@@ -22401,7 +22733,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "An elementary course of food chemistry, Zella P. Egdahl, Maxwell press",
     ],
   },
-  {
+    {
     paper_code: "CHMIDC101T",
     paper_name: "(Fundamentals of Chemistry -I) Application of Chemistry in Everyday life",
     semester: 1,
@@ -22460,7 +22792,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         unit: 5,
         name: "Chemistry of Materials",
         topics: [
-          "Chemistry of Materials: Soaps and Detergents –— their action, Biofuels — – production of biofuels and its utility as alternative fuel source, Fibers: natural fibers, cotton, wool, silk, rayon, artificial fibers, polyamides, acrylic acid, PVC, Examples of natural biodegradable polymers, cellulose, cellulose acetate, cellophane, synthetic biodegradable polymers.",
+          "Chemistry of Materials: Soaps and Detergents –— their action, Biofuels — – production of biofuels and its utility as alternative fuel source, Fibers: natural fibers, cotton, wool, silk, rayon, artificial fibers, polyamides, acrylic acid, PVC, Examples of natural biodegradable polymers, cellulose acetate, cellophane, synthetic biodegradable polymers.",
           "Use of polymeric materials in daily life.",
         ],
       },
@@ -22478,7 +22810,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Bertini, I., Gray, H. B., Lippard, S. J. and Valentine, J. S. (1994) Bioinorganic Chemistry. University Science Books (1994) HHH",
     ],
   },
-  {
+    {
     paper_code: "CHMIDC151T",
     paper_name: "Indian Chemistry Through the Ages",
     semester: 2,
@@ -22502,7 +22834,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         unit: 2,
         name: "Chemistry in Ancient India Alchemy,",
         topics: [
-          "Chemistry in Ancient India Alchemy, Alchemy and Iatrochemistry in India, Rasasastra, Catagorization of chemical substances: mahārasas, maharasas, uparasas, navaratnas, dhātus.",
+          "Chemistry in Ancient India Alchemy and Iatrochemistry in India, Rasasastra, Catagorization of chemical substances: mahārasas, maharasas, uparasas, navaratnas, dhātus.",
           "dhatus.",
           "Special position of mercury in Indian alchemy, Noted alchemical texts from Acharya Nagarjuna, Govind Bhagwatpad, Vagbhatta, Siddha Nityanatha, Somadeva, and Yasodhara.",
           "Contributions of Nagarjuna, General layout of the laboratory and apparatus used in ancient chemistry, the mūsa pātana yantra (sublimation or mitisa yantra or crucible, the koṣṭhi kosthi yantra, the patana distillation), the dhūpa dhiipa yantra (for fumigation)",
@@ -22527,7 +22859,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         unit: 5,
         name: "Lives of Some",
         topics: [
-          "Lives of Some Chemists from Modern India and Their Contributions in Chemistry Works and Contribution of Nobel laureate Professor Har Govind Khorana, Prof Prof CC N R Rao, Dr.",
+          "Lives of Some Chemists from Modern India and Their Contributions in Chemistry Works and Contribution of Nobel laureate Professor Har Govind Khorana, Prof CC N R Rao, Dr.",
           "Shanti Swarup Bhatnagar, Dr.Asima Chatterjee, Nobel laureate Venkatraman Ramakrishnan, Dr.",
           "Kamala Sohonie, Dr.Yellapragada Dr.",
           "Yellapragada Subba Rao, Dr.",
@@ -22539,7 +22871,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "th Basic Chemistry, 55\" Edn. K. Timberlake and W. Timberlake, Pearson History of Chemistry in Ancient and Medieval India, P. C. Ray, Editor P. Ray and B.G. Guha. Ancient Indian Metallurgy, Ashoka Kumar Mishra, 2009 Copper and its Alloys in Ancient India, D. K.Chakrabarti, N. Lahiri, 1996. 1996. Chemical Research of Sir P. C. Ray, S. Goswami and S. Bhattacharya, Resonance, 2001. Life and Experiences of a Bengali Chemist, Vol I and II, P. C. Ray.",
     ],
   },
-  {
+    {
     paper_code: "CHMIDC201T",
     paper_name: "Heritage of Indian Metallurgy",
     semester: 3,
@@ -22562,7 +22894,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         unit: 2,
         name: "Il: Landmarks of Indian metallurgy Metallurgy before and during the Harappan Civilization, first",
         topics: [
-          "Il: Landmarks of Indian metallurgy Metallurgy before and during the Harappan Civilization, first evidence of copper in the Indian subcontinent, discovery of bronze and its applications, alloying ranges on bronze, metal artefacts produced by the Harappans, lost-wax technique for metal sculpture.",
+          "Il: Landmarks of Indian metallurgy before and during the Harappan Civilization, first evidence of copper in the Indian subcontinent, discovery of bronze and its applications, alloying ranges on bronze, metal artefacts produced by the Harappans, lost-wax technique for metal sculpture.",
         ],
       },
       {
@@ -22596,7 +22928,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "nd History History of Metallurgy, Metallurgy, 22™ Edn, Edn, R. R. F. F. Tyleote. Tyleote. A History of Metallurgy in India, G. Singh. Science and Metal Technology of Harappans, D. P. Sharma. Coins of Ancient India, Alexander Cunningham, Franklin Classics trade Press, 2018. The Metallurgy of Iron and Still …Vol ... Vol I, The Metallurgy of Iron, Thomas Tuner, British Library, 2011. A Text Book on Metallurgy of Gold, Silver, Copper, Lead and Zinc, by International Correspondence Schools, Legare street press, 2022",
     ],
   },
-  {
+    {
     paper_code: "CHMSEC101T",
     paper_name: "Separation Techniques",
     semester: 1,
@@ -22612,7 +22944,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         name: "Solvent based Techniques",
         topics: [
           "Solvent based Techniques Solvent extraction: Classification, principle and efficiency of the technique.",
-          "Mechanism of extraction: extraction by solvation and chelation.",
+          "Mechanism of extraction by solvation and chelation.",
           "Technique of extraction: batch, continuous and counter current extractions.",
         ],
       },
@@ -22660,7 +22992,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Ditts, R.V. Analytical Chemistry; Methods of Separation, van Nostrand, 1974 1974",
     ],
   },
-  {
+    {
     paper_code: "CHMSEC151T",
     paper_name: "Basic Analytical Chemistry",
     semester: 2,
@@ -22686,7 +23018,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         name: "Analysis of Soil and Water",
         topics: [
           "Analysis of Soil and Water Analysis of soil: Composition of soil, Concept of pH and pH measurement, Complexometric titrations, Chelation, Chelating agents, use of indicators.",
-          "Analysis of water: Definition of pure water, sources responsible for contaminating water, water sampling methods, water purification method.",
+          "Analysis of water: Definition of pure water, sources responsible for contaminating water sampling methods, water purification method.",
         ],
       },
       {
@@ -22724,7 +23056,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "• Dean, J. A. Analytical Chemistry Notebook, McGraw Hill. Hill. Vogel, A. I. Vogel’s Qualitative Inorganic Analysis 7th Ed., Prentice Hall. Hall. Vogel, A. I. Vogel’s Quantitative Chemical Analysis 6 th Ed., Prentice Hall. Hall. Robinson, J.W. Undergraduate Instrumental Analysis 5 th Ed., Marcel Dekker, Inc., New York York (1995). (1995).",
     ],
   },
-  {
+    {
     paper_code: "CHMSEC201T",
     paper_name: "Forensic Chemistry",
     semester: 3,
@@ -22802,7 +23134,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "W.J. W-J. Tilstone, M.L. Hastrup and C. Hald, Fisher’s, Techniques of Crime Scene Investigation, CRC Press, Boca Raton (2013). (2013). S. S. Ballou, M. Houck, J.A. Siegel, C.A. Crouse, J.J. Lentini and S. Palenik in Forensic Science, D.H. Ubelaker (Ed.), Wiley-Blackwell, Chichester (2013). (2013).",
     ],
   },
-  {
+    {
     paper_code: "COMDSC101T",
     paper_name: "Financial Accounting",
     semester: 1,
@@ -22869,13 +23201,13 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Deepak Sehgal, Financial Accounting. Vikas Publishing H House, New Delhi.",
       "Goldwin, Alderman and Sanyal, Financial Accounting, Cengage Learning",
       "J.R. Monga, Financial Accounting: Concepts and Applications. Mayur Paper Backs, New Delhi.",
-      "Shukla, T.S. Grewal and S.C. Gupta. Advanced Accounts, Vol. I. S. Chand & Co., New Delhi.",
+      "M.C. Shukla, T.S. Grewal and S.C. Gupta. Advanced Accounts, Vol. I. S. Chand & Co., New Delhi.",
       "Robert N. Anthony, David Hawkins, Kenneth A. Merchant, Accounting: Tax and Cases. McGraw Hill Education.",
       "S.N. Maheshwari, and S.K. Maheshwari, Financial Accounting. Vikas Publishing House, New Delhi.",
       "Tulsian, P.C. Financial Accounting, Pearson Education.",
     ],
   },
-  {
+    {
     paper_code: "COMDSC102T",
     paper_name: "Total Credit: 3 Internal Assessment: 30",
     semester: 1,
@@ -22924,7 +23256,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         name: "Directing and Controlling",
         topics: [
           "Directing and Controlling Motivation- meaning, importance and factors affecting motivation",
-          "Leadership- meaning, importance and factors affecting leadership, leadership theories and styles, and followership.",
+          "Leadership- meaning, importance and factors affecting leadership theories and styles, and followership.",
           "Controlling- Principles of controlling",
           "Measures of controlling and accountability for performance.",
         ],
@@ -22933,7 +23265,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         unit: 5,
         name: "Salient",
         topics: [
-          "Salient Developments and Contemporary Issues in Management Management challenges of the 21st Century",
+          "Salient Developments and Contemporary Issues in Management challenges of the 21st Century",
           "Factors reshaping and redesigning management purpose, performance and reward perceptions- Internationalization, Digitalization, Entrepreneurship & innovation, Workplace diversity, Democracy and Sociocracy, Subaltern management ideas from India.",
         ],
       },
@@ -22942,7 +23274,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Drucker, P. F. . The Practice of Management. New York: Harper & Row. Drucker, P. F. . Management Challenges for the 21st Century. Harper Collins Publishers Inc. Gupta C.B. and Mathur S. Management Principles and Applications. Scholar Tech Press, Delhi. Koontz, H., & Weihrich, H.. Essentials of Management: An International and Leadership Perspective. McGraw Hill Publications Mahajan, J.P. and Mahajan Anupama. Management Principles and Applications. Vikas Publications. Mitra J.K..Principles of Management. Oxford University Press. Prasad, L.M. Principles and Practice of Management. Sultan Chand & Sons, New Delhi. Rao, V.S.P. Management Principles and Applications. Taxmann Publications.",
     ],
   },
-  {
+    {
     paper_code: "COMDSC151T",
     paper_name: "Corporate Accounting",
     semester: 2,
@@ -23018,7 +23350,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "A. Sehgal, Fundamentals of Corporate Accounting, Taxman Publication, New Delhi. Ashok Sehgal, Fundamentals of Corporate Accounting. Taxman Publication, New Delhi. Hanif & Mukherjee, Modern Accountancy, Tata McGraw-Hill. J. R.Monga, Fundamentals of Corporate Accounting. Mayur Paper Backs, New Delhi. Jain,S.P.andK.L.Narang.CorporateAccounting.KalyaniPublishers,New Delhi. M.C.Shukla,T.S.Grewal,andS.C.Gupta.AdvancedAccounts.Vol.-II.S.Chand&Co.,NewDelhi. P.C.Tulsian and Bharat Tulsian, Corporate Accounting, S. Chand & sons. R.L. Gupta and M. Radhaswamy, Advanced Accountancy, Sultan Chandand Sons. S.N. Maheshwariand S. K. Maheshwari .Corporate Accounting.Vikas Publishing House,New Delhi. V.K.Goyal and Ruchi Goyal. Corporate Accounting. PHI Learning. Vasudeva Sakshi, Corporate Accounting, Himalaya Publishing House.",
     ],
   },
-  {
+    {
     paper_code: "COMDSC152T",
     paper_name: "Business Laws",
     semester: 2,
@@ -23097,7 +23429,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         unit: 5,
         name: "Intellectual Property Law in India relating to Patent, Copyright and Trademark",
         topics: [
-          "Intellectual Property Law in India relating to Patent, Copyright and Trademark Patents: Meaning and Salient Features of Patent, Conditions for an invention to be patented, Procedure of obtaining a patent, opposition to grant a patent, expiry of patent, remedies available to the patent owner for infringement of patent rights Meaning of copyright, Copyright Board and registration of copyright, Terms of Copyright, Protected works under copyrights",
+          "Intellectual Property Law in India relating to Patent, Copyright and Trademark Patents: Meaning and Salient Features of Patent, Conditions for an invention to be patented, Procedure of obtaining a patent, opposition to grant a patent, expiry of patent, remedies available to the patent owner for infringement of patent rights Meaning of copyright Board and registration of copyright, Terms of Copyright, Protected works under copyrights",
           "Rights and duration",
           "Meaning of Fair use: Infringement of copyright and remedies.",
           "Meaning & concept of trademark, functions of trademark, types of trademark, Registration of trademark, procedure of registration of trademark, Infringement and remedies.",
@@ -23117,7 +23449,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Tulsian, P.C.: Business law, Tata McGraw Hill Education Pvt. Ltd.",
     ],
   },
-  {
+    {
     paper_code: "COMDSC201T",
     paper_name: "Credit: 4",
     semester: 3,
@@ -23143,7 +23475,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         unit: 2,
         name: "Elements of Cost: Material",
         topics: [
-          "Elements of Cost: Material Material/inventory control - Concept and techniques.",
+          "Elements of Cost: Material/inventory control - Concept and techniques.",
           "Accounting and control of purchases, storage and issue of materials.",
           "Methods of pricing of materials issues - FIFO, LIFO, Simple average, Weighted average, Replacement, Standard cost.",
           "Treatment of material losses.",
@@ -23193,7 +23525,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Iyengar, S.P. Cost Accounting. Sultan Chand & Son.",
     ],
   },
-  {
+    {
     paper_code: "COMDSC202T",
     paper_name: "Credit: 4",
     semester: 3,
@@ -23210,7 +23542,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         topics: [
           "Introduction The concept of human resource management and its importance.",
           "Functions of HRM.",
-          "The trends shaping human resource management - Globalization and Competition trends, Indebtedness and deregulation, Technological trends, Trends in the nature of work, Workforce and demographic trends, Economic challenges and trends.",
+          "The trends shaping human resource management - Globalization and Competition trends, Indebtedness and deregulation, Technological trends in the nature of work, Workforce and demographic trends, Economic challenges and trends.",
           "Important trends in human resource management.",
           "HRM in India.",
           "Challenges of Human Resource Management - Workplace diversity, empowerment, downsizing, VRS, work life balance and stress management.",
@@ -23286,7 +23618,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Pattanayak, B. Human Resource Management, 6th ed. PHI learning.",
     ],
   },
-  {
+    {
     paper_code: "COMDSC251T",
     paper_name: "Credit: 4",
     semester: 4,
@@ -23365,7 +23697,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Kapoor G.K. and Suri A.P., Corporate Laws, Taxmann Publications.",
     ],
   },
-  {
+    {
     paper_code: "COMDSC252T",
     paper_name: "Objective: The course aims to impart knowledge of law pertaining to levy of income tax in India",
     semester: 4,
@@ -23427,7 +23759,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "* Ahuja, Girish and Gupta, Ravi. Simplified Approach to Income Tax. FlairPublications Pvt. Ltd. Delhi. * Bandopadhayaya (2019). Taxation I,II.Oxford University Press. * Mittal, Naveen. Concept Building Approach to Income Tax Law & Practice. Cengage Learning India Pvt. Ltd., Delhi. * Singhania, Vinod K. and Singhania, Monica. Students' Guide to Income Tax, University Edition. Taxmann Publications Pvt. Ltd., New Delhi.",
     ],
   },
-  {
+    {
     paper_code: "COMDSC253T",
     paper_name: "Credit: 4",
     semester: 4,
@@ -23497,7 +23829,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Note: Learners are advised to use the latest edition of readings.",
     ],
   },
-  {
+    {
     paper_code: "COMDSC301T",
     paper_name: "Credit: 4",
     semester: 5,
@@ -23550,7 +23882,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       },
     ],
     reference_books: [
-      "Y.Khan & P.K.Jain, Financial Management, Tata McGraw Hill.",
+      "M.Y.Khan & P.K.Jain, Financial Management, Tata McGraw Hill.",
       "Van Horne, Financial Management & Policy, Pearson.",
       "Van Horne, Fundamentals of Financial Management, PHI.",
       "Banerjee, B., Financial Policy & Management Accounting, PHI.",
@@ -23560,7 +23892,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Majumdar, Ali and Nesha, Financial Management, ABS.",
     ],
   },
-  {
+    {
     paper_code: "COMDSC302T",
     paper_name: "Total Credit : 4",
     semester: 5,
@@ -23629,7 +23961,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "* Balachandran, V. (2023). Securities Market & Regulations. Delhi, India: Sultan Chand & Sons. * Bhole, L.M., &Mahakud, J. (2017). Financial Institutions and Markets: Structure, Growth and Innovations. Delhi, India: McGraw Hill Education. * Bhole, L.M. (2009). Financial Markets and Institutions. Delhi, India: Tata McGraw Hill Publishing Company. * Clifford Gomez, Financial Markets, Institutions and Financial Services, PHI Learning. * Frederic S. M., & Stanley G. E. (2011). Financial Markets and Institutions. Prentice Hall. * Goel, S. (2018). Financial Markets, Institutions and Services. Delhi, India: PHI learning",
     ],
   },
-  {
+    {
     paper_code: "COMDSC303T",
     paper_name: "Credit: 4",
     semester: 5,
@@ -23722,7 +24054,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Singhania, V. K, GST & Customs Law. Taxmann Publication, Delhi Note: Learners are advised to use the latest edition of readings.",
     ],
   },
-  {
+    {
     paper_code: "COMDSC351T",
     paper_name: "Credit: 4",
     semester: 6,
@@ -23801,7 +24133,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Pillai, R.S.N. and Bagavathi. Management Accounting. S. Chand and Co. New Delhi.",
     ],
   },
-  {
+    {
     paper_code: "COMDSC352T",
     paper_name: "Credit: 4",
     semester: 6,
@@ -23859,7 +24191,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Srivastava, K. K., Sujata, K., Consumer Behaviour in Indian Context.",
     ],
   },
-  {
+    {
     paper_code: "COMDSC353T",
     paper_name: "Objective: The objective of this course is to impart knowledge about the basic principles of banking system of the country",
     semester: 6,
@@ -23921,7 +24253,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Indian Institute of Banking and Finance, Information Technology and Digital Banking, Macmillan.",
     ],
   },
-  {
+    {
     paper_code: "COMDSC354T",
     paper_name: "Credit: 4",
     semester: 6,
@@ -23938,7 +24270,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         topics: [
           "Introduction to Investment Concept of Investment-Importance, Objectives and Types",
           "Investment Decision Process",
-          "Return and risk: concept,calculation, trade-off between risk and return.Impact of taxes on return, Calculation of Taxable Equivalent Yield",
+          "Return and risk: concept, calculation, trade-off between risk and return.Impact of taxes on return, Calculation of Taxable Equivalent Yield",
           "Impact of inflation on return, Calculation of Inflation Adjusted Returns.Different avenues ofinvestment.",
         ],
       },
@@ -23977,7 +24309,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         unit: 5,
         name: "Technical Analysis Meaning, Assumptions, Dow Theory, Elliot Wave Theory",
         topics: [
-          "Technical analysis tools-Price Charts:Bar, Line, Candlestick, Chart Patterns: Support and Resistance, Reversal Patterns, Continuation Patterns",
+          "Technical analysis tools-Price Charts: Bar, Line, Candlestick, Chart Patterns: Support and Resistance, Reversal Patterns, Continuation Patterns",
           "Common technical Indicators& Oscillators: SMA, EMA, ROC, MACD, RSI, Market Indicators.",
         ],
       },
@@ -23986,7 +24318,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "* Chandra, P. (2008). Investment Analysis & Portfolio Management. New Delhi: Tata McGraw Hill Education. * Kevin, S. (2015). Security Analysis and Portfolio Management. New Delhi: PHI Learning. * Tripathi, V. (2019). Fundamentals of Investment. Taxmann Publications. * Pandian, P. (2012). Security Analysis and Portfolio Management. New Delhi: Vikas Publishing House. * Rustagi, R.P. (2005). Investment Management: Theory and Practice, Sultan Chand& Sons, New Delhi. * Tripathi, V. (2015). Security Analysis and Portfolio Management. Taxmann Publications. * Sharma, S.K. and Kaur, G. (2019). Fundamentals of Investment, Sultan Chand& Sons, New Delhi.",
     ],
   },
-  {
+    {
     paper_code: "COMDSC401T",
     paper_name: "Business Research Methods",
     semester: 7,
@@ -24013,7 +24345,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
           "Research Process and Design Research Process – Different Steps in Research Process.",
           "Meaning and Types of Research Design, Features of a good Research Design.",
           "Data – Primary and Secondary Methods of Data Collection.",
-          "Sampling – Sample Design – Probability and Non-Probability Sampling, Sampling vs Census Method, Questionnaire vs Schedule, Designing Questionnaire.",
+          "Sampling – Sample Design – Probability and Non-Probability Sampling vs Census Method, Questionnaire vs Schedule, Designing Questionnaire.",
         ],
       },
       {
@@ -24027,7 +24359,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         unit: 4,
         name: "Test of Hypothesis",
         topics: [
-          "Test of Hypothesis Hypothesis Testing – Basic Concepts, Procedure of TestingHypothesis, Hypothesis Testing for Mean and Proportion.",
+          "Test of Hypothesis Testing – Basic Concepts, Procedure of TestingHypothesis, Hypothesis Testing for Mean and Proportion.",
           "Type I and Type II error, Z test, t-test, F test.",
         ],
       },
@@ -24042,14 +24374,14 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     ],
     reference_books: [
       "K. Karunakaran, Business Research Methods, Himalaya Publishing House.",
-      "R. Kothari, Gaurav Garg,Research Methodology, Methods and Techniques, 4thEdition, New Age International Publication.",
+      "C. R. Kothari, Gaurav Garg,Research Methodology, Methods and Techniques, 4thEdition, New Age International Publication.",
       "Pamela Schindler, Business Research Methods, 14th Edition, McGraw Hill Education",
       "Ranjit Kumar, Research Methodology, A step by step guide for beginners, SAGE Publication Ltd, Sixth Edition.",
       "Naval Bajpai, Business Research Methods, Pearson.",
       "S.P. Gupta, Statistical Methods, Sultan Chand & Sons Educational Publishers",
     ],
   },
-  {
+    {
     paper_code: "COMDSC402T",
     paper_name: "Principles & Practice of Insurance",
     semester: 7,
@@ -24088,7 +24420,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         topics: [
           "Insurance Marketing and Privatisation Insurance Marketing – the concept",
           "market segmentation and its significance in insurance services.",
-          "Designing of promotional strategies, MIS in insurance, Insurance marketing in Indian environment.",
+          "Designing of promotional strategies, MIS in insurance marketing in Indian environment.",
           "Privatization of Insurance – its progress and implications on Indian economy.",
         ],
       },
@@ -24109,7 +24441,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         unit: 5,
         name: "Insurance Regulation in India",
         topics: [
-          "Insurance Regulation in India Need for Regulation of Insurance, Regulatory Framework of Insurance- Role, Power and Functions of IRDA, Composition of IRDA, IRDA Act' 1999 (Emphasis should be onlatest Insurance Amendment Act., Govt.",
+          "Insurance Regulation in India Need for Regulation of Insurance, Regulatory Framework of Insurance- Role, Power and Functions of IRDA, Composition of IRDA Act' 1999 (Emphasis should be onlatest Insurance Amendment Act., Govt.",
           "of India).",
         ],
       },
@@ -24122,7 +24454,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Sarvaria, S. K, Commentary on The Insurance Regulatory and Development Authority Act, Lexis knowledge.",
     ],
   },
-  {
+    {
     paper_code: "COMDSC403T",
     paper_name: "Auditing",
     semester: 7,
@@ -24137,7 +24469,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         unit: 1,
         name: "Concepts of Auditing: Auditing: Meaning, Objects, Scope,",
         topics: [
-          "Concepts of Auditing: Auditing: Meaning, Objects, Scope, Merit and Demerit.",
+          "Concepts of Auditing: Meaning, Objects, Scope, Merit and Demerit.",
           "Classification of audit, Accounting vs Auditing, Auditor’s duty regarding detection and prevention of errors and frauds.",
         ],
       },
@@ -24145,7 +24477,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         unit: 2,
         name: "Preparation of Audit: Audit Programme: Meaning, Purpose,",
         topics: [
-          "Preparation of Audit: Audit Programme: Meaning, Purpose, Advantages and Disadvantages.",
+          "Preparation of Audit Programme: Meaning, Purpose, Advantages and Disadvantages.",
           "Audit Note Book: Contents, Importance.",
           "Audit Report: Characteristics, Importance and Significance.",
           "Internal Control, Internal Check and Internal Audit.",
@@ -24184,7 +24516,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "B.N.Tandon-A Hand book of Practical Auditing: Sultan Chand, New Delhi. 2. Kamal Gupta- Contemporary Auditing: McGraw-Hill Education (India) Ltd. 3. R. Sharma- Auditing: Lakshmi Narain Agarwal. 4. D. P. Jain-Auditing: Konark Publishers Pvt. Ltd, Delhi. 5. R.G.Saxena- Principles and Practice of Auditing: Himalaya Publishing House. 6. Ravinder Kumar and Virendra Sharma- Auditing: Principles and Practices. 7. Victor Z. Brink and Herbert Witt- Modern Internal Auditing: A Ronald Press Publication.",
     ],
   },
-  {
+    {
     paper_code: "COMDSC404T",
     paper_name: "Organizational Behaviour",
     semester: 7,
@@ -24209,7 +24541,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         unit: 2,
         name: "Group and Group Dynamics: Concept,",
         topics: [
-          "Group and Group Dynamics: Concept, Types and Formation of Groups, Intergroup Behavior, Interpersonal Communication, Group Problem Solving, Transactional Analysis:Team Management andCommunication- Concept, Process, Barriers, Remedies.",
+          "Group and Group Dynamics: Concept, Types and Formation of Groups, Intergroup Behavior, Interpersonal Communication, Group Problem Solving, Transactional Analysis: Team Management andCommunication- Concept, Process, Barriers, Remedies.",
         ],
       },
       {
@@ -24232,7 +24564,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         name: "Organisational Conflict: Concept, Positive",
         topics: [
           "Organisational Conflict: Concept, Positive (Functional) and Negative (Dysfunctional) Aspects of Conflict.",
-          "Stress and Behavior: Concept and Nature of Stress, Sources of Managerial Stress, Stress and Personality, Verbal and Non-Verbal Indicators of Stress - Assessment and Management.",
+          "Stress and Behavior: Concept and Nature of Stress, Sources of Managerial Stress and Personality, Verbal and Non-Verbal Indicators of Stress - Assessment and Management.",
         ],
       },
     ],
@@ -24247,7 +24579,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Organizational Behavior. Luthans, F. (2002). Tata Mc Graw-Hill International Edition.",
     ],
   },
-  {
+    {
     paper_code: "COMDSC451T",
     paper_name: "Industrial Relations",
     semester: 8,
@@ -24306,7 +24638,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "B D Singh Industrial Relations: Emerging Paradigms",
     ],
   },
-  {
+    {
     paper_code: "COMDSC452AT",
     paper_name: "Advanced Accounting",
     semester: 8,
@@ -24323,7 +24655,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         topics: [
           "Introduction of Accounting Standard Accounting Standards: Concepts, benefits, procedure for issuing Accounting Standard in India.",
           "Accounting Standard in India and International Financial Reporting Standard (IFRS): Needs and Procedure, Objectives.",
-          "Distinguish between GAAP & IFRS, IAS and IFRS, Components of IFRS, IFRS setting process.",
+          "Distinguish between GAAP & IFRS, IAS and IFRS, Components of IFRS setting process.",
           "Process of Convergence with IFRS.",
         ],
       },
@@ -24331,7 +24663,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         unit: 2,
         name: "Inflation &Investment Accounting",
         topics: [
-          "Inflation &Investment Accounting Accounting for Price Level Changes (Inflation Accounting): Concept, objectives, importance, approaches to Price Level Accounting.",
+          "Inflation &Investment Accounting for Price Level Changes (Inflation Accounting): Concept, objectives, importance, approaches to Price Level Accounting.",
           "Advantages and Disadvantages",
           "Practical problems.",
           "Investment Accounting, Purchase and Sale of Investment Account, Maintenance of Investment Ledger, Accounting Treatment, Preparation of Investment Account, Organisation and working of Stock Exchange, Valuation of Investment under FIFO & Average Method.",
@@ -24358,7 +24690,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         unit: 5,
         name: "Government Accounting & Local Self Government",
         topics: [
-          "Government Accounting & Local Self Government Government Accounting: An overview, features of government accounting, difference between government accounting and commercial accounting, general principles of government accounting, government accounting and reporting.",
+          "Government Accounting & Local Self Government Accounting: An overview, features of government accounting, difference between government accounting and commercial accounting, general principles of government accounting, government accounting and reporting.",
           "Comptroller and Auditor General of India: Role, functions and duties of C&AG, Public Account Committee- Role, Government Accounting Standard.",
           "Accounting for Local Self Government, Gram Panchayats, Municipal Corporations.",
         ],
@@ -24373,7 +24705,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Shukla, M.C, Grewal, T.S& Gupta, S.C. Advanced Accountancy. S Chand Publishing.",
     ],
   },
-  {
+    {
     paper_code: "COMDSC452BT",
     paper_name: "Management Information System",
     semester: 8,
@@ -24388,7 +24720,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         unit: 1,
         name: "Introduction",
         topics: [
-          "Introduction MIS-Definition of MIS, Pyramid structure of MIS, MIS and other disciplines, Subsystem of MIS-Organizational function subsystem, activity subsystem.",
+          "Introduction MIS-Definition of MIS, Pyramid structure of MIS and other disciplines, Subsystem of MIS-Organizational function subsystem, activity subsystem.",
         ],
       },
       {
@@ -24429,7 +24761,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Behl, R., O'Brien, J.A. &Marakas, G.M., Management Information System. McGraw Hill Education",
     ],
   },
-  {
+    {
     paper_code: "COMDSC453AT",
     paper_name: "Advanced Cost and Management Accounting",
     semester: 8,
@@ -24488,7 +24820,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Madegowda, J. Advanced Cost Accounting. Himalaya Publishing House.",
     ],
   },
-  {
+    {
     paper_code: "COMDSC453BT",
     paper_name: "Social Security & Labour Legislations",
     semester: 8,
@@ -24570,7 +24902,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Taxmann’s :Labour Laws. 10. Rai Technology University, Labour Laws",
     ],
   },
-  {
+    {
     paper_code: "COMDSC454AT",
     paper_name: "Behavioural Finance",
     semester: 8,
@@ -24649,7 +24981,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Thaler, R. (2005). Advances in Behavioural Finance. Vol. II. New York; Princeton University Press.",
     ],
   },
-  {
+    {
     paper_code: "COMDSC454BT",
     paper_name: "Tourism Management",
     semester: 8,
@@ -24696,7 +25028,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         unit: 4,
         name: "Marketing of Tourism",
         topics: [
-          "Marketing of Tourism: Tourism marketing",
+          "Marketing of Tourism marketing",
           "tourism marketing principles, policies and strategies",
           "marketing alternative tourism",
           "concept of eco-tourism.",
@@ -24722,7 +25054,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Arun Kumar Sarkar and P.N. Dhar: Indian Tourism-Economic Planning and Strategies, Kanishka Publishers.",
     ],
   },
-  {
+    {
     paper_code: "COMDSM101T",
     paper_name: "Total Credit: 3 Full Marks: 100",
     semester: 1,
@@ -24795,7 +25127,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Stigler G: The Theory of Price, Prentice Hall of India.",
     ],
   },
-  {
+    {
     paper_code: "COMDSM151T",
     paper_name: "Total Credit: 3 Internal Assessment: 30 Full Marks: 100 Term End Examination: 70",
     semester: 2,
@@ -24838,7 +25170,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         topics: [
           "Consumption, Savings and Investment Aggregate demand and supply, Consumption function, Factors and Propensity to Consume",
           "Saving function and Propensity to Save",
-          "Determinants of Investment, Investment Function",
+          "Determinants of Investment Function",
           "Factors affecting Marginal Efficiency of Capital",
           "Multiplier and Accelerator: Magnitude, Assumptions, Working and Usefulness.",
         ],
@@ -24864,7 +25196,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "William H. Branson, Macroeconomic theory and policy, Harper colleens India Pvt. Ltd.",
     ],
   },
-  {
+    {
     paper_code: "COMDSM201T",
     paper_name: "Credit: 4",
     semester: 3,
@@ -24960,7 +25292,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "SIDBI Reports on Small Scale Industries Sector.",
     ],
   },
-  {
+    {
     paper_code: "COMDSM251T",
     paper_name: "Credit: 3",
     semester: 4,
@@ -25020,7 +25352,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Dhar P.K., Indian Economy, Kalyani Publisher.",
     ],
   },
-  {
+    {
     paper_code: "COMDSM252T",
     paper_name: "Credit: 3",
     semester: 4,
@@ -25038,7 +25370,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
           "Introduction to Marketing and Marketing Environment Introduction to Marketing: Scope and Importance",
           "Core concepts of marketing",
           "Marketing Philosophies",
-          "Services Marketing, Marketing Mix.",
+          "Services Marketing Mix.",
           "Marketing Environment: Need for studying marketing environment",
           "Micro environmental factors- company, suppliers, marketing intermediaries, customers, competitors, publics",
           "Macro environmental factors - demographic, economic, natural, technological, politico-legal and socio- cultural.",
@@ -25110,7 +25442,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Sharma, K., Aggarwal S. (2021). Principles of Marketing. Taxmann Publications",
     ],
   },
-  {
+    {
     paper_code: "COMDSM301T",
     paper_name: "Credit: 3",
     semester: 5,
@@ -25135,7 +25467,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         unit: 2,
         name: "Matrices and Determinants",
         topics: [
-          "Matrices and Determinants a) Algebra of matrices, Inverse of a matrix, Matrix operation, Applications of matrices to solution ofsimple business and economic problems.",
+          "Matrices and Determinants a) Algebra of matrices, Inverse of a matrix operation, Applications of matrices to solution ofsimple business and economic problems.",
           "b) Solution of system linear equations (having unique solution and involving not more than three variables) using matrix inversion method and Crammer's rule.",
         ],
       },
@@ -25172,7 +25504,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Narayan, S.: Differential Calculus and Integral Calculus, Sultan Chand & Sons.",
     ],
   },
-  {
+    {
     paper_code: "COMDSM302T",
     paper_name: "Credit: 3",
     semester: 5,
@@ -25259,7 +25591,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Chand, M & Puri, V.K.: Regional Planning in India. Dhak, P.K.: The Economy of Assam - including Economy of The North East India, Kalyani Publisheres, Ludhiana. Goswami, Dr. P.C.: The Economic Development of Assam, Kalyani Publishers, Ludhiana. Mishra, S.K. & Puri, V.K.: Indian Economy. Nath, B.K.: Assam Economy - analytical profile development perspective of a laggard economy. Baruah, P.: The Tea Industry of Assam. Kapila, U.: Indian Economy.",
     ],
   },
-  {
+    {
     paper_code: "COMDSM351T",
     paper_name: "Credit: 4",
     semester: 6,
@@ -25331,7 +25663,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Ghosh, T.P., IFRS, Taxmann Publications Pvt. Ltd., New Delhi.",
     ],
   },
-  {
+    {
     paper_code: "COMDSM401T",
     paper_name: "International Business",
     semester: 7,
@@ -25390,7 +25722,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "* Menipaz Ehud, &Tripathi: International Business, Sage Publishing House. * Ahuja H. L: International Business, S. Chand & Co. New Delhi. * Jhingan M. L: International Economics, Vrinda Publications (P) Ltd, New Delhi. * Gupta, C.B.: International Business, S. Chand and Company Limited, New Delhi. * Cherunilam, Francis: International Business Text and Cases, PHI Learning Private Limited, Delhi. * Aswathappa, K: International Business, McGraw Hill Education (India) Private Limited, Chennai.",
     ],
   },
-  {
+    {
     paper_code: "COMDSM451T",
     paper_name: "Corporate Governance and Business Ethics",
     semester: 8,
@@ -25405,7 +25737,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         unit: 1,
         name: "Introduction to Business Ethics",
         topics: [
-          "Introduction to Business Ethics An understanding of Ethics, Meaning of Ethics, Definition of Business Ethics, Ethical Performance, Types of Ethics, Sources of Ethics, Ethics and Business, Importance and Scope of Ethics, Factors influencing Business Ethics, Objectives of Business Ethics, Morality and Ethics.",
+          "Introduction to Business Ethics An understanding of Ethics, Meaning of Ethics, Definition of Business Ethics, Ethical Performance, Types of Ethics, Sources of Ethics and Business, Importance and Scope of Ethics, Factors influencing Business Ethics, Objectives of Business Ethics, Morality and Ethics.",
         ],
       },
       {
@@ -25449,7 +25781,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "A. C Fernando, K P Muralidharan & E K Satheesh, Corporate Governance, Principles, Policies and Practices, Pearson Education",
     ],
   },
-  {
+    {
     paper_code: "COMIDC101AT",
     paper_name: "Internal Assessment: 30 Term End Examination: 70",
     semester: 1,
@@ -25501,7 +25833,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         name: "Financial Statements",
         topics: [
           "Financial Statements Financial statement – Meaning, components of final accounts, parties interested in final accounts.",
-          "Preparation of Trading A/c, Profit and Loss A/c and Balance Sheet of of sole proprietorship business",
+          "Preparation of Trading A/c, Profit and Loss A/c and Balance Sheet of sole proprietorship business",
         ],
       },
     ],
@@ -25509,7 +25841,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "S. P. Jain & K. L. Narang. Financial Accounting. Kalyani Publishers, New Delhi. Hanif & Mukherjee, Financial Accounting. Sreedhar Publishers, Kolkata S.N. Maheshwari, and S.K. Maheshwari, Financial Accounting. Vikas Publishing House, New Delhi.",
     ],
   },
-  {
+    {
     paper_code: "COMIDC101BT",
     paper_name: "Marketing for Beginners",
     semester: 1,
@@ -25535,7 +25867,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         name: "Consumer Behaviour",
         topics: [
           "Consumer Behaviour a) Consumer Behaviour: Definitions, Nature, importance, Factor influencing consumer buying behavior, Buying motives, Buying process.",
-          "b) Product: Meaning and definition, Feature of product, Product mix",
+          "b) Product: Meaning and definition, Feature of product mix",
           "Product line",
           "Factor influencing product mix",
           "Product segmentation",
@@ -25578,7 +25910,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Chhabra, T.N., and S.K. Grover, Marketing Management, Fourth and Revised edition, Dhanpat Rai & Company. Karunakaran, Marketing Management, Himalaya Publishing house. Kotler. Philip, Gary Armstrong, Prafulla Agnihotri and Ehsanul Hoque, Principles of Marketing, 13th and revised edition, Pearson Education. Neeru Kapoor, Principle of Marketing, PHI Learning. Pillai & Bhagavathi – Marketing Management, S. Chand, Latest edition. Rajendra Maheshwari, Principle of Marketing, International Book House. Sherlakar & Krishnamoorty, Marketing Management, Himalaya Publishing House. Sontakki. C.N., Marketing Management, Kalyani Publisher, 2013 edition.",
     ],
   },
-  {
+    {
     paper_code: "COMIDC151AT",
     paper_name: "Fundamentals of Entrepreneurship",
     semester: 2,
@@ -25630,7 +25962,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Brandt, S. C.: Entrepreneuring: The Ten Commandments for Building a Growth Company. New Delhi: MacMillan Business Books. Dollinger, M. J.: Entrepreneurship: Strategies and Resources. Illinois: Irwin. Holt, D. H.: Entrepreneurship: New Venture Creation. New Delhi: Prentice Hall of India. Panda, S. C.: Entrepreneurship Development. New Delhi: Anmol Publications. Taneja, S., & Gupta, S. L.: Entrepreneurship Development-New Venture creation. New Delhi: Galgotia Publishing House. Vasper, K. H. New Venture Strategies (Revised Edition ed.). New Jersey: Prentice-Hall.",
     ],
   },
-  {
+    {
     paper_code: "COMIDC151BT",
     paper_name: "Total Credit: 3 Internal Assessment: 30 Full Marks: 100 Term End Examination: 70",
     semester: 2,
@@ -25702,7 +26034,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Aswathappa, K. & Dash, S. (2021). Human Resource Management-Text and cases, Ninth Edition, Tata McGraw-Hill. Chhabra, T. N. & Chhabra, M. (2020). Human Resource Management. Delhi:Sun India Publications. Decenzo, D.A., & Robbins, S. P. (2009). Fundamental of Human Resource Management. New Jersey; Wiley. Dessler G. &Varrkey B. (2020). Human Resource Management, Sixteenth Edition Pearson Paperback. Gupta, C. B. (2018). Human Resource Management. Delhi: Sultan Chand & Sons. Pattanayak, B. Human Resource Management, 6th ed. PHI learning.",
     ],
   },
-  {
+    {
     paper_code: "COMIDC201AT",
     paper_name: "Credit: 3",
     semester: 3,
@@ -25758,7 +26090,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "* Avadhani, V. A. (2019). Investment Management. Mumbai: Himalaya Publishing House Pvt. Ltd. * Chandra, P. (2012). Investment Game: How to Win. New Delhi: Tata McGraw Hill Education. * Kothari, R. (2010). Financial Services in India-Concept and Application. New Delhi: Sage Publications India Pvt. Ltd. * Milling, B. E. (2003). The Basics of Finance: Financial Tools for Non-Financial Managers. Indiana: Universe Company. * Mittra, S., Rai, S. K., Sahu, A. P., &Starn, H. J. (2015). Financial Planning. New Delhi: Sage Publications India Pvt. Ltd. * Zokaityte, A. (2017). Financial Literacy Education. London: Palgrave Macmillan.",
     ],
   },
-  {
+    {
     paper_code: "COMIDC201BT",
     paper_name: "Credit: 3",
     semester: 3,
@@ -25829,7 +26161,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Gupta, C.B., Business Organisation, Mayur Publication, New Delhi. Note: Learners are advised to use the latest edition of readings.",
     ],
   },
-  {
+    {
     paper_code: "COMSEC101T",
     paper_name: "Business Communication",
     semester: 1,
@@ -25908,7 +26240,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Bovee, and Thill, Business Communication Essentials, Pearson Education. C.B.Gupta (2019). Essentials of Business Communication, Sultan Chand & Sons. Herta A. Murphy, Herbert W. Hildebrandt, Jane P. Thomas, Effective Business Communication (SIE), McGraw Hill Education. Kaul, A. Effective Business Communication, 2nd ed. PHI learning Lesikar, R.V. & Flatley, M.E. (2001). Basic Business Communication Skills for Empowering the Internet Generation, Tata McGraw Hill Publishing Company Ltd. New Delhi. Locker and Kaczmarek, Business Communication: Building Critical Skills, McGraw Hill Education. Shirley Taylor, Communication for Business, Pearson Education.",
     ],
   },
-  {
+    {
     paper_code: "COMSEC151T",
     paper_name: "Total Credit: 3 Full Marks: 100",
     semester: 2,
@@ -25995,7 +26327,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Jain, H. C. & Tiwari, H. N. — Computer Applications in Business‖ Taxmann, Delhi. Joseph, P.T., S.J. E- Commerce: An Indian Perspective, 6th ed. PHI Learning. Madan, S. - Computer Applications in Business‖ Scholar Tech Press, Delhi. Mathur, S. & Jain, P. —Computer Applications in Business‖ Galgotia Publishing Company Sharma, S.K. & Bansal, M. — Computer Applications in Business‖ Taxmann, Delhi. Thareja R (2018). IT & Its Business Application. Oxford University Press. Thareja R (2019). Fundamentals of Computers. Oxford University Press.",
     ],
   },
-  {
+    {
     paper_code: "COMSEC201T",
     paper_name: "Credit: 3",
     semester: 3,
@@ -26041,7 +26373,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         name: "E-Marketing",
         topics: [
           "E-Marketing Meaning and features of World Wide Web, E-Marketing-meaning and scope, significance of e-marketing in modern world, e-marketing mix, E-Shopping-meaning, advantages and disadvantages, e-marketing vs.",
-          "e-shopping, e-shopping through Amazon, Snapdeal, Meesho, Ajio, etc.",
+          "e-shopping through Amazon, Snapdeal, Meesho, Ajio, etc.",
           "There will be a term end practical examination on Unit 4 and Unit 5",
         ],
       },
@@ -26049,7 +26381,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     reference_books: [
       "Kenneth C. Laudon and Carlo Guercio Traver, E-Commerce, Pearson Education.",
       "David Whiteley, E-commerce: Strategy, technology and Applications, McGraw Hill Education",
-      "S. Rayudu, E-Business, Himalaya Publishing House.",
+      "C.S. Rayudu, E-Business, Himalaya Publishing House.",
       "PT Joseph, E-Commerce: An Indian Perspective, PHI Learning",
       "K.K. Bajaj and Debjani Nag, E-commerce, McGraw Hill Education",
       "T.N. Chhabra, E-commerce, Dhanpat Rai & Co.",
@@ -26059,7 +26391,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Bailey, M, Internet Marketing: An Hour a Day (1st ed.), Wiley Publishing.",
     ],
   },
-  {
+    {
     paper_code: "ECODSC101T",
     paper_name: "Introductory Microeconomics Total",
     semester: 1,
@@ -26081,7 +26413,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         unit: 2,
         name: "Demand and Supply",
         topics: [
-          "Demand and Supply: How markets work Law of demand and its exceptions, determinants of demand, demand curve, movement along a demand curve vs shift in demand curve, snob, Veblen and bandwagon effect, concept of normal, inferior and Giffen goods",
+          "Demand and Supply: How markets work Law of demand and its exceptions, determinants of demand curve, movement along a demand curve vs shift in demand curve, snob, Veblen and bandwagon effect, concept of normal, inferior and Giffen goods",
           "the law of supply, determinants of supply, movement along supply curve vs shift in supply curve, determination of market equilibrium and impact of change in demand and supply, elasticity of demand and supply, and their measurement.",
         ],
       },
@@ -26097,7 +26429,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         name: "Theories of Production,",
         topics: [
           "Theories of Production, Cost and Revenue Production function: short run and long run, law of variable proportion, returns to a factor vs returns to scale, isoquant and iso-cost line, producer’s equilibrium with isoquant and iso-cost line: maximisation of output and minimisation of cost.",
-          "Cost: Cost in the short run and long run, fixed cost vs variable cost, relationship among cost curves, cost curve and supply curve of firm and industry.",
+          "Cost in the short run and long run, fixed cost vs variable cost, relationship among cost curves, cost curve and supply curve of firm and industry.",
           "Revenue: concept of revenue: average, marginal and total revenue, relationship among average revenue, marginal revenue and elasticity.",
         ],
       },
@@ -26117,7 +26449,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Pindyck Robert S. and Rubinfeld Daniel L.: Microeconomics, Eighth Edition, Pearson",
     ],
   },
-  {
+    {
     paper_code: "ECODSC102T",
     paper_name: "Introductory Macroeconomics Total",
     semester: 1,
@@ -26144,7 +26476,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         unit: 2,
         name: "Money Money",
         topics: [
-          "Money Money: Kinds and Functions",
+          "Money: Kinds and Functions",
           "Value of money",
           "quantity theory of money",
           "Supply of Money: Definitions, Determinants of Money Supply, Measures of Money Supply",
@@ -26188,7 +26520,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Karl E. Case and Ray C. Fair, Principles of Economics, Pearson Education 12th edition, 2022",
     ],
   },
-  {
+    {
     paper_code: "ECODSC151T",
     paper_name: "Elementary Mathematics for Economics Total",
     semester: 2,
@@ -26211,9 +26543,9 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         unit: 2,
         name: "Introduction to Linear Algebra",
         topics: [
-          "Introduction to Linear Algebra: Determinants and Matrix Determinants and its properties, matrix-types of matrix, matrix operations, transpose of a matrix, scalar products, norms, orthogonality",
+          "Introduction to Linear Algebra: Determinants and Matrix Determinants and its properties, matrix-types of matrix operations, transpose of a matrix, scalar products, norms, orthogonality",
           "linear transformations: properties, matrix representations and elementary operations",
-          "solution of simultaneous linear equations :matrix inverse method, Crammer’s rule, economic applications of matrix algebra.",
+          "solution of simultaneous linear equations : matrix inverse method, Crammer’s rule, economic applications of matrix algebra.",
         ],
       },
       {
@@ -26245,7 +26577,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Edward T. Dowling: Schaum's Easy Outline of Introduction to Mathematical Economics",
     ],
   },
-  {
+    {
     paper_code: "ECODSC152T",
     paper_name: "Issues in Indian Economy Total",
     semester: 2,
@@ -26308,7 +26640,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Uma Kapila, Indian Economy: Performance and Policies: 14th Edition. Academic Foundation,",
     ],
   },
-  {
+    {
     paper_code: "ECODSC201T",
     paper_name: "Development Economics Total credit: 3",
     semester: 3,
@@ -26322,7 +26654,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         unit: 1,
         name: "Introduction to Development Economics: Economic",
         topics: [
-          "Introduction to Development Economics: Economic Growth, growth vs development, development gap, measurement of economic development, human development, Sen’s approach: capability and entitlement, HDI.",
+          "Introduction to Development Economics: Economic Growth vs development gap, measurement of economic development, human development, Sen’s approach: capability and entitlement, HDI.",
         ],
       },
       {
@@ -26343,7 +26675,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         unit: 4,
         name: "Poverty and Inequality",
         topics: [
-          "Poverty and Inequality Poverty axioms, inequality axioms, measurement of poverty, poverty gap, Sen’s measure of poverty, measures of inequality, axioms of inequality index, inequality and economic development, gender gap in poverty, Human Poverty Index.",
+          "Poverty and Inequality Poverty axioms, inequality axioms, measurement of poverty gap, Sen’s measure of poverty, measures of inequality, axioms of inequality index, inequality and economic development, gender gap in poverty, Human Poverty Index.",
         ],
       },
       {
@@ -26364,7 +26696,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Gunnar Myrdal, Economic Theory and Underdeveloped Regions, Duckwoth, 1963. UNDP: Human Development Report",
     ],
   },
-  {
+    {
     paper_code: "ECODSC202T",
     paper_name: "Public Finance Total",
     semester: 3,
@@ -26420,7 +26752,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Harvey S. Rosen and Ted Gayer: Public Finance, Eight edition",
     ],
   },
-  {
+    {
     paper_code: "ECODSC251T",
     paper_name: "Intermediate Microeconomics Total",
     semester: 4,
@@ -26475,7 +26807,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Bernheim Douglas and Whinston Michael, Microeconomics, Second Edition, McGraw Hill Education.",
     ],
   },
-  {
+    {
     paper_code: "ECODSC252T",
     paper_name: "Intermediate Macroeconomics Total",
     semester: 4,
@@ -26533,7 +26865,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Paul. R. Krugman, Maurice Obstfeld and Marc Melitz, International Economics, Pearson Education Asia, 11th edition, 2018.",
     ],
   },
-  {
+    {
     paper_code: "ECODSC253T",
     paper_name: "Statistics for Economics",
     semester: 4,
@@ -26600,7 +26932,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "William G. Cochran, Sampling Techniques, John Wiley, 2007.",
     ],
   },
-  {
+    {
     paper_code: "ECODSC301T",
     paper_name: "Environmental Economics Total",
     semester: 5,
@@ -26635,7 +26967,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         unit: 4,
         name: "Benefits from environmental improvements",
         topics: [
-          "Benefits from environmental improvements Non-market values and measurement methods, methods of environmental valuation, integrated environmental and economic accounting, environmental education, policy instruments for environmental protection, risk assessment and perception in environmental economics.",
+          "Benefits from environmental improvements Non-market values and measurement methods of environmental valuation, integrated environmental and economic accounting, environmental education, policy instruments for environmental protection, risk assessment and perception in environmental economics.",
         ],
       },
       {
@@ -26654,7 +26986,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "P.R. Bhattacharjee, A Discourse on Environmental Economics, Srijan Graphics and Publishing House, Silchar, Assam.",
     ],
   },
-  {
+    {
     paper_code: "ECODSC302T",
     paper_name: "Money, Banking & Finance Total",
     semester: 5,
@@ -26668,7 +27000,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         unit: 1,
         name: "Introduction to Money Money-Meaning and Types,",
         topics: [
-          "Introduction to Money Money-Meaning and Types, Measures of Money Supply (Old and Modern), Determinants of Money Supply, Concept of High-powered Money, H-Theory of Money Supply, Concept of Money Multiplier",
+          "Introduction to Money-Meaning and Types, Measures of Money Supply (Old and Modern), Determinants of Money Supply, Concept of High-powered Money, H-Theory of Money Supply, Concept of Money Multiplier",
         ],
       },
       {
@@ -26704,11 +27036,11 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Jagdish Handa (2009), Monetary Economics, Routledge",
       "Suraj B. Gupta (1982), Monetary Economics-Institutions, Theory and Policy, S. Chand and Company Ltd",
       "R.R. Paul (2008), Monetary Economics, Kalyani Publishers",
-      "Y. Khan (2011) Indian Financial System, Tata McGraw Hill, 7th Edition",
-      "Bhole and J. Mahukud (2011), Financial Institutions and Markets, Tata McGraw Hill, 5th Edition",
+      "M.Y. Khan (2011) Indian Financial System, Tata McGraw Hill, 7th Edition",
+      "L.M. Bhole and J. Mahukud (2011), Financial Institutions and Markets, Tata McGraw Hill, 5th Edition",
     ],
   },
-  {
+    {
     paper_code: "ECODSC303T",
     paper_name: "Introductory Econometrics",
     semester: 5,
@@ -26754,7 +27086,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         unit: 5,
         name: "Dummy Variable",
         topics: [
-          "Dummy Variable Nature of dummy variables, dummy independent variable, intercept dummy, slope dummy, dummy variable in regression model, uses of dummy variable and dummy variable trap, concept of dependent dummy variable: linear probability model, Logit model (Only concept).",
+          "Dummy Variable Nature of dummy variables, dummy independent variable, intercept dummy, slope dummy variable in regression model, uses of dummy variable and dummy variable trap, concept of dependent dummy variable: linear probability model, Logit model (Only concept).",
         ],
       },
     ],
@@ -26766,7 +27098,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Johnston, J., Econometric Methods (3rdEdition)",
     ],
   },
-  {
+    {
     paper_code: "ECODSC351T",
     paper_name: "Introduction to International Trade Total",
     semester: 6,
@@ -26822,7 +27154,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Bhagwati, J. Free Trade Today. Princeton University Press",
     ],
   },
-  {
+    {
     paper_code: "ECODSC353T",
     paper_name: "Economic Growth and Development Total",
     semester: 6,
@@ -26876,14 +27208,14 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Leibenstein, H (1971) The impact of population",
       "Anthony Bottomley: Factor pricing and economic growth in underdeveloped rural areas",
       "Ian Bowen: Economics and Demography, Routledge, 2011",
-      "P. Todaro and S. C. Smith: Economic Development, Pearson.",
-      "Ray: Development Economics, Oxford",
+      "M. P. Todaro and S. C. Smith: Economic Development, Pearson.",
+      "D. Ray: Development Economics, Oxford",
       "H. G. Branson: Macroeconomics",
       "N. G. Mankiw, Macroeconomics, Worth Publishers, 2010.",
       "Dornbusch, Fischer and Starz, Macroeconomics, McGraw Hills.",
     ],
   },
-  {
+    {
     paper_code: "ECODSC354T",
     paper_name: "History of Economic Thought Total",
     semester: 6,
@@ -26905,7 +27237,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         unit: 2,
         name: "Classical Economic Thought",
         topics: [
-          "Classical Economic Thought Origin of classicism: Adam Smith, theory of division of labour, labour theory of value, distribution and economic growth, contributions of Ricardo and Malthus, theory of glut, Say’s law of market, critics of classical economic thought: Historical School",
+          "Classical Economic Thought Origin of classicism: Adam Smith, theory of division of labour theory of value, distribution and economic growth, contributions of Ricardo and Malthus, theory of glut, Say’s law of market, critics of classical economic thought: Historical School",
           "J.S.",
           "Mill: restatement of classical economic thought.",
         ],
@@ -26938,7 +27270,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       },
     ],
     reference_books: [
-      "Gide and G. Rist: A History of Economic Doctrines (2nd Edition), George Harrop and Co., London",
+      "C. Gide and G. Rist: A History of Economic Doctrines (2nd Edition), George Harrop and Co., London",
       "Kautilya: The Artha shastra, Edited and rearranged, translated and introduce by L.N. Rangarajan, Penguin Books, New Delhi.",
       "R. Blackhouse: A History of Modern Economic Analysis, Basil Blackwell, Oxford.",
       "J. A. Schumpeter: History of Economic Analysis, Oxford University Press, New Delhi",
@@ -26946,7 +27278,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Indrajeet Singh and A. Kumar: Economic Thoughts of Amartya Sen, Regal Publications,",
     ],
   },
-  {
+    {
     paper_code: "ECODSC401T",
     paper_name: "Microeconomic Analysis Total",
     semester: 7,
@@ -26988,7 +27320,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
           "Theory of the Firm and Market Perfect competition: Short run and long run Equilibrium of the Firm and Industry",
           "Derivation of Supply Curve.",
           "Monopoly: Short run and long run Equilibrium",
-          "Price Discriminations, Bilateral monopoly, Monopoly Control and Regulations",
+          "Price Discriminations, Bilateral monopoly Control and Regulations",
           "Monopolistic Competition – features and criticism Oligopoly Market: Duopoly, Collusive vs.",
           "Non-Collusive Oligopoly",
           "Collusive Oligopoly Models: Cartels and Price Leadership Model.",
@@ -27024,7 +27356,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Kreps, David M., A Course in Microeconomic Theory",
     ],
   },
-  {
+    {
     paper_code: "ECODSC403T",
     paper_name: "Indian Economic Issues Total",
     semester: 7,
@@ -27096,9 +27428,9 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       },
     ],
     reference_books: [
-      "J. Ahluwalia and IMD Little (1999) (ed), India’s economic reforms and development; Oxford University Press, New Delhi.",
+      "I. J. Ahluwalia and IMD Little (1999) (ed), India’s economic reforms and development; Oxford University Press, New Delhi.",
       "P. R. Brahmananda and V.R. Panchmukhi (2001) (eds), Development Experience in Indian Economy: Inter State Perspective; Bookwell, Delhi.",
-      "Dantwala (1996), Dilemnas of growth: Indian experience, Sage Publications, New Delhi.",
+      "M. L. Dantwala (1996), Dilemnas of growth: Indian experience, Sage Publications, New Delhi.",
       "K.S. Parikh (1999), India Development Report – 1999-2000; Oxford University Press, New Delhi",
       "T.J. Byres (1998) (ed.), The Indian Economy: Major debates since independence; Oxford University Press, New Delhi.",
       "Uma Kapila (1992) (ed.), Indian Economy, Oxford University Press.",
@@ -27116,7 +27448,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Myrdal. Gunnar, Asian Drama: an inquiry Into Poverty of Nations, New York, Twentieth Century Fund.",
     ],
   },
-  {
+    {
     paper_code: "ECODSC451T",
     paper_name: "Research Methodology (For Research with Honours only) Total",
     semester: 8,
@@ -27138,7 +27470,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         unit: 2,
         name: "Data Data – definition – distinction between data and information, types of data – qualitative and",
         topics: [
-          "Data Data – definition – distinction between data and information, types of data – qualitative and quantitative, roles of information and data in research, Overview of Indian and global data bases for economic and social research – features of each, Descriptive statistical tables and tabular presentations, pictographic representations – various graphs and charts.",
+          "Data – definition – distinction between data and information, types of data – qualitative and quantitative, roles of information and data in research, Overview of Indian and global data bases for economic and social research – features of each, Descriptive statistical tables and tabular presentations, pictographic representations – various graphs and charts.",
         ],
       },
       {
@@ -27167,11 +27499,11 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     ],
     reference_books: [
       "Dawson, C. (2007), A Practical Guide to Research Methods.",
-      "R. Kothari and G. Garg (2024): Research Methodology- Methods and Techniques, New Age International Publishers.",
+      "C.R. Kothari and G. Garg (2024): Research Methodology- Methods and Techniques, New Age International Publishers.",
       "Semester VIII ECODSC – 451 Rural Development (For Honours Students only) Total Credit: 4 Teaching Hours: 45 hours Course Description: This paper is developed to build a conceptual framework on rural development among the learners. This course highlights the relevant issues concerning rural development. The paper also incorporates studies of government schemes and initiatives for rural development in India.",
     ],
   },
-  {
+    {
     paper_code: "ECODSC452T",
     paper_name: "Financial Economics Total",
     semester: 8,
@@ -27230,13 +27562,13 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Bharati Pathak (2015), 4th Edition Indian Financial System, Pearson India Education Services Pvt Ltd.",
       "Eakins, Stanley G (2005) Financial Markets and Institutional (5thEdition) Addison We Sleg",
       "Mark Grinbalt, Sheridan Titman (2003), Financial Market and Corporate strategy TMH, New Delhi",
-      "M Bhole (2007), Financial Institutions and Markets, TMH New Delhi",
+      "L. M Bhole (2007), Financial Institutions and Markets, TMH New Delhi",
       "Sriram Khanna (2004), Financial Market in India and protection of inventors, New Century Publication.",
       "Rupesh Roshan Singh, Indian Financial System, Excel Books Private Limited, New Delhi",
       "Machiraju, Indian Financial System, Vikas publishing house, 2nd Edition, 2002",
     ],
   },
-  {
+    {
     paper_code: "ECODSC454T",
     paper_name: "International Economics Total",
     semester: 8,
@@ -27304,7 +27636,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Södersten, Bo. (1997). International Economics. 3rd ed. New York: St. Martin's Press.",
     ],
   },
-  {
+    {
     paper_code: "ECODSM101T",
     paper_name: "Elementary Economics Total",
     semester: 1,
@@ -27318,7 +27650,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         unit: 1,
         name: "Introduction to Microeconomics",
         topics: [
-          "Introduction to Microeconomics Meaning, nature, scope, importance, limitations of Micro Economics , Basic problems of economics, Problems of scarcity and choice, Choice and opportunity cost, production possibility frontier, economic systems, positive and normative economics.",
+          "Introduction to Microeconomics Meaning, nature, scope, importance, limitations of Micro Economics , Basic problems of economics, Problems of scarcity and choice and opportunity cost, production possibility frontier, economic systems, positive and normative economics.",
           "Market Forces: Law of Demand, Law of Supply, determinants of demand/supply, Exceptions to law of demand, market demand and market supply, market equilibrium, elasticity of demand and supply, and their measurement",
         ],
       },
@@ -27360,7 +27692,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Anindya Sen: Microeconomics,Oxford.",
     ],
   },
-  {
+    {
     paper_code: "ECODSM151T",
     paper_name: "Elementary Economics Total",
     semester: 2,
@@ -27374,7 +27706,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         unit: 1,
         name: "Introduction to Microeconomics",
         topics: [
-          "Introduction to Microeconomics Meaning, nature, scope, importance, limitations of Micro Economics , Basic problems of economics, Problems of scarcity and choice, Choice and opportunity cost, production possibility frontier, economic systems, positive and normative economics.",
+          "Introduction to Microeconomics Meaning, nature, scope, importance, limitations of Micro Economics , Basic problems of economics, Problems of scarcity and choice and opportunity cost, production possibility frontier, economic systems, positive and normative economics.",
           "Market Forces: Law of Demand, Law of Supply, determinants of demand/supply, Exceptions to law of demand, market demand and market supply, market equilibrium, elasticity of demand and supply, and their measurement",
         ],
       },
@@ -27416,7 +27748,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Anindya Sen: Microeconomics,Oxford.",
     ],
   },
-  {
+    {
     paper_code: "ECODSM201T",
     paper_name: "Indian Economy Total",
     semester: 3,
@@ -27478,7 +27810,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Gaurav Datt & Ashwani Mahajan, Indian Economy, S Chand (current edition)",
     ],
   },
-  {
+    {
     paper_code: "ECODSM251T",
     paper_name: "/252: Principles of Microeconomics",
     semester: 4,
@@ -27533,7 +27865,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Anindya Sen: Microeconomics, Oxford",
     ],
   },
-  {
+    {
     paper_code: "ECODSM252T",
     paper_name: "ECODSM – 251/252: Principles of Microeconomics",
     semester: 4,
@@ -27588,7 +27920,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Anindya Sen: Microeconomics, Oxford",
     ],
   },
-  {
+    {
     paper_code: "ECODSM301T",
     paper_name: "/302: Principles of Macroeconomics",
     semester: 5,
@@ -27602,7 +27934,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         unit: 1,
         name: "Money",
         topics: [
-          "Money Money: Types and Functions",
+          "Money: Types and Functions",
           "Quantity Theory of Money, Determinants of Money Supply, Measures of Money Supply, Demand for Money: Keynesian Liquidity Preference Theory.",
         ],
       },
@@ -27646,7 +27978,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Soumen Sikdar, Principles of Macroeconomics, Oxford University Press, 3rd Edition, 2020",
     ],
   },
-  {
+    {
     paper_code: "ECODSM302T",
     paper_name: "ECODSM – 301/302: Principles of Macroeconomics",
     semester: 5,
@@ -27660,7 +27992,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         unit: 1,
         name: "Money",
         topics: [
-          "Money Money: Types and Functions",
+          "Money: Types and Functions",
           "Quantity Theory of Money, Determinants of Money Supply, Measures of Money Supply, Demand for Money: Keynesian Liquidity Preference Theory.",
         ],
       },
@@ -27704,7 +28036,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Soumen Sikdar, Principles of Macroeconomics, Oxford University Press, 3rd Edition, 2020",
     ],
   },
-  {
+    {
     paper_code: "ECODSM351T",
     paper_name: "Indian Economy Total",
     semester: 6,
@@ -27766,7 +28098,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Gaurav Datt & Ashwani Mahajan, Indian Economy, S Chand (current edition)",
     ],
   },
-  {
+    {
     paper_code: "ECODSM401T",
     paper_name: "Introductory Public Economics Total",
     semester: 7,
@@ -27821,7 +28153,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Harvey S. Rosen and Ted Gayer: Public Finance, Eighth edition",
     ],
   },
-  {
+    {
     paper_code: "ECODSM451T",
     paper_name: "Introductory Public Economics Total",
     semester: 8,
@@ -27876,7 +28208,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Harvey S. Rosen and Ted Gayer: Public Finance, Eighth edition",
     ],
   },
-  {
+    {
     paper_code: "ECOIDC101T",
     paper_name: "Foundation of Economics - 1 Total",
     semester: 1,
@@ -27927,7 +28259,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Koutsoyiannis, A. Modern Microeconomics, ELBS with Macmillan, Hong Kong",
     ],
   },
-  {
+    {
     paper_code: "ECOIDC151T",
     paper_name: "Foundation of Economics – II Total",
     semester: 2,
@@ -27941,7 +28273,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         unit: 1,
         name: "Introduction",
         topics: [
-          "Introduction Nature and scope of Macro Economics, importance and limitations of Macro Economics Macro variables, stock and flow concept, Concept of - two sector, three sector and four sector economy.",
+          "Introduction Nature and scope of Macro Economics, importance and limitations of Macro Economics Macro variables, stock and flow concept of - two sector, three sector and four sector economy.",
         ],
       },
       {
@@ -27981,7 +28313,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Dwivedi D. N., Microeconomics: Theory and Policy, Tata McGraw-Hill, 2005",
     ],
   },
-  {
+    {
     paper_code: "ECOIDC201T",
     paper_name: "Introduction to Indian Economy",
     semester: 3,
@@ -28059,7 +28391,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Kaushik Basu, (ed.), India’s Emerging Economy, Performance and Prospects in the 1990’s and Beyond, Oxford University Press",
     ],
   },
-  {
+    {
     paper_code: "ECOSEC101T",
     paper_name: "Business Project Formulation and Entrepreneurship Development Total",
     semester: 1,
@@ -28128,7 +28460,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Watkins, T. A. (2018). Introduction to Microfinance. World Scientific Publishing Company",
     ],
   },
-  {
+    {
     paper_code: "ECOSEC151T",
     paper_name: "Insurance: Principles and Practices Total",
     semester: 2,
@@ -28142,7 +28474,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         unit: 1,
         name: "Concept of Risk",
         topics: [
-          "Concept of Risk Concept and Types of Risks, Managing Risk, Sources and Measurement of Risk, Risk Evaluation and Prediction, Risk pooling and Risk transfer",
+          "Concept of Risk Concept and Types of Risks, Managing Risk, Sources and Measurement of Risk Evaluation and Prediction, Risk pooling and Risk transfer",
         ],
       },
       {
@@ -28156,7 +28488,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         unit: 3,
         name: "Classification and Types",
         topics: [
-          "Classification and Types Types of Insurance- General Insurance and Life Insurance, Travel Insurance, Fire and Motor Insurance, Health Insurance, Marine Insurance, Automobile Insurance.",
+          "Classification and Types of Insurance- General Insurance and Life Insurance, Travel Insurance, Fire and Motor Insurance, Health Insurance, Marine Insurance, Automobile Insurance.",
         ],
       },
       {
@@ -28170,7 +28502,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         unit: 5,
         name: "Insurance",
         topics: [
-          "Insurance Regulation in India Need for Regulation of Insurance, Regulatory Framework of Insurance- Role, Power and Functions of IRDA, Composition of IRDA, IRDA Act' 1999 (Emphasis should be on latest Insurance Amendment Act., Govt.",
+          "Insurance Regulation in India Need for Regulation of Insurance, Regulatory Framework of Insurance- Role, Power and Functions of IRDA, Composition of IRDA Act' 1999 (Emphasis should be on latest Insurance Amendment Act., Govt.",
           "of India).",
           "Practical/Project Work /Field Survey/ Assignment Working Practice of Insurance Company (case study)",
           "Financial Planning and Life Insurance",
@@ -28194,7 +28526,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Insurance Institute of India. (2011), Principles of Insurance, available at Mumbai. 13.https://www.toppr.com/guides/business-studies/business-services/insurance/#1_Utmost_Good_Faith 14.https://www.canarahsbclife.com/faqs/life-insurance/what-is-meant-by-principles-of-insurance",
     ],
   },
-  {
+    {
     paper_code: "ECOSEC201T",
     paper_name: "Data Analysis Total",
     semester: 3,
@@ -28236,7 +28568,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         unit: 5,
         name: "Statistical",
         topics: [
-          "Statistical Estimation and Hypothesis Testing Sampling distribution of a statistic, statistic, parameter, estimator and estimate, concept of biased and standard error, Point and interval estimation, null and alternative hypothesis, concept of type I and type II error, concept of one tailed and two tailed hypothesis testing using Z and t test.",
+          "Statistical Estimation and Hypothesis Testing Sampling distribution of a statistic, parameter, estimator and estimate, concept of biased and standard error, Point and interval estimation, null and alternative hypothesis, concept of type I and type II error, concept of one tailed and two tailed hypothesis testing using Z and t test.",
           "[Project: There will be a project of 30 marks which a student will prepare under the supervision of faculty of the concerned department.",
           "The supervisor will finalise the project topic and will guide the students in preparing project report.]",
         ],
@@ -28249,7 +28581,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "S.C. Gupta: Fundamentals of Statistics, Himalya Publishing House",
     ],
   },
-  {
+    {
     paper_code: "ENGAEC101T",
     paper_name: "Alternative English",
     semester: 1,
@@ -28309,13 +28641,8 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         ],
       },
     ],
-    reference_books: [
-      "Bikram K. Das. Functional Grammar and Spoken and Written Communication in English, Orient Blackswan Private Limited, 2006. (For Unit I & Unit II) English, IT)",
-      "Forum for English Studies, Department of English, Assam University, Silchar (eds.): Brookside Musings: A Selection of Poems and Short Stories. Orient BlackSwan Private Limited, Orient, 2008. (For Unit III & Unit IV)",
-      "The Board Studies, Department of English, Mizoram University, Aizawl (eds.): Prose for Our Times. Orient BlackSwan Private Limited, 2004. (For Unit V) for",
-    ],
   },
-  {
+    {
     paper_code: "ENGAEC151T",
     paper_name: "English Language and Communication",
     semester: 2,
@@ -28381,7 +28708,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       },
     ],
     reference_books: [
-      "Oxford University",
+      "II. Oxford University",
       "Department of English, University of Delhi. Fluency in English IT. Press, 2006.",
       "Mishra, Dr. Gauri, Dr. Ranjana Kaul, Dr. Brati Biswas. Language through Literature. Pearson Education, 2016.",
       "Sood, S.C. Developing Language Skills I: Oral Communication and Reading Comprehension, Comprehension, Writing Skills, Skills, and Workbook. Workbook. Manohar, 2003.",
@@ -28389,7 +28716,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "University of Delhi. Business English, Pearson Education, 2008.",
     ],
   },
-  {
+    {
     paper_code: "ENGAEC201T",
     paper_name: "Alternative English II",
     semester: 3,
@@ -28447,19 +28774,8 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         ],
       },
     ],
-    reference_books: [
-      "“UBwn",
-      "Bikram K. Das. Functional Grammar and Spoken and Written Communication in English, Orient Blackswan Private Limited, 2006. (For Unit I & Unit II) English, IT)",
-      "David Green. The Winged Words. Words. Macmillan, 2016",
-      "Bas Aarts. Oxford Modern English Grammar, Oxford, 2011",
-      "The Writerly Life: Selected Non-Fiction, ed. S. Krishnan, Penguin Books India, 2001",
-      "Booker T. Washington.Up From Slavery, Penguin USA, 2010 Washington. Up Scheme of Examination: The Core Course will be of 50 marks. There is no Internal Examination. End Semester Examination: 50 marks. Pass marks: 20. Duration: 2 hours End Semester Examination (50 Marks): FOR UNIT I & UNIT II (Grammar (Grammar Section) VSTA: To answer 10 questions out of 15 from each unit taking 3 questions from each item @ 1| mark per question: (15 questions per unit x 2 units = 30 questions) 10 – 20 marks 10 questions x 2 units x 11 mark each — FOR UNITS III, IU, IV & V",
-      "VSTA: To answer 3 questions out of 4 from each unit @ 11 mark per question: (4 questions per unit x 3 units = 12 questions) 3 questions x 3 units x 11 mark each = 9 marks",
-      "STA: To answer 1| question out of 2 from each unit @ 2 marks per question: (2 questions per unit x 3 units = 6 questions) 11 question x 3 units x 2 marks each = 6 marks 3.. Broad Type/Essay Type Answer with “either/or” option: [like “either(a) or (b)”, “either(a) and (b) or (c) and (d)”, etc.] To answer 1| question out of 2 from each unit @ 05 marks per question (1 (1 question x 3 units x 5 marks each = 15 marks) OK 24s 2 24s 2k 2s 2k 2K 2k 2 2K ok",
-      "________________",
-    ],
   },
-  {
+    {
     paper_code: "ENGAEC251T",
     paper_name: "Learning Outcome: The students after completing the course will be able to avoid some common mistakes and develop their writing skills",
     semester: 4,
@@ -28512,7 +28828,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "The Core Course will be of 50 Marks There will be no internal test. End Semester Exam: 50 marks. – To answer 10 Unit I, II, III II] — 10 questions out of 15 from each unit @ 1| mark per question (10 questions x 3 units x 11 mark each = 30 marks) – To answer 1| question out of Unit IV and V — of 2 from each unit @ 10 marks per question (1 (1 question x 2 units x 10 marks each = 20 marks) OK 2 2K 28 2 ois 2 ok 2 OK 2 ok",
     ],
   },
-  {
+    {
     paper_code: "ENGDSC101T",
     paper_name: "British Poetry (Beginnings to the Twentieth Century)",
     semester: 1,
@@ -28580,7 +28896,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Carter, Ronald, and John McRae. The Routledge History of Literature in English: Britain and Ireland. Ireland. 3rd ed., Routledge, 2021.",
     ],
   },
-  {
+    {
     paper_code: "ENGDSC102T",
     paper_name: "British Drama (Beginnings to the Twentieth Century)",
     semester: 1,
@@ -28643,7 +28959,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Nicoll, Allardyce. The Theory of Drama. Ayer Co Pub; Reprint edition, 1967.",
     ],
   },
-  {
+    {
     paper_code: "ENGDSC151T",
     paper_name: "Contents: Unit I: A Brief History of English Fiction Topics: 1",
     semester: 2,
@@ -28670,7 +28986,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         unit: 2,
         name: "IT: The Eighteenth Century British Fiction",
         topics: [
-          "Jonathan Swift: Gulliver’s Travels, Travels, Book II 6",
+          "Jonathan Swift: Gulliver’s Travels, Book II 6",
           "Henry Fielding: Tom Jones",
         ],
       },
@@ -28707,7 +29023,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Williams, Raymond. The English Novel from Dickens to Lawrence. Chatto & Windus, 1970.",
     ],
   },
-  {
+    {
     paper_code: "ENGDSC152T",
     paper_name: "Indian Writing in English",
     semester: 2,
@@ -28734,7 +29050,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
           "Indian English Fiction K.",
           "Narayan: The English Teacher",
           "R.K.",
-          "Anita Desai: Cry, Cry, The Peacock",
+          "Anita Desai: Cry, The Peacock",
         ],
       },
       {
@@ -28764,12 +29080,12 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       },
     ],
     reference_books: [
-      "K. Naik. A History of Indian English Literature. Sahitya Akademy, 1982.",
+      "M. K. Naik. A History of Indian English Literature. Sahitya Akademy, 1982.",
       "A. K. Mehrotra (ed.) An Illustrated History of Indian Literature in English. Permanent",
       "Black, 2003.",
     ],
   },
-  {
+    {
     paper_code: "ENGDSC201T",
     paper_name: "Literary Movements in English Literature",
     semester: 3,
@@ -28825,7 +29141,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "________________",
     ],
   },
-  {
+    {
     paper_code: "ENGDSC202T",
     paper_name: "British Prose (Beginnings to the Twentieth Century)",
     semester: 3,
@@ -28892,7 +29208,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "________________",
     ],
   },
-  {
+    {
     paper_code: "ENGDSC251T",
     paper_name: "American Literature",
     semester: 4,
@@ -28954,7 +29270,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Broad Type/Essay Type Answer with “either/or” option: {like {like “either (a) or (b)”, (b)’, “either (a) and (b) or (c) and (d)”, etc.} etc.} To answer 1| question out of 2 from each unit @ 10 marks per question 10 (1 (1 question x 5 units x 10 marks each = 50 marks) OK 24s 2k 2s 2k os 2s 2K 24s 2s 2 ok 2 ok",
     ],
   },
-  {
+    {
     paper_code: "ENGDSC252T",
     paper_name: "Women’s Writing",
     semester: 4,
@@ -29011,7 +29327,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Broad Type/Essay Type Answer with “either/or” option: {like {like “either (a) or (b)”, (b)”’, “either (a) and (b) or (c) and (d)”, etc.} etc.} To answer 1| question out of 2 from each unit @ 10 marks per question of 10 (1 (1 question x 5 units x 10 marks each = 50 marks) KREKKKRKEKEKRKE",
     ],
   },
-  {
+    {
     paper_code: "ENGDSC253T",
     paper_name: "Indian Classical Literature",
     semester: 4,
@@ -29091,7 +29407,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Broad Type/Essay Type Answer with “either/or” option: {like {like “either (a) or (b)”, (b)’, “either (a) and (b) or (c) and (d)”, etc.} etc.} To answer 1| question out of 2 from each unit @ 10 marks per question (1 (1 question x 5 units x 10 marks each = 50 marks) KREKKKRKEREKRKE",
     ],
   },
-  {
+    {
     paper_code: "ENGDSC301T",
     paper_name: "Literary Criticism",
     semester: 5,
@@ -29146,7 +29462,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "________________",
     ],
   },
-  {
+    {
     paper_code: "ENGDSC302T",
     paper_name: "Writings in English from the Northeast",
     semester: 5,
@@ -29166,7 +29482,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
           "Voices from Essay: “Engaging with the Northeast: The ‘Outsider’ Looks in”) – Preeti Gill in’’) —",
           "“Articulating Marginality: Emerging Literatures from Northeast India” —Kailash –Kailash C.",
           "ill.",
-          "Baral (published in Emerging Literatures from Northeast India: The Dynamics of Culture, Culture, Society and Identity, edited by Margaret Ch.",
+          "Baral (published in Emerging Literatures from Northeast India: The Dynamics of Culture, Society and Identity, edited by Margaret Ch.",
           "Zama)",
           "Introduction to Into the Vortex",
           "Vortex of Migration and Identity: Emerging Discourses on – Dipendu Das and Anindya Syam Choudhury Northeast India —",
@@ -29222,7 +29538,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Broad Type/Essay Type Answer with “either/or” option: {like {like “either (a) or (b)”, (b)’, “either (a) and (b) or (c) and (d)”, etc.} etc.} To answer 1| question out of 2 from each unit @ 10 marks per question (1 (1 question x 5 units x 10 marks each = 50 marks) KREEKKKEKEKRKE",
     ],
   },
-  {
+    {
     paper_code: "ENGDSC303T",
     paper_name: "Popular Literature ENGDSC-303 Popular Literature",
     semester: 5,
@@ -29282,7 +29598,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "(3 questions per unit x 5 units = 15 questions) 2 questions x 5 units x 2marks each = 20 marks 2. Broad Type/Essay Type Answer with “either/or” option: {like {like “either (a) or (b)”, “either (a) and (b) or (c) and (d)”, etc.} etc.} To answer 1| question out of 2 from each unit @ 10 marks per question 10 (1 (1 question x 5 units x 10 marks each = 50 marks) KRREEKKREREKRKE",
     ],
   },
-  {
+    {
     paper_code: "ENGDSC351T",
     paper_name: "Fundamentals of Literary Theory",
     semester: 6,
@@ -29335,7 +29651,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Broad Type/Essay Type Answer with “either/or” option: {like {like “either (a) or (b)”, (b)’, “either (a) and (b) or (c) and (d)”, etc.} etc.} To answer 1| question out of 2 from each unit @ 10 marks per question (1 (1 question x 5 units x 10 marks each = 50 marks) OK 246 2k 2s 2k os 2s 2 2s 2k ois 2 ok 2 ok",
     ],
   },
-  {
+    {
     paper_code: "ENGDSC352T",
     paper_name: "Postcolonial Literatures",
     semester: 6,
@@ -29391,7 +29707,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "KREKKKKEKREKE",
     ],
   },
-  {
+    {
     paper_code: "ENGDSC353T",
     paper_name: "Modern Indian Literature in English Translation",
     semester: 6,
@@ -29438,18 +29754,12 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         unit: 5,
         name: "Drama Dharamvir Bharati: Andhayug, Andhayug, translated by Alok translated by Alok Bhalla (New (New Delhi: Delhi: OUP, OUP, 2009) 2009)",
         topics: [
-          "Drama Dharamvir Bharati: Andhayug, Andhayug, translated by Alok translated by Alok Bhalla (New (New Delhi: Delhi: OUP, OUP, 2009) 2009)",
+          "Drama Dharamvir Bharati: Andhayug, translated by Alok translated by Alok Bhalla (New (New Delhi: OUP, 2009) 2009)",
         ],
       },
     ],
-    reference_books: [
-      "Premchand ‘The Shroud’ in Penguin Book of Classic Urdu Stories, ed. M. Assaduddin (New Dehli: Penguin/Viking, 2006). Gurdial Singh ‘A Season of No Return’ in Earthy Tones translated by Rana Nayar (Delhi Fiction House, 2002). The Oxford anthology of poetry, ed. Vinay Dharwadker and A. K. Ramanujan of modern Indian poetry, (Delhi: Oxford University Press, 1994) 1994) The Oxford Anthology of from North-East India: Poetry and Essays, edited by Tilottoma of Writings from Misra, New Delhi: Oxford University Press, 2011. Gitanjali. Raindranath Tagore, Rupa, 2002 The Scent of Sunlight: poems by Jibanananda Das, translated by Clinton B. Seely (Parabass, 2019) Anthology, Plays and Prose, Prose, Surveys and Poems, ed. K.M. George, Modern Indian Literature: An Anthology, Vol.3 (Delhi, Sahitya Academy, 1992) 1992) 35",
-      "Scheme of Examination: The Core Course will be of 100 marks. Internal Examination: 30 marks. End Semester Examination: 70 marks. End Semester Examination (70 Marks):",
-      "STA: To answer 2 questions out of 3 from each unit @ 2 marks per question (3 questions per unit x 5 units = 15 questions) 2 questions x 5 units x 2marks each = 20 marks",
-      "Broad Type/Essay Type Answer with “either/or” option: {like {like “either (a) or (b)”, (b)’, “either (a) and (b) or (c) and (d)”, etc.} etc.} To answer 1| question out of 2 from each unit @ 10 marks per question (1 (1 question x 5 units x 10 marks each = 50 marks) KRREEKKKEKREKRKE",
-    ],
   },
-  {
+    {
     paper_code: "ENGDSC354T",
     paper_name: "Modern European Classics",
     semester: 6,
@@ -29503,7 +29813,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Broad Type/Essay Type Answer with “either/or” option: {like {like “either (a) or (b)”, “either (a) and (b) or (c) and (d)”, etc.} etc.} To answer 1| question out of 2 from each unit @ 10 marks per question (1 (1 question x 5 units x 10 marks each = 50 marks) OK 24s 2k 2s 2k os 2s 2K 24s 2s 2 ok 2 ok",
     ],
   },
-  {
+    {
     paper_code: "ENGDSM101T",
     paper_name: "/ENGDSM151 British Literature I (The Elizabethan Period to the Eighteenth Century)",
     semester: 1,
@@ -29562,7 +29872,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Carter, Ronald, and John McRae. The Routledge History of Literature in English: Britain and Ireland. Ireland. 3rd ed., Routledge, 2021.",
     ],
   },
-  {
+    {
     paper_code: "ENGDSM151T",
     paper_name: "British Literature I (The Elizabethan Period to the Eighteenth Century)",
     semester: 2,
@@ -29621,7 +29931,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Carter, Ronald, and John McRae. The Routledge History of Literature in English: Britain and Ireland. Ireland. 3rd ed., Routledge, 2021.",
     ],
   },
-  {
+    {
     paper_code: "ENGDSM201T",
     paper_name: "British Literature II (The Romantics and the Victorians)",
     semester: 3,
@@ -29681,7 +29991,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Broad Type/Essay Type Answer with “either/or” option: {like {like “either (a) or (b)”, (b)”’, “either (a) and (b) or (c) and (d)”, etc.} etc. To answer 1| question out of 2 from each unit @ 10 marks per question 10 (1 (1 question x 5 units x 10 marks each = 50 marks) OK 24s 2 2s 2k ois 2k ok 2s 2K 2 2K ok",
     ],
   },
-  {
+    {
     paper_code: "ENGDSM251T",
     paper_name: "Essays and Short Stories",
     semester: 4,
@@ -29717,7 +30027,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         topics: [
           "il.",
           "W.E.B.",
-          "du Bois : “Strivings of the Negro People” Subroto Bagchi : From Go Kiss the World: World: “Learning to Listen” (p.",
+          "du Bois : “Strivings of the Negro People” Subroto Bagchi : From Go Kiss the World: “Learning to Listen” (p.",
           "145-150) 145-150) and “Who Is aa Good Leader?” (p.",
           "150-155) 150-155)",
         ],
@@ -29752,7 +30062,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "2 questions x 5 units xx 2marks each = 20 marks 2. Broad Type/Essay Type Answer with “either/or” option: {like {like “either (a) or (b)”, “either (a) and (b) or (c) and (d)”, etc.} etc.} To answer 1| question out of 2 from each unit @ 10 marks per question (1 (1 question x 5 units x 10 marks each = 50 marks) ok************* 2 oe 2 ok 9k ok 2 2k ok",
     ],
   },
-  {
+    {
     paper_code: "ENGDSM252T",
     paper_name: "Unit II: The Essay 1: i.1. ii. il",
     semester: 4,
@@ -29787,7 +30097,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
           "The Essay 2:",
           "il.",
           "W.E.B.",
-          "du Bois : “Strivings of the Negro People” Subroto Bagchi : From Go Kiss the World: World: “Learning to Listen” (p.",
+          "du Bois : “Strivings of the Negro People” Subroto Bagchi : From Go Kiss the World: “Learning to Listen” (p.",
           "145-150) 145-150) and “Who Is aa Good Leader?” (p.",
           "150-155) 150-155)",
         ],
@@ -29824,7 +30134,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "________________",
     ],
   },
-  {
+    {
     paper_code: "ENGDSM301T",
     paper_name: "Indian Writing in English",
     semester: 5,
@@ -29879,7 +30189,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Broad Type/Essay Type Answer with “either/or” option: {like {like “either (a) or (b)”, (b)’, “either (a) and (b) or (c) and (d)”, etc.} etc.} To answer 1| question out of 2 from each unit @ 10 marks per question (1 (1 question x 5 units x 10 marks each = 50 marks) OK 24s 2K 24s 2k 2s 2k 2K 2 2K ok",
     ],
   },
-  {
+    {
     paper_code: "ENGDSM302T",
     paper_name: "Indian Writing in English",
     semester: 5,
@@ -29937,7 +30247,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "________________",
     ],
   },
-  {
+    {
     paper_code: "ENGDSM351T",
     paper_name: "WRWN",
     semester: 6,
@@ -29997,7 +30307,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Date: 10.06.2024 Date: 10.06.2024",
     ],
   },
-  {
+    {
     paper_code: "ENGIDC101T",
     paper_name: "An Introduction to Literary Appreciation",
     semester: 1,
@@ -30053,7 +30363,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Abrams, M. H. and Geoffrey Galt Harpham, l. Harpham, A Glossary of Literary Terms. Eleventh edition, Cengage Learning, 2015.",
     ],
   },
-  {
+    {
     paper_code: "ENGIDC151T",
     paper_name: "Literature and the Environment",
     semester: 2,
@@ -30115,7 +30425,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Slovic, Scott, Swarnalatha Rangarajan, and Vidya Sarveswaran (eds.). Routledge Handbook of Ecocriticism and Environmental Communication. Routledge, 2019.",
     ],
   },
-  {
+    {
     paper_code: "ENGIDC201T",
     paper_name: "Literature and Film",
     semester: 3,
@@ -30179,7 +30489,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "________________",
     ],
   },
-  {
+    {
     paper_code: "ENGSEC101T",
     paper_name: "English Communication and Soft Skills",
     semester: 1,
@@ -30225,11 +30535,8 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         ],
       },
     ],
-    reference_books: [
-      "Dhanavel, S. P. English and Soft Skills. Orient Blackswan Pvt Limited, 2011.",
-    ],
   },
-  {
+    {
     paper_code: "ENGSEC151T",
     paper_name: "Creative Writing in English",
     semester: 2,
@@ -30302,11 +30609,8 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         ],
       },
     ],
-    reference_books: [
-      "Dev, Anjana Neira, Anuradha Marwah and Swati Pal, Creative Writing: Writing: A Beginner’s Manual. Pearson Education, 2008.",
-    ],
   },
-  {
+    {
     paper_code: "ENGSEC201T",
     paper_name: "Business English",
     semester: 3,
@@ -30363,7 +30667,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "________________",
     ],
   },
-  {
+    {
     paper_code: "MTMDSC101T",
     paper_name: "Higher Algebra and Trigonometry",
     semester: 1,
@@ -30420,16 +30724,15 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
           "Elementary transformation of matrices, echelon and canonical forms, rank of a matrix, linear dependence and independence of n-tuples",
           "Inverse of a matrix by elementary operations.",
           "Systems of linear equations and their solutions by Gaussian elimination method.",
-          "Page 4 of 97 Syllabus of Mathematics DSC Courses",
         ],
       },
     ],
     reference_books: [
       "S.K. Mapa, Higher Algebra: Classical, 9th ed., Sarat Book House, 2021.",
-      "Lay, Linear Algebra and its Applications, 3rd ed., Pearson Education India,",
+      "D.C. Lay, Linear Algebra and its Applications, 3rd ed., Pearson Education India,",
     ],
   },
-  {
+    {
     paper_code: "MTMDSC102T",
     paper_name: "Differential Calculus : 150 : 3 : 45 : 100 _: 70 : 30",
     semester: 1,
@@ -30472,10 +30775,9 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         unit: 4,
         name: "Tangents and normals - equation of tangent, tangent at the origin, equation of normal, angle of",
         topics: [
-          "Tangents and normals - equation of tangent, tangent at the origin, equation of normal, angle of intersection of curves, related problems.",
+          "Tangents and normals - equation of tangent at the origin, equation of normal, angle of intersection of curves, related problems.",
           "Cartesian subtangent and subnormal, derivative of arc-length (cartesian form), angle between radius vector and tangent, derivative of arc-length (polar form), polar subtangent and subnormal.",
           "Radius of curvature of cartesian and polar curves.",
-          "Page 6 of 97 Syllabus of Mathematics DSC Courses",
         ],
       },
       {
@@ -30492,7 +30794,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Shantinarayan; Differential Calculus.",
     ],
   },
-  {
+    {
     paper_code: "MTMDSC151T",
     paper_name: "Name of the Course",
     semester: 2,
@@ -30514,7 +30816,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         unit: 2,
         name: "Orthogonal circles, radial axis, radical centre of three circles, circles through intersection of",
         topics: [
-          "Orthogonal circles, radial axis, radical centre of three circles, circles through intersection of two circles, circles through intersection of a circle and a straight line, condition of tangency of a straight line to a circle, parabola, ellipse and hyperbola.",
+          "Orthogonal circles, radial axis, radical centre of three circles through intersection of two circles through intersection of a circle and a straight line, condition of tangency of a straight line to a circle, parabola, ellipse and hyperbola.",
         ],
       },
       {
@@ -30528,7 +30830,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         unit: 4,
         name: "Shortest distance and equation of shortest distance line, general equation of a sphere, sphere",
         topics: [
-          "Shortest distance and equation of shortest distance line, general equation of a sphere, sphere through origin and having intercepts on the axes, section of a sphere by a plane, great circle, sphere through a given circle, the curve of intersection of two spheres, tangent plane to a sphere at a given point on it, condition of tangency of a given plane to be a tangent plane to a sphere.",
+          "Shortest distance and equation of shortest distance line, general equation of a sphere through origin and having intercepts on the axes, section of a sphere by a plane, great circle, sphere through a given circle, the curve of intersection of two spheres, tangent plane to a sphere at a given point on it, condition of tangency of a given plane to be a tangent plane to a sphere.",
         ],
       },
       {
@@ -30543,7 +30845,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "S.L. Loney, The Elements of Coordinate Geometry, 17th ed., Arihant Publication (India), 2023. 2. B. Das, Analytical Geometry with Vector Analysis, 1st rev. ed., Orient Book Company, 2018.",
     ],
   },
-  {
+    {
     paper_code: "MTMDSC152T",
     paper_name: "Name of the Course",
     semester: 2,
@@ -30598,7 +30900,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Shanti Narayan and P.K. Mittal, A Textbook of Vector Analysis, S. Chand, 2020.",
     ],
   },
-  {
+    {
     paper_code: "MTMDSC201T",
     paper_name: "Real Analysis - I",
     semester: 3,
@@ -30644,7 +30946,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         name: "Continuous functions on intervals,",
         topics: [
           "Continuous functions on intervals, Boundedness theorem, Maximum-minimum theorem, Location of roots theorem, Intermediate value theorem, Preservation of intervals theorem.",
-          "Differentiability of functions, Caratheodory’s theorem, Interior-extremum Page 12 of 97 Syllabus of Mathematics DSC Courses theorem, Rolle’s theorem, Mean Value theorem, Intermediate value property of derivatives - Darboux’s theorem.",
+          "Differentiability of functions, Caratheodory’s theorem, Interior-extremum theorem, Rolle’s theorem, Mean Value theorem, Intermediate value property of derivatives - Darboux’s theorem.",
         ],
       },
     ],
@@ -30653,7 +30955,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "A. Kumar and S. Kumaresan; A basic course in real analysis; CRC Press.",
     ],
   },
-  {
+    {
     paper_code: "MTMDSC202T",
     paper_name: "Ordinary Differential Equations",
     semester: 3,
@@ -30678,8 +30980,8 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         name: "Integrating factors,",
         topics: [
           "Integrating factors, Rules for finding the Integrating factors.",
-          "Linear differential equations, Equations reducible to linear equations.",
-          "Equations of first order but of higher degrees: Equations solvable for p, Equations solvable for x, Equations solvable for y, Homogeneous equations in x,y.",
+          "Linear differential equations reducible to linear equations.",
+          "Equations of first order but of higher degrees: Equations solvable for p, Equations solvable for x, Equations solvable for y, Homogeneous equations in x, y.",
           "Clairaut’s equation, Equations Reducible to Clairaut’s form, singular solution.",
         ],
       },
@@ -30715,7 +31017,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "S.L. Ross, Differential Equations, 3rd Ed., John Wiley and Sons, India, 2004.",
     ],
   },
-  {
+    {
     paper_code: "MTMDSC251T",
     paper_name: "Name of the Course",
     semester: 4,
@@ -30763,17 +31065,16 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         name: "Ring, examples of rings, properties of rings, subrings, subring test",
         topics: [
           "Zero-divisors, definition, examples and properties of integral domain, field, characteristic of a ring, related problems.",
-          "Page 16 of 97 Syllabus of Mathematics DSC Courses",
         ],
       },
     ],
     reference_books: [
       "Michael Artin; Algebra; Prentice Hall of India.",
       "John. B. Fraleigh; A first course in Abstract Algebra; Pearson Education.",
-      "K.Khanna and S.K. Bhambri; A course of Abstract Algebra; Vikas Publishing House Pvt. Ltd.",
+      "V.K.Khanna and S.K. Bhambri; A course of Abstract Algebra; Vikas Publishing House Pvt. Ltd.",
     ],
   },
-  {
+    {
     paper_code: "MTMDSC252T",
     paper_name: "Mechanics - I : 299 :4 : 60 : 100 : 70 : 30",
     semester: 4,
@@ -30817,7 +31118,6 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         topics: [
           "Motion under inverse square law, motion under laws of motion - laws of attraction being μ/x, μ/x³, μ/x^(5/3) and μ(x + a⁴/x³).",
           "Projectile, Range of projectile on a horizontal and inclined plane, motion inside and outside a smooth vertical circle, related problems.",
-          "Page 18 of 97 Syllabus of Mathematics DSC Courses",
         ],
       },
       {
@@ -30831,10 +31131,10 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     ],
     reference_books: [
       "S.L. Loney; The elements of Statics and Dynamics; Cambridge University Press.",
-      "Ray; Dynamics; S.Chand & Co.",
+      "M.Ray; Dynamics; S.Chand & Co.",
     ],
   },
-  {
+    {
     paper_code: "MTMDSC253T",
     paper_name: "Linear Algebra",
     semester: 4,
@@ -30883,7 +31183,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         unit: 5,
         name: "Inner product spaces - definition, examples and properties",
         topics: [
-          "Norm function, CauchySchwarz’s inequality, distance in an inner product space, orthogonality, Pythagoras Page 20 of 97 Syllabus of Mathematics DSC Courses Theorem, polarization identity, orthonormal set, orthonormal basis, Bessel’s inequality, orthogonal complement and its related theorems.",
+          "Norm function, CauchySchwarz’s inequality, distance in an inner product space, orthogonality, Pythagoras Theorem, polarization identity, orthonormal set, orthonormal basis, Bessel’s inequality, orthogonal complement and its related theorems.",
         ],
       },
     ],
@@ -30895,7 +31195,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "A.R Vasistha and J. N. Sharma, Linear Algebra, Krishna Prakashan.",
     ],
   },
-  {
+    {
     paper_code: "MTMDSC301T",
     paper_name: "Partial Differential Equations",
     semester: 5,
@@ -30920,7 +31220,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         name: "Nonlinear first order partial differential equation - Introduction,",
         topics: [
           "Nonlinear first order partial differential equation - Introduction, Various types of integrals (complete integral, particular integral, singular integral and general integral).",
-          "Solution of standard types of first order PDE- equation containing only p and q, clairaut’s form, equation containing only z, p and q, equation of the form f(x,p)= g(y,q) and Charpit’s method.",
+          "Solution of standard types of first order PDE- equation containing only p and q, clairaut’s form, equation containing only z, p and q, equation of the form f(x, p)= g(y, q) and Charpit’s method.",
         ],
       },
       {
@@ -30937,7 +31237,6 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         topics: [
           "Canonical forms of first-order linear equations, hyperbolic equation, parabolic equation and elliptic equation.",
           "Method of solving linear PDE by separation of variables.",
-          "Page 22 of 97 Syllabus of Mathematics DSC Courses",
         ],
       },
       {
@@ -30956,7 +31255,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Sneddon, I., Elements of partial differential equation, McGraw Hill, NY, 1957; Dover, 2006",
     ],
   },
-  {
+    {
     paper_code: "MTMDSC302T",
     paper_name: "Name of the Course",
     semester: 5,
@@ -31003,13 +31302,13 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         topics: [
           "Metrizable space, relative topology.",
           "Continuous mapping, open homeomorphism in topological spaces, related theorems and problems.",
-          "mapping, Page 24 of 97 Syllabus of Mathematics DSC Courses",
+          "mapping,",
         ],
       },
     ],
     reference_books: [
       "S. Kumaresan, Topology of metric spaces; Narosa Publishing.",
-      "Adams and R. Franzosa, Introduction to Topology-pure and applied; Pearson Prentice Hall.",
+      "C. Adams and R. Franzosa, Introduction to Topology-pure and applied; Pearson Prentice Hall.",
       "J. Munkres; Topology; Pearson Education.",
       "Course outcomes On completion of the course, learners will",
       "Develop an understanding of the concepts of metric spaces, topological spaces and their role in mathematics.",
@@ -31017,7 +31316,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Facilitate the application of principles to tackle a diverse range of mathematical problems at an optimal level of complexity",
     ],
   },
-  {
+    {
     paper_code: "MTMDSC303T",
     paper_name: "Real Analysis - II",
     semester: 5,
@@ -31057,7 +31356,6 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         topics: [
           "Riemann sum of a function for a tagged partition, Riemann integral, uniqueness of Riemann integral, properties of integral - algebraic combinations of integrable functions, boundedness theorem, Cauchy criterion, Squeeze theorem, Riemann integrability of step function, continuous function and monotone function, additivity theorem.",
           "Equivalence of Darboux’s and Riemann integral.",
-          "Page 26 of 97 Syllabus of Mathematics DSC Courses",
         ],
       },
       {
@@ -31065,7 +31363,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         name: "Two fundamental theorems of integral calculus,",
         topics: [
           "Two fundamental theorems of integral calculus, Mean value theorems of integral calculus.",
-          "Improper integrals, integration of unbounded functions with finite limits of integration, integration of bounded functions with infinite range of integration, comparison tests for convergence.",
+          "Improper integrals, integration of unbounded functions with finite limits of integration of bounded functions with infinite range of integration, comparison tests for convergence.",
         ],
       },
     ],
@@ -31075,7 +31373,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "S.R. Ghorpade and B.V. Limaye; A course in calculus and real analysis; Springer.",
     ],
   },
-  {
+    {
     paper_code: "MTMDSC351T",
     paper_name: "Complex Analysis : 399",
     semester: 6,
@@ -31125,13 +31423,13 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       },
     ],
     reference_books: [
-      "R. Spiegel, Complex Analysis, McGraw Hill Publications.",
+      "M.R. Spiegel, Complex Analysis, McGraw Hill Publications.",
       "B. Choudhury, The Elements of Complex Analysis, New Age International Publishers.",
       "Dennis G. Zill, Patrick D. Shanahan, Complex Analysis, Jones & Bartlett Learning",
       "J. N. Sharma, Functions of a Complex Variable, Krishna Prakashan",
     ],
   },
-  {
+    {
     paper_code: "MTMDSC352T",
     paper_name: "Name of the Course",
     semester: 6,
@@ -31153,7 +31451,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         unit: 2,
         name: "Steady and unsteady flows, uniform and non-uniform flows, stream lines, path lines,",
         topics: [
-          "Steady and unsteady flows, uniform and non-uniform flows, stream lines, path lines, velocity potential, potential flow, rotational and irrotational motion, vorticity vector and related problems.",
+          "Steady and unsteady flows, uniform and non-uniform flows, stream lines, path lines, velocity potential flow, rotational and irrotational motion, vorticity vector and related problems.",
         ],
       },
       {
@@ -31175,16 +31473,15 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         name: "Pressure at a point in moving fluid of known velocity,",
         topics: [
           "Pressure at a point in moving fluid of known velocity, Bernoulli's theorem and related problems, Euler's momentum theorem, D'Alembert's paradox, irrotational motion in two dimensions, stream function, physical significance of stream function and related problems, Circulation, Kelvin’s circulation theorem.",
-          "Page 30 of 97 Syllabus of Mathematics DSC Courses",
         ],
       },
     ],
     reference_books: [
-      "Raisinghania; Fluid dynamics; S.Chand.",
+      "M.D.Raisinghania; Fluid dynamics; S.Chand.",
       "J.K Goyal & K.P.Gupta: Fluid Dynamics; Pragati Prakashan",
     ],
   },
-  {
+    {
     paper_code: "MTMDSC353T",
     paper_name: "Multivariate Calculus",
     semester: 6,
@@ -31226,24 +31523,23 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
           "Triple integrals, Triple integral over a parallelepiped and solid regions, volume by triple integrals, cylindrical and spherical coordinates.",
           "Change of variables in double integrals and triple integrals.",
           "Line integrals, Applications of line integrals.",
-          "Page 32 of 97 Syllabus of Mathematics DSC Courses",
         ],
       },
       {
         unit: 5,
         name: "Fundamental theorem for line integrals, conservative vector fields, independence of path,",
         topics: [
-          "Fundamental theorem for line integrals, conservative vector fields, independence of path, Green's theorem, surface integrals, integrals over parametrically defined surfaces, Stoke's theorem, the divergence theorem.",
+          "Fundamental theorem for line integrals, conservative vector fields, independence of path, Green's theorem, surface integrals over parametrically defined surfaces, Stoke's theorem, the divergence theorem.",
         ],
       },
     ],
     reference_books: [
-      "Raisinghania, Vector Calculus, S. Chand.",
+      "M. D. Raisinghania, Vector Calculus, S. Chand.",
       "S. Shirali and H.S. Vasudeva, Multivariable Analysis, Springer India.",
       "S. C. Malik and S. Arora, Principles of Mathematical Analysis, New Age International Publishers.",
     ],
   },
-  {
+    {
     paper_code: "MTMDSC354T",
     paper_name: "Linear Programming : 399",
     semester: 6,
@@ -31273,7 +31569,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       },
       {
         unit: 3,
-        name: "Duality",
+        name: "Duality ",
         topics: [
           "Duality : Concept of duality, Mathematical formulation of duals, Construction of duals, primal-dual relationships, theorems on duality",
           "Dual Simplex method.",
@@ -31281,7 +31577,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       },
       {
         unit: 4,
-        name: "Transportation problems",
+        name: "Transportation problems ",
         topics: [
           "Transportation problems : Mathematical formulation and methods of determining initial basic feasible solution - North West corner, Row minima, Column minima, Matrix minima, Vogel’s approximation methods.",
           "Unbalanced transportation problems.",
@@ -31302,7 +31598,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "R.K. Gupta, Operations Research, Krishna Prakashan Media, Meerut.",
     ],
   },
-  {
+    {
     paper_code: "MTMDSC401AT",
     paper_name: "Learning level*** Credits",
     semester: 7,
@@ -31346,7 +31642,6 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
           "Ring of polynomials over a commutative ring, division algorithm, remainder theorem, factor theorem, related problems.",
           "Principal ideal domain.",
           "Associates, irreducibles and primes in an integral domain, equivalence of primes and irreducibles in a PID, ascending chain condition in a PID.",
-          "Page 36 of 97 Syllabus of Mathematics DSC Courses",
         ],
       },
       {
@@ -31362,7 +31657,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     reference_books: [
       "Michael Artin; Algebra; Prentice Hall of India.",
       "John. B. Fraleigh; A first course in Abstract Algebra; Pearson Education.",
-      "K.Khanna and S.K. Bhambri; A course of Abstract Algebra; Vikas Publishing House Pvt. Ltd.",
+      "V.K.Khanna and S.K. Bhambri; A course of Abstract Algebra; Vikas Publishing House Pvt. Ltd.",
       "Course outcomes",
       "On completion of the course, learners will be able to",
       "* Define concepts like homomorphism, isomorphism, and automorphism",
@@ -31372,7 +31667,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "* Develop their analytical ability to find the irreducibility of a polynomial using Eisenstein’s criterion.",
     ],
   },
-  {
+    {
     paper_code: "MTMDSC401BT",
     paper_name: "Name of the Course Learning level*** Credits",
     semester: 7,
@@ -31419,7 +31714,6 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         name: "Chebyshev’s inequality, statement and interpretation of (weak) law of large numbers and",
         topics: [
           "Chebyshev’s inequality, statement and interpretation of (weak) law of large numbers and strong law of large numbers, Central Limit theorem for independent and identically distributed random variables with finite variance.",
-          "Page 38 of 97 Syllabus of Mathematics DSC Courses",
         ],
       },
     ],
@@ -31431,7 +31725,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "* Develop an understanding about joint distribution function, joint density functions, marginal distribution. * Understand Bivariate distribution and its use. * Understand the convergence of sequence of probabilities and central limit theorem.",
     ],
   },
-  {
+    {
     paper_code: "MTMDSC402AT",
     paper_name: "Name of the Course Learning level*** Credits",
     semester: 7,
@@ -31446,7 +31740,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         unit: 1,
         name: "Virtual work - virtual displacement and virtual work, principle of virtual work for a system of",
         topics: [
-          "Virtual work - virtual displacement and virtual work, principle of virtual work for a system of coplanar forces, forces which can be omitted in the equation of virtual work, simple problems.",
+          "Virtual work - virtual displacement and virtual work, principle of virtual work for a system of coplanar forces which can be omitted in the equation of virtual work, simple problems.",
         ],
       },
       {
@@ -31487,7 +31781,6 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
           "about any three mutually perpendicular lines, equimomental bodies, principal axes, principal moments.",
           "D’Alembert’s principle and general equations of motion.",
           "Simple problems.",
-          "Page 40 of 97 Syllabus of Mathematics DSC Courses",
         ],
       },
     ],
@@ -31496,7 +31789,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Dynamics - M.Ray (S.Chand & Co.)",
     ],
   },
-  {
+    {
     paper_code: "MTMDSC402BT",
     paper_name: "Learning level*** Credits",
     semester: 7,
@@ -31556,7 +31849,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "S.C. Malik and S. Arora, Mathematical Analysis, 4th ed., New Age International,",
     ],
   },
-  {
+    {
     paper_code: "MTMDSC403AT",
     paper_name: "Learning level*** Credits",
     semester: 7,
@@ -31600,7 +31893,6 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         name: "Basic combinatorial numbers, basic counting principle, permutation and combinations,",
         topics: [
           "Basic combinatorial numbers, basic counting principle, permutation and combinations, the multinomial theorem, properties of binomial coefficients, partitioning of a set, The Pigeonhole Principle, the inclusion & exclusion principle.",
-          "Page 44 of 97 Syllabus of Mathematics DSC Courses",
         ],
       },
     ],
@@ -31608,10 +31900,10 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "S. B. Malik; Basic Number Theory, Vikas Publishing House.",
       "Hardy, G.H. and Wright, E. M., An Introduction to the Theory of Numbers, 4\" edition (Oxford University Press, 1960).",
       "K. H. Rosen, Discrete Mathematics & its Applications, 6th Edition., Tata Mc Graw Hill, 2007.",
-      "K. Balakrishnan, Introductory Discrete Mathematics, Dover Publications, New York, 1996.",
+      "V. K. Balakrishnan, Introductory Discrete Mathematics, Dover Publications, New York, 1996.",
     ],
   },
-  {
+    {
     paper_code: "MTMDSC403BT",
     paper_name: "Name of the Course Learning level*** Credits",
     semester: 7,
@@ -31655,7 +31947,6 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         name: "Generalization of Euler’s equations (n-dependent functions, higher order derivatives),",
         topics: [
           "Generalization of Euler’s equations (n-dependent functions, higher order derivatives), Variational problems with subsidiary conditions, Method of variational techniques, Derivation of basic formula, Eigenvalue problems.",
-          "Page 46 of 97 Syllabus of Mathematics DSC Courses",
         ],
       },
     ],
@@ -31666,7 +31957,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Abdul-Majid Wazwaz, Linear and Nonlinear Integral Equations - Methods and Applications, Springer.",
     ],
   },
-  {
+    {
     paper_code: "MTMDSC404AT",
     paper_name: "Learning level*** Credits",
     semester: 7,
@@ -31681,7 +31972,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         unit: 1,
         name: "Definition of optimization and its importance",
         topics: [
-          "Basic terminologies: Design variables, Constraints,Objective function, and Variable bounds",
+          "Basic terminologies: Design variables, Constraints, Objective function, and Variable bounds",
           "Different types of Optimization Algorithms — based on number of variables, nature of variables, constraints, approaches used and number of objectives, etc.",
           "Formulation of different types of unconstrained and constrained optimization problems.",
         ],
@@ -31728,7 +32019,6 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         topics: [
           "Other optimization algorithms: Genetic Algorithms, Particle Swarm Optimization, Ant Colony Optimization and Artificial Bee Colony Optimization",
           "Basic terminologies, working principles and simple problems.",
-          "Page 48 of 97 Syllabus of Mathematics DSC Courses",
         ],
       },
     ],
@@ -31737,7 +32027,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "P.k. Gupta, D.S. Hira; Operations Research; S.Chand & Co.",
     ],
   },
-  {
+    {
     paper_code: "MTMDSC404BT",
     paper_name: "Name of the Course Learning level*** Credits",
     semester: 7,
@@ -31784,17 +32074,17 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         unit: 5,
         name: "Numerical solutions of PDEs: One-dimensional heat-conduction equation One-dimensional wave equation by using (explicit) finite difference methods",
         topics: [
-          "and Page 50 of 97 Syllabus of Mathematics DSC Courses",
+          "and",
         ],
       },
     ],
     reference_books: [
       "B. N. Datta: Numerical Linear Algebra; Brooks/Cole Publishing Company, New York.",
       "E. Balagurusami: Numerical Methods; Tata McGrow-Hill Publishing Company, New Delhi.",
-      "K. Jain, S. R. K. Iyengar, and R. K. Jain: Numerical Methods for Scientific and Engineering Computation New Age International Publisher, New Delhi.",
+      "M. K. Jain, S. R. K. Iyengar, and R. K. Jain: Numerical Methods for Scientific and Engineering Computation New Age International Publisher, New Delhi.",
     ],
   },
-  {
+    {
     paper_code: "MTMDSC451T",
     paper_name: "Name of the Course",
     semester: 8,
@@ -31841,15 +32131,14 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         topics: [
           "Fourier’s Complex Integral, Fourier Transforms, Fourier sine and cosine Transforms, Properties of Fourier Transform, Relationship Between Fourier and Laplace Transforms.",
           "Inverse Fourier transform.",
-          "Page 52 of 97 Syllabus of Mathematics DSC Courses",
         ],
       },
     ],
     reference_books: [
-      "R.Spiegel; Laplace Transform; Schuam’s Outlines Series; McGraw Hill. 3. M.R.Spiegel; Fourier Analysis; Schuam’s Outlines Series; McGraw Hill",
+      "M.R.Spiegel; Laplace Transform; Schuam’s Outlines Series; McGraw Hill. 3. M.R.Spiegel; Fourier Analysis; Schuam’s Outlines Series; McGraw Hill",
     ],
   },
-  {
+    {
     paper_code: "MTMDSC452T",
     paper_name: "Option B - Graph Theory",
     semester: 8,
@@ -31901,7 +32190,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Frank Harary, Graph Theory, 1st ed., Narosa Publishing House, 2001.",
     ],
   },
-  {
+    {
     paper_code: "MTMDSC453AT",
     paper_name: "VIII",
     semester: 8,
@@ -31953,7 +32242,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "J. N. Sharma; Topology; Krishna Prakashan Media B.V. Limaye : Functional Analysis; New age international limited publication",
     ],
   },
-  {
+    {
     paper_code: "MTMDSC453BT",
     paper_name: "Learning level*** Credits",
     semester: 8,
@@ -32001,7 +32290,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         topics: [
           "1-D Parabolic equations: explicit finite difference methods, weighted average approximation, Dirichlet and Neumann conditions.",
           "1-D hyperbolic equations — method of characteristics, different explicit methods.",
-          "Page 58 of 97 Syllabus of Mathematics DSC Courses Recommended",
+          "Recommended",
         ],
       },
     ],
@@ -32011,7 +32300,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Morton K.W. and Mayers D.F., “Numerical solution of partial differential equations’, Cambridge University press, Cambridge, 2002.",
     ],
   },
-  {
+    {
     paper_code: "MTMDSC454AT",
     paper_name: "Learning level*** Credits",
     semester: 8,
@@ -32055,7 +32344,6 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         name: "Epidemiological Models: Susceptible,",
         topics: [
           "Epidemiological Models: Susceptible, Infective populations, Endemic, Epidemic and Pandemic nature of viral outbreaks with examples, simple Epidemic models-SI models, SIS model, SIS model with constant number of carriers, models with removal.",
-          "Page 60 of 97 Syllabus of Mathematics DSC Courses",
         ],
       },
     ],
@@ -32064,7 +32352,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Kamalananda, K. and Jawahar, P., Mannar, Mathematical Modelling of systems and analysis, PHI.",
     ],
   },
-  {
+    {
     paper_code: "MTMDSC454BT",
     paper_name: "Name of the Course Learning level*** Credits",
     semester: 8,
@@ -32114,11 +32402,11 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     ],
     reference_books: [
       "S. Lipschutz, M. Lipson, Theory and problems of discrete mathematics, Schaum's outline series.",
-      "Liu: Elements of Discrete Mathematics, Mcgraw Hill. COURSE OUTCOMES At the successful completion of this course, a student will be able to",
+      "C.L. Liu: Elements of Discrete Mathematics, Mcgraw Hill. COURSE OUTCOMES At the successful completion of this course, a student will be able to",
       "Understand the mathematical reasoning necessary to construct logical arguments which are the building blocks of mathematical proofs. Comprehend the set theoretical concepts which are essential towards developing discrete mathematical structures. . Apply the tools of recurrence relation to simulate various practical phenomena arising in numerous branches of science, linguistics etc. Analyze the working principle of digital circuits which are the fundamental blocks of every electronic device and to design them efficiently. Demonstrate the basic knowledge of formal computation and its relationship with various classes of languages arising in computation.",
     ],
   },
-  {
+    {
     paper_code: "MTMDSM101T",
     paper_name: "Calculus : 100 : 3 : 45 : 100 : 70 : 30",
     semester: 1,
@@ -32154,7 +32442,6 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         topics: [
           "Euler’s theorem on homogeneous functions (two variable).",
           "Tangents, normals: Equations and properties of tangents and normals, subtangents and subnormals of cartesian and polar curves.",
-          "Page 64 of 97 Syllabus of Mathematics DSM Courses",
         ],
       },
       {
@@ -32180,7 +32467,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Shanti Narayan and P.K. Mittal, Integral Calculus,35th ed., S. Chand, 2005.",
     ],
   },
-  {
+    {
     paper_code: "MTMDSM151T",
     paper_name: "Calculus : 100 : 3 : 45 : 100 : 70 : 30",
     semester: 2,
@@ -32216,7 +32503,6 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         topics: [
           "Euler’s theorem on homogeneous functions (two variable).",
           "Tangents, normals: Equations and properties of tangents and normals, subtangents and subnormals of cartesian and polar curves.",
-          "Page 66 of 97 Syllabus of Mathematics DSM Courses",
         ],
       },
       {
@@ -32242,7 +32528,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Shanti Narayan and P.K. Mittal, Integral Calculus,35th ed., S. Chand, 2005.",
     ],
   },
-  {
+    {
     paper_code: "MTMDSM201T",
     paper_name: "Classical Algebra and Trigonometry : 199 : 4 : 60 : 100 : 70 : 30",
     semester: 3,
@@ -32275,7 +32561,6 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         name: "Inequalities, properties, inequalities involving arithmetic, geometric and harmonic means, Cauchy-Schwarz’s inequality,",
         topics: [
           "Inequalities, properties, inequalities involving arithmetic, geometric and harmonic means, Cauchy-Schwarz’s inequality, Minkowski inequality, Holder’s inequality.",
-          "Page 68 of 97 Syllabus of Mathematics DSM Courses",
         ],
       },
       {
@@ -32295,12 +32580,8 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         ],
       },
     ],
-    reference_books: [
-      "J.G. Chakraborty, P.R. Ghosh; Higher Algebra; U.N. Dhur & Sons.",
-      "(Units I & II) 2. S.K. Mapa; Higher Algebra (Classical); Levant. (Unit III) 3. B.C. Das, B.N.Mukherjee; Higher Trigonometry; U.N.Dhur & Sons. (Units IV & V)",
-    ],
   },
-  {
+    {
     paper_code: "MTMDSM251T",
     paper_name: "Name of the Course",
     semester: 4,
@@ -32345,7 +32626,6 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         name: "Order and degree of partial differential equations, concept of linear and non-linear",
         topics: [
           "Order and degree of partial differential equations, concept of linear and non-linear partial differential equations, Formation of first order partial differential equations, Lagrange’s method.",
-          "Page 70 of 97 Syllabus of Mathematics DSM Courses",
         ],
       },
     ],
@@ -32353,7 +32633,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "S. L. Ross, Differential Equations, 3rd Ed., John Wiley and Sons, 1984.",
     ],
   },
-  {
+    {
     paper_code: "MTMDSM252T",
     paper_name: "Name of the Course",
     semester: 4,
@@ -32398,7 +32678,6 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         name: "Order and degree of partial differential equations, concept of linear and non-linear",
         topics: [
           "Order and degree of partial differential equations, concept of linear and non-linear partial differential equations, Formation of first order partial differential equations, Lagrange’s method.",
-          "Page 72 of 97 Syllabus of Mathematics DSM Courses",
         ],
       },
     ],
@@ -32406,7 +32685,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "S. L. Ross, Differential Equations, 3rd Ed., John Wiley and Sons, 1984.",
     ],
   },
-  {
+    {
     paper_code: "MTMDSM301T",
     paper_name: "Name of the Course",
     semester: 5,
@@ -32447,7 +32726,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       },
       {
         unit: 5,
-        name: "Vector differential operator, gradient, divergence and _ curl,their interpretation, their identities and applications in related problems",
+        name: "Vector differential operator, gradient, divergence and _ curl, their interpretation, their identities and applications in related problems",
         topics: [
           "physical",
         ],
@@ -32455,11 +32734,11 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     ],
     reference_books: [
       "S.L.Loney; The elements of coordinate geometry; McMilan and Company, London",
-      "R. Spiegel, Vector Calculus; McGraw Hill",
+      "M.R. Spiegel, Vector Calculus; McGraw Hill",
       "K.C. Pal;Vector analysis; New Central Book agency (P) Ltd",
     ],
   },
-  {
+    {
     paper_code: "MTMDSM302T",
     paper_name: "Geometry and Vectors",
     semester: 5,
@@ -32502,17 +32781,17 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         unit: 5,
         name: "Vector",
         topics: [
-          "Vector differential operator, gradient, divergence and _ curl,their physical interpretation, their identities and applications in related problems.",
+          "Vector differential operator, gradient, divergence and _ curl, their physical interpretation, their identities and applications in related problems.",
         ],
       },
     ],
     reference_books: [
       "S.L.Loney; The elements of coordinate geometry; McMilan and Company, London",
-      "R. Spiegel, Vector Calculus; McGraw Hill",
+      "M.R. Spiegel, Vector Calculus; McGraw Hill",
       "K.C. Pal;Vector analysis; New Central Book agency (P) Ltd",
     ],
   },
-  {
+    {
     paper_code: "MTMDSM351T",
     paper_name: "Classical Algebra and Trigonometry",
     semester: 6,
@@ -32552,7 +32831,6 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         name: "De Moivre's theorem, related problems, Expansion of sin nθ and cos nθ, expansion of Sin @",
         topics: [
           "De Moivre's theorem, related problems, Expansion of sin nθ and cos nθ, expansion of Sin @ and Cos6@ in ascending powers of 8, functions of complex arguments.",
-          "Page 78 of 97 Syllabus of Mathematics DSM Courses",
         ],
       },
       {
@@ -32565,13 +32843,8 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         ],
       },
     ],
-    reference_books: [
-      "J.G. Chakraborty, P.R. Ghosh; Higher Algebra; U.N. Dhur & Sons. (Units I & II)",
-      "S.K. Mapa; Higher Algebra (Classical); Levant.",
-      "(Unit III) 6. B.C. Das, B.N.Mukherjee; Higher Trigonometry; U.N.Dhur & Sons. (Units IV & V)",
-    ],
   },
-  {
+    {
     paper_code: "MTMDSM401T",
     paper_name: "Name of the Course",
     semester: 7,
@@ -32601,7 +32874,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       },
       {
         unit: 3,
-        name: "Duality",
+        name: "Duality ",
         topics: [
           "Duality : Concept of duality, Mathematical formulation of duals, Construction of duals, primal-dual relationships, theorems on duality",
           "Dual Simplex method.",
@@ -32609,7 +32882,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       },
       {
         unit: 4,
-        name: "Transportation problems",
+        name: "Transportation problems ",
         topics: [
           "Transportation problems : Mathematical formulation and methods of determining initial basic feasible solution - North West corner, Row minima, Column minima, Matrix minima, Vogel’s approximation methods.",
           "Unbalanced transportation problems.",
@@ -32628,10 +32901,10 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "PM.Karak; Linear Programming and theory of games; New Central Book Agency.",
       "R.K. Gupta, Operations Research, Krishna Prakashan Media, Meerut.",
       "Kanti Swarup, P.K.Gupta, M. Mohan; Operations Research; Sultan Chand and sons.",
-      "Sanyal, K. Das; Linear Programming and Game Theory; U. N. Dhur & sons",
+      "D. C. Sanyal, K. Das; Linear Programming and Game Theory; U. N. Dhur & sons",
     ],
   },
-  {
+    {
     paper_code: "MTMDSM451T",
     paper_name: "Linear Programming",
     semester: 8,
@@ -32669,7 +32942,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       },
       {
         unit: 4,
-        name: "Transportation problems",
+        name: "Transportation problems ",
         topics: [
           "Transportation problems : Mathematical formulation and methods of determining initial basic feasible solution - North West corner, Row minima, Column minima, Matrix minima, Vogel’s approximation methods.",
           "Unbalanced transportation problems.",
@@ -32688,10 +32961,10 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "P.M.Karak; Linear Programming and theory of games; New Central Book Agency.",
       "R.K. Gupta, Operations Research, Krishna Prakashan Media, Meerut.",
       "Kanti Swarup, P.K.Gupta, M. Mohan; Operations Research; Sultan Chand and sons.",
-      "Sanyal, K. Das; Linear Programming and Game Theory; U. N. Dhur & sons",
+      "D. C. Sanyal, K. Das; Linear Programming and Game Theory; U. N. Dhur & sons",
     ],
   },
-  {
+    {
     paper_code: "MTMIDC101T",
     paper_name: "Foundation Course in Mathematics : 100 : 3 : 45 : 100 : 70 : 30",
     semester: 1,
@@ -32748,11 +33021,11 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       },
     ],
     reference_books: [
-      "Krishnamurthy, C.R. Pranesachar, K.N. Ranganathan, and B.J. Venkatachala, Challenge and thrill of Pre-College mathematics, 4th ed., New Age International,",
-      "K. Sinha, Introduction to Matrix Theory, 1st ed., Narosa Publishing House, 2014.",
+      "V. Krishnamurthy, C.R. Pranesachar, K.N. Ranganathan, and B.J. Venkatachala, Challenge and thrill of Pre-College mathematics, 4th ed., New Age International,",
+      "V.K. Sinha, Introduction to Matrix Theory, 1st ed., Narosa Publishing House, 2014.",
     ],
   },
-  {
+    {
     paper_code: "MTMIDC151T",
     paper_name: "Geometry",
     semester: 2,
@@ -32809,7 +33082,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Demonstrate understanding of conic sections and their equations, and solve problems involving parabolas, hyperbolas, and ellipses.",
     ],
   },
-  {
+    {
     paper_code: "MTMIDC201T",
     paper_name: "Basic Calculus : 200 : 3 : 45 : 100 : 70 : 30",
     semester: 3,
@@ -32857,9 +33130,9 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       },
       {
         unit: 5,
-        name: "Page 95 of 97",
+        name: "Fundamental Theorem of Integral Calculus (Statement only)",
         topics: [
-          "Page 95 of 97 Syllabus of IDC Courses Fundamental Theorem of Integral Calculus (Statement only).",
+          "Fundamental Theorem of Integral Calculus (Statement only).",
           "Definite Integral and its properties (without proof).",
           "Problems on definite integrals using properties.",
           "Application of definite integrals to find the area between the simple curves.",
@@ -32871,7 +33144,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Santinarayan; Integral Calculus",
     ],
   },
-  {
+    {
     paper_code: "MTMSEC101T",
     paper_name: "Mathematical Skill Development with Software",
     semester: 1,
@@ -32887,7 +33160,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         name: "Introduction to problem solving with computer programming",
         topics: [
           "Introduction to algorithms, flowcharts, symbols used in flowcharts.",
-          "Algorithms and flowcharts for decision making - use of if-then, if-then-else, nested if-then-else.",
+          "Algorithms and flowcharts for decision making - use of if-then-else, nested if-then-else.",
           "Algorithms and flowcharts for problems involving iterations and looping - use of repeat while.",
           "Algorithms and flowcharts involving arrays.",
           "Common exercises involving each of the above from the textbook.",
@@ -32913,7 +33186,6 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         name: "Idempotent, nilpotent, involutory matrices, transpose of a matrix, conjugate of a matrix, symmetric, skew symmetric,",
         topics: [
           "Idempotent, nilpotent, involutory matrices, transpose of a matrix, conjugate of a matrix, symmetric, skew symmetric, Hermitian, skew Hermitian, orthogonal, unitary matrices, adjoint of a square matrix, Jacobi's theorem, inverse of a square matrix.",
-          "Page 84 of 97 Syllabus of Mathematics SEC Courses",
         ],
       },
       {
@@ -32937,7 +33209,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Different operations of matrices (Like addition, multiplication, transpose, inverse, etc.) 5. Solving ordinary differential equation through software and plotting the solution of the family of differential equation",
     ],
   },
-  {
+    {
     paper_code: "MTMSEC151T",
     paper_name: "Mathematical Programming in C",
     semester: 2,
@@ -32975,7 +33247,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         unit: 4,
         name: "Functions: Defining a function, function prototypes, passing arguments to a function",
         topics: [
-          "Functions: Defining a function, function prototypes, passing arguments to a function.",
+          "Functions: Defining a function prototypes, passing arguments to a function.",
         ],
       },
       {
@@ -33008,7 +33280,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Design and implement modular programs by defining functions, passing arguments, and using return statements to solve mathematical problems.",
     ],
   },
-  {
+    {
     paper_code: "MTMSEC201T",
     paper_name: "Numerical Methods : 299 : 3 : 45 : 100",
     semester: 3,
@@ -33057,7 +33329,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         topics: [
           "Numerical differentiation using Newton’s interpolation formulae",
           "Error in numerical differentiation",
-          "General quadrature formula,Trapezoidal and Simpson’s one third and three eighth rules for numerical integration.",
+          "General quadrature formula, Trapezoidal and Simpson’s one third and three eighth rules for numerical integration.",
         ],
       },
       {
@@ -33066,7 +33338,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         topics: [
           "Gaussian elimination and Gauss-Jordan methods with and without pivoting",
           "Jacobi and Gauss Seidel iterative methods and their convergence.",
-          "Page 88 of 97 Syllabus of Mathematics SEC Courses Practicals List of Experiments (using any software)",
+          "Practicals List of Experiments (using any software)",
           "Newton’s forward interpolation",
           "Newton’s backward interpolation",
           "Lagrange’s interpolation",
@@ -33087,10 +33359,10 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "G. Shankar Rao: Numerical Analysis; New Age International Publisher, New Delhi.",
       "J .B. Scarborough: Numerical Mathematical Analysis; Oxford and IBH Publishing.",
       "J. G. Chakraborty and P. R. Ghosh: Numerical Analysis; U. N. Dhur and Sons, Kolkata.",
-      "K. Jain, S. R. K. Iyengar and R. K. Jain: Numerical Methods for Scientific and Engineering Computation New Age International Publisher, New Delhi.",
+      "M. K. Jain, S. R. K. Iyengar and R. K. Jain: Numerical Methods for Scientific and Engineering Computation New Age International Publisher, New Delhi.",
     ],
   },
-  {
+    {
     paper_code: "PHIDSC101T",
     paper_name: "EPISTEMOLOGY AND METAPHYSICS (INDIAN)",
     semester: 1,
@@ -33100,6 +33372,8 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     university: "Assam University",
     category: "DSC",
     full_marks: 100,
+    learning_outcomes:
+      "This course will thus help students to identify the basic structure and origin of schools/systems of Indian philosophy with an understanding of the Upanisadic world-view of Self and the universe, as well as the backgrounds of critical thinking in Indian Philosophical tradition. Along with this, on the completion of the course, learners will be acquainted with various epistemological and metaphysical questions that exist in the realm of philosophical enquiry to define and justify the scope and grounds of knowledge themselves. They will also be acquainted with the various approaches to those queries offered by different schools of the Indian philosophical systems which are proving their relevance even today. It will teach students to cope with problems concerning practical life with the goal of self-realization.",
     units: [
       {
         unit: 1,
@@ -33134,7 +33408,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         unit: 5,
         name: "Samkhya- Prakrti, Purusa,",
         topics: [
-          "Samkhya- Prakrti, Purusa, Theory of Evolution Advaita Vedanta - Concept of Brahman and Maya Visistadvaita - Ramanuja’s Criticism of Sankara’s concept of Maya, Brahman CurriCulum for the four-Year undergraduate Programme under the neW eduCation PoliCY Course Outcome: This course will thus help students to identify the basic structure and origin of schools/systems of Indian philosophy with an understanding of the Upanisadic world-view of Self and the universe, as well as the backgrounds of critical thinking in Indian Philosophical tradition.",
+          "Samkhya- Prakrti, Purusa, Theory of Evolution Advaita Vedanta - Concept of Brahman and Maya Visistadvaita - Ramanuja’s Criticism of Sankara’s concept of Maya, Brahman",
           "Along with this, on the completion of the course, learners will be acquainted with various epistemological and metaphysical questions that exist in the realm of philosophical enquiry to define and justify the scope and grounds of knowledge themselves.",
           "They will also be acquainted with the various approaches to those queries offered by different schools of the Indian philosophical systems which are proving their relevance even today.",
           "It will teach students to cope with problems concerning practical life with the goal of self-realization.",
@@ -33158,7 +33432,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Srinivas Rao, Advaita – A Modern Critique, OUP",
     ],
   },
-  {
+    {
     paper_code: "PHIDSC102T",
     paper_name: "EPISTEMOLOGY AND METAPHYSICS (WESTERN)",
     semester: 1,
@@ -33168,6 +33442,8 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     university: "Assam University",
     category: "DSC",
     full_marks: 100,
+    learning_outcomes:
+      "After studying this course, the students will be equipped with a solid foundation in Western Epistemology and Metaphysics, which will enable them to think critically and engage with complex philosophical texts, communicate effectively, and apply philosophical insights to various intellectual pursuits. Students will have a comprehensive understanding of the central questions, theories, and debates in the fields of epistemology and metaphysics within the Western philosophical tradition.",
     units: [
       {
         unit: 1,
@@ -33199,9 +33475,8 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       },
       {
         unit: 5,
-        name: "Concept of Substance, Space, Time, Causality (Hume) Course Outcome",
+        name: "Concept of Substance, Space, Time, Causality (Hume)",
         topics: [
-          "Concept of Substance, Space, Time, Causality (Hume) Course Outcome: After studying this course, the students will be equipped with a solid foundation in Western Epistemology and Metaphysics, which will enable them to think critically and engage with complex philosophical texts, communicate effectively, and apply philosophical insights to various intellectual pursuits.",
           "Students will have a comprehensive understanding of the central questions, theories, and debates in the fields of epistemology and metaphysics within the Western philosophical tradition.",
         ],
       },
@@ -33218,7 +33493,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "CurriCulum for the four-Year undergraduate Programme under the neW eduCation PoliCY",
     ],
   },
-  {
+    {
     paper_code: "PHIDSC151T",
     paper_name: "ETHICS I (INDIAN)",
     semester: 2,
@@ -33228,6 +33503,8 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     university: "Assam University",
     category: "DSC",
     full_marks: 100,
+    learning_outcomes:
+      "Upon successful completion of the course, students will acquire a com prehensive understanding of the foundational concepts and theories of Indian ethics. They will be equipped with a solid foundation in Indian Ethics which will enable them to engage in ethical reasoning, make sound moral judgements, and contribute positively to society by upholding ethical values and principles.",
     units: [
       {
         unit: 1,
@@ -33263,7 +33540,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         name: "Swami Vivekananda: Practical Vedānta M. K. Gandhi : Ahiṁ sa and Satyagraha Tagore : Ethics of Nature and Humanism",
         topics: [
           "Swami Vivekananda: Practical Vedānta M.",
-          "K. Gandhi : Ahiṁ sa and Satyagraha Tagore : Ethics of Nature and Humanism CurriCulum for the four-Year undergraduate Programme under the neW eduCation PoliCY Course Outcome: Upon successful completion of the course, students will acquire a com prehensive understanding of the foundational concepts and theories of Indian ethics.",
+          "K. Gandhi : Ahiṁ sa and Satyagraha Tagore : Ethics of Nature and Humanism",
           "They will be equipped with a solid foundation in Indian Ethics which will enable them to engage in ethical reasoning, make sound moral judgements, and contribute positively to society by upholding ethical values and principles.",
         ],
       },
@@ -33280,7 +33557,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Indian Philosophy (Vol. 1) : J. N. Sinha.",
     ],
   },
-  {
+    {
     paper_code: "PHIDSC152T",
     paper_name: "ETHICS II (WESTERN) CONTACT HOUR: 45 FULL MARKS = 100",
     semester: 2,
@@ -33290,6 +33567,8 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     university: "Assam University",
     category: "DSC",
     full_marks: 100,
+    learning_outcomes:
+      "Students completing this course will have a solid foundation in Westernethical theories, develop critical thinking skills, and gain practical tools for ethical decision-making. They will be equipped to engage in ethical discussions, analyze complex moral issues, and apply ethical principles in their personal and professional lives.",
     units: [
       {
         unit: 1,
@@ -33306,7 +33585,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         name: "Teleological Ethics: Hedonism and its types; Utilitarianism (Bentham and Mill)",
         topics: [
           "Teleological Ethics: Hedonism and its types",
-          "Utilitarianism (Bentham and Mill) CurriCulum for the four-Year undergraduate Programme under the neW eduCation PoliCY Virtue Ethics: Aristotle – nature and kinds of Virtue, theory of Golden Mean",
+          "Utilitarianism (Bentham and Mill) Virtue Ethics: Aristotle – nature and kinds of Virtue, theory of Golden Mean",
         ],
       },
       {
@@ -33328,8 +33607,8 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         unit: 5,
         name: "Definition and scope of Applied Ethics Environmental Ethics",
         topics: [
-          "Definition and scope of Applied Ethics Environmental Ethics: Anthropocentrism and Eco-centrism Theories of Punishment Course Outcome: Students completing this course will have a solid foundation in Westernethical theories, develop critical thinking skills, and gain practical tools for ethical decision-making.",
-          "They will be equipped to engage in ethical discussions, analyze complex moral issues,and apply ethical principles in their personal and professional lives.",
+          "Definition and scope of Applied Ethics Environmental Ethics: Anthropocentrism and Eco-centrism Theories of Punishment",
+          "They will be equipped to engage in ethical discussions, analyze complex moral issues, and apply ethical principles in their personal and professional lives.",
         ],
       },
     ],
@@ -33345,7 +33624,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "CurriCulum for the four-Year undergraduate Programme under the neW eduCation PoliCY",
     ],
   },
-  {
+    {
     paper_code: "PHIDSC201",
     paper_name: "LOGIC I CONTACT HOUR: 60 FULL MARKS = 100",
     semester: 3,
@@ -33355,6 +33634,8 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     university: "Assam University",
     category: "DSC",
     full_marks: 100,
+    learning_outcomes:
+      "Upon completing the \"Logic I\" course, students will demonstrate enhanced critical thinking skills by effectively distinguishing between deductive and inductive reasoning in various contexts. They will apply the laws of thought to analyze and evaluate arguments for consistency and validity, as well as assess the role of existential import in logical statements and its implications for argument interpretation. Furthermore, students will develop their analytical reasoning abilities, allowing them to construct, analyze, and deconstruct logical arguments with greater precision. Students will also acquire foundational knowledge in set theory concepts, applying them effectively in logical reasoning and analysis.",
     units: [
       {
         unit: 1,
@@ -33374,7 +33655,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         unit: 3,
         name: "Analytical Reasoning Fallacies: Fallacies of Ambiguity, Avoiding fallacies",
         topics: [
-          "Analytical Reasoning Fallacies: Fallacies of Ambiguity, Avoiding fallacies",
+          "Analytical Reasoning Fallacies of Ambiguity, Avoiding fallacies",
         ],
       },
       {
@@ -33386,27 +33667,25 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       },
       {
         unit: 5,
-        name: "Preliminary Set Theory Course Outcome",
+        name: "Preliminary Set Theory",
         topics: [
-          "Preliminary Set Theory Course Outcome: Upon completing the \"Logic I\" course, students will demonstrate enhanced critical thinking skills by effectively distinguishing between deductive and inductive reasoning in various contexts.",
           "They will apply the laws of thought to analyze and evaluate arguments for consistency and validity, as well as assess the role of existential import in logical statements and its implications for argument interpretation.",
           "Furthermore, students will develop their analytical reasoning abilities, allowing them to construct, analyze, and deconstruct logical arguments with greater precision.",
           "Students will also acquire foundational knowledge in set theory concepts, applying them effectively in logical reasoning and analysis.",
-          "CurriCulum for the four-Year undergraduate Programme under the neW eduCation PoliCY",
         ],
       },
     ],
     reference_books: [
       "S.S. Barlingay, A Modern introduction to Indian Logic.",
-      "Copi and Cohen, An Introduction to Logic (recommended text)",
-      "Copi, Symbolic Logic, Macmillan, London",
+      "I.M. Copi and Cohen, An Introduction to Logic (recommended text)",
+      "I.M. Copi, Symbolic Logic, Macmillan, London",
       "Graham Priest, A Very Short Introduction to Logic, OUP",
       "Pattrick Suppes, Introduction to Logic",
       "W.V. Quine, Methods of Logic, Harward University Press",
       "Richard Jeffrey, Formal Logic: Its Scope and Limits",
     ],
   },
-  {
+    {
     paper_code: "PHIDSC202",
     paper_name: "LOGIC II CONTACT HOUR: 60 FULL MARKS = 100",
     semester: 3,
@@ -33416,6 +33695,8 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     university: "Assam University",
     category: "DSC",
     full_marks: 100,
+    learning_outcomes:
+      "Upon completion of \"Logic II,\" students will be equipped with a comprehensive understanding of both traditional and modern logical frameworks. They will be able to critically analyze and apply concepts from Indian logic, particularly Anumana and Hetvabhasa, to identify sound reasoning and common fallacies. Students will demonstrate proficiency in constructing formal proofs of validity and utilizing quantification effectively. Furthermore, they will gain insights into Mill's methods of experimental inquiry and appreciate the role of probability theory in logical analysis, ultimately enhancing their ability to engage in rigorous logical reasoning and informed decision- making.",
     units: [
       {
         unit: 1,
@@ -33440,16 +33721,16 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       },
       {
         unit: 4,
-        name: "CurriCulum for the four-Year undergraduate Programme under the neW eduCation PoliCY Quantification: Symbolization, Proof Construction",
+        name: "Quantification: Symbolization, Proof Construction",
         topics: [
-          "CurriCulum for the four-Year undergraduate Programme under the neW eduCation PoliCY Quantification: Symbolization, Proof Construction",
+          "Quantification: Symbolization, Proof Construction",
         ],
       },
       {
         unit: 5,
         name: "Probability",
         topics: [
-          "Probability: Theories of Addition, Multiplication and their Joint Application Mill’s Method of Experimental Enquiry Course Outcome: Upon completion of \"Logic II,\" students will be equipped with a comprehensive understanding of both traditional and modern logical frameworks.",
+          "Probability: Theories of Addition, Multiplication and their Joint Application Mill’s Method of Experimental Enquiry",
           "They will be able to critically analyze and apply concepts from Indian logic, particularly Anumana and Hetvabhasa, to identify sound reasoning and common fallacies.",
           "Students will demonstrate proficiency in constructing formal proofs of validity and utilizing quantification effectively.",
           "Furthermore, they will gain insights into Mill's methods of experimental inquiry and appreciate the role of probability theory in logical analysis, ultimately enhancing their ability to engage in rigorous logical reasoning and informed decision- making.",
@@ -33457,16 +33738,16 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       },
     ],
     reference_books: [
-      "Copi and Cohen, An Introduction to Logic.",
-      "Copi. Symbolic Logic.",
+      "I.M. Copi and Cohen, An Introduction to Logic.",
+      "I.M. Copi. Symbolic Logic.",
       "B.K. Matilal. Logic, Language and Reality, MLBD",
       "Annambhatta, Tarkasamāgraha.",
-      "Datta, Six Ways of Knowing.",
+      "D.M. Datta, Six Ways of Knowing.",
       "Satishchandra Chatterjee, The Nyāya Theory of Knowledge, Rupa Publications.",
       "W. Kneale. Probability and Induction. Clarendon Press.",
     ],
   },
-  {
+    {
     paper_code: "PHIDSC251",
     paper_name: "HISTORY OF MODERN WESTERN PHILOSOPHY CONTACT HOUR: 60 FULL MARKS = 100",
     semester: 4,
@@ -33476,6 +33757,8 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     university: "Assam University",
     category: "DSC",
     full_marks: 100,
+    learning_outcomes:
+      "Upon completing the \"History of Modern Western Philosophy,\" students will have a nuanced understanding of key philosophical movements and figures that shaped modern thought. They will be able to critically engage with and articulate the contributions of philosophers such as Descartes, Spinoza, Leibniz, Locke, Berkeley, Hume, Kant, Hegel, and Marx. Students will develop skills in analyzing complex philosophical arguments, tracing the evolution of ideas about substance, knowledge, and reality, and appreciating the interplay between metaphysics, epistemology, and social theory. This foundational knowledge will enable them to apply philosophical concepts to contemporary issues and foster a deeper understanding of the human experience.",
     units: [
       {
         unit: 1,
@@ -33510,7 +33793,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         unit: 5,
         name: "Hegel and Marx: Dialectical Method Marx’s",
         topics: [
-          "Hegel and Marx: Dialectical Method Marx’s Concept of Alienation Course Outcome: Upon completing the \"History of Modern Western Philosophy,\" students will have a nuanced understanding of key philosophical movements and figures that shaped modern thought.",
+          "Hegel and Marx: Dialectical Method Marx’s Concept of Alienation",
           "They will be able to critically engage with and articulate the contributions of philosophers such as Descartes, Spinoza, Leibniz, Locke, Berkeley, Hume, Kant, Hegel, and Marx.",
           "Students will develop skills in analyzing complex philosophical arguments, tracing the evolution of ideas about substance, knowledge, and reality, and appreciating the interplay between metaphysics, epistemology, and social theory.",
           "This foundational knowledge will enable them to apply philosophical concepts to contemporary issues and foster a deeper understanding of the human experience.",
@@ -33529,7 +33812,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "CurriCulum for the four-Year undergraduate Programme under the neW eduCation PoliCY",
     ],
   },
-  {
+    {
     paper_code: "PHIDSC252",
     paper_name: "CLASSICAL TEXT: INDIAN (TARKASAMGRAHA) CONTACT HOUR: 60 FULL MARKS = 100",
     semester: 4,
@@ -33539,6 +33822,8 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     university: "Assam University",
     category: "DSC",
     full_marks: 100,
+    learning_outcomes:
+      "Upon completing the course on \"Classical Text: Indian (Tarkasamgraha),\" students will have a comprehensive understanding of the foundational concepts in Indian logic and epistemology. They will be able to critically analyze and articulate the distinctions between Prama and Aprama, as well as the various Pramana, including Pratyaksa, Anumana, Upamana, and Sabda. Students will gain insights into Pramanyavada and its implications for the validity of knowledge claims, while also recognizing the significance of Hetvabhasa in logical reasoning. This knowledge will empower them to engage thoughtfully with classical Indian texts and contribute to contemporary discussions on epistemology and logic.",
     units: [
       {
         unit: 1,
@@ -33572,16 +33857,15 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         unit: 5,
         name: "Paratah Prāmāņyavāda",
         topics: [
-          "Paratah Prāmāņyavāda Theory of Error Fallacies (Hetvābhāsa) (Annambhatta: Tarka Saṁgraha with ‘Dīpikā’, English Translation, Ramakrishna Mission- Calcutta may be used as the standard text) Course Outcome: Upon completing the course on \"Classical Text: Indian (Tarkasamgraha),\" students will have a comprehensive understanding of the foundational concepts in Indian logic and epistemology.",
+          "Paratah Prāmāņyavāda Theory of Error Fallacies (Hetvābhāsa) (Annambhatta: Tarka Saṁgraha with ‘Dīpikā’, English Translation, Ramakrishna Mission- Calcutta may be used as the standard text)",
           "They will be able to critically analyze and articulate the distinctions between Prama and Aprama, as well as the various Pramana, including Pratyaksa, Anumana, Upamana, and Sabda.",
           "Students will gain insights into Pramanyavada and its implications for the validity of knowledge claims, while also recognizing the significance of Hetvabhasa in logical reasoning.",
           "This knowledge will empower them to engage thoughtfully with classical Indian texts and contribute to contemporary discussions on epistemology and logic.",
-          "CurriCulum for the four-Year undergraduate Programme under the neW eduCation PoliCY",
         ],
       },
     ],
   },
-  {
+    {
     paper_code: "PHIDSC253",
     paper_name: "SOCIAL AND POLITICAL PHILOSOPHY CONTACT HOUR: 60 FULL MARKS = 100",
     semester: 4,
@@ -33591,6 +33875,8 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     university: "Assam University",
     category: "DSC",
     full_marks: 100,
+    learning_outcomes:
+      "Upon completing the course on \"Social and Political Philosophy,\" students will develop a nuanced understanding of the interplay between social and political theories and their implications for contemporary society. They will be equipped to critically analyze key concepts such as family, marriage, nation, and state, while evaluating various political systems, including democracy and socialism. Students will gain insights into social contract theory and the tensions between individualism and collectivism, as well as the principles of justice, liberty, and equality. Additionally, they will engage with pressing issues such as terrorism and insurgency, enabling them to apply philosophical frameworks to real-world challenges and contribute meaningfully to discussions on social and political reform.",
     units: [
       {
         unit: 1,
@@ -33624,7 +33910,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         unit: 5,
         name: "Justice,",
         topics: [
-          "Justice, Liberty and Equality Terrorism and Insurgency Course Outcome: Upon completing the course on \"Social and Political Philosophy,\" students will develop a nuanced understanding of the interplay between social and political theories and their implications for contemporary society.",
+          "Justice, Liberty and Equality Terrorism and Insurgency",
           "They will be equipped to critically analyze key concepts such as family, marriage, nation, and state, while evaluating various political systems, including democracy and socialism.",
           "Students will gain insights into social contract theory and the tensions between individualism and collectivism, as well as the principles of justice, liberty, and equality.",
           "Additionally, they will engage with pressing issues such as terrorism and insurgency, enabling them to apply philosophical frameworks to real-world challenges and contribute meaningfully to discussions on social and political reform.",
@@ -33640,7 +33926,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "CurriCulum for the four-Year undergraduate Programme under the neW eduCation PoliCY 6. Lasleth, P. and Runchiman, W.C., Philosophy, Politics, Human Society, 1972. Blackwell 7. Miri, Sujata, and Pal, Jagat (ed.), Introduction to Social and Political Philosophy, NEHU. 8. Iyer, Raghavan., The Moral and Political Thought of Mahatma Gandhi, OUP. 9. Will Kymlicka, Contemporary Political Philosophy: An Introduction. Oxford: Oxford University Press, Second Edition, 2002. 10. David Miller, Political Philosophy: A Very Short Introduction New York: Oxford University Press, 2003. 11. Bhargava, Rajeev and Ashok Acharya Eds.,(2008),Political Theory: An Introduction, New Delhi: Pearson Publishers.",
     ],
   },
-  {
+    {
     paper_code: "PHIDSC301",
     paper_name: "PSYCHOLOGY I CONTACT HOUR: 60 FULL MARKS = 100",
     semester: 5,
@@ -33650,6 +33936,8 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     university: "Assam University",
     category: "DSC",
     full_marks: 100,
+    learning_outcomes:
+      "Upon completing \"Psychology I,\" students will have a foundational understanding of key concepts and methods in psychology. They will be able to define the discipline, recognize its scope, and evaluate various research methods, including introspection, extrospection, and experimental techniques. Students will gain insights into the physiological underpinnings of mental processes, particularly the roles of the nervous system and endocrine glands. Additionally, they will explore essential topics such as sensation, perception, attention, memory, imagination, levels of consciousness, emotion, and instinct. This comprehensive knowledge will empower them to critically analyze psychological phenomena and lay the groundwork for further studies in psychology and related fields.",
     units: [
       {
         unit: 1,
@@ -33683,7 +33971,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         unit: 5,
         name: "Memory and Imagination,",
         topics: [
-          "Memory and Imagination, Marks of Good Memory, Laws of Association Levels of Consciousness – Unconscious Emotion – James Lang’s theory of Emotion Instinct – McDougall’s Theory CurriCulum for the four-Year undergraduate Programme under the neW eduCation PoliCY Course Outcome: Upon completing \"Psychology I,\" students will have a foundational understanding of key concepts and methods in psychology.",
+          "Memory and Imagination, Marks of Good Memory, Laws of Association Levels of Consciousness – Unconscious Emotion – James Lang’s theory of Emotion Instinct – McDougall’s Theory",
           "They will be able to define the discipline, recognize its scope, and evaluate various research methods, including introspection, extrospection, and experimental techniques.",
           "Students will gain insights into the physiological underpinnings of mental processes, particularly the roles of the nervous system and endocrine glands.",
           "Additionally, they will explore essential topics such as sensation, perception, attention, memory, imagination, levels of consciousness, emotion, and instinct.",
@@ -33698,7 +33986,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Witting, A. F. and William G., Psychology: An Introduction Bhattacharyya, P.N., Text Book of Psychology, Vols. I to III",
     ],
   },
-  {
+    {
     paper_code: "PHIDSC302",
     paper_name: "CLASSICAL TEXT: WESTERN (AN ENQUIRY CONCERNING HUMAN UNDERSTANDING: DAVID HUME) CONTACT HOUR: 60 FULL MARKS = 100",
     semester: 5,
@@ -33708,6 +33996,8 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     university: "Assam University",
     category: "DSC",
     full_marks: 100,
+    learning_outcomes:
+      "Upon completion of the course, students will be able to delve into the intricacies of Hume’s philosophical inquiries, with a comprehensive understanding of key concepts such as impressions, ideas, and causation. This course will enhance critical thinking about the nature of knowledge, belief, and skepticism, fostering an appreciation of Hume’s lasting impact on modern philosophy and encouraging students to engage with these themes in contemporary discussions.",
     units: [
       {
         unit: 1,
@@ -33741,7 +34031,6 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         unit: 5,
         name: "Religion and Skepticism (Sections X, XI and XII)",
         topics: [
-          "Religion and Skepticism (Sections X, XI and XII) CurriCulum for the four-Year undergraduate Programme under the neW eduCation PoliCY Course Outcome: Upon completion of the course, students will be able to delve into the intricacies of Hume’s philosophical inquiries, with a comprehensive understanding of key concepts such as impressions, ideas, and causation.",
           "This course will enhance critical thinking about the nature of knowledge, belief, and skepticism, fostering an appreciation of Hume’s lasting impact on modern philosophy and encouraging students to engage with these themes in contemporary discussions.",
         ],
       },
@@ -33752,7 +34041,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Radcliffe, E.S.(ed.) A Companion to Hume, Oxford: Blackwell, 2008",
     ],
   },
-  {
+    {
     paper_code: "PHIDSC303",
     paper_name: "CONTEMPORARY INDIAN PHILOSOPHY CONTACT HOUR: 60 FULL MARKS = 100",
     semester: 5,
@@ -33762,6 +34051,8 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     university: "Assam University",
     category: "DSC",
     full_marks: 100,
+    learning_outcomes:
+      "Upon completing the course \"Contemporary Indian Philosophy,\" students will have developed a nuanced understanding of key philosophical figures and their contributions to modern thought in India. They will be able to critically analyze and articulate the core concepts of Swami Vivekananda, Sri Aurobindo, M.K. Gandhi, R.N. Tagore, S. Radhakrishnan, M.D. Iqbal, and K.C. Bhattacharjee, recognizing how their ideas address contemporary social, political, and ethical issues. Students will enhance their ability to engage in thoughtful discussions, drawing connections between historical philosophies and present-day challenges. Ultimately, they will emerge with the skills to apply philosophical insights to real-world contexts, fostering a deeper appreciation for the relevance of Indian philosophy in today’s global landscape.",
     units: [
       {
         unit: 1,
@@ -33800,7 +34091,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
           "S. Radhakrishnan: Intellect and Intuition.",
           "K.C.",
           "Bhattacharjee: Concept of Philosophy Md.",
-          "Iqbal: Notion of Ego (Khudi) CurriCulum for the four-Year undergraduate Programme under the neW eduCation PoliCY Course Outcome: Upon completing the course \"Contemporary Indian Philosophy,\" students will have developed a nuanced understanding of key philosophical figures and their contributions to modern thought in India.",
+          "Iqbal: Notion of Ego (Khudi)",
           "They will be able to critically analyze and articulate the core concepts of Swami Vivekananda, Sri Aurobindo, M.K.",
           "Gandhi, R.N.",
           "Tagore, S.",
@@ -33829,7 +34120,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Garfield, Jay (ed.), Indian Philosophy in English, OUP",
     ],
   },
-  {
+    {
     paper_code: "PHIDSC351",
     paper_name: "PSYCHOLOGY II CONTACT HOUR: 60 FULL MARKS = 100",
     semester: 6,
@@ -33839,6 +34130,8 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     university: "Assam University",
     category: "DSC",
     full_marks: 100,
+    learning_outcomes:
+      "Upon completing the course \"Psychology II,\" students will have gained a comprehensive understanding of key psychological concepts, theories, and branches, enabling them to analyze and interpret human behavior more effectively. They will be proficient in identifying the factors influencing learning, exploring various theories of learning, and understanding the complexities of personality and intelligence. Students will also be familiar with contemporary schools of psychology, including Psychoanalysis and Behaviorism, and will appreciate the distinct focuses of branches such as Child, Experimental, Abnormal, and Educational Psychology. Additionally, they will be equipped to discuss critical psychological concepts like motivation, stress, anxiety, and developmental aspects across the lifespan. Ultimately, students will enhance their critical thinking skills, apply psychological principles to real-world contexts, and develop a greater awareness of mental health, contributing to a holistic understanding of psychological well-being.",
     units: [
       {
         unit: 1,
@@ -33872,7 +34165,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         unit: 5,
         name: "Aspects of Developmental Psychology: Sensory, Emotional, Cognitive,",
         topics: [
-          "Aspects of Developmental Psychology: Sensory, Emotional, Cognitive, Social and Linguistic Course Outcome: Upon completing the course \"Psychology II,\" students will have gained a comprehensive understanding of key psychological concepts, theories, and branches, enabling them to analyze and interpret human behavior more effectively.",
+          "Aspects of Developmental Psychology: Sensory, Emotional, Cognitive, Social and Linguistic",
           "They will be proficient in identifying the factors influencing learning, exploring various theories of learning, and understanding the complexities of personality and intelligence.",
           "Students will also be familiar with contemporary schools of psychology, including Psychoanalysis and Behaviorism, and will appreciate the distinct focuses of branches such as Child, Experimental, Abnormal, and Educational Psychology.",
           "Additionally, they will be equipped to discuss critical psychological concepts like motivation, stress, anxiety, and developmental aspects across the lifespan.",
@@ -33888,7 +34181,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Bhattacharyya, P.N., Text Book of Psychology, Vols. I to M.",
     ],
   },
-  {
+    {
     paper_code: "PHIDSC352",
     paper_name: "GREEK PHILOSOPHY CONTACT HOUR: 60 FULL MARKS = 100",
     semester: 6,
@@ -33898,6 +34191,8 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     university: "Assam University",
     category: "DSC",
     full_marks: 100,
+    learning_outcomes:
+      "Upon completing the course \"Greek Philosophy,\" students will have developed a profound understanding of foundational philosophical concepts and arguments from key figures such as Thales, Pythagoras, Democritus, Heraclitus, Parmenides, Zeno, Socrates, Plato, and Aristotle. They will be equipped to critically analyze and compare the diverse ideas of these philosophers, recognizing the evolution of thought from pre-Socratic inquiry to the structured systems of Socratic, Platonic, and Aristotelian philosophy. Students will also gain the ability to apply ancient philosophical principles to contemporary issues, enhancing their critical thinking and analytical skills. Ultimately, they will appreciate the historical and cultural contexts that shaped Greek philosophy and its lasting influence on Western thought, fostering a deeper engagement with philosophical inquiry.",
     units: [
       {
         unit: 1,
@@ -33931,7 +34226,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         unit: 5,
         name: "Aristotle",
         topics: [
-          "Aristotle: Nature and Change, Metaphysics Course Outcome: Upon completing the course \"Greek Philosophy,\" students will have developed a profound understanding of foundational philosophical concepts and arguments from key figures such as Thales, Pythagoras, Democritus, Heraclitus, Parmenides, Zeno, Socrates, Plato, and Aristotle.",
+          "Aristotle: Nature and Change, Metaphysics",
           "They will be equipped to critically analyze and compare the diverse ideas of these philosophers, recognizing the evolution of thought from pre-Socratic inquiry to the structured systems of Socratic, Platonic, and Aristotelian philosophy.",
           "Students will also gain the ability to apply ancient philosophical principles to contemporary issues, enhancing their critical thinking and analytical skills.",
           "Ultimately, they will appreciate the historical and cultural contexts that shaped Greek philosophy and its lasting influence on Western thought, fostering a deeper engagement with philosophical inquiry.",
@@ -33948,7 +34243,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "CurriCulum for the four-Year undergraduate Programme under the neW eduCation PoliCY",
     ],
   },
-  {
+    {
     paper_code: "PHIDSC353",
     paper_name: "CONTEMPORARY WESTERN PHILOSOPHY CONTACT HOUR: 60 FULL MARKS = 100",
     semester: 6,
@@ -33958,6 +34253,8 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     university: "Assam University",
     category: "DSC",
     full_marks: 100,
+    learning_outcomes:
+      "Upon completing the course \"Contemporary Western Philosophy,\" students will have developed a comprehensive understanding of significant philosophical movements and figures, including Bertrand Russell's logical atomism, Logical Positivism, Ludwig Wittgenstein's theories of meaning and language games, Husserl's Phenomenology, and Existentialism as articulated by thinkers like Jean-Paul Sartre. They will be equipped to critically analyze and compare these philosophies, recognizing their contributions to contemporary thought and their relevance to current ethical, social, and political issues. Students will enhance their critical thinking and analytical skills through engagement with complex philosophical texts and arguments. Ultimately, they will emerge with a deeper appreciation for the intricacies of contemporary Western philosophy and its impact on our understanding of human existence, language, and consciousness.",
     units: [
       {
         unit: 1,
@@ -33993,7 +34290,6 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         topics: [
           "Salient Features of Existentialism, Theistic and Atheistic Existentialism J.P.",
           "Sartre: Existentialism and Humanism.",
-          "Course Outcome: Upon completing the course \"Contemporary Western Philosophy,\" students will have developed a comprehensive understanding of significant philosophical movements and figures, including Bertrand Russell's logical atomism, Logical Positivism, Ludwig Wittgenstein's theories of meaning and language games, Husserl's Phenomenology, and Existentialism as articulated by thinkers like Jean-Paul Sartre.",
           "They will be equipped to critically analyze and compare these philosophies, recognizing their contributions to contemporary thought and their relevance to current ethical, social, and political issues.",
           "Students will enhance their critical thinking and analytical skills through engagement with complex philosophical texts and arguments.",
           "Ultimately, they will emerge with a deeper appreciation for the intricacies of contemporary Western philosophy and its impact on our understanding of human existence, language, and consciousness.",
@@ -34007,7 +34303,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "CurriCulum for the four-Year undergraduate Programme under the neW eduCation PoliCY 4. Spiegelberg, H., The Phenomenological Movement (Vol. I- Haque: Martinus Nijhoff, 1971) 5. Sartre, J.P., Existentialism and Humanism. 6. Urmson, J.O., Philosophical Analysis 7. Bhadra, M.K., A Critical Survey of Phenomenology and Existentialism, ICPR, New Delhi, 1990. 8. Moran, Dermot, Introduction to Phenomenology. 9. Russell, B., Mysticism and Logic",
     ],
   },
-  {
+    {
     paper_code: "PHIDSC354",
     paper_name: "PHILOSOPHY OF RELIGION CONTACT HOUR: 60 FULL MARKS = 100",
     semester: 6,
@@ -34017,6 +34313,8 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     university: "Assam University",
     category: "DSC",
     full_marks: 100,
+    learning_outcomes:
+      "Upon completing the course \"Philosophy of Religion,\" students will have developed a nuanced understanding of key philosophical questions surrounding religion, its origins, and its relationship with concepts such as morality, science, and theology. They will be equipped to critically analyze major arguments concerning the existence of God, including the ontological, cosmological, teleological, and moral arguments, as well as engage with the problem of evil and the interplay between faith and reason. Students will gain insight into various belief systems, including monotheism, deism, and agnosticism, and will appreciate the significance of mystical experiences within religious contexts. Ultimately, they will enhance their critical thinking skills and be able to apply philosophical concepts to contemporary ethical and existential issues, fostering a deeper understanding of the role of religion in human life.",
     units: [
       {
         unit: 1,
@@ -34051,8 +34349,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         name: "Problem of Evil, Faith,",
         topics: [
           "Problem of Evil, Faith, Reason and Revelation, Mysticism.",
-          "Course Outcome: Upon completing the course \"Philosophy of Religion,\" students will have developed a nuanced understanding of key philosophical questions surrounding religion, its origins, and its relationship with concepts such as morality, science, and theology.",
-          "They will be equipped to critically analyze major arguments concerning the existence of God, including the ontological, cosmological, teleological, and moral arguments, as well as engage with the CurriCulum for the four-Year undergraduate Programme under the neW eduCation PoliCY problem of evil and the interplay between faith and reason.",
+          "They will be equipped to critically analyze major arguments concerning the existence of God, including the ontological, cosmological, teleological, and moral arguments, as well as engage with the problem of evil and the interplay between faith and reason.",
           "Students will gain insight into various belief systems, including monotheism, deism, and agnosticism, and will appreciate the significance of mystical experiences within religious contexts.",
           "Ultimately, they will enhance their critical thinking skills and be able to apply philosophical concepts to contemporary ethical and existential issues, fostering a deeper understanding of the role of religion in human life.",
         ],
@@ -34069,7 +34366,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Tillich, P., Dynamics of Faith, Allen and Unwin.",
     ],
   },
-  {
+    {
     paper_code: "PHIDSC401",
     paper_name: "PHILOSOPHY OF MIND CONTACT HOUR: 60 FULL MARKS = 100",
     semester: 7,
@@ -34079,12 +34376,14 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     university: "Assam University",
     category: "DSC",
     full_marks: 100,
+    learning_outcomes:
+      "Upon completing the \"Philosophy of Mind\" course, students will possess a comprehensive understanding of the fundamental questions and theories surrounding the nature of the mind, consciousness, and personal identity. They will critically engage with key philosophical concepts such as mind-body dualism, the hard problem of consciousness, and the challenges of understanding other minds. Students will be equipped to analyze influential theories from figures like Freud and Jung, as well as contemporary debates regarding private language and category mistakes. This knowledge will enable them to articulate nuanced arguments and contribute meaningfully to discussions at the intersection of philosophy, psychology, and cognitive science, fostering a deeper appreciation of the complexities of human thought and experience.",
     units: [
       {
         unit: 1,
         name: "Philosophy of Mind: Nature and Scope Theories of Mind: Mind- Body Identity Theory- J.J.C. Smart Mind- Body Dualism Category Mistake- Ryle",
         topics: [
-          "Philosophy of Mind: Nature and Scope Theories of Mind: Mind- Body Identity Theory- J.J.C.",
+          "Philosophy of Mind: Nature and Scope Theories of Mind- Body Identity Theory- J.J.C.",
           "Smart Mind- Body Dualism Category Mistake- Ryle",
         ],
       },
@@ -34105,9 +34404,9 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       },
       {
         unit: 4,
-        name: "CurriCulum for the four-Year undergraduate",
+        name: "Personhood and Personal Identity, Persistence Question, Memory and Body Criteria",
         topics: [
-          "CurriCulum for the four-Year undergraduate Programme under the neW eduCation PoliCY Personhood and Personal Identity, Persistence Question, Memory and Body Criteria",
+          "Personhood and Personal Identity, Persistence Question, Memory and Body Criteria",
         ],
       },
       {
@@ -34115,7 +34414,6 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         name: "Freud",
         topics: [
           "Freud: Notion of Unconscious, Id, Ego and Super- Ego, Theory of Dream Jung: Collective Unconscious, Archetypes, Persona.",
-          "Course Outcome: Upon completing the \"Philosophy of Mind\" course, students will possess a comprehensive understanding of the fundamental questions and theories surrounding the nature of the mind, consciousness, and personal identity.",
           "They will critically engage with key philosophical concepts such as mind-body dualism, the hard problem of consciousness, and the challenges of understanding other minds.",
           "Students will be equipped to analyze influential theories from figures like Freud and Jung, as well as contemporary debates regarding private language and category mistakes.",
           "This knowledge will enable them to articulate nuanced arguments and contribute meaningfully to discussions at the intersection of philosophy, psychology, and cognitive science, fostering a deeper appreciation of the complexities of human thought and experience.",
@@ -34133,7 +34431,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Jung, Carl. (1959). Archetypes and the Collective Unconscious. Jung, Carl. The Development of Personality.",
     ],
   },
-  {
+    {
     paper_code: "PHIDSC402",
     paper_name: "COMPARATIVE RELIGION I CONTACT HOUR: 60 FULL MARKS = 100",
     semester: 7,
@@ -34143,12 +34441,14 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     university: "Assam University",
     category: "DSC",
     full_marks: 100,
+    learning_outcomes:
+      "Upon completing the \"Comparative Religion I\" course, students will have developed a nuanced understanding of the diverse landscape of religious beliefs and practices around the world. They will be equipped with critical analytical skills to compare and contrast various religious traditions, while also grasping the methodological approaches used in the field. Students will engage thoughtfully with concepts such as religious pluralism, relativism, and inter-religious dialogue, fostering a deep appreciation for the ethical implications of religious diversity. This course will promote attitudes of tolerance and respect, enabling students to navigate complex religious issues with sensitivity and informed perspective, ultimately encouraging a commitment to lifelong learning in the study of religion.",
     units: [
       {
         unit: 1,
         name: "Meaning of Comparative Religion,",
         topics: [
-          "Meaning of Comparative Religion, Necessity of a Comparative Study of Religion Aim and Objectives of comparative study of religion Objections to the study of comparative religion CurriCulum for the four-Year undergraduate Programme under the neW eduCation PoliCY",
+          "Meaning of Comparative Religion, Necessity of a Comparative Study of Religion Aim and Objectives of comparative study of religion Objections to the study of comparative religion",
         ],
       },
       {
@@ -34177,7 +34477,6 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         name: "Conflicting Truth",
         topics: [
           "Conflicting Truth Claims of Religions, Inter-religious Dialogues, Religious Tolerance.",
-          "Course Outcome: Upon completing the \"Comparative Religion I\" course, students will have developed a nuanced understanding of the diverse landscape of religious beliefs and practices around the world.",
           "They will be equipped with critical analytical skills to compare and contrast various religious traditions, while also grasping the methodological approaches used in the field.",
           "Students will engage thoughtfully with concepts such as religious pluralism, relativism, and inter-religious dialogue, fostering a deep appreciation for the ethical implications of religious diversity.",
           "This course will promote attitudes of tolerance and respect, enabling students to navigate complex religious issues with sensitivity and informed perspective, ultimately encouraging a commitment to lifelong learning in the study of religion.",
@@ -34197,7 +34496,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Tagore, Rabindranath., The Religion of Man. Allen & Unwin. 1922.",
     ],
   },
-  {
+    {
     paper_code: "PHIDSC403",
     paper_name: "PHILOSOPHY OF M. K. GANDHI CONTACT HOUR: 60 FULL MARKS = 100",
     semester: 7,
@@ -34207,12 +34506,14 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     university: "Assam University",
     category: "DSC",
     full_marks: 100,
+    learning_outcomes:
+      "Upon completing the \"Philosophy of M. K. Gandhi\" course, students will gain a comprehensive understanding of Gandhi's foundational concepts, including truth, non- violence, and social justice. They will critically analyze his philosophies on education, self-rule, and community welfare, recognizing their relevance to contemporary issues. Students will also explore the interplay between religion and politics in Gandhi's thought, fostering insights into ethical leadership and activism. By engaging with Gandhi’s principles, students will be equipped to apply his ideas to modern social challenges, promoting non-violent approaches to conflict resolution and advocating for justice and equality in diverse contexts.",
     units: [
       {
         unit: 1,
         name: "Concept of Truth, Absolute and Relative Truth, Truth is God, Truth in Politics and Society",
         topics: [
-          "Concept of Truth, Absolute and Relative Truth, Truth is God, Truth in Politics and Society.",
+          "Concept of Truth, Absolute and Relative Truth is God, Truth in Politics and Society.",
         ],
       },
       {
@@ -34241,7 +34542,6 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         name: "Original",
         topics: [
           "Original Goodness and Human Nature, Religion and Politics.",
-          "Course Outcome: Upon completing the \"Philosophy of M.",
           "K. Gandhi\" course, students will gain a comprehensive understanding of Gandhi's foundational concepts, including truth, non- violence, and social justice.",
           "They will critically analyze his philosophies on education, self-rule, and community welfare, recognizing their relevance to contemporary issues.",
           "Students will also explore the interplay between religion and politics in Gandhi's thought, fostering insights into ethical leadership and activism.",
@@ -34256,12 +34556,12 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Dalton, Dennis, Power of Gandhi: Non-Violence in Action",
       "Pieterse, Jan Nederveen & Parekh Bhikhu The Decolonization of Imagination",
       "Radhakrishnan, Mahatma Gandhi : Essays and Reflections.",
-      "K. Gandhi, My Experiments with Truth, Navajivan Publications.",
+      "M. K. Gandhi, My Experiments with Truth, Navajivan Publications.",
       "The Collected Works of Mahatma Gandhi.",
       "CurriCulum for the four-Year undergraduate Programme under the neW eduCation PoliCY",
     ],
   },
-  {
+    {
     paper_code: "PHIDSC404",
     paper_name: "PHENOMENOLOGY AND EXISTENTIALISM CONTACT HOUR: 60 FULL MARKS = 100",
     semester: 7,
@@ -34271,6 +34571,8 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     university: "Assam University",
     category: "DSC",
     full_marks: 100,
+    learning_outcomes:
+      "Upon completing the \"Phenomenology and Existentialism\" course, students will have developed a comprehensive understanding of key philosophical concepts and figures within these two significant movements. They will be equipped to critically analyze foundational texts and ideas, exploring themes such as consciousness, intentionality, and the nature of being. Students will gain insights into the distinctions between theistic and atheistic existentialism, as well as the interpersonal dimensions of Buber's I-Thou relationship. Through this exploration, they will learn to apply phenomenological and existential principles to contemporary issues, fostering a deeper appreciation for the complexities of human experience and the ethical considerations that arise in our interactions with others. This course will cultivate both critical thinking and effective communication skills, preparing students for further philosophical inquiry and reflection.",
     units: [
       {
         unit: 1,
@@ -34304,12 +34606,11 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         unit: 5,
         name: "Heidegger",
         topics: [
-          "Heidegger: Problem of Being Buber: Concept of Dialogue and ‘I-Thou’ Relationship Course Outcome: Upon completing the \"Phenomenology and Existentialism\" course, students will have developed a comprehensive understanding of key philosophical concepts and figures within these two significant movements.",
+          "Heidegger: Problem of Being Buber: Concept of Dialogue and ‘I-Thou’ Relationship",
           "They will be equipped to critically analyze foundational texts and ideas, exploring themes such as consciousness, intentionality, and the nature of being.",
           "Students will gain insights into the distinctions between theistic and atheistic existentialism, as well as the interpersonal dimensions of Buber's I-Thou relationship.",
           "Through this exploration, they will learn to apply phenomenological and existential principles to contemporary issues, fostering a deeper appreciation for the complexities of human experience and the ethical considerations that arise in our interactions with others.",
           "This course will cultivate both critical thinking and effective communication skills, preparing students for further philosophical inquiry and reflection.",
-          "CurriCulum for the four-Year undergraduate Programme under the neW eduCation PoliCY",
         ],
       },
     ],
@@ -34318,7 +34619,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "& II (Relevant portions on Specific topics) The Haque, Martinus Nijhoff, 1965.",
       "Robert Solomon: From Rationalism to Existentialism Harpepr and Row Publishers, 1972",
       "Thomas Flynn: Existentialism: A Very Short Introduction",
-      "K. Bhadra: Critical Survey of Phenomenology & Existentialism, ICPR, New Delhi.",
+      "M.K. Bhadra: Critical Survey of Phenomenology & Existentialism, ICPR, New Delhi.",
       "Moran, Dermot: Edmund Husserl: Founder of Phenomenology.",
       "Moran, Dermot: Introduction to Phenomenology, UK: Routledge.",
       "Zahavi, Dan: Husserl’s Phenomenology, Stanford University Press.",
@@ -34326,13 +34627,13 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Jean-Paul Sartre: Transcendence of the Ego, Rutledge, London.",
       "Jean-Paul Sartre: Existentialism and Humanism",
       "Geoffrey C1ive(ed): The Philosophy of Nietzsche, Meridian Publication, USA.",
-      "Buber: I & Thou",
+      "M. Buber: I & Thou",
       "James Mundackle: Man in Dialogue",
       "Franson Manjali (Ed): Nietzsche: Philologist, Philosopher and Cultural Critic, Allied Publishers.",
       "Martin Heidegger: Being and Time Maurice Friedman: Martin Buber: The life of Dialogue, Routledge",
     ],
   },
-  {
+    {
     paper_code: "PHIDSC451",
     paper_name: "PHILOSOPHY OF SCIENCE CONTACT HOUR: 60 FULL MARKS = 100",
     semester: 8,
@@ -34342,6 +34643,8 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     university: "Assam University",
     category: "DSC",
     full_marks: 100,
+    learning_outcomes:
+      "Upon completing the \"Philosophy of Science\" course, students will develop a nuanced understanding of the intricate relationship between philosophical inquiry and scientific practice. They will be equipped to critically evaluate various scientific methods, including Hempel's deductive-nomological model and Feyerabend's perspectives on scientific theories. By examining historical and sociological contexts, students will gain insights into how societal factors influence scientific knowledge. Furthermore, they will enhance their analytical skills, enabling them to engage thoughtfully with contemporary debates in the philosophy of science and appreciate the complexities of scientific reasoning and methodology. Overall, students will emerge with a comprehensive framework for understanding the philosophical dimensions of scientific inquiry.",
     units: [
       {
         unit: 1,
@@ -34354,7 +34657,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         unit: 2,
         name: "Definition of Scientific Explanation Hempel’s Deductive-Nomological Model of Scientific Explanation Explanation and Causality",
         topics: [
-          "Definition of Scientific Explanation Hempel’s Deductive-Nomological Model of Scientific Explanation Explanation and Causality CurriCulum for the four-Year undergraduate Programme under the neW eduCation PoliCY",
+          "Definition of Scientific Explanation Hempel’s Deductive-Nomological Model of Scientific Explanation and Causality",
         ],
       },
       {
@@ -34375,7 +34678,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         unit: 5,
         name: "Paul",
         topics: [
-          "Paul Feyerband’s view on Scientific Theories, Liberalism of Scientific Methods, Epistemological Anarchy Course Outcome: Upon completing the \"Philosophy of Science\" course, students will develop a nuanced understanding of the intricate relationship between philosophical inquiry and scientific practice.",
+          "Paul Feyerband’s view on Scientific Theories, Liberalism of Scientific Methods, Epistemological Anarchy",
           "They will be equipped to critically evaluate various scientific methods, including Hempel's deductive-nomological model and Feyerabend's perspectives on scientific theories.",
           "By examining historical and sociological contexts, students will gain insights into how societal factors influence scientific knowledge.",
           "Furthermore, they will enhance their analytical skills, enabling them to engage thoughtfully with contemporary debates in the philosophy of science and appreciate the complexities of scientific reasoning and methodology.",
@@ -34394,7 +34697,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Nidditch, P. H. Philosophy of Science. OUP. 1968.",
     ],
   },
-  {
+    {
     paper_code: "PHIDSC452",
     paper_name: "COMPARATIVE RELIGION II CONTACT HOUR: 60 FULL MARKS = 100",
     semester: 8,
@@ -34404,6 +34707,8 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     university: "Assam University",
     category: "DSC",
     full_marks: 100,
+    learning_outcomes:
+      "Upon completing the \"Comparative Religion II\" course, students will gain a comprehensive understanding of a wide range of religious traditions, from primitive beliefs to major world religions. They will develop the ability to critically analyze the fundamental concepts, practices, and historical contexts of religions such as Vedic religion, Zoroastrianism, Judaism, Hinduism, Islam, Christianity, Jainism, Buddhism, and Sikhism. By examining the intersections of these faiths, students will appreciate the diversity of religious thought and the commonalities that promote interfaith dialogue. This course will enhance their analytical skills, cultural sensitivity, and ability to engage respectfully with different belief systems, fostering a deeper appreciation for the role of religion in human experience and society.",
     units: [
       {
         unit: 1,
@@ -34437,7 +34742,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         unit: 5,
         name: "Tribal Religion Universal Religion",
         topics: [
-          "Tribal Religion Universal Religion Meeting of Religions Course Outcome: Upon completing the \"Comparative Religion II\" course, students will gain a comprehensive understanding of a wide range of religious traditions, from primitive beliefs to major world religions.",
+          "Tribal Religion Universal Religion Meeting of Religions",
           "They will develop the ability to critically analyze the fundamental concepts, practices, and historical contexts of religions such as Vedic religion, Zoroastrianism, Judaism, Hinduism, Islam, Christianity, Jainism, Buddhism, and Sikhism.",
           "By examining the intersections of these faiths, students will appreciate the diversity of religious thought and the commonalities that promote interfaith dialogue.",
           "This course will enhance their analytical skills, cultural sensitivity, and ability to engage respectfully with different belief systems, fostering a deeper appreciation for the role of religion in human experience and society.",
@@ -34455,7 +34760,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "CurriCulum for the four-Year undergraduate Programme under the neW eduCation PoliCY 8. Tiweri, K.N. Comparative Religion. Motilal Banarsidass. 1983. 9. Mashi, Y. A Comparative Study of Religion. Motilal Banarsidass. 1993. 10. Koshilning Maring, M.K. Tribal Religion: An Analysis of Religion, Beliefs and Practices. Omega Book World. 2021.",
     ],
   },
-  {
+    {
     paper_code: "PHIDSC453",
     paper_name: "PHILOSOPHY OF LANGUAGE CONTACT HOUR: 60 FULL MARKS = 100",
     semester: 8,
@@ -34465,6 +34770,8 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     university: "Assam University",
     category: "DSC",
     full_marks: 100,
+    learning_outcomes:
+      "Upon completing the \"Philosophy of Language\" course, students will develop a deep understanding of the complex relationship between language and reality, informed by both Western and Indian philosophical traditions. They will gain insights into the linguistic turn in philosophy and critically evaluate various theories of meaning, including key concepts from prominent thinkers. By exploring word-meaning relations from diverse perspectives, students will enhance their comparative analytical skills and foster an appreciation for the richness of linguistic thought. Ultimately, they will be equipped to engage thoughtfully with ongoing discussions in the philosophy of language, articulating their own views while respecting diverse philosophical frameworks.",
     units: [
       {
         unit: 1,
@@ -34492,14 +34799,14 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         unit: 4,
         name: "Word-Meaning Relation from Indian Perspective Relation between word and meaning: Sakti, Laksana, Saktigrahopaya",
         topics: [
-          "Word-Meaning Relation from Indian Perspective Relation between word and meaning: Sakti, Laksana, Saktigrahopaya CurriCulum for the four-Year undergraduate Programme under the neW eduCation PoliCY Import of Words: Jatisaktivada, Vyaktisaktivada, Vyakatkritivisistajatisaktivada",
+          "Word-Meaning Relation from Indian Perspective Relation between word and meaning: Sakti, Laksana, Saktigrahopaya Import of Words: Jatisaktivada, Vyaktisaktivada, Vyakatkritivisistajatisaktivada",
         ],
       },
       {
         unit: 5,
         name: "Indian",
         topics: [
-          "Indian Theories of Meaning Conditions of sentence meaning: Akansha, Yogyata and Sannidhi Theories of Meaning: Anvitabhidhanavada, Abhihitanvayavada and Sphotavada Course Outcome: Upon completing the \"Philosophy of Language\" course, students will develop a deep understanding of the complex relationship between language and reality, informed by both Western and Indian philosophical traditions.",
+          "Indian Theories of Meaning Conditions of sentence meaning: Akansha, Yogyata and Sannidhi Theories of Meaning: Anvitabhidhanavada, Abhihitanvayavada and Sphotavada",
           "They will gain insights into the linguistic turn in philosophy and critically evaluate various theories of meaning, including key concepts from prominent thinkers.",
           "By exploring word-meaning relations from diverse perspectives, students will enhance their comparative analytical skills and foster an appreciation for the richness of linguistic thought.",
           "Ultimately, they will be equipped to engage thoughtfully with ongoing discussions in the philosophy of language, articulating their own views while respecting diverse philosophical frameworks.",
@@ -34521,7 +34828,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Semantic Powers, Meaning and the Means of Knowing in Classical Indian Philosophy. Jonardhan Ganeri. OUP. 1999.",
     ],
   },
-  {
+    {
     paper_code: "PHIDSC454",
     paper_name: "INDIAN KNOWLEDGE SYSTEM CONTACT HOUR: 60 FULL MARKS = 100",
     semester: 8,
@@ -34531,6 +34838,8 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     university: "Assam University",
     category: "DSC",
     full_marks: 100,
+    learning_outcomes:
+      "Upon completing the \"Indian Knowledge System\" course, students will gain a comprehensive understanding of the key concepts and philosophical traditions that shape Indian thought. They will develop critical analytical skills to assess and compare various schools of philosophy, including Carvaka, Buddhism, Jainism, Nyaya, Vaisesika, Yoga, Samkhya, Mimamsa, and Vedanta. Students will explore the interconnectedness of epistemology and metaphysics, applying these insights to contemporary issues and ethical discussions. Additionally, they will foster a deeper appreciation for the diversity of Indian philosophical contributions, enhancing their ability to engage in interdisciplinary dialogue and reflective inquiry about knowledge, truth, and existence.",
     units: [
       {
         unit: 1,
@@ -34564,11 +34873,10 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         unit: 5,
         name: "Mimamsa: Sabda Pramana Vedanta",
         topics: [
-          "Mimamsa: Sabda Pramana Vedanta: Definition and Nature of Cit (Consciousness) in Advaita and Visistadvaita Vedanta Course Outcome: Upon completing the \"Indian Knowledge System\" course, students will gain a comprehensive understanding of the key concepts and philosophical traditions that shape Indian thought.",
+          "Mimamsa: Sabda Pramana Vedanta: Definition and Nature of Cit (Consciousness) in Advaita and Visistadvaita Vedanta",
           "They will develop critical analytical skills to assess and compare various schools of philosophy, including Carvaka, Buddhism, Jainism, Nyaya, Vaisesika, Yoga, Samkhya, Mimamsa, and Vedanta.",
           "Students will explore the interconnectedness of epistemology and metaphysics, applying these insights to contemporary issues and ethical discussions.",
           "Additionally, they will foster a deeper appreciation for the diversity of Indian philosophical contributions, enhancing their ability to engage in interdisciplinary dialogue and reflective inquiry about knowledge, truth, and existence.",
-          "CurriCulum for the four-Year undergraduate Programme under the neW eduCation PoliCY",
         ],
       },
     ],
@@ -34589,7 +34897,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Srinivas Rao, Advaita – A Modern Critique, OUP",
     ],
   },
-  {
+    {
     paper_code: "PHIDSM101",
     paper_name: "EPISTEMOLOGYANDMETAPHYSICS (INDIAN)",
     semester: 1,
@@ -34652,7 +34960,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "SrinivasRao,Advaita–AModernCritique,OUP",
     ],
   },
-  {
+    {
     paper_code: "PHIDSM151",
     paper_name: "EPISTEMOLOGYANDMETAPHYSICS (INDIAN)",
     semester: 2,
@@ -34715,7 +35023,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "SrinivasRao,Advaita–AModernCritique,OUP",
     ],
   },
-  {
+    {
     paper_code: "PHIDSM201",
     paper_name: "EPISTEMOLOGYANDMETAPHYSICS (WESTERN)",
     semester: 3,
@@ -34772,7 +35080,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Lemos,Noah.,IntroductiontoTheoryofKnowledge,CambridgeUniversityPress.",
     ],
   },
-  {
+    {
     paper_code: "PHIDSM251",
     paper_name: "LOGIC",
     semester: 4,
@@ -34826,7 +35134,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "BassonandO'Connor(1966)IntroductiontoSymbolicLogic,UniversityTutorialPress.",
     ],
   },
-  {
+    {
     paper_code: "PHIDSM252",
     paper_name: "LOGIC",
     semester: 4,
@@ -34838,30 +35146,30 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     units: [
       {
         unit: 1,
-        name: "NatureofLogic,Truthand Validity KindsofProposition:TraditionalandModern",
+        name: "NatureofLogic, Truthand Validity KindsofProposition: TraditionalandModern",
         topics: [
-          "NatureofLogic,Truthand Validity KindsofProposition:TraditionalandModern",
+          "NatureofLogic, Truthand Validity KindsofProposition: TraditionalandModern",
         ],
       },
       {
         unit: 2,
-        name: "ImmediateInference:Conversion,Obversion,Contraposition Square of Opposition: Traditional, Aristotelian and Boolean",
+        name: "ImmediateInference: Conversion, Obversion, Contraposition Square of Opposition: Traditional, Aristotelian and Boolean",
         topics: [
-          "ImmediateInference:Conversion,Obversion,Contraposition Square of Opposition: Traditional, Aristotelian and Boolean",
+          "ImmediateInference: Conversion, Obversion, Contraposition Square of Opposition: Traditional, Aristotelian and Boolean",
         ],
       },
       {
         unit: 3,
-        name: "MediateInference:CategoricalSyllogism-Copi'ssixrules,FigureandMood Venn diagram techniques for testing syllogism",
+        name: "MediateInference: CategoricalSyllogism-Copi'ssixrules, FigureandMood Venn diagram techniques for testing syllogism",
         topics: [
-          "MediateInference:CategoricalSyllogism-Copi'ssixrules,FigureandMood Venn diagram techniques for testing syllogism",
+          "MediateInference: CategoricalSyllogism-Copi'ssixrules, FigureandMood Venn diagram techniques for testing syllogism",
         ],
       },
       {
         unit: 4,
-        name: "Symbolization,TestingofValidityby Truth-tableMethod,ShorterTruth- tableMethodfor proving Invalidity",
+        name: "Symbolization, TestingofValidityby Truth-tableMethod, ShorterTruth- tableMethodfor proving Invalidity",
         topics: [
-          "Symbolization,TestingofValidityby Truth-tableMethod,ShorterTruth- tableMethodfor proving Invalidity",
+          "Symbolization, TestingofValidityby Truth-tableMethod, ShorterTruth- tableMethodfor proving Invalidity",
         ],
       },
       {
@@ -34880,7 +35188,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "BassonandO'Connor(1966)IntroductiontoSymbolicLogic,UniversityTutorialPress.",
     ],
   },
-  {
+    {
     paper_code: "PHIDSM301",
     paper_name: "ETHICS",
     semester: 5,
@@ -34892,39 +35200,39 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     units: [
       {
         unit: 1,
-        name: "NatureofEthics: ItsConcerns,NormativeEthicsandMeta-Ethics FundamentalConcepts: RightsandDuties,GoodandVirtue,ObjectofMoralJudgment",
+        name: "NatureofEthics: ItsConcerns, NormativeEthicsandMeta-Ethics FundamentalConcepts: RightsandDuties, GoodandVirtue, ObjectofMoralJudgment",
         topics: [
-          "NatureofEthics: ItsConcerns,NormativeEthicsandMeta-Ethics FundamentalConcepts: RightsandDuties,GoodandVirtue,ObjectofMoralJudgment.",
+          "NatureofEthics: ItsConcerns, NormativeEthicsandMeta-Ethics FundamentalConcepts: RightsandDuties, GoodandVirtue, ObjectofMoralJudgment.",
         ],
       },
       {
         unit: 2,
-        name: "TeleologicalEthics: Hedonism,Utilitarianism(BenthamandMill),Savodayaof Gandhi. VirtueEthics: Aristotle–NatureandKinds ofVirtue",
+        name: "TeleologicalEthics: Hedonism, Utilitarianism(BenthamandMill), Savodayaof Gandhi. VirtueEthics: Aristotle–NatureandKinds ofVirtue",
         topics: [
-          "TeleologicalEthics: Hedonism,Utilitarianism(BenthamandMill),Savodayaof Gandhi.",
+          "TeleologicalEthics: Hedonism, Utilitarianism(BenthamandMill), Savodayaof Gandhi.",
           "VirtueEthics: Aristotle–NatureandKinds ofVirtue",
         ],
       },
       {
         unit: 3,
-        name: "Deontological Ethics: Kant–GoodWill,CategoricalImperative. Ethics of Gīta: Swadharma, Niskāma Karma",
+        name: "Deontological Ethics: Kant–GoodWill, CategoricalImperative. Ethics of Gīta: Swadharma, Niskāma Karma",
         topics: [
-          "Deontological Ethics: Kant–GoodWill,CategoricalImperative.",
+          "Deontological Ethics: Kant–GoodWill, CategoricalImperative.",
           "Ethics of Gīta: Swadharma, Niskāma Karma.",
         ],
       },
       {
         unit: 4,
-        name: "Hindu Ethics: Puruṣārtha:FourSupremeEndsofHumanLife Buddhist Ethics: Theory of Action, The Concept of Bodhisattva Jaina Ethics: Ahimsa, Panchaseel",
+        name: "Hindu Ethics: Puruṣārtha: FourSupremeEndsofHumanLife Buddhist Ethics: Theory of Action, The Concept of Bodhisattva Jaina Ethics: Ahimsa, Panchaseel",
         topics: [
-          "Hindu Ethics: Puruṣārtha:FourSupremeEndsofHumanLife Buddhist Ethics: Theory of Action, The Concept of Bodhisattva Jaina Ethics: Ahimsa, Panchaseel",
+          "Hindu Ethics: Puruṣārtha: FourSupremeEndsofHumanLife Buddhist Ethics: Theory of Action, The Concept of Bodhisattva Jaina Ethics: Ahimsa, Panchaseel",
         ],
       },
       {
         unit: 5,
-        name: "DefinitionandScopeofApplied Ethics Environmental Ethics: Anthropocentrism and Eco-centrism Theories of Punishment: Retributive,DeterrentandReformative",
+        name: "DefinitionandScopeofApplied Ethics Environmental Ethics: Anthropocentrism and Eco-centrism Theories of Punishment: Retributive, DeterrentandReformative",
         topics: [
-          "DefinitionandScopeofApplied Ethics Environmental Ethics: Anthropocentrism and Eco-centrism Theories of Punishment: Retributive,DeterrentandReformative",
+          "DefinitionandScopeofApplied Ethics Environmental Ethics: Anthropocentrism and Eco-centrism Theories of Punishment: Retributive, DeterrentandReformative",
         ],
       },
     ],
@@ -34946,7 +35254,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Bilimoria,P.,IndianEthics,OUP,Vol.2",
     ],
   },
-  {
+    {
     paper_code: "PHIDSM302",
     paper_name: "ETHICS",
     semester: 5,
@@ -34958,39 +35266,39 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     units: [
       {
         unit: 1,
-        name: "NatureofEthics: ItsConcerns,NormativeEthicsandMeta-Ethics FundamentalConcepts: RightsandDuties,GoodandVirtue,ObjectofMoralJudgment",
+        name: "NatureofEthics: ItsConcerns, NormativeEthicsandMeta-Ethics FundamentalConcepts: RightsandDuties, GoodandVirtue, ObjectofMoralJudgment",
         topics: [
-          "NatureofEthics: ItsConcerns,NormativeEthicsandMeta-Ethics FundamentalConcepts: RightsandDuties,GoodandVirtue,ObjectofMoralJudgment.",
+          "NatureofEthics: ItsConcerns, NormativeEthicsandMeta-Ethics FundamentalConcepts: RightsandDuties, GoodandVirtue, ObjectofMoralJudgment.",
         ],
       },
       {
         unit: 2,
-        name: "TeleologicalEthics: Hedonism,Utilitarianism(BenthamandMill),Savodayaof Gandhi. VirtueEthics: Aristotle–NatureandKinds ofVirtue",
+        name: "TeleologicalEthics: Hedonism, Utilitarianism(BenthamandMill), Savodayaof Gandhi. VirtueEthics: Aristotle–NatureandKinds ofVirtue",
         topics: [
-          "TeleologicalEthics: Hedonism,Utilitarianism(BenthamandMill),Savodayaof Gandhi.",
+          "TeleologicalEthics: Hedonism, Utilitarianism(BenthamandMill), Savodayaof Gandhi.",
           "VirtueEthics: Aristotle–NatureandKinds ofVirtue",
         ],
       },
       {
         unit: 3,
-        name: "Deontological Ethics: Kant–GoodWill,CategoricalImperative. Ethics of Gīta: Swadharma, Niskāma Karma",
+        name: "Deontological Ethics: Kant–GoodWill, CategoricalImperative. Ethics of Gīta: Swadharma, Niskāma Karma",
         topics: [
-          "Deontological Ethics: Kant–GoodWill,CategoricalImperative.",
+          "Deontological Ethics: Kant–GoodWill, CategoricalImperative.",
           "Ethics of Gīta: Swadharma, Niskāma Karma.",
         ],
       },
       {
         unit: 4,
-        name: "HinduEthics: Puruṣārtha:Thenotionof Dharma Buddhist Ethics: TheoryofAction,TheConceptofBodhisattva Jaina Ethics: Ahimsa, Panchaseel",
+        name: "HinduEthics: Puruṣārtha: Thenotionof Dharma Buddhist Ethics: TheoryofAction, TheConceptofBodhisattva Jaina Ethics: Ahimsa, Panchaseel",
         topics: [
-          "HinduEthics: Puruṣārtha:Thenotionof Dharma Buddhist Ethics: TheoryofAction,TheConceptofBodhisattva Jaina Ethics: Ahimsa, Panchaseel",
+          "HinduEthics: Puruṣārtha: Thenotionof Dharma Buddhist Ethics: TheoryofAction, TheConceptofBodhisattva Jaina Ethics: Ahimsa, Panchaseel",
         ],
       },
       {
         unit: 5,
-        name: "DefinitionandScopeofApplied Ethics Environmental Ethics: Anthropocentrism and Eco-centrism Theories of Punishment: Retributive,DeterrentandReformative",
+        name: "DefinitionandScopeofApplied Ethics Environmental Ethics: Anthropocentrism and Eco-centrism Theories of Punishment: Retributive, DeterrentandReformative",
         topics: [
-          "DefinitionandScopeofApplied Ethics Environmental Ethics: Anthropocentrism and Eco-centrism Theories of Punishment: Retributive,DeterrentandReformative",
+          "DefinitionandScopeofApplied Ethics Environmental Ethics: Anthropocentrism and Eco-centrism Theories of Punishment: Retributive, DeterrentandReformative",
         ],
       },
     ],
@@ -35012,7 +35320,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Bilimoria,P.,IndianEthics,OUP,Vol.2",
     ],
   },
-  {
+    {
     paper_code: "PHIDSM351",
     paper_name: "EPISTEMOLOGYANDMETAPHYSICS (WESTERN)",
     semester: 6,
@@ -35024,37 +35332,37 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     units: [
       {
         unit: 1,
-        name: "MeaningandScopeofPhilosophy,Metaphysics,Epistemology,Axiology,ConceptofApplied Philosophy",
+        name: "MeaningandScopeofPhilosophy, Metaphysics, Epistemology, Axiology, ConceptofApplied Philosophy",
         topics: [
-          "MeaningandScopeofPhilosophy,Metaphysics,Epistemology,Axiology,ConceptofApplied Philosophy",
+          "MeaningandScopeofPhilosophy, Metaphysics, Epistemology, Axiology, ConceptofApplied Philosophy",
         ],
       },
       {
         unit: 2,
-        name: "Plato:TheSocraticInfluence,TheoryofKnowledgeandIdeas Aristotle: Critique of Plato, Form and Matter, Causation",
+        name: "Plato: TheSocraticInfluence, TheoryofKnowledgeandIdeas Aristotle: Critique of Plato, Form and Matter, Causation",
         topics: [
-          "Plato:TheSocraticInfluence,TheoryofKnowledgeandIdeas Aristotle: Critique of Plato, Form and Matter, Causation",
+          "Plato: TheSocraticInfluence, TheoryofKnowledgeandIdeas Aristotle: Critique of Plato, Form and Matter, Causation",
         ],
       },
       {
         unit: 3,
-        name: "TheoriesofKnowledge:Rationalism,Empiricism,Kant’sCriticalTheory,Intuitionism",
+        name: "TheoriesofKnowledge: Rationalism, Empiricism, Kant’sCriticalTheory, Intuitionism",
         topics: [
-          "TheoriesofKnowledge:Rationalism,Empiricism,Kant’sCriticalTheory,Intuitionism.",
+          "TheoriesofKnowledge: Rationalism, Empiricism, Kant’sCriticalTheory, Intuitionism.",
         ],
       },
       {
         unit: 4,
-        name: "Realism:NaïveRealism,Representationalism,Neo-CriticalRealism Idealism:SubjectiveIdealismofBerkeley,ObjectiveIdealismofHegel",
+        name: "Realism: NaïveRealism, Representationalism, Neo-CriticalRealism Idealism: SubjectiveIdealismofBerkeley, ObjectiveIdealismofHegel",
         topics: [
-          "Realism:NaïveRealism,Representationalism,Neo-CriticalRealism Idealism:SubjectiveIdealismofBerkeley,ObjectiveIdealismofHegel",
+          "Realism: NaïveRealism, Representationalism, Neo-CriticalRealism Idealism: SubjectiveIdealismofBerkeley, ObjectiveIdealismofHegel",
         ],
       },
       {
         unit: 5,
-        name: "Substance,Space,Universals,TimeCausality(Hume)",
+        name: "Substance, Space, Universals, TimeCausality(Hume)",
         topics: [
-          "Substance,Space,Universals,TimeCausality(Hume)",
+          "Substance, Space, Universals, TimeCausality(Hume)",
         ],
       },
     ],
@@ -35069,7 +35377,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Lemos,Noah.,IntroductiontoTheoryofKnowledge,CambridgeUniversityPress.",
     ],
   },
-  {
+    {
     paper_code: "PHIDSM401",
     paper_name: "PHILOSOPHYOFRELIGION",
     semester: 7,
@@ -35081,37 +35389,37 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     units: [
       {
         unit: 1,
-        name: "PhilosophyofReligion:Natureand Concern",
+        name: "PhilosophyofReligion: Natureand Concern",
         topics: [
-          "PhilosophyofReligion:Natureand Concern",
+          "PhilosophyofReligion: Natureand Concern",
         ],
       },
       {
         unit: 2,
-        name: "Religion andMorality,ScienceandReligion",
+        name: "Religion andMorality, ScienceandReligion",
         topics: [
-          "Religion andMorality,ScienceandReligion",
+          "Religion andMorality, ScienceandReligion",
         ],
       },
       {
         unit: 3,
-        name: "TheoriesoftheoriginofReligion:AnthropologicalandPsychological",
+        name: "TheoriesoftheoriginofReligion: AnthropologicalandPsychological",
         topics: [
-          "TheoriesoftheoriginofReligion:AnthropologicalandPsychological",
+          "TheoriesoftheoriginofReligion: AnthropologicalandPsychological",
         ],
       },
       {
         unit: 4,
-        name: "ArgumentsfortheExistenceofGod:Ontological,Cosmological,TeleologicalandMoral",
+        name: "ArgumentsfortheExistenceofGod: Ontological, Cosmological, TeleologicalandMoral",
         topics: [
-          "ArgumentsfortheExistenceofGod:Ontological,Cosmological,TeleologicalandMoral",
+          "ArgumentsfortheExistenceofGod: Ontological, Cosmological, TeleologicalandMoral",
         ],
       },
       {
         unit: 5,
-        name: "ProblemofEvil,Faith,ReasonandRevelation",
+        name: "ProblemofEvil, Faith, ReasonandRevelation",
         topics: [
-          "ProblemofEvil,Faith,ReasonandRevelation.",
+          "ProblemofEvil, Faith, ReasonandRevelation.",
         ],
       },
     ],
@@ -35126,7 +35434,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Tillich,P.,DynamicsofFaith,AllenandUnwin",
     ],
   },
-  {
+    {
     paper_code: "PHIDSM451",
     paper_name: "SOCIALANDPOLITICALPHILOSOPHY",
     semester: 8,
@@ -35138,37 +35446,37 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     units: [
       {
         unit: 1,
-        name: "SocialandPoliticalPhilosophy:Scopeand Concerns:Its relationtoSociologyandEthics",
+        name: "SocialandPoliticalPhilosophy: Scopeand Concerns: Its relationtoSociologyandEthics",
         topics: [
-          "SocialandPoliticalPhilosophy:Scopeand Concerns:Its relationtoSociologyandEthics",
+          "SocialandPoliticalPhilosophy: Scopeand Concerns: Its relationtoSociologyandEthics",
         ],
       },
       {
         unit: 2,
-        name: "Society,NationandState",
+        name: "Society, NationandState",
         topics: [
-          "Society,NationandState",
+          "Society, NationandState",
         ],
       },
       {
         unit: 3,
-        name: "SocialProgress,Reform,Revolution,Democracy,Secularism",
+        name: "SocialProgress, Reform, Revolution, Democracy, Secularism",
         topics: [
-          "SocialProgress,Reform,Revolution,Democracy,Secularism",
+          "SocialProgress, Reform, Revolution, Democracy, Secularism",
         ],
       },
       {
         unit: 4,
-        name: "RelationbetweenaIndividualandSociety:Individualism,Collectivism,SocialContract Theory",
+        name: "RelationbetweenaIndividualandSociety: Individualism, Collectivism, SocialContract Theory",
         topics: [
-          "RelationbetweenaIndividualandSociety:Individualism,Collectivism,SocialContract Theory",
+          "RelationbetweenaIndividualandSociety: Individualism, Collectivism, SocialContract Theory",
         ],
       },
       {
         unit: 5,
-        name: "Justice,Liberty,Equality,HumanRights; Terrorism and Insurgency",
+        name: "Justice, Liberty, Equality, HumanRights; Terrorism and Insurgency",
         topics: [
-          "Justice,Liberty,Equality,HumanRights",
+          "Justice, Liberty, Equality, HumanRights",
           "Terrorism and Insurgency",
         ],
       },
@@ -35187,7 +35495,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Bhargava,RajeevandAshokAcharyaEds.,(2008),PoliticalTheory:AnIntroduction,New Delhi: Pearson Publisher",
     ],
   },
-  {
+    {
     paper_code: "PHIIDC101",
     paper_name: "Applied Ethics",
     semester: 1,
@@ -35229,7 +35537,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         unit: 5,
         name: "Corporate Ethics: Ethics of Business, Corporate and Social Responsibility",
         topics: [
-          "Corporate Ethics: Ethics of Business, Corporate and Social Responsibility",
+          "Corporate Ethics of Business, Corporate and Social Responsibility",
         ],
       },
     ],
@@ -35244,7 +35552,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "________________",
     ],
   },
-  {
+    {
     paper_code: "PHIIDC151",
     paper_name: "________________",
     semester: 2,
@@ -35297,7 +35605,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "________________",
     ],
   },
-  {
+    {
     paper_code: "PHIIDC201",
     paper_name: "Gender Ethics",
     semester: 3,
@@ -35318,7 +35626,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         unit: 2,
         name: "Gender Inequality: Sex and Gender, Meaning and Definition of the Concept, Concept of Masculinity and Femininity",
         topics: [
-          "Gender Inequality: Sex and Gender, Meaning and Definition of the Concept, Concept of Masculinity and Femininity",
+          "Gender Inequality: Sex and Gender, Meaning and Definition of the Concept of Masculinity and Femininity",
         ],
       },
       {
@@ -35352,7 +35660,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Relevant Chapter from Encyclopaedia of Environmental Ethics and Philosophy. Vol. 1. Edited by J. Baird Callicott and Robert Frodeman. USA: Macmillan Reference (A Part of Gale Cengage Learning). ** Relevant Web-pages from Stanford Encyclopaedia of Philosophy.",
     ],
   },
-  {
+    {
     paper_code: "PHISEC101T",
     paper_name: "LOGIC – I (ARISTOTELIAN LOGIC) CREDIT = 3",
     semester: 1,
@@ -35362,6 +35670,8 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     university: "Assam University",
     category: "SEC",
     full_marks: 100,
+    learning_outcomes:
+      "Upon successful completion of the course, students will have a solid understanding of the principles and concepts of Aristotelian Logic, and will have developed advanced critical thinking skills necessary for evaluating the logical structure of arguments. They will be adept at identifying fallacies, constructing valid reasoning, and assessing the validity of arguments based on Aristotelian logical principles. Moreover, students will possess the necessary knowledge and skills to pursue advance logical studies in the fields of symbolic logic, informal logic, philosophical logic, and the like.",
     units: [
       {
         unit: 1,
@@ -35396,7 +35706,6 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         name: "Copi’s Six",
         topics: [
           "Copi’s Six Rules and Venn Diagram Technique for Testing Syllogism.",
-          "Course Outcome: Upon successful completion of the course, students will have a solid understanding of the principles and concepts of Aristotelian Logic, and will have developed advanced critical thinking skills necessary for evaluating the logical structure of arguments.",
           "They will be adept at identifying fallacies, constructing valid reasoning, and assessing the validity of arguments based on Aristotelian logical principles.",
           "Moreover, students will possess the necessary knowledge and skills to pursue advance logical studies in the fields of symbolic logic, informal logic, philosophical logic, and the like.",
         ],
@@ -35409,7 +35718,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Copi, I. M., Symbolic Logic (Latest Edition)",
     ],
   },
-  {
+    {
     paper_code: "PHISEC151T",
     paper_name: "LOGIC – II (MODERN LOGIC) CREDIT = 3",
     semester: 2,
@@ -35419,6 +35728,8 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     university: "Assam University",
     category: "SEC",
     full_marks: 100,
+    learning_outcomes:
+      "Upon successful completion of this course, students will be able to analyse complex arguments, identify fallacies, and assess the validity and soundness of deductive and inductive reasoning. Students will have gained expertise in various proof techniques, such as, natural deduction, truth-table techniques, probability calculation, etc. Overall, this course will equip students with advanced logical reasoning skills, critical thinking abilities, and a deep understanding of modern symbolic logic.",
     units: [
       {
         unit: 1,
@@ -35450,9 +35761,8 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       },
       {
         unit: 5,
-        name: "Science and Hypothesis Course Outcome",
+        name: "Science and Hypothesis",
         topics: [
-          "Science and Hypothesis Course Outcome: Upon successful completion of this course, students will be able to analyse complex arguments, identify fallacies, and assess the validity and soundness of deductive and inductive reasoning.",
           "Students will have gained expertise in various proof techniques, such as, natural deduction, truth-table techniques, probability calculation, etc.",
           "Overall, this course will equip students with advanced logical reasoning skills, critical thinking abilities, and a deep understanding of modern symbolic logic.",
         ],
@@ -35460,13 +35770,13 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     ],
     reference_books: [
       "• I. M. Copi and Cohen. An Introduction to Logic, Macmillan",
-      "Copi, Symbolic Logic, Macmillan",
+      "I. M. Copi, Symbolic Logic, Macmillan",
       "Pattrick Suppes, Introduction to Logic",
       "W. V. Quine, Methods of Logic, Harvard University Press",
       "Richard Jeffrey, Formal Logic: Its Scope and Limits",
     ],
   },
-  {
+    {
     paper_code: "PHISEC201T",
     paper_name: "ACADEMIC WRITING AND RESEARCH ETHICS CREDIT = 3",
     semester: 3,
@@ -35476,6 +35786,8 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     university: "Assam University",
     category: "SEC",
     full_marks: 100,
+    learning_outcomes:
+      "Upon completion of the \"Academic Writing and Research Ethics\" course, students will be proficient in producing high-quality academic writings, demonstrating a thorough understanding of advanced research methodologies and ethical practices. They will be equipped to design, conduct, and present research projects with integrity, critically evaluate sources, and avoid common pitfalls such as plagiarism and data fabrication or falsification. Furthermore, students will be adept at effectively communicating their research findings to both academic and non-academic audiences, showcasing their ability to engage with complex ideas and contribute meaningfully to their respective fields.",
     units: [
       {
         unit: 1,
@@ -35510,7 +35822,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         unit: 5,
         name: "Research Ethics: Ethical",
         topics: [
-          "Research Ethics: Ethical Guidelines in Research Publication Ethics: Falsification, Fabrication and Plagiarism Course Outcome: Upon completion of the \"Academic Writing and Research Ethics\" course, students will be proficient in producing high-quality academic writings, demonstrating a thorough understanding of advanced research methodologies and ethical practices.",
+          "Research Ethics: Ethical Guidelines in Research Publication Ethics: Falsification, Fabrication and Plagiarism",
           "They will be equipped to design, conduct, and present research projects with integrity, critically evaluate sources, and avoid common pitfalls such as plagiarism and data fabrication or falsification.",
           "Furthermore, students will be adept at effectively communicating their research findings to both academic and non-academic audiences, showcasing their ability to engage with complex ideas and contribute meaningfully to their respective fields.",
         ],
@@ -35532,16 +35844,20 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Young, Pauline V. and Calin F. Schmid. Scientific Social Survey and Research. New Delhi: Prentice Hall of India Pvt. Ltd., 1975. NOTE: The Practical Examination for SEC papers (for Semesters I and II) will include solving of logical problems using Venn Diagram Technique, Truth-Table Methods, Formal Proof of Validity, etc. or any other topic from within the syllabi as deemed fit by the concerned department. For 3rd Semester SEC Practical Examination, the Digital Skills of the students are to be tested by analysing their ability to execute the topics of the syllabus using M.S. Office Word.",
     ],
   },
-  {
+    {
     paper_code: "PHYSEC101",
     paper_name: "PART-A: WORKSHOP SKILL",
     semester: 1,
     subject: "Physics",
-    credits: 0,
+    credits: 3,
     programme: "FYUGP",
     university: "Assam University",
     category: "SEC",
     full_marks: 100,
+    course_objective:
+      "The aim of this course is to enable the students to familiar and experience with various mechanical and electrical tools through hands-on mode.",
+    learning_outcomes:
+      "At the end of this course the students are expected to develop theoretical knowledge on various workshop skills such as mechanical skills, machining process, electrical skills and electronic skills along with their hand on experience.",
     units: [
       {
         unit: 1,
@@ -35580,7 +35896,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       },
       {
         unit: 4,
-        name: "Electrical and Electronic Skill Multimeter,",
+        name: "Electrical and Electronic Skill",
         lectures: 7,
         topics: [
           "Electrical and Electronic Skill Multimeter, Use of Multimeter as ammeter, voltmeter and ohmmeter.",
@@ -35592,13 +35908,13 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       },
       {
         unit: 5,
-        name: "Introduction to prime movers st nd rd",
+        name: "Introduction to prime movers",
         lectures: 5,
         topics: [
-          "Introduction to prime movers st nd rd Principle of Lever Mechanism, 11° ,2 ,2\"4 and 3\" kind of lever with examples, Lifting of heavy weight using lever, gear system, Fixing of gears with motor axel, wheel, Braking systems, pulleys.",
-          "Working principle of (5 Lectures) of power generation systems.",
-          "Page | 66 LAB: PART-B: 30 hours.",
-          "(Practical /Project/Field work): practicals: Following are the lists of ofpracticals:",
+          "Introduction to prime movers Principle of Lever Mechanism, 1st ,2nd and 3rd kind of lever with examples, Lifting of heavy weight using lever, gear system, Fixing of gears with motor axel, wheel, Braking systems, pulleys.",
+          "Working principle of power generation systems.",
+          "LAB: PART-B: 30 hours.",
+          "(Practical /Project/Field work): The following is the list of practicals:",
           "Cutting of a metal sheet using blade to give a symmetrical shape.",
           "Drilling of holes of different diameter in metal sheet and wooden block.",
           "Soldering of electrical circuits having discrete components (R, L, C and diode) and ICs on PCB.",
@@ -35609,33 +35925,35 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       },
     ],
     reference_books: [
-      "– S. Chand and Company. A text book in Electrical Technology - B L Theraja —",
-      "Performance and design of – M.G. Say, ELBS Edn. of AC machines —",
+      "A text book in Electrical Technology - B L Theraja – S. Chand and Company.",
+      "Performance and design of AC machines – M.G. Say, ELBS Edn.",
       "Mechanical workshop practice, K.C. John, 2010, PHI Learning Pvt. Ltd.",
-      "rd Workshop Processes, Practices and Materials, Bruce J Black 2005, 33 Edn., Editor Newnes [ISBN: 0750660732].",
-      "New Engineering Technology, Lawrence Smyth/Liam Hennessy, The Educational Company of",
-      "Ireland [ISBN: 0861674480].",
-      "https://ncert.nic.in/vocational/pdf/kvcj3103.pdf https://ncert.nic.in/vocational/pdf/kvcj3 103.pdf",
-      "SEMESTER-II SEMESTER-T",
+      "Workshop Processes, Practices and Materials, Bruce J Black 2005, 3rdEdn., Editor Newnes [ISBN: 0750660732].",
+      "New Engineering Technology, Lawrence Smyth/Liam Hennessy, The Educational Company of Ireland [ISBN: 0861674480].",
+      "https://ncert.nic.in/vocational/pdf/kvcj3103.pdf",
     ],
   },
-  {
+    {
     paper_code: "PHYSEC151",
     paper_name: "PART-A: ELECTRICAL CIRCUITS AND SAFETY",
     semester: 2,
     subject: "Physics",
-    credits: 0,
+    credits: 3,
     programme: "FYUGP",
     university: "Assam University",
     category: "SEC",
     full_marks: 100,
+    course_objective:
+      "The aim of this course is to enable the students to design and trouble shoots the electrical circuits, networks and appliances through hands-on mode.",
+    learning_outcomes:
+      "At the end of this course the students are expected to get acquainted with the theoretical knowledge on various electrical circuits and their safety measures along hands-on learning.",
     units: [
       {
         unit: 1,
-        name: "Basic Electricity Principles: Voltage, Current,",
+        name: "Basic Electricity Principles",
         lectures: 6,
         topics: [
-          "Basic Electricity Principles: Voltage, Current, Resistance, and Power.",
+          "Basic Electricity Principles Basic Electricity Principles: Voltage, Current, Resistance, and Power.",
           "Ohm's law.",
           "Series, parallel and series-parallel combinations of resistances and voltages.",
           "KCL & KVL.",
@@ -35649,20 +35967,20 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         name: "Electrical Wiring Components",
         lectures: 6,
         topics: [
-          "Electrical Wiring Components:: Wiring materials and its types with examples.",
+          "Electrical Wiring Components Electrical Wiring Components: Wiring materials and its types with examples.",
           "Different types of conductors and cables.",
           "Basics of wiring-Star and delta connection.",
-          "Various wiring Accessories like Switches (1 (1 way, 2 way and Intermediate), Holder, ceiling rose, Socket plug, Main switch.",
+          "Various wiring Accessories like Switches (1 way, 2 way and Intermediate), Holder, ceiling rose, Socket plug, Main switch.",
           "Advantages & disadvantages of casing-capping wiring.",
           "Advantages and disadvantage of conduit wiring and concealed wiring.",
         ],
       },
       {
         unit: 3,
-        name: "Electrical",
+        name: "Electrical Drawing and Symbols",
         lectures: 7,
         topics: [
-          "Electrical Drawing and Symbols: Main electric circuit elements and their combination.",
+          "Electrical Drawing and Symbols Electrical Drawing and Symbols: Main electric circuit elements and their combination.",
           "Rules to analyze DC sourced electrical circuits.",
           "Current and voltage drop across the DC circuit elements.",
           "Power factor.",
@@ -35675,7 +35993,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
           "Generators and Transformers: DC Power sources.",
           "AC/DC generators.",
           "Inductance, capacitance and impedance.",
-          "Operation of (7 Lectures) of transformers.",
+          "Operation of transformers.",
         ],
       },
       {
@@ -35683,26 +36001,26 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         name: "Electric Motors",
         lectures: 5,
         topics: [
-          "Electric Motors: Single-phase and three-phase AC motors.",
+          "Electric Motors Electric Motors: Single-phase and three-phase AC motors.",
           "Basic design.",
           "Speed & power of ac motor.",
           "Solid State Devices: Resistors, inductors and capacitors.",
           "Response of inductors and capacitors with DC or AC sources.",
-          "Diode, half (5 Lectures) half & full wave rectifiers, filter circuits.",
+          "Diode, half & full wave rectifiers, filter circuits.",
           "LED.",
         ],
       },
       {
         unit: 5,
-        name: "Electrical",
+        name: "Electrical Hazards and safety",
         lectures: 6,
         topics: [
-          "Electrical Hazards and safety: Hazards of electricity and its various types, effects of electricity on the human body, Types of Overcurrent (Overload and fault), Protective devices such as Fuses, Circuit breake rs, MCB, RCCB & DP isolator along with their functions.",
-          "Concept of breakers, grounding, short circuit and its prevention.",
-          "(6 Lectures) Page | 68 LAB: PART-B: 30 hours.",
-          "(Practical/Project/ Field work): practicals: Following are the lists of ofpracticals:",
+          "Electrical Hazards and safety Electrical Hazards and safety: Hazards of electricity and its various types, effects of electricity on the human body, Types of Overcurrent (Overload and fault), Protective devices such as Fuses, Circuit breakers, MCB, RCCB & DP isolator along with their functions.",
+          "Concept of grounding, short circuit and its prevention.",
+          "LAB: PART-B: 30 hours.",
+          "(Practical/Project/Field work): The following is the list of practicals:",
           "To use digital multimeter for measuring voltages, currents, resistances.",
-          "2 To measure the phase difference and frequency using CRO.",
+          "To measure the phase difference and frequency using CRO.",
           "To study the LCR bridge and determine the value of given components.",
           "To observe the loading effect of a multimeter while measuring voltage across a low resistance and high resistance.",
           "To observe the limitations of a multimeter for measuring high frequency voltage and currents.",
@@ -35710,24 +36028,27 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       },
     ],
     reference_books: [
-      "A text book in Electrical Technology - B L Theraja - SS Chand & Co.",
+      "A text book in Electrical Technology - B L Theraja - S Chand & Co.",
       "A text book of Electrical Technology - A K Theraja.",
       "Performance and design of AC machines - M G Say ELBS Edn.",
-      "https://www.ittchoudwar.org/upload/1st_sem_Basic_Electrical.pdf https://www.ittchoudwar.org/upload/Ist_sem_Basic_Electrical.pdf",
-      "https://www.labtrain.noaa.gov/osha600/refer/menu12a.pdf https://www.labtrain.noaa.gov/osha600/refer/menu 1 2a.pdf",
-      "SEMESTER-III",
+      "https://www.ittchoudwar.org/upload/1st_sem_Basic_Electrical.pdf",
+      "https://www.labtrain.noaa.gov/osha600/refer/menu12a.pdf",
     ],
   },
-  {
+    {
     paper_code: "PHYSEC201",
     paper_name: "PART-A: PART-A: RENEWABLE ENERGY AND ENERGY HARVESTING",
     semester: 3,
     subject: "Physics",
-    credits: 0,
+    credits: 3,
     programme: "FYUGP",
     university: "Assam University",
     category: "SEC",
     full_marks: 100,
+    course_objective:
+      "The aim of this course is to impart theoretical knowledge on various energy sources and their harvesting techniques along with the exposure of hands-on learning.",
+    learning_outcomes:
+      "At the end of this course the students are expected to get acquainted with the theoretical knowledge on various energy sources such as Fossil fuels, Solar energy, Wind energy, Ocean Energy, Geothermal Energy, Piezoelectric energy along with energy harvesting techniques through the exposure of hands-on learning.",
     units: [
       {
         unit: 1,
@@ -35743,10 +36064,10 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       },
       {
         unit: 2,
-        name: "Fossil fuels and Alternate",
+        name: "Fossil fuels and Alternate Sources of energy",
         lectures: 7,
         topics: [
-          "Fossil fuels and Alternate Sources of energy: Energy consumption in various sectors.",
+          "Fossil fuels and Alternate Sources of energy consumption in various sectors.",
           "Fossil fuels and their classifications.",
           "Advantages and disadvantages of fossil fuels.",
           "Nuclear fuel and its types.",
@@ -35762,54 +36083,51 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         name: "Solar energy",
         lectures: 5,
         topics: [
-          "Solar energy: Solar energy and its origin (pp-cycle).",
+          "Solar energy Solar energy and its origin (pp-cycle).",
           "Importance of solar energy, storage of solar energy, solar pond, non-convective solar pond, applications of solar pond and solar energy, solar water heater, flat plate collector, solar distillation, solar cooker, solar green houses, solar cell.",
-          "Need and characteristics of (5 Lectures) of photovoltaic (PV) systems.",
+          "Need and characteristics of photovoltaic (PV) systems.",
         ],
       },
       {
         unit: 4,
-        name: "Wind",
+        name: "Wind Energy harvesting",
         lectures: 5,
         topics: [
-          "Wind Energy harvesting: Fundamentals of Wind energy, Wind speed and power relation, Wind Turbines and different electrical machines in wind turbines.",
+          "Wind Energy harvesting Wind Energy harvesting: Fundamentals of Wind energy, Wind speed and power relation, Wind Turbines and different electrical machines in wind turbines.",
           "Ocean Energy: Ocean Energy Potential against Wind and Solar, Wave Characteristics and Statistics, Wave Energy Devices.",
           "Tide characteristics and Statistics, Tide Energy Technologies, Ocean Thermal Energy.",
         ],
       },
       {
         unit: 5,
-        name: "Geothermal Energy: Geothermal Resources, Geothermal Technologies. Hydro Energy",
+        name: "Geothermal Energy",
         lectures: 7,
         topics: [
-          "Geothermal Energy: Geothermal Resources, Geothermal Technologies.",
+          "Geothermal Energy Geothermal Energy: Geothermal Resources, Geothermal Technologies.",
           "Hydro Energy: Hydropower resources, hydropower technologies, environmental impact of hydro power sources.",
           "Piezoelectric Energy harvesting: Introduction, Physics and characteristics of piezoelectric effect, materials and mathematical description of piezoelectricity, Piezoelectric parameters, Piezoelectric energy harvesting applications.",
-          "(7 Lectures) Page || 70 LAB: PART-B: 30 hours.",
-          "(Practical/Project/ Field work): practicals: Following are the lists of ofpracticals:",
+          "LAB: PART-B: 30 hours.",
+          "(Practical/Project/Field work): The following is the list of practicals:",
           "To study the voltage and current of solar cells in series.",
-          "2 To study the voltage and current of solar cells in parallel.",
+          "To study the voltage and current of solar cells in parallel.",
           "To calculate the efficiency of a solar cell.",
-          "4 To study the application of solar cells for providing electrical energy to the domestic",
-          "appliances.",
-          "Nn",
+          "To study the application of solar cells for providing electrical energy to the domestic appliances.",
           "To study the conversion of vibration to voltage using piezoelectric materials.",
           "To study the conversion of thermal energy into voltage using thermoelectric modules.",
         ],
       },
     ],
     reference_books: [
-      "Non-conventional energy sources - G.D Rai - Khanna Publishers, New Delhi.",
+      "Non-conventional energy sources - G. D Rai - Khanna Publishers, New Delhi.",
       "Solar energy - M P Agarwal - S Chand and Co. Ltd.",
-      "Solar energy - Suhas P Sukhative, Tata McGraw-- Hill Publishing Company Ltd.",
+      "Solar energy - Suhas P Sukhative, Tata McGraw - Hill Publishing Company Ltd.",
       "Godfrey Boyle, “Renewable Energy, Power for a sustainable future”, 2004, Oxford University Press, in association with The Open University.",
       "Dr. P Jayakumar, Solar Energy: Resource Assesment Handbook, 2009.",
-      "J. Balfour, M.Shaw and S. Jarosek, Photovoltaics, Lawrence J Goodrich (USA).",
-      "http://en.wikipedia.org/wiki/Renewable_energy.",
-      "________________",
+      "J. Balfour, M. Shaw and S. Jarosek, Photovoltaics, Lawrence J Goodrich (USA).",
+      "http://en.wikipedia.org/wiki/Renewable_energy. SYLLABI OF PHYSICS IDC PAPERS",
     ],
   },
-  {
+    {
     paper_code: "POLDSC101T",
     paper_name: "INTRODUCTION TO POLITICAL THEORY Full marks- 100",
     semester: 1,
@@ -35881,7 +36199,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Mazumder, Narayan C. (2018). Introduction to Political Theory. Amardeep Publications",
     ],
   },
-  {
+    {
     paper_code: "POLDSC102T",
     paper_name: "INDIAN GOVERNMENT & POLITICS Full marks- 100",
     semester: 1,
@@ -35947,7 +36265,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Mazumder, Narayan C. (2014). Government and Politics in India. Amardeep Publications",
     ],
   },
-  {
+    {
     paper_code: "POLDSC151T",
     paper_name: "POLITICAL THEORY – CONCEPTS AND DEBATES Full marks- 100",
     semester: 2,
@@ -36011,7 +36329,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Johari, Gupta (2020-21). Political Theory- Concepts & Debates. Vishal Publishing Co",
     ],
   },
-  {
+    {
     paper_code: "POLDSC152T",
     paper_name: "POLITICAL PROCESS IN INDIA Full marks- 100",
     semester: 2,
@@ -36077,7 +36395,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Mazumder, Narayan C. (2019). Indian Government and Politics. Amardeep Publications",
     ],
   },
-  {
+    {
     paper_code: "POLDSC201T",
     paper_name: "COMPARATIVE GOVERNMENT AND POLITICS Full marks- 100",
     semester: 3,
@@ -36140,7 +36458,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Mazumder, Narayan C. (2019). Comparative Government and Politics. Amardeep Publications",
     ],
   },
-  {
+    {
     paper_code: "POLDSC202T",
     paper_name: "INTERNATIONAL RELATIONS Full marks- 100",
     semester: 3,
@@ -36210,7 +36528,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Johari, Gupta (2023-24). International Relations and World History, Vishal Publishing Co",
     ],
   },
-  {
+    {
     paper_code: "POLDSC251T",
     paper_name: "WORLD CONSTITUTIONS Full marks- 100",
     semester: 4,
@@ -36273,7 +36591,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Mazumder, Narayan C. (2011). Comparative Government and Politics. Amardeep Publications",
     ],
   },
-  {
+    {
     paper_code: "POLDSC252T",
     paper_name: "INTRODUCTION TO INTERNATIONAL POLITICS Full marks- 100",
     semester: 4,
@@ -36341,7 +36659,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Mazumder, Narayan C. (2020). International Relations. Amardeep Publications",
     ],
   },
-  {
+    {
     paper_code: "POLDSC253T",
     paper_name: "INDIAN POLITICAL THOUGHT I Full marks- 100",
     semester: 4,
@@ -36409,7 +36727,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Roy H., Singh M.P. (eds.) (2020): Indian Political Thought: Themes and Thinkers. Pearson",
     ],
   },
-  {
+    {
     paper_code: "POLDSC301T",
     paper_name: "PERSPECTIVES ON PUBLIC ADMINISTRATION Full marks- 100",
     semester: 5,
@@ -36478,7 +36796,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Johari, Gupta (2021-22). Perspectives on Public Administration. Vishal Publishing Co",
     ],
   },
-  {
+    {
     paper_code: "POLDSC302T",
     paper_name: "WESTERN POLITICAL THOUGHT I Full marks- 100",
     semester: 5,
@@ -36542,7 +36860,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Johari, Gupta (2022-23). Classical Political Philosophy. Vishal Publishing Co",
     ],
   },
-  {
+    {
     paper_code: "POLDSC303T",
     paper_name: "INDIAN POLITICAL THOUGHT II Full marks- 100",
     semester: 5,
@@ -36611,7 +36929,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Roy, H., Singh, M.P. (eds.) (2020). Indian Political Thought: Themes and Thinkers. Pearson",
     ],
   },
-  {
+    {
     paper_code: "POLDSC351T",
     paper_name: "WESTERN POLITICAL THOUGHT II Full marks- 100",
     semester: 6,
@@ -36672,7 +36990,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Johari, Gupta (2022-23). Modern Political Philosophy. Vishal Publishing Co",
     ],
   },
-  {
+    {
     paper_code: "POLDSC352T",
     paper_name: "INTERNATIONAL LAW AND ORGANISATIONS Full marks- 100",
     semester: 6,
@@ -36737,7 +37055,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Develop research and analytical skills to study and interpret international legal documents and resolutions.",
     ],
   },
-  {
+    {
     paper_code: "POLDSC353T",
     paper_name: "POLITICAL PROCESSES AND INSTITUTIONS IN COMPARATIVE PERSPECTIVE Full marks- 100",
     semester: 6,
@@ -36803,7 +37121,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Mazumder, Narayan C. (2019). Comparative Government and Politics. Amardeep Publication",
     ],
   },
-  {
+    {
     paper_code: "POLDSC354T",
     paper_name: "GLOBAL POLITICS Full marks- 100",
     semester: 6,
@@ -36866,7 +37184,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Drezner, D. W. (2018). Theories of International Politics and Zombies (Revived Edition). Princeton University Press.",
     ],
   },
-  {
+    {
     paper_code: "POLDSC401T",
     paper_name: "PUBLIC POLICY AND ADMINISTRATION IN INDIA Full marks- 100",
     semester: 7,
@@ -36934,7 +37252,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Deshpande, S. (2020). Employment Guarantee in India: Political Economy and Public Policy. Oxford University Press. 10.Thakur, R. (2020). Right to Information in India: Reconceptualizing the Architecture for Accountability. Oxford University Press.",
     ],
   },
-  {
+    {
     paper_code: "POLDSC402T",
     paper_name: "MODERN POLITICAL ANALYSIS Full marks- 100",
     semester: 7,
@@ -36999,7 +37317,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Bevir, M. (2013). The SAGE Handbook of Governance. SAGE Publications.",
     ],
   },
-  {
+    {
     paper_code: "POLDSC403T",
     paper_name: "INDIA’S FOREIGN POLICY IN A GLOBALIZING WORLD Full marks- 100",
     semester: 7,
@@ -37059,7 +37377,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Medcalf, R., & Roy, S. (Eds.). (2020). India and the Asia-Pacific: Strategic, Geopolitical, and Economic Implications. Oxford University Press.",
     ],
   },
-  {
+    {
     paper_code: "POLDSC404T",
     paper_name: "HUMAN RIGHTS: CONCEPTS AND ISSUES Full marks- 100",
     semester: 7,
@@ -37132,7 +37450,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Yasin, Adil-ul, Upadhyay Archana (2018). Human Rights. Akansha Publishing House",
     ],
   },
-  {
+    {
     paper_code: "POLDSC451T",
     paper_name: "POLITICAL SOCIOLOGY Full marks- 100",
     semester: 8,
@@ -37199,7 +37517,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "U. G. SYLLABUS – NEP 2020 Political Science TDC (NEP) 8th Semester PLS: DSC: 451: Research Methodology (For Honours with Research Group) Full marks- 100 (ESE- 70 Internal- 30) Credit- 4 Units Topics Lectures",
     ],
   },
-  {
+    {
     paper_code: "POLDSC452T",
     paper_name: "FREEDOM MOVEMENT AND POLITICS IN NORTH EAST INDIA Full marks- 100",
     semester: 8,
@@ -37265,7 +37583,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Bhaumik, S. (2015). Troubled Periphery: Crisis of India's North East. SAGE Publications.",
     ],
   },
-  {
+    {
     paper_code: "POLDSC453T",
     paper_name: "DEVELOPMENT PROCESS AND SOCIAL MOVEMENTS IN INDIA Full marks- 100",
     semester: 8,
@@ -37327,7 +37645,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Sen, A. (1999). Development as Freedom. Anchor Books.",
     ],
   },
-  {
+    {
     paper_code: "POLDSC454T",
     paper_name: "CONFLICT AND PEACE BUILDING Full marks- 100",
     semester: 8,
@@ -37392,7 +37710,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "United Nations. (2000). The United Nations and Preventive Diplomacy: Towards a Framework for Peace and Security in the 21st Century. United Nations Publications.",
     ],
   },
-  {
+    {
     paper_code: "POLDSM101T",
     paper_name: "INTRODUCTION TO POLITICAL THEORY Full marks- 100",
     semester: 1,
@@ -37464,7 +37782,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Mazumder, Narayan C. (2018). Introduction to Political Theory. Amardeep Publications",
     ],
   },
-  {
+    {
     paper_code: "POLDSM151T",
     paper_name: "INTRODUCTION TO POLITICAL THEORY Full marks- 100",
     semester: 2,
@@ -37537,7 +37855,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Mazumder, Narayan C. (2018). Introduction to Political Theory. Amardeep Publications",
     ],
   },
-  {
+    {
     paper_code: "POLDSM201T",
     paper_name: "COMPARATIVE GOVERNMENT AND POLITICS Full marks- 100",
     semester: 3,
@@ -37600,7 +37918,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Mazumder, Narayan C. (2019). Comparative Government and Politics. Amardeep Publications",
     ],
   },
-  {
+    {
     paper_code: "POLDSM251T",
     paper_name: "INDIAN POLITICAL SYSTEM Full marks- 100",
     semester: 4,
@@ -37666,7 +37984,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Mazumder, Narayan C. (2014). Government and Politics in India. Amardeep Publications",
     ],
   },
-  {
+    {
     paper_code: "POLDSM252T",
     paper_name: "INDIAN POLITICAL SYSTEM Full marks- 100",
     semester: 4,
@@ -37732,7 +38050,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Mazumder, Narayan C. (2014). Government and Politics in India. Amardeep Publications",
     ],
   },
-  {
+    {
     paper_code: "POLDSM301T",
     paper_name: "PERSPECTIVES ON PUBLIC ADMINISTRATION Full marks- 100",
     semester: 5,
@@ -37803,7 +38121,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Johari, Gupta (2021-22). Perspectives on Public Administration. Vishal Publishing Co",
     ],
   },
-  {
+    {
     paper_code: "POLDSM302T",
     paper_name: "PERSPECTIVES ON PUBLIC ADMINISTRATION Full marks- 100",
     semester: 5,
@@ -37874,7 +38192,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Johari, Gupta (2021-22). Perspectives on Public Administration. Vishal Publishing Co",
     ],
   },
-  {
+    {
     paper_code: "POLDSM351T",
     paper_name: "COMPARATIVE GOVERNMENT AND POLITICS Full marks- 100",
     semester: 6,
@@ -37940,7 +38258,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Mazumder, Narayan C. (2019). Comparative Government and Politics. Amardeep Publications",
     ],
   },
-  {
+    {
     paper_code: "POLDSM401T",
     paper_name: "INTRODUCTION TO INTERNATIONAL RELATIONS Full marks- 100",
     semester: 7,
@@ -38004,7 +38322,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Mazumder, Narayan C. (2020). International Relations. Amardeep Publications",
     ],
   },
-  {
+    {
     paper_code: "POLDSM451T",
     paper_name: "INTRODUCTION TO INTERNATIONAL RELATIONS Full marks- 100",
     semester: 8,
@@ -38069,7 +38387,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Mazumder, Narayan C. (2020). International Relations. Amardeep Publications",
     ],
   },
-  {
+    {
     paper_code: "POLIDC101T",
     paper_name: "POLITICAL THEORY – BASIC CONCEPTS Full marks- 100",
     semester: 1,
@@ -38132,7 +38450,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Mazumder, Narayan C. (2009). Introduction to Political Theory. Amardeep Publications",
     ],
   },
-  {
+    {
     paper_code: "POLIDC151T",
     paper_name: "INDIAN POLITICAL SYSTEM Full marks- 100",
     semester: 2,
@@ -38196,7 +38514,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Mazumder, Narayan C. (2014). Government and Politics in India. Amardeep Publications",
     ],
   },
-  {
+    {
     paper_code: "POLIDC201T",
     paper_name: "INTRODUCTION TO INTERNATIONAL RELATIONS Full marks- 100",
     semester: 3,
@@ -38258,7 +38576,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Mazumder, Narayan C. (2020). International Relations. Amardeep Publications",
     ],
   },
-  {
+    {
     paper_code: "POLSEC101T",
     paper_name: "LEGISLATIVE SUPPORT Full marks- 100",
     semester: 1,
@@ -38321,7 +38639,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Mazumder, Narayan C. (2019). Legislative Support. Amardeep Publications",
     ],
   },
-  {
+    {
     paper_code: "POLSEC151T",
     paper_name: "PUBLIC OPINION AND SURVEY RESEARCH Full marks- 100",
     semester: 2,
@@ -38385,7 +38703,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Mazumder, Narayan C. (2020). Public Opinion and Survey Research. Amardeep Publications",
     ],
   },
-  {
+    {
     paper_code: "POLSEC201T",
     paper_name: "DEMOCRATIC AWARENESS & LEGAL LITERACY Full marks- 100",
     semester: 3,
@@ -38449,7 +38767,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Sankaran K., Singh Ujjwal K. (eds.) (2008). Towards Legal Literacy: An Introduction to Law in India. Oxford University Press",
     ],
   },
-  {
+    {
     paper_code: "ZOOSEC201T",
     paper_name: "Sericulture",
     semester: 3,
@@ -38459,6 +38777,8 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     university: "Assam University",
     category: "SEC",
     full_marks: 100,
+    learning_outcomes:
+      "Students will be able to demonstrate competence in sericulture practices, understand the silk production cycle, and effectively manage silk worm rearing and silk processing operations. processing operations.",
     units: [
       {
         unit: 1,
@@ -38502,7 +38822,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
         name: "Entrepreneurship in Sericulture",
         topics: [
           "Prospectus of Sericulture in India: Sericulture industry in different states, employment",
-          "Potential in mulberry and non-mulberry sericulture Course Outcome: Students will be able to demonstrate competence in sericulture practices, practices, understand the silk production cycle, cycle, and effectively manage silk worm rearing and silk processing operations.",
+          "Potential in mulberry and non-mulberry sericulture",
           "processing operations.",
         ],
       },

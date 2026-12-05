@@ -290,6 +290,10 @@ export default async function SyllabusPaperPage({ params }: PageProps) {
 
   const first = rows[0];
   const paperName = first.paper_name?.trim() || derivePaperNameFromContent(first.syllabus_content, code);
+  // Learning Outcomes live on every row of a paper (seeded on all rows),
+  // so read from allRows (pre-dedup): dedupeSyllabusRowsByUnit drops
+  // unit-0 rows, and unit-0-only practicals would otherwise lose theirs.
+  const learningOutcomes = allRows.find((row) => row.learning_outcomes?.trim())?.learning_outcomes?.trim();
 
   // View counting is not ported to D1 (no writes on read paths by design),
   // so the view is not recorded here. Stats shown below are read live.
@@ -477,6 +481,18 @@ export default async function SyllabusPaperPage({ params }: PageProps) {
                 );
               })}
             </div>
+
+            {learningOutcomes && (
+              <section
+                className="rounded-2xl border border-outline-variant/40 bg-surface px-4 py-4"
+                lang={isBengali(learningOutcomes) ? "bn" : undefined}
+              >
+                <h2 className="text-lg font-semibold text-on-surface">Learning Outcomes</h2>
+                <p className="mt-3 text-sm text-on-surface-variant break-words leading-relaxed">
+                  {learningOutcomes}
+                </p>
+              </section>
+            )}
 
             <article className="rounded-2xl border border-outline-variant/40 bg-surface p-4 overflow-hidden">
               <h2 className="text-lg font-semibold text-on-surface">Linked Questions</h2>

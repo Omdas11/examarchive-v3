@@ -11,6 +11,8 @@ export interface SyllabusTableRow {
   unit_number: number;
   syllabus_content: string;
   lectures?: number;
+  /** Expected learning outcomes for the paper (same text on every row). */
+  learning_outcomes?: string;
   tags: string[];
   status?: "pending" | "published";
 }
@@ -76,6 +78,10 @@ export function toSyllabusTableRow(doc: Record<string, unknown>): SyllabusTableR
     lectures:
       typeof doc.lectures === "number" && Number.isFinite(doc.lectures)
         ? doc.lectures
+        : undefined,
+    learning_outcomes:
+      typeof doc.learning_outcomes === "string" && doc.learning_outcomes.trim().length > 0
+        ? doc.learning_outcomes.trim()
         : undefined,
     tags,
     status: (doc.status === "pending" || doc.status === "published") ? doc.status : undefined,
