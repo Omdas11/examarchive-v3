@@ -51,6 +51,13 @@ interface CaptchaSyllabusDownloadButtonProps {
   paperCode?: string;
   subjectCode?: string;
   className?: string;
+  // Server-known login state (the page renders with getServerUser()).
+  // The old check sniffed document.cookie for the legacy "ea_session"
+  // cookie, but login now uses the httpOnly "ea_cf_session" cookie,
+  // which JS cannot read — so the check always failed and logged-in
+  // users got a login popup. When false, prompt for login up front;
+  // otherwise let Turnstile run and the PDF fetch 401 handle guests.
+  isLoggedIn?: boolean;
   children: React.ReactNode;
 }
 
@@ -68,6 +75,7 @@ export default function CaptchaSyllabusDownloadButton({
   paperCode,
   subjectCode,
   className,
+  isLoggedIn,
   children,
 }: CaptchaSyllabusDownloadButtonProps) {
   const [showChallenge, setShowChallenge] = useState(false);
@@ -218,9 +226,12 @@ export default function CaptchaSyllabusDownloadButton({
       <button
         type="button"
         onClick={() => {
-          // Syllabus downloads now need a login: prompt for it before
-          // the Turnstile check, so guests don't do a pointless check.
-          if (!document.cookie.includes("ea_session")) {
+          // Syllabus downloads need a login: prompt for it before the
+          // Turnstile check, so guests don't do a pointless check.
+          // Use the server-provided login state — do NOT sniff
+          // document.cookie: the session cookie is httpOnly and
+          // invisible to JS, so a cookie check always fails.
+          if (isLoggedIn === false) {
             setLoginRequired(true);
             setError("Please log in to download the syllabus PDF.");
             setShowChallenge(true);

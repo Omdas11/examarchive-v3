@@ -20618,9 +20618,9 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       },
       {
         unit: 3,
-        name: "II: Phase Equilibrium",
+        name: "Phase Equilibrium",
         topics: [
-          "II: Phase Equilibrium Concept of phases, components and degrees of freedom, derivation of Gibbs Phase Rule for nonreactive and reactive systems",
+          "Phase Equilibrium Concept of phases, components and degrees of freedom, derivation of Gibbs Phase Rule for nonreactive and reactive systems",
           "Clausius-Clapeyron equation and its applications to solidliquid, liquid-vapour and solid-vapour equilibria, concept of activity and fugacity, phase diagram for one component systems, with applications (H 2O & CO 2) (H20 CO2) Phase diagrams for systems of solid-liquid equilibria involving eutectic mixture (Pb-Ag), congruent (Zn-Mg) and incongruent melting points, solid solutions.",
           "Three component systems, water chloroform-acetic acid system, triangular plots.",
         ],
@@ -22157,9 +22157,9 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       },
       {
         unit: 3,
-        name: "IIT: Equilibria",
+        name: "Equilibria",
         topics: [
-          "IIT: Equilibria Chemical Equilibrium: Free energy change in a chemical reaction.",
+          "Equilibria Chemical Equilibrium: Free energy change in a chemical reaction.",
           "Thermodynamic derivation of the law of chemical equilibrium.",
           "Distinction between ΔG AG and ΔG AG’,, Le Chatelier’s principle.",
           "Relationships between Kp, Kc and Kx for reactions involving ideal gases.",
@@ -22239,9 +22239,9 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       },
       {
         unit: 3,
-        name: "IIT: Equilibria",
+        name: "Equilibria",
         topics: [
-          "IIT: Equilibria Chemical Equilibrium: Free energy change in a chemical reaction.",
+          "Equilibria Chemical Equilibrium: Free energy change in a chemical reaction.",
           "Thermodynamic derivation of the law of chemical equilibrium.",
           "Distinction between ΔG AG and ΔG AG’,, Le Chatelier’s principle.",
           "Relationships between Kp, Kc and Kx for reactions involving ideal gases.",
@@ -28676,7 +28676,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       },
       {
         unit: 3,
-        name: "II: The Nineteenth Century British Fiction I",
+        name: "The Nineteenth Century British Fiction I",
         topics: [
           "Jane Austen: Pride and Prejudice",
           "Emily Bronte: Wuthering Heights",
@@ -29536,7 +29536,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       },
       {
         unit: 3,
-        name: "I: Elizabethan Drama",
+        name: "Elizabethan Drama",
         topics: [
           "William Shakespeare: As You Like It 9",
           "William Shakespeare: Julius Caesar",
@@ -29595,7 +29595,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       },
       {
         unit: 3,
-        name: "I: Elizabethan Drama",
+        name: "Elizabethan Drama",
         topics: [
           "William Shakespeare: As You Like It 9",
           "William Shakespeare: Julius Caesar",
@@ -29782,9 +29782,9 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       },
       {
         unit: 3,
-        name: "II: The Essay 2",
+        name: "The Essay 2",
         topics: [
-          "II: The Essay 2:",
+          "The Essay 2:",
           "il.",
           "W.E.B.",
           "du Bois : “Strivings of the Negro People” Subroto Bagchi : From Go Kiss the World: World: “Learning to Listen” (p.",
@@ -30254,7 +30254,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       },
       {
         unit: 2,
-        name: "I: The Art & Craft of Writing 13",
+        name: "The Art & Craft of Writing 13",
         topics: [
           "Tropes and Figures",
           "Language and Gender",
