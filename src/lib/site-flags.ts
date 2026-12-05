@@ -11,7 +11,7 @@
 export const MAINTENANCE_MODE = false;
 
 // Temporary — set to false to re-enable the syllabus once all 517 papers are verified.
-export const SYLLABUS_DISABLED = true;
+export const SYLLABUS_DISABLED = false;
 
 // AI Notes maintenance — set to true to hide the generator for everyone
 // except the founder while AI Notes is being upgraded (real papers +
