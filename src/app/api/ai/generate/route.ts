@@ -1,82 +1,72 @@
 /**
- * POST /api/ai/generate — AI Notes (Cloudflare-native, 2026-11-20).
+ * POST /api/ai/generate — AI Notes, Ticket era (2026-12-05).
  *
- * Synchronous: generate notes markdown via the provider chain, render a
- * PDF via the HF Gotenberg Space, and stream the PDF back.
+ * Replaces the old credit / 1-free-per-day flow. Settled rules:
+ * - Notes PDF (whole paper) = 5 Tickets; with past-year questions = 8.
+ * - Solved question paper = 5 Tickets.
+ * - Approval-gated: only 'approved' users and the founder (founder also
+ *   generates free — tickets_spent 0, no ledger row, like the old
+ *   adminPlus free generation).
+ * - 30-minute cooldown between NEW generations per user (429 with the
+ *   minutes remaining). Remakes never count (see /api/ai/remake).
+ * - Tickets are deducted FIRST via recordTicketTx, in the same flow as
+ *   inserting the ai_generations row; any failure afterwards refunds the
+ *   tickets (reason 'refund') and marks the generation 'failed'.
+ * - The PDF is rendered by the existing chain (Gemini 3.5 Flash-Lite ->
+ *   Gemma 4 -> Groq -> OpenRouter -> GitHub Models) + the HF Gotenberg
+ *   Space, stored in R2 at ai-notes/<userId>/<generationId>.pdf, and
+ *   returned as an immediate download AND a re-download link
+ *   (GET /api/ai/download/[id]).
  *
- * Auth: login required (middleware also 401s guests on /api/ai).
- * Free tier: exactly 1 free PDF per day per registered account (UTC day).
- * Paid: 10 credits per set, deducted ONLY after a PDF is delivered.
- * Rerun: 1 free manual rerun per PAID generation (different provider is
- * picked automatically by the chain); a rerun of a free daily generation
- * costs 10 credits.
+ * Questions source: D1 `reconstructed_papers` (373 verified MD papers).
+ * D1 `paper_questions` and `questions_table` both exist but hold 0 rows
+ * (verified 2026-12-05) and are NOT used. See @/lib/ai-ticket-generation.
  *
- * PDF BLOCKER (2026-11-20): GOTENBERG_URL is not set on the Worker (it
- * lives only as a GitHub secret; no value was found anywhere). Until the
- * user sets GOTENBERG_URL + GOTENBERG_AUTH_TOKEN as Worker secrets, POST
- * answers 503 PDF_NOT_CONFIGURED — without charging credits or consuming
- * the daily free PDF.
+ * GET: ticket-era status for the client — balance, costs, access,
+ * provider configuration, cooldown remaining, recent generations.
  */
 import { NextResponse, type NextRequest } from "next/server";
 import { getServerUser } from "@/lib/auth-cf";
 import { getD1 } from "@/lib/d1";
-import { GENERATION_COST_CREDITS } from "@/lib/economy";
+import { getAiAccessStatus } from "@/lib/ai-access";
+import { getTicketBalance, recordTicketTx } from "@/lib/tickets";
 import {
-  getNoteLengthOptions,
-  getNoteLengthTargets,
-  normalizeNoteLength,
-  type NoteLength,
-} from "@/lib/note-length";
-import {
-  AI_NOTES_DAILY_FREE_LIMIT,
-  MAX_COMPLETION_TOKENS,
-  buildAiNotesPrompt,
-  generateAiNotesText,
-  getAiNotesEnv,
-  getFreeUsedToday,
-  getGenerationById,
-  getUserCreditBalance,
-  hasFreeRerunBeenUsed,
-  recordCompletedGeneration,
-  recordFailedGeneration,
-  todayUtcDate,
-  type AiNotesEnv,
-} from "@/lib/ai-notes";
-import { AiNotesPdfError, buildSafePdfFileName, renderAiNotesPdf } from "@/lib/ai-notes-pdf";
+  FREE_REMAKE_COUNT,
+  NEW_GENERATION_COOLDOWN_MS,
+  NOTES_TICKETS,
+  QUESTIONS_EXTRA_TICKETS,
+  REMAKE_TICKETS,
+  SOLVED_TICKETS,
+  TicketGenerationError,
+  aiNotesDownloadPath,
+  buildSolvedPaperPrompt,
+  buildTicketNotesPrompt,
+  executeTicketGeneration,
+  getCooldownRemainingMs,
+  getPastYearQuestionsForNotes,
+  getPastYearQuestionsForSolved,
+  getRecentGenerations,
+  getSyllabusGrounding,
+  insertGenerationRow,
+  refundGeneration,
+  ticketPdfFileName,
+  type AiGenerationKind,
+} from "@/lib/ai-ticket-generation";
+import { getAiNotesEnv } from "@/lib/ai-notes";
 import { AI_NOTES_MAINTENANCE } from "@/lib/site-flags";
 
 export const maxDuration = 300;
 export const dynamic = "force-dynamic";
 export const fetchCache = "force-no-store";
 
-function isAdminPlus(role: string): boolean {
-  return role === "moderator" || role === "founder";
+function isMissingTableError(err: unknown): boolean {
+  return (
+    err instanceof Error && /no such table/i.test(err.message)
+  );
 }
 
-function slugifyTopic(topic: string): string {
-  const slug = topic
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-+|-+$/g, "")
-    .slice(0, 40);
-  return slug || "ai-notes";
-}
-
-async function lookupPaperName(
-  db: D1Database,
-  paperCode: string,
-): Promise<string | null> {
-  try {
-    const row = await db
-      .prepare(
-        "SELECT paper_name FROM papers WHERE course_code = ? AND approved = 1 ORDER BY created_at DESC LIMIT 1",
-      )
-      .bind(paperCode)
-      .first<{ paper_name: string | null }>();
-    return row?.paper_name ?? null;
-  } catch {
-    return null;
-  }
+function minutesRemaining(ms: number): number {
+  return Math.max(1, Math.ceil(ms / 60_000));
 }
 
 export async function POST(request: NextRequest) {
@@ -85,8 +75,10 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: "Login required." }, { status: 401 });
   }
 
-  // AI Notes maintenance: everyone except the founder is turned away
-  // while the upgrade (real papers + syllabus grounding) is in progress.
+  // Maintenance gate (independent of the approval gate below): everyone
+  // except the founder is turned away while the flag is on. The deploy
+  // agent flips AI_NOTES_MAINTENANCE off later; the approval gate then
+  // still applies on its own.
   if (AI_NOTES_MAINTENANCE && user.role !== "founder") {
     return NextResponse.json(
       {
@@ -99,10 +91,10 @@ export async function POST(request: NextRequest) {
   }
 
   let body: {
-    topic?: string;
+    kind?: string;
     paperCode?: string;
-    noteLength?: NoteLength;
-    rerunOf?: string;
+    prompt?: string;
+    includeQuestions?: boolean;
   };
   try {
     body = await request.json();
@@ -110,230 +102,280 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: "Invalid request body." }, { status: 400 });
   }
 
-  const noteLength = normalizeNoteLength(body.noteLength);
-  const noteTargets = getNoteLengthTargets(noteLength);
-  const db = await getD1();
-  const todayStr = todayUtcDate();
-  const adminPlus = isAdminPlus(user.role);
-
-  // ── Resolve what is being generated (new topic vs rerun) ───────────────
-  let topic: string;
-  let paperCode: string | null = null;
-  let isRerun = false;
-  let rerunOfId: string | null = null;
-  let originalPaid = false;
-
-  if (typeof body.rerunOf === "string" && body.rerunOf.trim()) {
-    const original = await getGenerationById(db, body.rerunOf.trim());
-    if (!original || original.user_id !== user.id || original.status !== "completed") {
-      return NextResponse.json(
-        { error: "Original generation not found." },
-        { status: 404 },
-      );
-    }
-    topic = original.topic;
-    paperCode = original.paper_code;
-    isRerun = true;
-    rerunOfId = original.id;
-    originalPaid = original.credits_charged > 0;
-  } else {
-    topic = (body.topic ?? "").trim();
-    if (!topic || topic.length > 500) {
-      return NextResponse.json(
-        { error: "Topic must be 1–500 characters." },
-        { status: 400 },
-      );
-    }
-    const rawCode = (body.paperCode ?? "").trim().toUpperCase().slice(0, 40);
-    paperCode = rawCode || null;
-  }
-
-  // ── Pricing: free daily / paid / free rerun ────────────────────────────
-  let creditsCharged = 0;
-  let isFreeDaily = false;
-  if (!adminPlus) {
-    if (isRerun) {
-      const freeRerunUsed = originalPaid
-        ? await hasFreeRerunBeenUsed(db, rerunOfId as string)
-        : false;
-      // 1 free rerun per PAID generation; rerun of a free generation costs 10.
-      creditsCharged = originalPaid && !freeRerunUsed ? 0 : GENERATION_COST_CREDITS;
-    } else {
-      const freeUsed = await getFreeUsedToday(db, user.id, todayStr);
-      if (!freeUsed) {
-        creditsCharged = 0;
-        isFreeDaily = true;
-      } else {
-        creditsCharged = GENERATION_COST_CREDITS;
-      }
-    }
-    if (creditsCharged > 0) {
-      const balance = await getUserCreditBalance(db, user.id);
-      if (balance < creditsCharged) {
-        return NextResponse.json(
-          {
-            error: `Not enough credits. This PDF costs ${creditsCharged} credits and you have ${balance}.`,
-            code: "INSUFFICIENT_CREDITS",
-            credits: balance,
-            cost: creditsCharged,
-          },
-          { status: 402 },
-        );
-      }
-    }
-  }
-
-  // ── Provider keys present? ─────────────────────────────────────────────
-  let env: AiNotesEnv;
-  try {
-    env = await getAiNotesEnv();
-  } catch {
-    return NextResponse.json(
-      { error: "AI generation is temporarily unavailable. Please try again shortly." },
-      { status: 503 },
-    );
-  }
-  const anyProviderConfigured =
-    Boolean(env.geminiApiKey) ||
-    env.groqKeys.length > 0 ||
-    env.openrouterKeys.length > 0 ||
-    env.githubKeys.length > 0;
-  if (!anyProviderConfigured) {
-    return NextResponse.json(
-      { error: "AI generation is not configured." },
-      { status: 503 },
-    );
-  }
-
-  const generationId = crypto.randomUUID();
-  const recordBase = {
-    id: generationId,
-    userId: user.id,
-    date: todayStr,
-    topic,
-    paperCode,
-    noteLength,
-    isRerun,
-    rerunOf: rerunOfId,
-  };
-
-  // ── Generate the notes markdown ────────────────────────────────────────
-  let paperName: string | null = null;
-  if (paperCode) paperName = await lookupPaperName(db, paperCode);
-  const prompt = buildAiNotesPrompt({
-    topic,
-    paperCode: paperCode ?? undefined,
-    paperName: paperName ?? undefined,
-    noteLength,
-  });
-
-  let generated: { content: string; provider: string; model: string };
-  try {
-    generated = await generateAiNotesText(env, {
-      prompt,
-      maxTokens: Math.min(MAX_COMPLETION_TOKENS, noteTargets.maxTokens),
-      temperature: 0.6,
-    });
-  } catch (err) {
-    await recordFailedGeneration(db, { ...recordBase, provider: null, model: null });
-    console.error("[AI Notes] All providers exhausted:", err);
+  // ── Approval gate (founder bypasses: getAiAccessStatus returns
+  // 'approved' for the founder) ─────────────────────────────────────────
+  const access = await getAiAccessStatus(user);
+  if (access !== "approved") {
     return NextResponse.json(
       {
         error:
-          "All AI providers are busy right now. Please try again in a few minutes — nothing was charged.",
-        code: "SERVICE_UNAVAILABLE",
+          "AI Notes needs approval first. Request access from the AI Notes page and wait for an admin to approve it.",
+        code: "ACCESS_NOT_APPROVED",
+        access,
       },
-      { status: 503 },
+      { status: 403 },
+    );
+  }
+  const isFounder = user.role === "founder";
+
+  const kind: AiGenerationKind = body.kind === "solved" ? "solved" : "notes";
+  const paperCode = (body.paperCode ?? "").trim().toUpperCase();
+  if (!paperCode || paperCode.length > 40) {
+    return NextResponse.json(
+      { error: "Pick a paper first." },
+      { status: 400 },
+    );
+  }
+  const userPrompt =
+    typeof body.prompt === "string" ? body.prompt.trim().slice(0, 500) : "";
+  const includeQuestions = kind === "notes" && body.includeQuestions === true;
+
+  const db = await getD1();
+
+  // ── 30-minute cooldown for NEW generations ────────────────────────────
+  const cooldownMs = await getCooldownRemainingMs(db, user.id);
+  if (cooldownMs > 0) {
+    return NextResponse.json(
+      {
+        error: `Please wait ${minutesRemaining(cooldownMs)} more minute(s) before starting a new generation. (Remakes of an existing generation are not affected.)`,
+        code: "COOLDOWN",
+        retryAfterMinutes: minutesRemaining(cooldownMs),
+        retryAfterMs: cooldownMs,
+      },
+      { status: 429 },
     );
   }
 
-  // ── Render the PDF ─────────────────────────────────────────────────────
-  let pdfBuffer: Buffer;
+  // ── Grounding: syllabus (validates the paper code) + questions ───────
+  let syllabus;
   try {
-    pdfBuffer = await renderAiNotesPdf({
-      markdown: generated.content,
-      gotenbergUrl: env.gotenbergUrl,
-      gotenbergAuthToken: env.gotenbergAuthToken,
-      modelName: generated.model,
-      generatedAtIso: new Date().toISOString(),
-      paperCode: paperCode ?? undefined,
-      paperName: paperName ?? undefined,
-      topic,
-      userEmail: user.email,
-    });
+    syllabus = await getSyllabusGrounding(db, paperCode);
   } catch (err) {
-    await recordFailedGeneration(db, {
-      ...recordBase,
-      provider: generated.provider,
-      model: generated.model,
-    });
-    if (err instanceof AiNotesPdfError && err.code === "PDF_NOT_CONFIGURED") {
+    if (isMissingTableError(err)) {
       return NextResponse.json(
         {
-          error:
-            "PDF rendering is not set up yet — the notes were generated but the PDF service is missing. Nothing was charged and your free PDF for today is still available.",
-          code: "PDF_NOT_CONFIGURED",
+          error: "AI Notes is being set up — please try again shortly.",
+          code: "AI_NOTES_NOT_READY",
         },
         { status: 503 },
       );
     }
-    console.error("[AI Notes] PDF render failed:", err);
-    // Diagnostic detail (2026-11-20): the space + token + path are all
-    // verified working from outside the Worker, so the fetch itself is
-    // failing on the Worker. Surface the underlying reason to the user
-    // for one diagnosis round instead of the generic message.
-    const detail =
-      err instanceof Error ? err.message.replace(/\s+/g, " ").slice(0, 300) : "Unknown error";
+    throw err;
+  }
+  if (!syllabus) {
     return NextResponse.json(
-      {
-        error:
-          `The notes were generated but the PDF could not be rendered (${detail}). Please try again — nothing was charged.`,
-        code: "PDF_RENDER_FAILED",
-      },
-      { status: 503 },
+      { error: `No syllabus found for paper code ${paperCode}.`, code: "UNKNOWN_PAPER" },
+      { status: 400 },
     );
   }
 
-  // ── Record + deduct ONLY now that the PDF exists ───────────────────────
-  const recorded = await recordCompletedGeneration(db, {
-    ...recordBase,
-    provider: generated.provider,
-    model: generated.model,
-    creditsCharged,
-    status: "completed",
-    isFreeDaily,
-  });
-  if (!recorded) {
-    // Balance moved under us between the check and the deduction.
+  let questionsText = "";
+  let sourcePaperCode = "";
+  let sourceYear = 0;
+  if (kind === "solved" || includeQuestions) {
+    const past = kind === "solved"
+      ? await getPastYearQuestionsForSolved(db, paperCode)
+      : await getPastYearQuestionsForNotes(db, paperCode);
+    if (!past.questionsText) {
+      return NextResponse.json(
+        {
+          error:
+            kind === "solved"
+              ? `No past-year question paper is available for ${paperCode} yet, so it cannot be solved. Try the notes instead.`
+              : `No past-year questions are available for ${paperCode} yet — generate the notes without them, or pick another paper.`,
+          code: "NO_QUESTIONS_AVAILABLE",
+        },
+        { status: 400 },
+      );
+    }
+    questionsText = past.questionsText;
+    sourcePaperCode = past.papers[0]?.paperCode ?? paperCode;
+    sourceYear = past.papers[0]?.year ?? 0;
+  }
+
+  // ── Pricing + balance check ───────────────────────────────────────────
+  const cost = isFounder
+    ? 0
+    : kind === "solved"
+      ? SOLVED_TICKETS
+      : NOTES_TICKETS + (includeQuestions ? QUESTIONS_EXTRA_TICKETS : 0);
+  const reason =
+    kind === "solved"
+      ? "solved_paper"
+      : includeQuestions
+        ? "notes_pdf_questions"
+        : "notes_pdf";
+  let balance = 0;
+  if (!isFounder && cost > 0) {
+    balance = await getTicketBalance(user.id);
+    if (balance < cost) {
+      return NextResponse.json(
+        {
+          error: `Not enough Tickets. This PDF costs ${cost} Tickets and you have ${balance}.`,
+          code: "INSUFFICIENT_TICKETS",
+          balance,
+          cost,
+        },
+        { status: 402 },
+      );
+    }
+  }
+
+  // ── Deduct FIRST, then insert the generation row ──────────────────────
+  // If the insert fails after a successful deduct, refund immediately so
+  // tickets are never spent without a generation record.
+  const generationId = crypto.randomUUID();
+  try {
+    if (cost > 0) {
+      await recordTicketTx(db, {
+        userId: user.id,
+        delta: -cost,
+        reason,
+        ref: generationId,
+      });
+    }
+    await insertGenerationRow(db, {
+      id: generationId,
+      userId: user.id,
+      kind,
+      paperCode,
+      prompt: userPrompt || null,
+      includeQuestions,
+      ticketsSpent: cost,
+      remakeOf: null,
+    });
+  } catch (err) {
+    if (isMissingTableError(err)) {
+      if (cost > 0) {
+        // Best effort — the table is missing, so this likely fails too.
+        await refundGeneration(db, {
+          generationId,
+          userId: user.id,
+          ticketsSpent: cost,
+        });
+      }
+      return NextResponse.json(
+        {
+          error: "AI Notes is being set up — please try again shortly.",
+          code: "AI_NOTES_NOT_READY",
+        },
+        { status: 503 },
+      );
+    }
+    if (cost > 0) {
+      await refundGeneration(db, {
+        generationId,
+        userId: user.id,
+        ticketsSpent: cost,
+      });
+    }
+    console.error("[AI Notes] Deduct/insert failed:", err);
     return NextResponse.json(
-      {
-        error:
-          "Not enough credits. The PDF was generated but could not be delivered.",
-        code: "INSUFFICIENT_CREDITS",
-      },
-      { status: 402 },
+      { error: "Could not start the generation. Nothing was charged." },
+      { status: 500 },
     );
   }
 
-  const fileName = buildSafePdfFileName({
-    fileBaseName: `ai-notes-${slugifyTopic(topic)}`,
-  });
-  return new Response(pdfBuffer as unknown as BodyInit, {
+  // recordTicketTx does not guard the balance: two concurrent spends
+  // could overdraw. Re-check now; if we went negative, refund + fail so
+  // a generation never leaves a user overdrawn.
+  if (!isFounder && cost > 0) {
+    const afterBalance = await getTicketBalance(user.id);
+    if (afterBalance < 0) {
+      await refundGeneration(db, {
+        generationId,
+        userId: user.id,
+        ticketsSpent: cost,
+      });
+      return NextResponse.json(
+        {
+          error:
+            "Not enough Tickets — another generation used them first. Nothing was charged; please try again.",
+          code: "INSUFFICIENT_TICKETS",
+          balance: afterBalance + cost,
+          cost,
+        },
+        { status: 402 },
+      );
+    }
+    balance = afterBalance;
+  }
+
+  // ── Build the grounded prompt + run the pipeline ──────────────────────
+  const prompt =
+    kind === "solved"
+      ? buildSolvedPaperPrompt({
+          paperCode,
+          paperName: syllabus.paperName,
+          sourcePaperCode,
+          sourceYear,
+          syllabus,
+          questionsText,
+          userPrompt: userPrompt || null,
+        })
+      : buildTicketNotesPrompt({
+          paperCode,
+          paperName: syllabus.paperName,
+          syllabus,
+          questionsText,
+          userPrompt: userPrompt || null,
+        });
+  const topic =
+    kind === "solved"
+      ? `Solved paper ${sourcePaperCode || paperCode}`
+      : `AI Notes ${paperCode} — ${syllabus.paperName}`;
+
+  let result: { pdfBuffer: Buffer; provider: string; model: string };
+  try {
+    result = await executeTicketGeneration({
+      db,
+      generationId,
+      userId: user.id,
+      userEmail: user.email,
+      kind,
+      paperCode,
+      paperName: syllabus.paperName,
+      ticketsSpent: cost,
+      prompt,
+      topic,
+    });
+  } catch (err) {
+    if (err instanceof TicketGenerationError) {
+      return NextResponse.json(
+        { error: err.message, code: err.code },
+        { status: 503 },
+      );
+    }
+    console.error("[AI Notes] Unexpected generation error:", err);
+    await refundGeneration(db, {
+      generationId,
+      userId: user.id,
+      ticketsSpent: cost,
+    });
+    return NextResponse.json(
+      { error: "Generation failed. Nothing was charged — please try again." },
+      { status: 500 },
+    );
+  }
+
+  const fileName = ticketPdfFileName({ kind, paperCode });
+  return new Response(result.pdfBuffer as unknown as BodyInit, {
     status: 200,
     headers: {
       "Content-Type": "application/pdf",
       "Content-Disposition": `attachment; filename="${fileName}"`,
       "X-AI-Notes-Generation-Id": generationId,
-      "X-AI-Notes-Provider": generated.provider,
-      "X-AI-Notes-Model": generated.model,
-      "X-AI-Notes-Credits-Charged": String(creditsCharged),
-      "X-AI-Notes-Free-Daily": isFreeDaily ? "1" : "0",
+      "X-AI-Notes-Provider": result.provider,
+      "X-AI-Notes-Model": result.model,
+      "X-AI-Notes-Tickets-Charged": String(cost),
+      "X-AI-Notes-Tickets-Balance": String(balance),
+      "X-AI-Notes-Download-Url": aiNotesDownloadPath(generationId),
       "Cache-Control": "no-store",
     },
   });
 }
 
-/** GET: today's AI Notes status for the current user. */
+/** GET: ticket-era AI Notes status for the current user. */
 export async function GET() {
   const user = await getServerUser();
   if (!user) {
@@ -341,13 +383,11 @@ export async function GET() {
   }
 
   const db = await getD1();
-  const todayStr = todayUtcDate();
-  const adminPlus = isAdminPlus(user.role);
-  const [freeUsed, credits] = await Promise.all([
-    adminPlus
-      ? Promise.resolve(false)
-      : getFreeUsedToday(db, user.id, todayStr),
-    getUserCreditBalance(db, user.id),
+  const [access, balance, cooldownMs, recent] = await Promise.all([
+    getAiAccessStatus(user),
+    getTicketBalance(user.id).catch(() => 0),
+    getCooldownRemainingMs(db, user.id),
+    getRecentGenerations(db, user.id, 10),
   ]);
 
   let configured = false;
@@ -363,14 +403,34 @@ export async function GET() {
   }
 
   return NextResponse.json({
-    freeUsedToday: freeUsed,
-    freeRemainingToday: adminPlus
-      ? null
-      : Math.max(0, AI_NOTES_DAILY_FREE_LIMIT - (freeUsed ? 1 : 0)),
-    credits,
-    costPerSet: GENERATION_COST_CREDITS,
-    isAdminPlus: adminPlus,
+    access,
+    isFounder: user.role === "founder",
+    tickets: balance,
+    costs: {
+      notes: NOTES_TICKETS,
+      questionsExtra: QUESTIONS_EXTRA_TICKETS,
+      notesWithQuestions: NOTES_TICKETS + QUESTIONS_EXTRA_TICKETS,
+      solved: SOLVED_TICKETS,
+      remake: REMAKE_TICKETS,
+      freeRemakes: FREE_REMAKE_COUNT,
+    },
+    cooldown: {
+      remainingMs: cooldownMs,
+      remainingMinutes: minutesRemaining(cooldownMs),
+      cooldownMinutes: NEW_GENERATION_COOLDOWN_MS / 60_000,
+    },
+    maintenance: AI_NOTES_MAINTENANCE,
     configured,
-    noteLengthOptions: getNoteLengthOptions(),
+    generations: recent.map((g) => ({
+      id: g.id,
+      kind: g.kind,
+      paperCode: g.paper_code,
+      ticketsSpent: g.tickets_spent,
+      remakeOf: g.remake_of,
+      remakeCount: g.remake_count,
+      status: g.status,
+      createdAt: g.created_at,
+      downloadUrl: g.status === "done" ? aiNotesDownloadPath(g.id) : null,
+    })),
   });
 }

@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { getServerUser } from "@/lib/auth-cf";
+import { getTicketBalance } from "@/lib/tickets";
+import { getTicketHistory, type TicketLedgerEntry } from "@/lib/ticket-purchases";
 import { getD1, getRecentUserActivityD1, type UserActivityEntry } from "@/lib/d1";
 import ProfileEditor from "./ProfileEditor";
 import CopyUserIdButton from "./CopyUserIdButton";
@@ -78,6 +80,42 @@ function nextStreakGoal(streak: number): number {
   return milestones.find((m) => m > streak) ?? 100;
 }
 
+// ── Ticket ledger reason labels (see lib/tickets.ts TicketReason) ─────────
+function ticketReasonLabel(reason: string): string {
+  switch (reason) {
+    case "purchase":
+      return "Ticket pack purchase";
+    case "signup_bonus":
+      return "Signup bonus";
+    case "launch_gift":
+      return "Launch gift";
+    case "notes_pdf":
+      return "AI Notes PDF";
+    case "notes_pdf_questions":
+      return "AI Notes PDF with questions";
+    case "solved_paper":
+      return "Solved question paper";
+    case "remake":
+      return "Notes remake";
+    case "refund":
+      return "Refund";
+    case "adjustment":
+      return "Adjustment";
+    default:
+      return reason;
+  }
+}
+
+/** ticket_ledger stores created_at as epoch seconds; tolerate ms too. */
+function ticketTxDate(createdAt: number): string {
+  const ms = createdAt > 1e11 ? createdAt : createdAt * 1000;
+  return new Date(ms).toLocaleDateString("en-US", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+  });
+}
+
 // ── Role badge SVG icon name (matches v2 roles.js getBadgeIcon) ─────────────
 function roleBadgeIconName(role: string): IconName {
   const normalized = normalizeRole(role);
@@ -151,6 +189,18 @@ export default async function ProfilePage({
     viewedCount = Number(row?.n ?? 0);
   } catch {
     // ignore
+  }
+
+  // Ticket balance = SUM(delta) over ticket_ledger (see lib/tickets.ts).
+  // The old users.ai_credits column is history only and is no longer
+  // shown anywhere on the profile.
+  let ticketBalance = 0;
+  let ticketHistory: TicketLedgerEntry[] = [];
+  try {
+    ticketBalance = await getTicketBalance(user.id);
+    ticketHistory = await getTicketHistory(user.id, 10);
+  } catch {
+    // ticket_ledger not migrated yet — balance stays 0, history empty
   }
 
   // Course selection mirrored to D1 (see /api/profile/course-prefs) for the
@@ -250,7 +300,7 @@ export default async function ProfilePage({
         roleLabel={roleDisplayLabel}
         tierLabel={tier}
         xpScore={xpScore}
-        aiCredits={user.ai_credits ?? 0}
+        ticketBalance={ticketBalance}
         courseLines={courseLines}
         department={department}
         streakDays={streakDays}
@@ -384,8 +434,8 @@ export default async function ProfilePage({
               className="text-center py-3 sm:py-4"
               style={{ borderRight: "1px solid var(--color-border)" }}
             >
-              <p className="text-2xl sm:text-3xl font-bold" style={{ color: "var(--color-primary)" }}>{user.ai_credits ?? 0}</p>
-              <p className="text-[11px] tracking-wider mt-1 uppercase" style={{ color: "var(--color-text-muted)" }}>AI Credits</p>
+              <p className="text-2xl sm:text-3xl font-bold" style={{ color: "var(--color-primary)" }}>{ticketBalance}</p>
+              <p className="text-[11px] tracking-wider mt-1 uppercase" style={{ color: "var(--color-text-muted)" }}>Tickets</p>
             </div>
             <div
               className="text-center py-3 sm:py-4"
@@ -399,7 +449,43 @@ export default async function ProfilePage({
               <p className="text-[11px] tracking-wider mt-1 uppercase" style={{ color: "var(--color-text-muted)" }}>Papers Viewed</p>
             </div>
           </div>
+
+          {/* ── Tickets: buy more ── */}
+          <p className="w-full text-center text-sm mt-4">
+            <Link href="/shop" className="font-medium hover:underline" style={{ color: "var(--color-primary)" }}>
+              Buy more Tickets →
+            </Link>
+          </p>
         </div>
+      </div>
+
+      {/* ── Ticket history (last 10 ledger rows) ── */}
+      <div className="card p-4 sm:p-6">
+        <h2 className="text-base font-semibold mb-3">Ticket history</h2>
+        {ticketHistory.length === 0 ? (
+          <p className="text-sm" style={{ color: "var(--color-text-muted)" }}>
+            No Ticket activity yet — buys and AI Notes spends will show up here.
+          </p>
+        ) : (
+          <ul className="space-y-2">
+            {ticketHistory.map((entry) => (
+              <li key={entry.id} className="flex items-center justify-between gap-3 text-sm">
+                <span className="min-w-0">
+                  <span className="font-medium">{ticketReasonLabel(entry.reason)}</span>
+                  <span className="block text-xs" style={{ color: "var(--color-text-muted)" }}>
+                    {ticketTxDate(entry.created_at)}
+                  </span>
+                </span>
+                <span
+                  className="shrink-0 font-semibold"
+                  style={{ color: entry.delta >= 0 ? "var(--color-primary)" : "var(--color-text-muted)" }}
+                >
+                  {entry.delta >= 0 ? `+${entry.delta}` : entry.delta} Tickets
+                </span>
+              </li>
+            ))}
+          </ul>
+        )}
       </div>
 
       {/* ── Account Info (read-only) ── */}

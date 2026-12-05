@@ -17,7 +17,11 @@ export const SYLLABUS_DISABLED = false;
 // except the founder while AI Notes is being upgraded (real papers +
 // syllabus grounding). Founder bypasses it in the page and the API route.
 // Set to false to open AI Notes to everyone again.
-export const AI_NOTES_MAINTENANCE = true;
+// 2026-12-05: flipped to false for the Ticket launch — generation stays
+// approval-gated (only the founder + approved users see the form;
+// unapproved users get Request Access), so with zero approved users
+// only the founder can generate at launch.
+export const AI_NOTES_MAINTENANCE = false;
 
 // TEMPORARY for the AdSense review (rejected again 2026-12-04, resubmitting
 // now the 529 syllabus pages are live): hide the WhatsApp channel popup and

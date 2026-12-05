@@ -1,14 +1,16 @@
 import { getServerUser } from "@/lib/auth-cf";
+import { getAiAccessStatus } from "@/lib/ai-access";
 import { AI_NOTES_MAINTENANCE } from "@/lib/site-flags";
 import type { Metadata } from "next";
 import MainLayout from "@/components/layout/MainLayout";
 import { APP_SIDEBAR_ITEMS } from "@/components/layout/appSidebarItems";
+import AiNotesRequestAccess from "@/components/AiNotesRequestAccess";
 import AIContentClient from "./AIContentClient";
 
 export const metadata: Metadata = {
   title: "AI Notes",
   description:
-    "Generate AI-powered study notes as a PDF — 1 free PDF per day, then 10 credits per set.",
+    "Generate AI-powered study notes or a solved question paper as a PDF — 5 Tickets per paper, grounded on your syllabus and past-year questions.",
   keywords: [
     "AI study notes",
     "exam revision generator",
@@ -31,7 +33,15 @@ export default async function AIContentPage() {
   const userName = user ? user.name || user.username || "Scholar" : "";
   const userInitials = userName ? userName.slice(0, 2).toUpperCase() : "";
   const isFounder = user?.role === "founder";
+  // Maintenance gate — independent of the approval gate below. While the
+  // flag is on, everyone except the founder sees the notice. When the
+  // deploy agent flips the flag off, approved users get the form and
+  // unapproved users still get Request Access.
   const underMaintenance = AI_NOTES_MAINTENANCE && !isFounder;
+  // Approval gate — independent of maintenance. getAiAccessStatus returns
+  // 'approved' for the founder, so the founder always reaches the form.
+  const access = !underMaintenance && user ? await getAiAccessStatus(user) : "none";
+  const canGenerate = !!user && access === "approved";
 
   return (
     <MainLayout
@@ -61,8 +71,28 @@ export default async function AIContentPage() {
             content, so the notes match your actual exams. Check back soon.
           </p>
         </div>
+      ) : !user ? (
+        <div className="mx-auto max-w-2xl rounded-2xl border border-amber-500/40 bg-amber-500/10 p-5">
+          <p className="text-sm font-semibold text-amber-800 dark:text-amber-200">
+            Sign in to use AI Notes
+          </p>
+          <p className="mt-1 text-sm text-on-surface-variant">
+            You need a free ExamArchive account to generate notes — 5 Tickets
+            per paper, grounded on your syllabus and past-year questions.
+          </p>
+          <a
+            href="/login?redirect=/ai-content"
+            className="btn-primary mt-3 inline-flex items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold"
+          >
+            Sign in with Google
+          </a>
+        </div>
+      ) : !canGenerate ? (
+        <div className="mx-auto max-w-2xl">
+          <AiNotesRequestAccess initialStatus={access} isLoggedIn />
+        </div>
       ) : (
-        <AIContentClient isLoggedIn={!!user} />
+        <AIContentClient isLoggedIn />
       )}
     </MainLayout>
   );

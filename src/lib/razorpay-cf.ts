@@ -35,6 +35,8 @@ export interface RazorpayOrder {
   currency: string;
   status: string;
   receipt?: string;
+  /** Order notes as set at creation (e.g. kind/user_id/pack_code for ticket packs). */
+  notes?: Record<string, string>;
 }
 
 /** Create a Razorpay order (amount in paise). Throws on API error. */

@@ -7,7 +7,7 @@ interface ProfileRightSidebarProps {
   roleLabel: string;
   tierLabel: string;
   xpScore: number;
-  aiCredits: number;
+  ticketBalance: number;
   /** Every selected course, one per line. */
   courseLines: string[];
   /** The DSC subject — the user's major department. */
@@ -21,7 +21,7 @@ export default function ProfileRightSidebar({
   roleLabel,
   tierLabel,
   xpScore,
-  aiCredits,
+  ticketBalance,
   courseLines,
   department,
   streakDays,
@@ -122,8 +122,16 @@ export default function ProfileRightSidebar({
                 <dd className="font-semibold">{xpScore}</dd>
               </div>
               <div className="flex justify-between">
-                <dt style={{ color: "var(--color-text-muted)" }}>AI Credits</dt>
-                <dd>{aiCredits}</dd>
+                <dt style={{ color: "var(--color-text-muted)" }}>Tickets</dt>
+                <dd>{ticketBalance}</dd>
+              </div>
+              <div className="flex justify-between">
+                <dt style={{ color: "var(--color-text-muted)" }}>Ticket Shop</dt>
+                <dd>
+                  <a href="/shop" className="font-medium hover:underline" style={{ color: "var(--color-primary)" }}>
+                    Buy Tickets
+                  </a>
+                </dd>
               </div>
               <div className="flex justify-between">
                 <dt style={{ color: "var(--color-text-muted)" }}>Department</dt>

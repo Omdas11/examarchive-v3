@@ -24,6 +24,7 @@ import { getCloudflareContext } from "@opennextjs/cloudflare";
 import { getD1 } from "./d1";
 import { isValidCustomRole, normalizeRole, xpTier } from "./roles";
 import { DEFAULT_CREDITS } from "./economy";
+import { grantSignupBonus } from "./tickets";
 import type { UserProfile, UserRole } from "@/types";
 
 /** Cookie holding the raw session token (hash is stored in D1). */
@@ -376,6 +377,14 @@ export async function upsertGoogleUser(
       now,
     )
     .run();
+
+  // New signup: +5 Tickets, once (grantSignupBonus is idempotent).
+  // Best-effort — a ledger failure must never break sign-in.
+  try {
+    await grantSignupBonus(id);
+  } catch (err) {
+    console.error("[auth-cf] signup bonus grant failed for", id, err);
+  }
   return id;
 }
 

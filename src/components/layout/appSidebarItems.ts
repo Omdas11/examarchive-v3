@@ -162,6 +162,12 @@ export const APP_SIDEBAR_ITEMS: AppSidebarItem[] = [
     roles: ["moderator", "founder"],
   },
   {
+    label: "AI Notes Access",
+    icon: "key",
+    href: "/admin/ai-access",
+    roles: ["moderator", "founder"],
+  },
+  {
     label: "Reconstructed Papers",
     icon: "fact_check",
     href: "/admin/reconstructed-papers",

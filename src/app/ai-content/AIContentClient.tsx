@@ -1,37 +1,49 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useToast } from "@/components/ToastContext";
 import AiNotConfiguredNotice from "@/components/AiNotConfiguredNotice";
-import CustomDropdown, { type CustomDropdownOption } from "@/components/CustomDropdown";
-import { GENERATION_COST_CREDITS } from "@/lib/economy";
-import CreditIcon from "@/components/CreditIcon";
 import { dispatchProfileRefreshEvent } from "@/lib/profile-events";
 import { IconWarning } from "@/components/Icons";
-import type { NoteLength } from "@/lib/note-length";
 
 const GENERATION_REQUEST_TIMEOUT_MS = 300_000;
 
-const FALLBACK_LENGTH_OPTIONS: Array<{
-  value: NoteLength;
-  label: string;
-  description: string;
-}> = [
-  { value: "concise", label: "Concise", description: "Quick skim, high-yield pointers" },
-  { value: "standard", label: "Standard", description: "Balanced depth for a chapter" },
-  { value: "detailed", label: "Detailed", description: "Extended explanations + examples" },
-  { value: "comprehensive", label: "Comprehensive", description: "Deep dive, approx 8-10 pages" },
-  { value: "exhaustive", label: "Exhaustive", description: "Maximum depth, approx 12-15 pages" },
-];
+interface AiPaperEntry {
+  paperCode: string;
+  paperName: string;
+  subject: string;
+  course: string;
+  units: number;
+}
 
-interface AiNotesStatus {
-  freeUsedToday: boolean;
-  freeRemainingToday: number | null;
-  credits: number;
-  costPerSet: number;
-  isAdminPlus: boolean;
+interface AiGenerationListEntry {
+  id: string;
+  kind: string;
+  paperCode: string;
+  ticketsSpent: number;
+  remakeOf: string | null;
+  remakeCount: number;
+  status: string;
+  createdAt: number;
+  downloadUrl: string | null;
+}
+
+interface AiNotesTicketStatus {
+  access: string;
+  isFounder: boolean;
+  tickets: number;
+  costs: {
+    notes: number;
+    questionsExtra: number;
+    notesWithQuestions: number;
+    solved: number;
+    remake: number;
+    freeRemakes: number;
+  };
+  cooldown: { remainingMs: number; remainingMinutes: number; cooldownMinutes: number };
+  maintenance: boolean;
   configured: boolean;
-  noteLengthOptions?: Array<{ value: NoteLength; label: string; description: string }>;
+  generations: AiGenerationListEntry[];
 }
 
 function LoadingDots() {
@@ -44,65 +56,113 @@ function LoadingDots() {
   );
 }
 
+function freeRemakesLeft(generation: AiGenerationListEntry): number {
+  return Math.max(0, 2 - (generation.remakeCount ?? 0));
+}
+
+function formatWhen(epochMs: number): string {
+  try {
+    return new Date(epochMs).toLocaleString("en-IN", {
+      day: "numeric",
+      month: "short",
+      hour: "2-digit",
+      minute: "2-digit",
+    });
+  } catch {
+    return "";
+  }
+}
+
 export default function AIContentClient({
   isLoggedIn = true,
 }: {
   isLoggedIn?: boolean;
 }) {
   const { showToast } = useToast();
-  const [topic, setTopic] = useState("");
-  const [paperCode, setPaperCode] = useState("");
-  const [noteLength, setNoteLength] = useState<NoteLength>("standard");
-  const [status, setStatus] = useState<AiNotesStatus | null>(null);
+  const [papers, setPapers] = useState<AiPaperEntry[] | null>(null);
+  const [papersFailed, setPapersFailed] = useState(false);
+  const [query, setQuery] = useState("");
+  const [selected, setSelected] = useState<AiPaperEntry | null>(null);
+  const [pickerOpen, setPickerOpen] = useState(false);
+  const [kind, setKind] = useState<"notes" | "solved">("notes");
+  const [prompt, setPrompt] = useState("");
+  const [includeQuestions, setIncludeQuestions] = useState(false);
+  const [status, setStatus] = useState<AiNotesTicketStatus | null>(null);
   const [generating, setGenerating] = useState(false);
+  const [remakingId, setRemakingId] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [generationStatus, setGenerationStatus] = useState<{
     tone: "info" | "success" | "error";
     message: string;
   } | null>(null);
-  const [lastGenerationId, setLastGenerationId] = useState<string | null>(null);
-  const [lastProvider, setLastProvider] = useState<string | null>(null);
+  const [lastGeneration, setLastGeneration] = useState<{
+    id: string;
+    downloadUrl: string | null;
+    ticketsCharged: number;
+    provider: string | null;
+    paperCode: string;
+    kind: string;
+  } | null>(null);
+  const pickerRef = useRef<HTMLDivElement>(null);
 
-  const lengthOptions = status?.noteLengthOptions?.length
-    ? status.noteLengthOptions
-    : FALLBACK_LENGTH_OPTIONS;
-  const lengthDropdownOptions: CustomDropdownOption[] = lengthOptions.map(
-    (option) => ({ label: option.label, value: option.value }),
-  );
-  const selectedLength =
-    lengthOptions.find((option) => option.value === noteLength) ??
-    FALLBACK_LENGTH_OPTIONS[1];
-  const credits = status?.credits ?? null;
-  const costPerSet = status?.costPerSet ?? GENERATION_COST_CREDITS;
-  const freeRemainingToday = status?.freeRemainingToday ?? null;
-  const freeAvailable =
-    status?.isAdminPlus === true || freeRemainingToday === null
-      ? null
-      : freeRemainingToday > 0;
+  const cost =
+    kind === "solved"
+      ? (status?.costs.solved ?? 5)
+      : includeQuestions
+        ? (status?.costs.notesWithQuestions ?? 8)
+        : (status?.costs.notes ?? 5);
+  const tickets = status?.tickets ?? null;
+  const cooldownMs = status?.cooldown.remainingMs ?? 0;
+  const onCooldown = cooldownMs > 0;
+
+  const suggestions = useMemo(() => {
+    if (!papers) return [];
+    const q = query.trim().toLowerCase();
+    if (q.length < 2) return [];
+    return papers
+      .filter(
+        (p) =>
+          p.paperCode.toLowerCase().includes(q) ||
+          p.paperName.toLowerCase().includes(q) ||
+          p.subject.toLowerCase().includes(q),
+      )
+      .slice(0, 8);
+  }, [papers, query]);
 
   useEffect(() => {
     let cancelled = false;
-    fetch("/api/ai/generate")
+    fetch("/api/ai/papers")
       .then(async (res) => {
         if (!res.ok) return null;
-        return (await res.json()) as AiNotesStatus;
+        return (await res.json()) as { papers?: AiPaperEntry[] };
       })
       .then((data) => {
-        if (!cancelled && data) setStatus(data);
+        if (!cancelled && data?.papers) setPapers(data.papers);
+        if (!cancelled && !data?.papers) setPapersFailed(true);
       })
       .catch(() => {
-        // Status is decoration — generation still attempts and reports errors.
+        if (!cancelled) setPapersFailed(true);
       });
     return () => {
       cancelled = true;
     };
   }, []);
 
+  useEffect(() => {
+    function onClickOutside(event: MouseEvent) {
+      if (pickerRef.current && !pickerRef.current.contains(event.target as Node)) {
+        setPickerOpen(false);
+      }
+    }
+    document.addEventListener("mousedown", onClickOutside);
+    return () => document.removeEventListener("mousedown", onClickOutside);
+  }, []);
+
   function refreshStatus() {
     fetch("/api/ai/generate")
       .then(async (res) => {
         if (!res.ok) return null;
-        return (await res.json()) as AiNotesStatus;
+        return (await res.json()) as AiNotesTicketStatus;
       })
       .then((data) => {
         if (data) setStatus(data);
@@ -110,30 +170,100 @@ export default function AIContentClient({
       .catch(() => {});
   }
 
-  async function runGeneration(body: Record<string, unknown>) {
-    if (generating) return;
+  useEffect(() => {
+    refreshStatus();
+  }, []);
+
+  function pickPaper(paper: AiPaperEntry) {
+    setSelected(paper);
+    setQuery(`${paper.paperCode} — ${paper.paperName}`);
+    setPickerOpen(false);
+  }
+
+  function resolvePaperCode(): string | null {
+    if (selected) return selected.paperCode;
+    const typed = query.trim().toUpperCase();
+    return typed || null;
+  }
+
+  async function downloadBlobResponse(response: Response): Promise<{
+    generationId: string | null;
+    downloadUrl: string | null;
+    ticketsCharged: number;
+    provider: string | null;
+    freeRemakesLeft: number | null;
+  }> {
+    const blob = await response.blob();
+    const generationId = response.headers.get("X-AI-Notes-Generation-Id");
+    const downloadUrl = response.headers.get("X-AI-Notes-Download-Url");
+    const provider = response.headers.get("X-AI-Notes-Provider");
+    const charged = Number(response.headers.get("X-AI-Notes-Tickets-Charged") ?? "0");
+    const freeLeftRaw = response.headers.get("X-AI-Notes-Free-Remakes-Left");
+    const disposition = response.headers.get("Content-Disposition") ?? "";
+    const fileNameMatch = /filename="([^"]+)"/.exec(disposition);
+    const fileName = fileNameMatch?.[1] ?? "ai-notes.pdf";
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = fileName;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    window.setTimeout(() => URL.revokeObjectURL(url), 10_000);
+    return {
+      generationId,
+      downloadUrl,
+      ticketsCharged: Number.isFinite(charged) ? charged : 0,
+      provider,
+      freeRemakesLeft: freeLeftRaw === null ? null : Number(freeLeftRaw),
+    };
+  }
+
+  async function runGenerationRequest(
+    endpoint: string,
+    body: Record<string, unknown>,
+    opts: { isRemake: boolean; paperCode: string; kindLabel: string },
+  ) {
+    if (generating || remakingId) return;
     setError(null);
-    setGenerating(true);
+    if (opts.isRemake) {
+      setRemakingId(String(body.generationId ?? ""));
+    } else {
+      setGenerating(true);
+    }
     setGenerationStatus({
       tone: "info",
-      message: "Generating your notes. This can take a minute — please wait…",
+      message: opts.isRemake
+        ? "Remaking your PDF. This can take a minute — please wait…"
+        : "Generating your PDF. This can take a minute — please wait…",
     });
     let timeoutId: ReturnType<typeof setTimeout> | null = null;
     try {
       const controller = new AbortController();
       timeoutId = setTimeout(() => controller.abort(), GENERATION_REQUEST_TIMEOUT_MS);
-      const response = await fetch("/api/ai/generate", {
+      const response = await fetch(endpoint, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(body),
         signal: controller.signal,
       });
       if (!response.ok) {
-        let failureMessage = "Failed to generate notes.";
+        let failureMessage = "Failed to generate the PDF.";
+        let code = "";
         try {
-          const data = (await response.json()) as { error?: string };
+          const data = (await response.json()) as {
+            error?: string;
+            code?: string;
+            balance?: number;
+            cost?: number;
+            retryAfterMinutes?: number;
+          };
           if (typeof data?.error === "string" && data.error) {
             failureMessage = data.error;
+          }
+          code = data?.code ?? "";
+          if (code === "INSUFFICIENT_TICKETS") {
+            failureMessage += " Get more Tickets from the Shop.";
           }
         } catch {
           // Keep the default message.
@@ -142,29 +272,23 @@ export default function AIContentClient({
         setGenerationStatus({ tone: "error", message: failureMessage });
         return;
       }
-      const blob = await response.blob();
-      const generationId = response.headers.get("X-AI-Notes-Generation-Id");
-      const provider = response.headers.get("X-AI-Notes-Provider");
-      const charged = response.headers.get("X-AI-Notes-Credits-Charged");
-      const disposition = response.headers.get("Content-Disposition") ?? "";
-      const fileNameMatch = /filename="([^"]+)"/.exec(disposition);
-      const fileName = fileNameMatch?.[1] ?? "ai-notes.pdf";
-      const url = URL.createObjectURL(blob);
-      const link = document.createElement("a");
-      link.href = url;
-      link.download = fileName;
-      document.body.appendChild(link);
-      link.click();
-      link.remove();
-      window.setTimeout(() => URL.revokeObjectURL(url), 10_000);
-      if (generationId) setLastGenerationId(generationId);
-      if (provider) setLastProvider(provider);
+      const downloaded = await downloadBlobResponse(response);
+      if (downloaded.generationId) {
+        setLastGeneration({
+          id: downloaded.generationId,
+          downloadUrl: downloaded.downloadUrl,
+          ticketsCharged: downloaded.ticketsCharged,
+          provider: downloaded.provider,
+          paperCode: opts.paperCode,
+          kind: opts.kindLabel,
+        });
+      }
       dispatchProfileRefreshEvent();
       refreshStatus();
       const successMessage =
-        charged && charged !== "0"
-          ? `Your AI Notes PDF downloaded (${charged} credits used).`
-          : "Your AI Notes PDF downloaded — today's free PDF.";
+        downloaded.ticketsCharged > 0
+          ? `Your PDF downloaded (${downloaded.ticketsCharged} Tickets used).`
+          : "Your PDF downloaded — no Tickets charged.";
       setGenerationStatus({ tone: "success", message: successMessage });
       showToast(successMessage, "success");
     } catch (err) {
@@ -179,28 +303,39 @@ export default function AIContentClient({
     } finally {
       if (timeoutId) clearTimeout(timeoutId);
       setGenerating(false);
+      setRemakingId(null);
     }
   }
 
   async function generate() {
-    const trimmedTopic = topic.trim();
-    if (!trimmedTopic) {
-      setError("Enter a topic first.");
+    const paperCode = resolvePaperCode();
+    if (!paperCode) {
+      setError("Pick a paper first.");
       return;
     }
-    await runGeneration({
-      topic: trimmedTopic,
-      paperCode: paperCode.trim() || undefined,
-      noteLength,
-    });
+    await runGenerationRequest(
+      "/api/ai/generate",
+      {
+        kind,
+        paperCode,
+        prompt: prompt.trim() || undefined,
+        includeQuestions: kind === "notes" ? includeQuestions : undefined,
+      },
+      { isRemake: false, paperCode, kindLabel: kind },
+    );
   }
 
-  async function rerun() {
-    if (!lastGenerationId) return;
-    await runGeneration({ rerunOf: lastGenerationId });
+  async function remake(generationId: string, paperCode: string, kindLabel: string) {
+    await runGenerationRequest(
+      "/api/ai/remake",
+      { generationId },
+      { isRemake: true, paperCode, kindLabel },
+    );
   }
 
-  const canGenerate = isLoggedIn && !generating && topic.trim().length > 0;
+  const canGenerate =
+    isLoggedIn && !generating && !remakingId && !onCooldown && resolvePaperCode() !== null;
+  const doneGenerations = (status?.generations ?? []).filter((g) => g.status === "done");
 
   return (
     <div className="relative min-h-screen bg-surface px-4 py-8 text-on-surface">
@@ -213,25 +348,33 @@ export default function AIContentClient({
             </span>
           </h1>
           <p className="mt-2 text-on-surface-variant">
-            Generate exam-ready study notes as a PDF. 1 free PDF per day, then{" "}
-            <span className="inline-flex items-center gap-1 font-semibold">
-              <CreditIcon size={13} />
-              {costPerSet}
-            </span>{" "}
-            per set.
+            Generate exam-ready notes for a whole paper, or a fully solved
+            past-year question paper — grounded on your syllabus and the real
+            question papers.
           </p>
           <p className="mt-1 text-xs text-on-surface-variant">
             AI Notes is experimental — generations may fail or change while we
-            improve it.
+            improve it. Check every answer against your syllabus.
           </p>
-          <div className="mt-3 inline-flex rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold text-primary">
-            {freeAvailable === null
-              ? "Daily free PDF: available"
-              : freeAvailable
-                ? "Daily free PDF: available"
-                : "Daily free PDF: used — next PDF costs credits"}
-            {typeof credits === "number" ? ` · ${credits} credits` : ""}
+          <div className="mt-3 inline-flex flex-wrap items-center gap-2 rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold text-primary">
+            <span>
+              {typeof tickets === "number" ? `${tickets} Tickets` : "Tickets…"}
+            </span>
+            <span aria-hidden="true">·</span>
+            <span>Notes {status?.costs.notes ?? 5} Tickets</span>
+            <span aria-hidden="true">·</span>
+            <span>
+              Notes + past-year questions {status?.costs.notesWithQuestions ?? 8} Tickets
+            </span>
+            <span aria-hidden="true">·</span>
+            <span>Solved paper {status?.costs.solved ?? 5} Tickets</span>
           </div>
+          {onCooldown ? (
+            <p className="mt-2 text-xs font-semibold text-amber-700 dark:text-amber-300">
+              New generations unlock in {status?.cooldown.remainingMinutes ?? 1} minute(s).
+              Remakes are not affected.
+            </p>
+          ) : null}
         </header>
         <AiNotConfiguredNotice />
         {!isLoggedIn ? (
@@ -243,8 +386,8 @@ export default function AIContentClient({
               Sign in to use AI Notes
             </p>
             <p className="mt-1 text-sm text-on-surface-variant">
-              You need a free ExamArchive account to generate notes — 1 free
-              PDF per day, then 10 credits per set.
+              You need a free ExamArchive account to generate notes — 5 Tickets
+              per paper.
             </p>
             <a
               href="/login?redirect=/ai-content"
@@ -256,49 +399,165 @@ export default function AIContentClient({
         ) : null}
 
         <section className="card border border-outline-variant/30 p-5">
-          <div className="grid gap-4 md:grid-cols-2">
-            <div className="md:col-span-2">
-              <label className="mb-1 block text-sm font-semibold" htmlFor="ai-notes-topic">
-                Topic
+          <div className="flex flex-wrap gap-2" role="group" aria-label="What to generate">
+            <button
+              type="button"
+              onClick={() => setKind("notes")}
+              disabled={generating || !isLoggedIn}
+              aria-pressed={kind === "notes"}
+              className={`rounded-xl px-4 py-2 text-sm font-semibold ${
+                kind === "notes"
+                  ? "btn-primary"
+                  : "border border-outline-variant/40 hover:bg-surface-container-low"
+              }`}
+            >
+              Notes — whole paper
+            </button>
+            <button
+              type="button"
+              onClick={() => setKind("solved")}
+              disabled={generating || !isLoggedIn}
+              aria-pressed={kind === "solved"}
+              className={`rounded-xl px-4 py-2 text-sm font-semibold ${
+                kind === "solved"
+                  ? "btn-primary"
+                  : "border border-outline-variant/40 hover:bg-surface-container-low"
+              }`}
+            >
+              Solved question paper
+            </button>
+          </div>
+
+          <div className="mt-4 grid gap-4">
+            <div ref={pickerRef} className="relative">
+              <label className="mb-1 block text-sm font-semibold" htmlFor="ai-notes-paper">
+                Paper
               </label>
               <input
-                id="ai-notes-topic"
+                id="ai-notes-paper"
                 className="input-field w-full"
-                value={topic}
-                onChange={(event) => setTopic(event.target.value)}
-                placeholder="e.g. Partial Differential Equations, or Photosynthesis"
+                value={query}
+                onChange={(event) => {
+                  setQuery(event.target.value);
+                  setSelected(null);
+                  setPickerOpen(true);
+                }}
+                onFocus={() => setPickerOpen(true)}
+                placeholder="Search by paper code or name — e.g. PHYDSC401T"
+                disabled={generating || !isLoggedIn}
+                maxLength={120}
+                autoComplete="off"
+                role="combobox"
+                aria-expanded={pickerOpen && suggestions.length > 0}
+                aria-controls="ai-notes-paper-list"
+              />
+              {pickerOpen && suggestions.length > 0 ? (
+                <ul
+                  id="ai-notes-paper-list"
+                  role="listbox"
+                  className="absolute z-10 mt-1 max-h-64 w-full overflow-auto rounded-xl border border-outline-variant/40 bg-surface shadow-lift"
+                >
+                  {suggestions.map((paper) => (
+                    <li key={paper.paperCode}>
+                      <button
+                        type="button"
+                        role="option"
+                        aria-selected={selected?.paperCode === paper.paperCode}
+                        onClick={() => pickPaper(paper)}
+                        className="block w-full px-4 py-2 text-left text-sm hover:bg-surface-container-low"
+                      >
+                        <span className="font-semibold">{paper.paperCode}</span>
+                        {" — "}
+                        {paper.paperName}
+                        <span className="block text-xs text-on-surface-variant">
+                          {paper.subject}
+                          {paper.units ? ` · ${paper.units} units` : ""}
+                        </span>
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              ) : null}
+              {papersFailed ? (
+                <p className="mt-1 text-xs text-on-surface-variant">
+                  Paper list could not be loaded — type the paper code directly.
+                </p>
+              ) : null}
+              {selected ? (
+                <p className="mt-1 text-xs text-on-surface-variant">
+                  {selected.paperCode} — {selected.paperName} · {selected.units} units
+                </p>
+              ) : null}
+            </div>
+
+            <div>
+              <label className="mb-1 block text-sm font-semibold" htmlFor="ai-notes-prompt">
+                Your prompt (optional)
+              </label>
+              <textarea
+                id="ai-notes-prompt"
+                className="input-field w-full"
+                value={prompt}
+                onChange={(event) => setPrompt(event.target.value)}
+                placeholder={
+                  kind === "solved"
+                    ? "e.g. Show full working for every numerical, and add a one-line exam tip per question."
+                    : "e.g. Focus on derivations and exam-style numericals; keep definitions short."
+                }
                 disabled={generating || !isLoggedIn}
                 maxLength={500}
+                rows={3}
               />
-            </div>
-            <div>
-              <label className="mb-1 block text-sm font-semibold" htmlFor="ai-notes-paper-code">
-                Paper code (optional)
-              </label>
-              <input
-                id="ai-notes-paper-code"
-                className="input-field w-full"
-                value={paperCode}
-                onChange={(event) => setPaperCode(event.target.value)}
-                placeholder="e.g. MTMDSC301T"
-                disabled={generating || !isLoggedIn}
-                maxLength={40}
-              />
-            </div>
-            <div>
-              <label className="mb-1 block text-sm font-semibold">Note length</label>
-              <CustomDropdown
-                options={lengthDropdownOptions}
-                value={noteLength}
-                onChange={(nextValue) => setNoteLength(nextValue as NoteLength)}
-                disabled={generating || !isLoggedIn}
-              />
-              <p className="mt-2 text-xs text-on-surface/70">
-                {selectedLength.description}
+              <p className="mt-1 text-xs text-on-surface-variant">
+                Guides the generation for the full paper&apos;s syllabus.
               </p>
             </div>
+
+            {kind === "notes" ? (
+              <label className="flex cursor-pointer items-start gap-2 text-sm">
+                <input
+                  type="checkbox"
+                  className="mt-0.5 h-4 w-4"
+                  checked={includeQuestions}
+                  onChange={(event) => setIncludeQuestions(event.target.checked)}
+                  disabled={generating || !isLoggedIn}
+                />
+                <span>
+                  Include past-year questions (+{status?.costs.questionsExtra ?? 3} Tickets)
+                  <span className="block text-xs text-on-surface-variant">
+                    Adds the paper&apos;s real past-year questions into the notes, with
+                    answer pointers. Only papers with a verified past-year paper can
+                    use this.
+                  </span>
+                </span>
+              </label>
+            ) : (
+              <p className="text-xs text-on-surface-variant">
+                Solves the most recent verified past-year paper for this code, question
+                by question. If no past-year paper exists for the code yet, the
+                generation will tell you.
+              </p>
+            )}
           </div>
+
           <div className="mt-4 space-y-3">
+            <p className="text-sm" aria-live="polite">
+              Cost: <strong>{cost} Tickets</strong>
+              {typeof tickets === "number" ? (
+                <>
+                  {" "}· your balance: <strong>{tickets} Tickets</strong>
+                  {tickets < cost && !status?.isFounder ? (
+                    <>
+                      {" "}—{" "}
+                      <a href="/shop" className="font-semibold text-primary underline">
+                        get more Tickets
+                      </a>
+                    </>
+                  ) : null}
+                </>
+              ) : null}
+              {status?.isFounder ? " · founder — free" : ""}
+            </p>
             <button
               onClick={() => void generate()}
               disabled={!canGenerate}
@@ -312,24 +571,44 @@ export default function AIContentClient({
                   Generating…
                   <LoadingDots />
                 </>
+              ) : onCooldown ? (
+                `Wait ${status?.cooldown.remainingMinutes ?? 1} min for a new generation`
+              ) : kind === "solved" ? (
+                `Generate solved paper — ${cost} Tickets`
               ) : (
-                "Generate AI Notes PDF"
+                `Generate AI Notes PDF — ${cost} Tickets`
               )}
             </button>
-            {lastGenerationId ? (
-              <button
-                onClick={() => void rerun()}
-                disabled={generating}
-                className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-outline-variant/40 px-5 py-3 text-sm font-semibold text-on-surface transition-colors hover:bg-surface-container-low disabled:cursor-not-allowed disabled:opacity-60"
-                type="button"
-              >
-                Rerun with a different provider
-                {lastProvider ? ` (last: ${lastProvider})` : ""}
-              </button>
+            {lastGeneration?.downloadUrl ? (
+              <div className="flex flex-wrap gap-2">
+                <a
+                  href={lastGeneration.downloadUrl}
+                  className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl border border-outline-variant/40 px-5 py-3 text-sm font-semibold text-on-surface transition-colors hover:bg-surface-container-low"
+                >
+                  Re-download the PDF
+                </a>
+                <button
+                  onClick={() =>
+                    void remake(
+                      lastGeneration.id,
+                      lastGeneration.paperCode,
+                      lastGeneration.kind,
+                    )
+                  }
+                  disabled={generating || remakingId !== null}
+                  className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl border border-outline-variant/40 px-5 py-3 text-sm font-semibold text-on-surface transition-colors hover:bg-surface-container-low disabled:cursor-not-allowed disabled:opacity-60"
+                  type="button"
+                >
+                  {remakingId === lastGeneration.id
+                    ? "Remaking…"
+                    : "Remake this PDF (first 2 remakes free)"}
+                </button>
+              </div>
             ) : null}
             <p className="text-xs text-on-surface-variant">
-              A rerun of a paid PDF is free once; a rerun of today&apos;s free
-              PDF costs {costPerSet} credits.
+              First 2 remakes of a generation are free; the 3rd remake onwards
+              costs {status?.costs.remake ?? 2} Tickets each. Remakes never trigger
+              the 30-minute cooldown. A failed generation is refunded in full.
             </p>
           </div>
           {generationStatus ? (
@@ -354,6 +633,55 @@ export default function AIContentClient({
             </p>
           ) : null}
         </section>
+
+        {doneGenerations.length > 0 ? (
+          <section className="card border border-outline-variant/30 p-5">
+            <h2 className="text-lg font-semibold">Your recent generations</h2>
+            <p className="mt-1 text-xs text-on-surface-variant">
+              PDFs are stored for you — re-download any of them, or remake one.
+            </p>
+            <ul className="mt-3 divide-y divide-outline-variant/30">
+              {doneGenerations.map((g) => {
+                const freeLeft = freeRemakesLeft(g);
+                const remakeCost = freeLeft > 0 ? 0 : (status?.costs.remake ?? 2);
+                return (
+                  <li key={g.id} className="flex flex-wrap items-center gap-2 py-3">
+                    <div className="min-w-0 flex-1">
+                      <p className="text-sm font-semibold">
+                        {g.kind === "solved" ? "Solved paper" : "Notes"} — {g.paperCode}
+                      </p>
+                      <p className="text-xs text-on-surface-variant">
+                        {formatWhen(g.createdAt)} · {g.ticketsSpent} Tickets
+                        {g.remakeOf ? " · remake" : ""}
+                        {g.remakeCount > 0 ? ` · remade ${g.remakeCount}x` : ""}
+                      </p>
+                    </div>
+                    {g.downloadUrl ? (
+                      <a
+                        href={g.downloadUrl}
+                        className="rounded-xl border border-outline-variant/40 px-3 py-2 text-xs font-semibold hover:bg-surface-container-low"
+                      >
+                        Re-download
+                      </a>
+                    ) : null}
+                    <button
+                      type="button"
+                      onClick={() => void remake(g.id, g.paperCode, g.kind)}
+                      disabled={generating || remakingId !== null}
+                      className="rounded-xl border border-outline-variant/40 px-3 py-2 text-xs font-semibold hover:bg-surface-container-low disabled:cursor-not-allowed disabled:opacity-60"
+                    >
+                      {remakingId === g.id
+                        ? "Remaking…"
+                        : freeLeft > 0
+                          ? `Remake (free, ${freeLeft} left)`
+                          : `Remake (${remakeCost} Tickets)`}
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+        ) : null}
       </div>
     </div>
   );

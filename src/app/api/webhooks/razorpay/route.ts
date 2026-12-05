@@ -3,10 +3,17 @@ import { getCloudflareContext } from "@opennextjs/cloudflare";
 import { getD1 } from "@/lib/d1";
 import { SUPPORT_STATS_KV_KEY } from "@/lib/support";
 import {
+  getRazorpayKeysAsync,
+  getRazorpayOrder,
+  getRazorpayPayment,
   getRazorpayPlanIdAsync,
   getRazorpayWebhookSecretAsync,
   verifyRazorpayWebhookSignature,
 } from "@/lib/razorpay-cf";
+import {
+  creditTicketPurchase,
+  getTicketPackByCode,
+} from "@/lib/ticket-purchases";
 import {
   sendSubscriptionConfirmationEmail,
   sendSubscriptionRenewalEmail,
@@ -35,6 +42,8 @@ interface RazorpayPaymentEntity {
   status: string;
   amount: number;
   email?: string;
+  /** One-time-order payments carry this; subscription charges do not. */
+  order_id?: string;
   subscription_id?: string;
 }
 
@@ -47,29 +56,125 @@ interface RazorpayWebhookPayload {
 }
 
 /**
- * POST /api/webhooks/razorpay — Razorpay webhook for Supporter renewals.
+ * Handle a one-time payment webhook event (payment.captured /
+ * payment.authorized) for ticket-pack purchases.
  *
- * Razorpay POSTs each subscription event with the raw JSON body signed
- * (HMAC-SHA256, webhook secret) in the X-Razorpay-Signature header. The
- * secret is set in the Razorpay dashboard when the webhook is created and
- * stored as the Worker secret RAZORPAY_WEBHOOK_SECRET — it is NOT the API
- * key_secret. An unsigned or wrongly signed delivery is rejected 401 and
- * changes nothing; an unknown event is acknowledged and ignored.
+ * A ticket order is recognised ONLY by its server-set order notes
+ * (`kind = "ticket_pack"`): the order is fetched back from Razorpay to
+ * read them, because the webhook payload itself carries no notes. The
+ * pack price is re-checked against the server-side pack table, and
+ * tickets are credited ONLY once the payment's live status is "captured"
+ * — an authorized-but-never-captured payment grants nothing (its later
+ * payment.captured delivery, or a redelivery, credits it then).
+ * Crediting goes through `creditTicketPurchase`, idempotent on the
+ * Razorpay payment id, so a redelivered event never double-grants.
+ * Anything that is not a ticket order (subscription payments have no
+ * order_id; legacy credit-pack orders have no `kind` note) is
+ * acknowledged and left untouched — the Supporter path never sees it.
+ */
+async function handleTicketPayment(event: RazorpayWebhookPayload) {
+  const payment = event.payload?.payment?.entity;
+  if (!payment?.id || !payment.order_id) {
+    // Subscription charges have no order_id; they are handled by the
+    // subscription.charged path, not here.
+    return NextResponse.json({ received: true });
+  }
+
+  const keys = await getRazorpayKeysAsync();
+  if (!keys) {
+    // Without the API keys the order notes cannot be read, so the payment
+    // cannot be classified — 500 so Razorpay retries the delivery.
+    return NextResponse.json(
+      { error: "Razorpay keys are not configured." },
+      { status: 500 },
+    );
+  }
+
+  let order: {
+    amount: number;
+    currency: string;
+    notes?: Record<string, string>;
+  };
+  try {
+    order = await getRazorpayOrder(keys, payment.order_id);
+  } catch (e) {
+    console.error("Razorpay webhook: ticket order fetch failed:", e);
+    return NextResponse.json({ error: "Could not fetch order." }, { status: 500 });
+  }
+  if (order.notes?.kind !== "ticket_pack") {
+    // Not a ticket order (e.g. a legacy credit-pack order) — ignore.
+    return NextResponse.json({ received: true });
+  }
+  const pack = getTicketPackByCode(order.notes?.pack_code ?? "");
+  const userId = order.notes?.user_id ?? "";
+  if (!pack || !userId || order.amount !== pack.amountPaise || order.currency !== "INR") {
+    console.error(
+      `Razorpay webhook: invalid ticket order ${payment.order_id} (pack ${order.notes?.pack_code}, amount ${order.amount})`,
+    );
+    return NextResponse.json({ received: true });
+  }
+
+  // Only a captured payment credits tickets. For payment.authorized,
+  // re-check the live status: if it is already captured, credit it;
+  // otherwise wait for the payment.captured delivery.
+  let status = payment.status;
+  if (status !== "captured") {
+    try {
+      const live = await getRazorpayPayment(keys, payment.id);
+      if (live.order_id !== payment.order_id || live.amount !== pack.amountPaise) {
+        return NextResponse.json({ received: true });
+      }
+      status = live.status;
+    } catch (e) {
+      console.error("Razorpay webhook: ticket payment fetch failed:", e);
+      return NextResponse.json({ error: "Could not confirm payment." }, { status: 500 });
+    }
+  }
+  if (status !== "captured") {
+    return NextResponse.json({ received: true });
+  }
+
+  const db = await getD1();
+  try {
+    const result = await creditTicketPurchase(db, {
+      userId,
+      pack,
+      paymentId: payment.id,
+    });
+    return NextResponse.json({
+      received: true,
+      credited: result.credited,
+      ticketBalance: result.balance,
+    });
+  } catch (e) {
+    console.error("Razorpay webhook: ticket credit failed:", e);
+    return NextResponse.json({ error: "Ticket credit failed." }, { status: 500 });
+  }
+}
+
+/**
+ * POST /api/webhooks/razorpay — Razorpay webhook for Supporter renewals
+ * AND one-time ticket-pack purchases.
  *
- * subscription.charged (a monthly cycle paid): extends the site pass to
- * the cycle end Razorpay reports (current_end, authoritative — a retry
- * sets the same absolute expiry, so redelivery is a no-op), records the
- * Rs 29 in the support ledger (idempotent on the payment id, so the fund
- * total counts each renewal once), and emails the subscriber — the
- * welcome confirmation when the pass was still 'created' (verify never
- * ran, e.g. the tab was closed after paying), the renewal mail when it
- * was already active. The supporter role is granted the same way the
- * verify endpoint grants it. D1/ledger failures return 500 so Razorpay
- * retries; a failed email is logged and never blocks the pass.
+ * Signature verification (HMAC-SHA256 of the raw body, webhook secret)
+ * applies to every event before anything else. The two payment kinds are
+ * then kept strictly apart:
  *
- * subscription.cancelled / completed / halted / paused: acknowledged
- * only. The pass keeps its paid-through expiry and lapses naturally;
- * no further charged events arrive, so nothing else needs doing.
+ * - subscription.charged → the existing Supporter path below, unchanged.
+ *   Subscription payments carry a subscription_id and no order_id. A
+ *   charged cycle extends the site pass to the cycle end Razorpay reports
+ *   (authoritative — a retry sets the same absolute expiry), records the
+ *   Rs 29 in the support ledger (idempotent on the payment id), and emails
+ *   the subscriber. D1/ledger failures return 500 so Razorpay retries.
+ *   subscription.cancelled / completed / halted / paused: acknowledged
+ *   only; the pass lapses naturally at its paid-through expiry.
+ * - payment.captured / payment.authorized → `handleTicketPayment` below.
+ *   A ticket order is recognised ONLY by its order notes
+ *   (`kind = "ticket_pack"`, set server-side at order creation); the
+ *   order is fetched back from Razorpay to read those notes and confirm
+ *   the amount, and the payment is only credited once its live status is
+ *   "captured". Legacy credit-pack orders (no `kind` note) and
+ *   subscription payments (no order_id) are acknowledged and ignored.
  */
 export async function POST(request: NextRequest) {
   const secret = await getRazorpayWebhookSecretAsync();
@@ -101,6 +206,9 @@ export async function POST(request: NextRequest) {
   }
 
   const eventName = typeof event.event === "string" ? event.event : "";
+  if (eventName === "payment.captured" || eventName === "payment.authorized") {
+    return handleTicketPayment(event);
+  }
   if (eventName !== "subscription.charged") {
     // Cancelled/completed/halted/paused/anything else: acknowledge, no-op.
     if (eventName) console.log(`Razorpay webhook ignored: ${eventName}`);
