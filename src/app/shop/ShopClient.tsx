@@ -31,10 +31,12 @@ export default function ShopClient({
   packs,
   ticketBalance,
   userEmail,
+  isLoggedIn,
 }: {
   packs: TicketPack[];
   ticketBalance: number;
   userEmail: string;
+  isLoggedIn: boolean;
 }) {
   const [loadingCode, setLoadingCode] = useState<string | null>(null);
   const [message, setMessage] = useState<string | null>(null);
@@ -165,14 +167,20 @@ export default function ShopClient({
               <p className="text-xs mt-1" style={{ color: "var(--color-text-muted)" }}>
                 ₹{perTicket} per Ticket · one-time payment
               </p>
-              <button
-                type="button"
-                className="btn-primary mt-4 w-full"
-                onClick={() => void buyPack(pack)}
-                disabled={loadingCode === pack.code}
-              >
-                {loadingCode === pack.code ? "Processing…" : `Buy ${pack.tickets} Tickets`}
-              </button>
+              {isLoggedIn ? (
+                <button
+                  type="button"
+                  className="btn-primary mt-4 w-full"
+                  onClick={() => void buyPack(pack)}
+                  disabled={loadingCode === pack.code}
+                >
+                  {loadingCode === pack.code ? "Processing…" : `Buy ${pack.tickets} Tickets`}
+                </button>
+              ) : (
+                <a href="/login?redirect=/shop" className="btn-primary mt-4 w-full text-center">
+                  Sign in to buy
+                </a>
+              )}
             </div>
           );
         })}

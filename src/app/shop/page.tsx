@@ -50,13 +50,19 @@ export default async function ShopPage() {
           </Link>
         </p>
 
-        {user ? (
-          <ShopClient
-            packs={TICKET_PACKS.map((p) => ({ ...p }))}
-            ticketBalance={ticketBalance}
-            userEmail={user.email}
-          />
-        ) : (
+        {/*
+          Packs are shown to everyone, guests included — a guest has to see
+          the prices before deciding to sign up. Only the purchase itself
+          needs sign-in: ShopClient sends guests to sign in from the Buy
+          button instead of opening checkout.
+        */}
+        <ShopClient
+          packs={TICKET_PACKS.map((p) => ({ ...p }))}
+          ticketBalance={ticketBalance}
+          userEmail={user?.email ?? ""}
+          isLoggedIn={!!user}
+        />
+        {!user && (
           <div className="card p-6 text-center">
             <p className="text-sm">
               Your current balance is{" "}
