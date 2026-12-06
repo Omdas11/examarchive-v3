@@ -119,7 +119,7 @@ export default function HomeSearch() {
           />
           <button
             type="submit"
-            className="btn-primary text-sm font-bold whitespace-nowrap px-8 py-3 rounded-full shadow-sm hover:shadow-md transition-all active:scale-95"
+            className="btn-primary text-sm font-bold whitespace-nowrap px-8 py-3 rounded-[var(--radius-sm)] shadow-sm hover:shadow-md transition-all active:scale-95"
           >
             Search
           </button>

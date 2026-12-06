@@ -269,7 +269,7 @@ export default async function PaperPage({ params }: PaperPageProps) {
           <CaptchaDownloadButton
             fileId={paper.file_id}
             fileUrl={paper.file_url}
-            className="btn-primary mt-10 py-5 rounded-full shadow-lg hover:shadow-floating transition-all active:scale-95 flex items-center justify-center gap-3 text-base font-black"
+            className="btn-primary mt-10 py-5 rounded-[var(--radius-sm)] shadow-lg hover:shadow-floating transition-all active:scale-95 flex items-center justify-center gap-3 text-base font-black"
           >
             <span className="material-symbols-outlined font-black">picture_as_pdf</span>
             Download Paper PDF
@@ -430,7 +430,7 @@ export default async function PaperPage({ params }: PaperPageProps) {
                     ? `/syllabus/paper/${slug}/${encodeURIComponent(syllabusEntry.paper_code)}`
                     : `/syllabus/paper/${encodeURIComponent(syllabusEntry.paper_code)}`;
                 })()}
-                className="btn py-3.5 rounded-full w-full text-sm font-black uppercase tracking-widest border-2 border-primary/10 hover:bg-primary-fixed hover:text-primary transition-all flex items-center justify-center gap-2"
+                className="btn py-3.5 rounded-[var(--radius-sm)] w-full text-sm font-black uppercase tracking-widest border-2 border-primary/10 hover:bg-primary-fixed hover:text-primary transition-all flex items-center justify-center gap-2"
                 style={{ color: "var(--color-primary)" }}
               >
                 Full Syllabus Registry

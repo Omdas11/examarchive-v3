@@ -67,7 +67,7 @@ export default async function SubmitPaperPage() {
             href={FORM_SHORT_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="btn-primary mt-5 inline-block px-10 py-4 text-base rounded-full shadow-lg hover:shadow-floating transition-all active:scale-95"
+            className="btn-primary mt-5 inline-block px-10 py-4 text-base rounded-[var(--radius-sm)] shadow-lg hover:shadow-floating transition-all active:scale-95"
           >
             Open the submission form
           </a>

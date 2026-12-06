@@ -49,7 +49,7 @@ export default async function StorePage() {
             archive stays free to browse.
           </p>
           <div className="mt-6 flex flex-wrap justify-center gap-3">
-            <Link href="/browse" className="btn-primary text-sm px-6 py-2.5 rounded-full">
+            <Link href="/browse" className="btn-primary text-sm px-6 py-2.5 rounded-[var(--radius-sm)]">
               Browse the Archive
             </Link>
             <Link

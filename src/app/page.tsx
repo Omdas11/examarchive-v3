@@ -198,7 +198,7 @@ export default async function HomePage() {
                   name="q"
                   type="search"
                   placeholder="Search by title, code, or name"
-                  className="w-full rounded-full border border-outline-variant/20 bg-surface py-4 pl-12 pr-6 text-base font-medium shadow-lift outline-none placeholder:text-on-surface-variant focus:ring-2 focus:ring-primary/20"
+                  className="w-full rounded-[var(--radius-sm)] border border-outline-variant/20 bg-surface py-4 pl-12 pr-6 text-base font-medium shadow-lift outline-none placeholder:text-on-surface-variant focus:ring-2 focus:ring-primary/20"
                 />
               </div>
             </form>
@@ -219,10 +219,10 @@ export default async function HomePage() {
             </p>
 
             <div className="mt-12 flex flex-wrap justify-center gap-4">
-              <Link href="/browse" className="btn-primary text-base px-10 py-4 rounded-full shadow-lg hover:shadow-floating transition-all active:scale-95">
+              <Link href="/browse" className="btn-primary text-base px-10 py-4 rounded-[var(--radius-sm)] shadow-lg hover:shadow-floating transition-all active:scale-95">
                 Search papers
               </Link>
-              <Link href="/submit-paper" className="text-base px-10 py-4 rounded-full border border-outline-variant/20 bg-surface font-semibold shadow-lift hover:shadow-floating transition-all active:scale-95">
+              <Link href="/submit-paper" className="text-base px-10 py-4 rounded-[var(--radius-sm)] border border-outline-variant/20 bg-surface font-semibold shadow-lift hover:shadow-floating transition-all active:scale-95">
                 Submit a paper
               </Link>
             </div>
@@ -232,7 +232,7 @@ export default async function HomePage() {
         {/* ── Transparency Statement ── */}
         <section className="py-8">
           <div
-            className="rounded-full p-4 text-center border border-primary/10 shadow-sm"
+            className="rounded-[var(--radius-sm)] p-4 text-center border border-primary/10 shadow-sm"
             style={{
               background: "var(--brand-emerald-soft)",
             }}
@@ -369,7 +369,7 @@ export default async function HomePage() {
                 papers we don&apos;t have yet, let us know and we&apos;ll add them.
               </p>
             </div>
-            <Link href="/contact" className="btn-primary text-base px-10 py-4 rounded-full shadow-lg hover:shadow-floating transition-all active:scale-95 shrink-0 whitespace-nowrap">
+            <Link href="/contact" className="btn-primary text-base px-10 py-4 rounded-[var(--radius-sm)] shadow-lg hover:shadow-floating transition-all active:scale-95 shrink-0 whitespace-nowrap">
               Contact Us
             </Link>
           </div>
