@@ -43,13 +43,13 @@ export async function generateMetadata({
   const { department } = await params;
   const info = SYLLABUS_DEPARTMENTS[department];
   if (!info) return { title: "Not Found" };
-  const title = `Assam University ${info.name} Syllabus | ExamArchive`;
+  const title = `Assam University ${info.name} Syllabus`;
   return {
     title,
     description: info.blurb,
     keywords: info.keywords,
     openGraph: {
-      title,
+      title: `${title} | ExamArchive`,
       description: info.blurb,
       url: `${SITE_URL}/syllabus/${department}`,
       type: "website",
@@ -279,7 +279,7 @@ export default async function SyllabusDepartmentPage({
                       <Link
                         key={p.code}
                         href={`/syllabus/paper/${department}/${p.code}`}
-                        className="group flex flex-col gap-2 rounded-2xl border border-outline-variant/30 bg-surface p-4 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md"
+                        className="group flex flex-col gap-2 rounded-[var(--radius-sm)] border border-outline-variant/30 bg-surface p-4 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md"
                         style={{ textDecoration: "none", color: "inherit" }}
                       >
                         <p className="flex items-center gap-2 font-mono text-xs font-bold text-primary">

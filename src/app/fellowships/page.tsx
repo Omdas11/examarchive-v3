@@ -6,7 +6,7 @@ import FellowshipsClient from "./FellowshipsClient";
 import { FELLOWSHIPS } from "@/data/fellowships";
 
 export const metadata: Metadata = {
-  title: "Fellowships & Scholarships — ExamArchive",
+  title: "Fellowships & Scholarships",
   description:
     "National research fellowships (UGC NET JRF, CSIR NET JRF, DBT JRF, ICMR JRF, INSPIRE, PMRF), PhD admissions at IISc, TIFR, IISERs and Assam University, and scholarships for undergraduates (INSPIRE SHE, Ishan Uday, NSP) — with official apply links and deadlines.",
   alternates: { canonical: "/fellowships" },

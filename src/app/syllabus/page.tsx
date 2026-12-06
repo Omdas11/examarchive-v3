@@ -117,7 +117,7 @@ export default async function SyllabusPage() {
               <Link
                 key={slug}
                 href={`/syllabus/${slug}`}
-                className="group flex flex-col gap-2 rounded-2xl border border-outline-variant/30 bg-surface p-5 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/50 hover:shadow-md"
+                className="group flex flex-col gap-2 rounded-[var(--radius-sm)] border border-outline-variant/30 bg-surface p-5 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/50 hover:shadow-md"
                 style={{ textDecoration: "none", color: "inherit" }}
               >
                 <p className="text-lg font-bold text-on-surface">{info.name}</p>

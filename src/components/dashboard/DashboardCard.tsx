@@ -46,7 +46,7 @@ export default function DashboardCard({
   return (
     <div
       className={cn(
-        'p-4 rounded-xl bg-surface-container-low',
+        'p-4 rounded-[var(--radius-sm)] bg-surface-container-low',
         'border border-outline-variant/10',
         'transition-all duration-200',
         hoverable && 'hover:bg-surface-container hover:shadow-lift hover:scale-[1.01] cursor-pointer',

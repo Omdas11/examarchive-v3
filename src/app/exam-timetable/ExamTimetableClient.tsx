@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
   defaultExamDate,
   getItemsForDate,
@@ -82,6 +82,19 @@ export default function ExamTimetableClient({
       return local === prev ? prev : local;
     });
   }, []);
+
+  // Keep the selected date pill visible: the pills row scrolls
+  // horizontally, so without this the selected pill can sit clipped at the
+  // right edge on load (e.g. "Mon 7 D..."). Runs on mount and whenever the
+  // selection changes (including the local-date correction above).
+  // Guarded: no-op when there is no selected pill.
+  const selectedPillRef = useRef<HTMLButtonElement | null>(null);
+  useEffect(() => {
+    selectedPillRef.current?.scrollIntoView({
+      inline: "center",
+      block: "nearest",
+    });
+  }, [selectedDate]);
 
   const entryFor = (item: HgcExamItem) =>
     item.canonicalCode ? lookup[item.canonicalCode] : undefined;
@@ -439,6 +452,7 @@ export default function ExamTimetableClient({
               <button
                 key={d.iso}
                 type="button"
+                ref={selected ? selectedPillRef : undefined}
                 onClick={() => setSelectedDate(d.iso)}
                 aria-pressed={selected}
                 className="shrink-0 rounded-lg border px-3 py-2 text-left text-xs"

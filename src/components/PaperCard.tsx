@@ -78,7 +78,7 @@ export default function PaperCard({ paper }: PaperCardProps) {
 
   return (
     <div
-      className="group relative block overflow-hidden rounded-3xl border border-outline-variant/20 bg-surface shadow-lift transition-all duration-200 hover:-translate-y-1 hover:shadow-ambient"
+      className="group relative block overflow-hidden rounded-[var(--radius-sm)] border border-outline-variant/20 bg-surface shadow-lift transition-all duration-200 hover:-translate-y-1 hover:shadow-ambient"
     >
       {/* Coloured accent bar */}
       <div className="h-1 w-full" style={{ background: topGradient }} aria-hidden="true" />
@@ -296,7 +296,7 @@ export default function PaperCard({ paper }: PaperCardProps) {
 
       <Link
         href={`/paper/${paper.id}`}
-        className="absolute inset-0 z-10 rounded-3xl focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/20"
+        className="absolute inset-0 z-10 rounded-[var(--radius-sm)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/20"
         aria-label={`View ${paper.title}`}
       />
     </div>

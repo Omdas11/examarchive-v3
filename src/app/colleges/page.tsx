@@ -5,7 +5,7 @@ import { APP_SIDEBAR_ITEMS } from "@/components/layout/appSidebarItems";
 import { COLLEGES } from "@/lib/colleges";
 
 export const metadata: Metadata = {
-  title: "Colleges under Assam University — ExamArchive",
+  title: "Colleges under Assam University",
   description:
     "All 75 colleges affiliated to Assam University, Silchar — with their locations and official websites. Question papers from every college, covering soon.",
   alternates: { canonical: "/colleges" },

@@ -176,12 +176,12 @@ export async function generateMetadata({ params }: { params: Promise<{ dept: str
   const { dept } = await params;
   const info = DEPARTMENTS[dept];
   if (!info) return { title: "Not Found" };
-  const title = `Assam University ${info.name} Question Papers | ExamArchive`;
+  const title = `Assam University ${info.name} Question Papers`;
   return {
     title,
     description: info.blurb,
     keywords: info.keywords,
-    openGraph: { title, description: info.blurb, url: `${SITE_URL}/papers/${dept}`, type: "website" },
+    openGraph: { title: `${title} | ExamArchive`, description: info.blurb, url: `${SITE_URL}/papers/${dept}`, type: "website" },
     alternates: { canonical: `/papers/${dept}` },
   };
 }

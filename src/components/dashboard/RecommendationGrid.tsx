@@ -104,7 +104,7 @@ export function RecommendationCard({
   );
 
   const cardClassName = cn(
-    'p-4 rounded-xl bg-surface-container-low',
+    'p-4 rounded-[var(--radius-sm)] bg-surface-container-low',
     'border border-outline-variant/10',
     'transition-all duration-200 ease-out',
     'hover:scale-[1.02] hover:shadow-lift hover:bg-surface-container',

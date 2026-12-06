@@ -13,6 +13,8 @@ import { APP_SIDEBAR_ITEMS } from "@/components/layout/appSidebarItems";
 import {
   dedupeSyllabusRowsByUnit,
   derivePaperNameFromContent,
+  derivePaperNameFromRows,
+  derivePaperTypeFromRows,
   normalizePaperCode,
   semesterForPaperCode,
   toSyllabusTableRow,
@@ -288,8 +290,15 @@ export default async function SyllabusPaperPage({ params }: PageProps) {
     permanentRedirect(`/syllabus/paper/${paperDept.slug}/${code}`);
   }
 
-  const first = rows[0];
-  const paperName = first.paper_name?.trim() || derivePaperNameFromContent(first.syllabus_content, code);
+  // Name and type come from the RAW rows (allRows), before deduping:
+  // practical courses are stored as a single unit_number = 0 row, which
+  // dedupeSyllabusRowsByUnit drops, so rows[0] would be undefined for a
+  // unit-0-only practical and deriving from the deduped rows would throw.
+  // Header metadata comes from the first raw row instead (allRows is
+  // non-empty here — the notFound() above guarantees it).
+  const first = allRows[0];
+  const paperName = derivePaperNameFromRows(code, allRows);
+  const paperType = derivePaperTypeFromRows(allRows);
   // Learning Outcomes live on every row of a paper (seeded on all rows),
   // so read from allRows (pre-dedup): dedupeSyllabusRowsByUnit drops
   // unit-0 rows, and unit-0-only practicals would otherwise lose theirs.
@@ -341,8 +350,8 @@ export default async function SyllabusPaperPage({ params }: PageProps) {
             {semester > 0 && (
               <span className="rounded-full bg-surface-container px-2.5 py-1 text-xs font-semibold text-on-surface-variant">Semester {semester}</span>
             )}
-            {first.type && (
-              <span className="rounded-full bg-surface-container px-2.5 py-1 text-xs font-semibold text-on-surface-variant">{first.type}</span>
+            {paperType && (
+              <span className="rounded-full bg-surface-container px-2.5 py-1 text-xs font-semibold text-on-surface-variant">{paperType}</span>
             )}
           </div>
           <p className="mt-2 text-xs text-on-surface-variant">
@@ -599,7 +608,7 @@ export default async function SyllabusPaperPage({ params }: PageProps) {
                   ["University", first.university],
                   ["Course", first.course],
                   ["Stream", first.stream],
-                  ["Type", first.type],
+                  ["Type", paperType],
                   ["Semester", semester > 0 ? String(semester) : ""],
                 ].filter(([, v]) => v).map(([k, v]) => (
                   <div key={k} className="flex justify-between gap-2">

@@ -5,7 +5,7 @@ import MainLayout from "@/components/layout/MainLayout";
 import { APP_SIDEBAR_ITEMS } from "@/components/layout/appSidebarItems";
 
 export const metadata: Metadata = {
-  title: "Official Notices — Assam University & HGC — ExamArchive",
+  title: "Official Notices — Assam University & HGC",
   description:
     "Official notices from Assam University (examination portal) and Haflong Government College — exam programmes, results, admissions and college notices, with links to the official PDFs.",
   alternates: { canonical: "/notices" },

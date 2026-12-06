@@ -255,7 +255,7 @@ export default async function HomePage() {
             {stats.map((s) => (
               <div
                 key={s.label}
-                className="bg-surface p-6 text-center rounded-3xl border border-outline-variant/10 shadow-lift group hover:shadow-ambient hover:-translate-y-1 transition-all duration-300"
+                className="bg-surface p-6 text-center rounded-[var(--radius-sm)] border border-outline-variant/10 shadow-lift group hover:shadow-ambient hover:-translate-y-1 transition-all duration-300"
               >
                 <div
                   className="flex justify-center mb-3 text-primary group-hover:scale-110 transition-transform"
@@ -312,15 +312,15 @@ export default async function HomePage() {
             <h2 className="text-xl font-extrabold tracking-tight">Browse by Programme</h2>
           </div>
           <div className="grid gap-4 sm:grid-cols-3">
-            <Link href="/fyug-question-papers" className="rounded-2xl border p-6 hover:bg-gray-50 transition-all">
+            <Link href="/fyug-question-papers" className="rounded-[var(--radius-sm)] border p-6 hover:bg-gray-50 transition-all">
               <h3 className="font-bold text-lg">FYUG Question Papers</h3>
               <p className="text-sm text-gray-600 mt-1">NEP 2020 Four-Year Undergraduate Programme papers</p>
             </Link>
-            <Link href="/cbcs-question-papers" className="rounded-2xl border p-6 hover:bg-gray-50 transition-all">
+            <Link href="/cbcs-question-papers" className="rounded-[var(--radius-sm)] border p-6 hover:bg-gray-50 transition-all">
               <h3 className="font-bold text-lg">CBCS Question Papers</h3>
               <p className="text-sm text-gray-600 mt-1">Choice Based Credit System previous year papers</p>
             </Link>
-            <Link href="/assam-university-question-papers" className="rounded-2xl border p-6 hover:bg-gray-50 transition-all">
+            <Link href="/assam-university-question-papers" className="rounded-[var(--radius-sm)] border p-6 hover:bg-gray-50 transition-all">
               <h3 className="font-bold text-lg">Assam University Papers</h3>
               <p className="text-sm text-gray-600 mt-1">All programmes & departments in one place</p>
             </Link>

@@ -202,7 +202,7 @@ const CREDIT_POLICY = [
 ];
 
 /** Platform stats, hardcoded — verified live 2026-11-17. No DB reads for stats; the page costs at most 1 auth read (logged-in users only) via getServerUser(). */
-const STATS = { papers: 636, syllabi: 517, users: 3 };
+const STATS = { papers: 670, syllabi: 529, users: 3 };
 
 export default async function AboutPage() {
   const user = await getServerUser();

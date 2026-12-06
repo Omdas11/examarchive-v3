@@ -43,7 +43,7 @@ export default function AdminDashboard({
       {/* Stats grid */}
       <div className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-4">
         {stats.map((s) => (
-          <div key={s.label} className="card p-4 text-center">
+          <div key={s.label} className="card card-sm p-4 text-center">
             <p
               className="text-2xl font-bold"
               style={{ color: "var(--color-primary)" }}

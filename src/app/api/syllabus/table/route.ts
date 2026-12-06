@@ -8,6 +8,7 @@ import {
   buildPaperMarkdown,
   dedupeSyllabusRowsByUnit,
   derivePaperNameFromRows,
+  derivePaperTypeFromRows,
   extractSubjectCode,
   normalizePaperCode,
   type SyllabusTablePaperSummary,
@@ -162,22 +163,33 @@ export async function GET(request: NextRequest) {
       // The cached set holds every published row, so matching by canonical
       // code here also covers the rows the old subject-scoped fetch missed
       // (subject field disagreeing with the code prefix) — no retry needed.
-      const paperRows = dedupeSyllabusRowsByUnit(
-        rows.filter((row) => normalizePaperCode(row.paper_code) === normalizedPaperCode),
-      ).sort((a, b) => a.unit_number - b.unit_number);
-      if (paperRows.length === 0) {
+      const rawPaperRows = rows.filter(
+        (row) => normalizePaperCode(row.paper_code) === normalizedPaperCode,
+      );
+      if (rawPaperRows.length === 0) {
         return NextResponse.json({ error: "No syllabus rows found for this paper." }, { status: 404 });
       }
+      // Name, type and header metadata come from the RAW rows, before
+      // deduping: practical courses are stored as a single unit_number = 0
+      // row, which dedupeSyllabusRowsByUnit drops, so deriving from the
+      // deduped rows would 404 a unit-0-only practical (empty) and fall
+      // back to a code-only name with no type. Units/lectures still come
+      // from the deduped rows (unit-0 must not count).
+      const paperRows = dedupeSyllabusRowsByUnit(rawPaperRows).sort(
+        (a, b) => a.unit_number - b.unit_number,
+      );
 
-      const paperName = derivePaperNameFromRows(normalizedPaperCode, paperRows);
+      const paperName = derivePaperNameFromRows(normalizedPaperCode, rawPaperRows);
+      const paperType = derivePaperTypeFromRows(rawPaperRows);
+      const firstRaw = rawPaperRows[0];
       const markdown = buildPaperMarkdown({
         paperCode: normalizedPaperCode,
         paperName,
         rows: paperRows,
-        university: paperRows[0]?.university,
-        course: paperRows[0]?.course,
-        stream: paperRows[0]?.stream,
-        type: paperRows[0]?.type,
+        university: firstRaw?.university,
+        course: firstRaw?.course,
+        stream: firstRaw?.stream,
+        type: paperType,
       });
 
       if (mode === "pdf") {
@@ -256,10 +268,10 @@ export async function GET(request: NextRequest) {
           paperCode: normalizedPaperCode,
           paperName,
           subjectCode: extractSubjectCode(paperCode),
-          university: paperRows[0]?.university ?? "",
-          course: paperRows[0]?.course ?? "",
-          stream: paperRows[0]?.stream ?? "",
-          type: paperRows[0]?.type ?? "",
+          university: firstRaw?.university ?? "",
+          course: firstRaw?.course ?? "",
+          stream: firstRaw?.stream ?? "",
+          type: paperType,
           units: paperRows,
           markdown,
         },
@@ -288,16 +300,22 @@ export async function GET(request: NextRequest) {
       const orderedCodes = Array.from(groupedByPaper.keys()).sort((a, b) => a.localeCompare(b));
       const mergedSections: string[] = [];
       for (const code of orderedCodes) {
-        const paperRows = dedupeSyllabusRowsByUnit(groupedByPaper.get(code) ?? []);
-        const paperName = derivePaperNameFromRows(code, paperRows);
+        // Name/type from the RAW rows, before deduping (see the
+        // single-paper branch above): a unit-0-only practical would
+        // otherwise get a code-only section title and no type in the
+        // departmental PDF.
+        const rawPaperRows = groupedByPaper.get(code) ?? [];
+        const paperRows = dedupeSyllabusRowsByUnit(rawPaperRows);
+        const paperName = derivePaperNameFromRows(code, rawPaperRows);
+        const firstRaw = rawPaperRows[0];
         const md = buildPaperMarkdown({
           paperCode: code,
           paperName,
           rows: paperRows,
-          university: paperRows[0]?.university,
-          course: paperRows[0]?.course,
-          stream: paperRows[0]?.stream,
-          type: paperRows[0]?.type,
+          university: firstRaw?.university,
+          course: firstRaw?.course,
+          stream: firstRaw?.stream,
+          type: derivePaperTypeFromRows(rawPaperRows),
         });
         mergedSections.push(md);
       }
@@ -367,8 +385,15 @@ export async function GET(request: NextRequest) {
         // One row per unit: variant spellings of one paper must not
         // double-count lectures or units in the summary.
         const paperRows = dedupeSyllabusRowsByUnit(rawPaperRows);
+        // Name, type, subject and header metadata come from the RAW rows,
+        // before deduping: practical courses are stored as a single
+        // unit_number = 0 row, which dedupeSyllabusRowsByUnit drops, so
+        // deriving from the deduped rows would leave a unit-0-only
+        // practical with a code-only name and no type. Units and lectures
+        // still come from the deduped rows (unit-0 must not count).
         const derivedSubjectCode = extractSubjectCode(code);
-        const storedSubject = paperRows.find((r) => r.subject)?.subject ?? "";
+        const storedSubject = rawPaperRows.find((r) => r.subject)?.subject ?? "";
+        const firstRaw = rawPaperRows[0];
         // The registry matches exact spellings, so try the canonical code
         // first, then each raw variant stored in the table.
         const rawCodes = [...new Set(rawPaperRows.map((r) => r.paper_code.trim().toUpperCase()))];
@@ -381,14 +406,14 @@ export async function GET(request: NextRequest) {
         );
         return {
           paperCode: code,
-          paperName: derivePaperNameFromRows(code, paperRows),
+          paperName: derivePaperNameFromRows(code, rawPaperRows),
           subject: storedSubject,
           subjectCode: derivedSubjectCode,
           credits: registry?.credits,
-          university: paperRows[0]?.university ?? "",
-          course: paperRows[0]?.course ?? "",
-          stream: paperRows[0]?.stream ?? "",
-          type: paperRows[0]?.type ?? "",
+          university: firstRaw?.university ?? "",
+          course: firstRaw?.course ?? "",
+          stream: firstRaw?.stream ?? "",
+          type: derivePaperTypeFromRows(rawPaperRows),
           units: new Set(paperRows.map((row) => row.unit_number)).size,
           lectures: paperRows.reduce(
             (sum, row) => sum + (typeof row.lectures === "number" ? row.lectures : 0),

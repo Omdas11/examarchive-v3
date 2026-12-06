@@ -207,7 +207,7 @@ export const FELLOWSHIPS: Fellowship[] = [
     eligibility:
       "Domicile of a North Eastern state; first-year UG (general, technical or professional course); family income up to Rs 4.5 lakh/year.",
     deadline: "2026-11-30",
-    deadlineLabel: "Open — last date 30 Nov 2026 (extended)",
+    deadlineLabel: "Deadline: 30 Nov 2026 (extended)",
     applyUrl: "https://scholarships.gov.in",
   },
   {

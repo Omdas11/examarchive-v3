@@ -149,7 +149,7 @@ export default function Header({
           </button>
         )}
         {breadcrumbs && breadcrumbs.length > 0 ? (
-          <nav className="flex items-center gap-2 text-sm ml-2 min-w-0 overflow-x-auto whitespace-nowrap no-scrollbar">
+          <nav className="flex items-center gap-2 text-sm ml-2 min-w-0 overflow-x-auto whitespace-nowrap no-scrollbar pr-4">
             {breadcrumbs.map((crumb, idx) => (
               <React.Fragment key={idx}>
                 {idx > 0 && (

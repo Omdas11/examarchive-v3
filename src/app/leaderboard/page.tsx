@@ -8,7 +8,7 @@ import MainLayout from "@/components/layout/MainLayout";
 import { APP_SIDEBAR_ITEMS } from "@/components/layout/appSidebarItems";
 
 export const metadata: Metadata = {
-  title: "XP Leaderboard — ExamArchive",
+  title: "XP Leaderboard",
   description:
     "Top ExamArchive contributors ranked by XP. Earn XP by logging in daily and verifying question papers.",
   alternates: { canonical: "/leaderboard" },

@@ -113,7 +113,7 @@ export default function RightSidebar({
 
   return (
     <div className="w-full min-w-0 space-y-4 min-h-full overflow-x-hidden">
-      <div className="card p-4">
+      <div className="card card-sm p-4">
         <p className="text-xs font-semibold uppercase tracking-[0.12em] text-primary">Profile</p>
         <div className="mt-3 flex items-center gap-3">
           {profile ? (
@@ -164,7 +164,7 @@ export default function RightSidebar({
         </Link>
       </div>
 
-      <div className="card p-4">
+      <div className="card card-sm p-4">
         <p className="text-xs font-semibold uppercase tracking-[0.12em] text-primary">Quick Access</p>
         <div className="mt-3 space-y-2 text-sm">
           <Link href="/browse" className="block rounded-lg px-3 py-2 hover:bg-surface-container-low transition-colors">

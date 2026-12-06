@@ -132,8 +132,8 @@ const COSTS = [
 ];
 
 const HERO_CHIPS = [
-  { icon: "description", label: "636 papers" },
-  { icon: "school", label: "517 syllabi" },
+  { icon: "description", label: "670 papers" },
+  { icon: "school", label: "529 syllabi" },
   { icon: "savings", label: "Rs 0 hosting" },
 ];
 

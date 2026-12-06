@@ -21,7 +21,7 @@ import ExamTimetableClient, {
 } from "./ExamTimetableClient";
 
 export const metadata: Metadata = {
-  title: "HGC Exam Timetable Nov-Dec 2026 — ExamArchive",
+  title: "HGC Exam Timetable Nov-Dec 2026",
   description:
     "Haflong Government College exam timetable, 21 Nov – 22 Dec 2026 (FYUGP 1st / 3rd / 5th Semester & CBCS Arrear). Every slot shows whether its question paper is on ExamArchive, with links to past papers.",
   alternates: { canonical: "/exam-timetable" },
