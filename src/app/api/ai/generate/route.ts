@@ -12,11 +12,14 @@
  * - Tickets are deducted FIRST via recordTicketTx, in the same flow as
  *   inserting the ai_generations row; any failure afterwards refunds the
  *   tickets (reason 'refund') and marks the generation 'failed'.
- * - The PDF is rendered by the existing chain (Gemini 3.5 Flash-Lite ->
- *   Gemma 4 -> Groq -> OpenRouter -> GitHub Models) + the HF Gotenberg
- *   Space, stored in R2 at ai-notes/<userId>/<generationId>.pdf, and
- *   returned as an immediate download AND a re-download link
- *   (GET /api/ai/download/[id]).
+ * - The PDF is rendered by the provider chain (picked model first —
+ *   default Gemini 3.6 Flash — then the remaining Gemini models, Groq,
+ *   OpenRouter, GitHub Models) + the HF Gotenberg Space, stored in R2
+ *   at ai-notes/<userId>/<generationId>.pdf, and returned as an
+ *   immediate download AND a re-download link
+ *   (GET /api/ai/download/[id]). The PDF header and the ai_generations
+ *   row record the model that ACTUALLY generated it, plus the model the
+ *   user picked (requested_model) when they differ.
  *
  * Questions source: D1 `reconstructed_papers` (373 verified MD papers).
  * D1 `paper_questions` and `questions_table` both exist but hold 0 rows
@@ -52,7 +55,12 @@ import {
   ticketPdfFileName,
   type AiGenerationKind,
 } from "@/lib/ai-ticket-generation";
-import { getAiNotesEnv } from "@/lib/ai-notes";
+import {
+  AI_NOTES_MODEL_OPTIONS,
+  DEFAULT_AI_NOTES_MODEL_ID,
+  getAiNotesEnv,
+  resolveAiNotesModelId,
+} from "@/lib/ai-notes";
 import { AI_NOTES_MAINTENANCE } from "@/lib/site-flags";
 
 export const maxDuration = 300;
@@ -95,6 +103,9 @@ export async function POST(request: NextRequest) {
     paperCode?: string;
     prompt?: string;
     includeQuestions?: boolean;
+    /** Model id from the picker — resolved server-side; unknown or
+     * not-yet-connected ids fall back to the default. */
+    model?: string;
   };
   try {
     body = await request.json();
@@ -129,6 +140,10 @@ export async function POST(request: NextRequest) {
   const userPrompt =
     typeof body.prompt === "string" ? body.prompt.trim().slice(0, 500) : "";
   const includeQuestions = kind === "notes" && body.includeQuestions === true;
+  // Model picker: resolved server-side so a crafted request can never
+  // select a model the Worker cannot call (unknown / unavailable ids
+  // become the default, Gemini 3.6 Flash).
+  const requestedModel = resolveAiNotesModelId(body.model);
 
   const db = await getD1();
 
@@ -243,6 +258,7 @@ export async function POST(request: NextRequest) {
       includeQuestions,
       ticketsSpent: cost,
       remakeOf: null,
+      requestedModel,
     });
   } catch (err) {
     if (isMissingTableError(err)) {
@@ -325,7 +341,12 @@ export async function POST(request: NextRequest) {
       ? `Solved paper ${sourcePaperCode || paperCode}`
       : `AI Notes ${paperCode} — ${syllabus.paperName}`;
 
-  let result: { pdfBuffer: Buffer; provider: string; model: string };
+  let result: {
+    pdfBuffer: Buffer;
+    provider: string;
+    model: string;
+    requestedModel: string;
+  };
   try {
     result = await executeTicketGeneration({
       db,
@@ -339,6 +360,7 @@ export async function POST(request: NextRequest) {
       prompt,
       topic,
       unitHeadings: syllabus.unitHeadings,
+      requestedModel,
     });
   } catch (err) {
     if (err instanceof TicketGenerationError) {
@@ -368,6 +390,7 @@ export async function POST(request: NextRequest) {
       "X-AI-Notes-Generation-Id": generationId,
       "X-AI-Notes-Provider": result.provider,
       "X-AI-Notes-Model": result.model,
+      "X-AI-Notes-Requested-Model": result.requestedModel,
       "X-AI-Notes-Tickets-Charged": String(cost),
       "X-AI-Notes-Tickets-Balance": String(balance),
       "X-AI-Notes-Download-Url": aiNotesDownloadPath(generationId),
@@ -422,6 +445,9 @@ export async function GET() {
     },
     maintenance: AI_NOTES_MAINTENANCE,
     configured,
+    // Model picker options (single source of truth: AI_NOTES_MODEL_OPTIONS).
+    models: AI_NOTES_MODEL_OPTIONS,
+    defaultModel: DEFAULT_AI_NOTES_MODEL_ID,
     generations: recent.map((g) => ({
       id: g.id,
       kind: g.kind,
@@ -430,6 +456,8 @@ export async function GET() {
       remakeOf: g.remake_of,
       remakeCount: g.remake_count,
       status: g.status,
+      requestedModel: g.requested_model,
+      model: g.model,
       createdAt: g.created_at,
       downloadUrl: g.status === "done" ? aiNotesDownloadPath(g.id) : null,
     })),

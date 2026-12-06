@@ -57,8 +57,10 @@ import { getCloudflareContext } from "@opennextjs/cloudflare";
 import { parseFrontmatter } from "@/lib/md-question-index";
 import {
   MAX_COMPLETION_TOKENS,
+  aiNotesModelLabel,
   generateAiNotesText,
   getAiNotesEnv,
+  resolveAiNotesModelId,
   type AiNotesEnv,
 } from "@/lib/ai-notes";
 import { AiNotesPdfError, buildSafePdfFileName, renderAiNotesPdf } from "@/lib/ai-notes-pdf";
@@ -97,6 +99,12 @@ export interface AiGenerationRow {
   remake_count: number;
   r2_key: string | null;
   status: string;
+  /** Model the user picked (resolved id), recorded at insert time. */
+  requested_model: string | null;
+  /** Model that ACTUALLY generated the PDF — set when marked done.
+   * May differ from requested_model when the picked model failed and
+   * the chain fell back to another provider. */
+  model: string | null;
   created_at: number;
 }
 
@@ -335,6 +343,9 @@ export interface InsertGenerationArgs {
   includeQuestions: boolean;
   ticketsSpent: number;
   remakeOf: string | null;
+  /** Resolved model id the user picked (DEFAULT_AI_NOTES_MODEL_ID when
+   * they picked nothing / an unavailable model). */
+  requestedModel?: string | null;
 }
 
 export async function insertGenerationRow(
@@ -345,7 +356,7 @@ export async function insertGenerationRow(
     .prepare(
       "INSERT INTO ai_generations (id, user_id, kind, paper_code, prompt, " +
         "include_questions, tickets_spent, remake_of, remake_count, r2_key, " +
-        "status, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, 0, NULL, 'pending', ?)",
+        "status, requested_model, model, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, 0, NULL, 'pending', ?, NULL, ?)",
     )
     .bind(
       args.id,
@@ -356,6 +367,7 @@ export async function insertGenerationRow(
       args.includeQuestions ? 1 : 0,
       args.ticketsSpent,
       args.remakeOf,
+      args.requestedModel ?? null,
       Date.now(),
     )
     .run();
@@ -368,7 +380,8 @@ export async function getGenerationById(
   const row = await db
     .prepare(
       "SELECT id, user_id, kind, paper_code, prompt, include_questions, " +
-        "tickets_spent, remake_of, remake_count, r2_key, status, created_at " +
+        "tickets_spent, remake_of, remake_count, r2_key, status, " +
+        "requested_model, model, created_at " +
         "FROM ai_generations WHERE id = ? LIMIT 1",
     )
     .bind(id)
@@ -385,7 +398,8 @@ export async function getRecentGenerations(
     const { results } = await db
       .prepare(
         "SELECT id, user_id, kind, paper_code, prompt, include_questions, " +
-          "tickets_spent, remake_of, remake_count, r2_key, status, created_at " +
+          "tickets_spent, remake_of, remake_count, r2_key, status, " +
+          "requested_model, model, created_at " +
           "FROM ai_generations WHERE user_id = ? ORDER BY created_at DESC LIMIT ?",
       )
       .bind(userId, limit)
@@ -400,10 +414,13 @@ async function markGenerationDone(
   db: D1Database,
   id: string,
   r2Key: string,
+  model: string,
 ): Promise<void> {
   await db
-    .prepare("UPDATE ai_generations SET status = 'done', r2_key = ? WHERE id = ?")
-    .bind(r2Key, id)
+    .prepare(
+      "UPDATE ai_generations SET status = 'done', r2_key = ?, model = ? WHERE id = ?",
+    )
+    .bind(r2Key, model, id)
     .run();
 }
 
@@ -760,7 +777,15 @@ function buildContinuationPrompt(args: {
  */
 async function generateCompleteNotesText(
   env: AiNotesEnv,
-  args: { prompt: string; maxTokens: number; temperature?: number },
+  args: {
+    prompt: string;
+    maxTokens: number;
+    temperature?: number;
+    /** Resolved model id the user picked — tried first on every attempt
+     * (initial + continuation/fresh retries), so a retry never silently
+     * switches models mid-generation. */
+    preferredModel?: string;
+  },
   opts: {
     unitHeadings: string[];
     kind: AiGenerationKind;
@@ -768,8 +793,18 @@ async function generateCompleteNotesText(
     paperName: string;
     generationId: string;
   },
-): Promise<{ content: string; provider: string; model: string }> {
-  let generated = await generateAiNotesText(env, args);
+): Promise<{
+  content: string;
+  provider: string;
+  model: string;
+  requestedModel: string;
+}> {
+  const requestedModel = resolveAiNotesModelId(args.preferredModel);
+  let generated = await generateAiNotesText(
+    env,
+    args,
+    { preferredModel: requestedModel },
+  );
   let content = generated.content;
   let check = checkGenerationCompleteness(content, {
     unitHeadings: opts.unitHeadings,
@@ -799,11 +834,15 @@ async function generateCompleteNotesText(
           unbalancedMath: check.unbalancedMath,
         })
       : args.prompt;
-    const retry = await generateAiNotesText(env, {
-      prompt: retryPrompt,
-      maxTokens: args.maxTokens,
-      temperature: args.temperature,
-    });
+    const retry = await generateAiNotesText(
+      env,
+      {
+        prompt: retryPrompt,
+        maxTokens: args.maxTokens,
+        temperature: args.temperature,
+      },
+      { preferredModel: requestedModel },
+    );
     content = useContinuation
       ? `${content.trim()}\n\n${retry.content}`
       : retry.content;
@@ -824,13 +863,29 @@ async function generateCompleteNotesText(
   if (generated.finishReason) {
     console.log("[AI Notes] Generation finished", {
       generationId: opts.generationId,
+      requestedModel,
       provider: generated.provider,
       model: generated.model,
       finishReason: generated.finishReason,
       attempts,
     });
   }
-  return { content, provider: generated.provider, model: generated.model };
+  if (requestedModel !== generated.model) {
+    // Picked model failed and the chain fell back — the PDF header and
+    // the ledger record the ACTUAL model (generated.model), not the pick.
+    console.warn("[AI Notes] Picked model fell back", {
+      generationId: opts.generationId,
+      requestedModel,
+      actualModel: generated.model,
+      provider: generated.provider,
+    });
+  }
+  return {
+    content,
+    provider: generated.provider,
+    model: generated.model,
+    requestedModel,
+  };
 }
 
 // ── Execution: chain → PDF → R2 → done (refund on any failure) ──────────
@@ -861,6 +916,11 @@ export interface ExecuteGenerationArgs {
   prompt: string;
   /** Display topic for the PDF header/filename. */
   topic: string;
+  /** Model id the user picked (raw from the client — resolved inside).
+   * The picked model is tried first; on failure the chain falls back and
+   * the ACTUAL model is recorded instead (see requestedModel in the
+   * return value). */
+  requestedModel?: string | null;
   /** Unit titles from the grounding syllabus (SyllabusGrounding.
    * unitHeadings). The completeness check requires every one of these
    * to appear in the model output; only used for kind "notes". */
@@ -882,7 +942,15 @@ export interface ExecuteGenerationArgs {
  */
 export async function executeTicketGeneration(
   args: ExecuteGenerationArgs,
-): Promise<{ pdfBuffer: Buffer; provider: string; model: string; r2Key: string }> {
+): Promise<{
+  pdfBuffer: Buffer;
+  provider: string;
+  model: string;
+  /** Resolved model id the user picked. May differ from `model` when the
+   * picked model failed and the chain fell back. */
+  requestedModel: string;
+  r2Key: string;
+}> {
   const { db } = args;
   let env: AiNotesEnv;
   try {
@@ -915,16 +983,26 @@ export async function executeTicketGeneration(
     );
   }
 
-  let generated: { content: string; provider: string; model: string };
+  let generated: {
+    content: string;
+    provider: string;
+    model: string;
+    requestedModel: string;
+  };
   try {
     // Unit headings apply to notes only — solved papers are checked on
     // math balance + finish reason, not on unit sections.
+    // Phase 1 completeness check: it runs here, inside
+    // generateCompleteNotesText, on the output of WHICHEVER model
+    // actually generated it — picked model or fallback — so it covers
+    // every model without any per-model duplication.
     generated = await generateCompleteNotesText(
       env,
       {
         prompt: args.prompt,
         maxTokens: MAX_COMPLETION_TOKENS,
         temperature: 0.6,
+        preferredModel: resolveAiNotesModelId(args.requestedModel),
       },
       {
         unitHeadings: args.kind === "notes" ? (args.unitHeadings ?? []) : [],
@@ -963,7 +1041,9 @@ export async function executeTicketGeneration(
       markdown: generated.content,
       gotenbergUrl: env.gotenbergUrl,
       gotenbergAuthToken: env.gotenbergAuthToken,
-      modelName: generated.model,
+      // Header records the ACTUAL model (friendly label of the id that
+      // really produced the text), never the requested/picked one.
+      modelName: aiNotesModelLabel(generated.model),
       generatedAtIso: new Date().toISOString(),
       paperCode: args.paperCode,
       paperName: args.paperName,
@@ -1012,7 +1092,7 @@ export async function executeTicketGeneration(
       "The PDF was generated but could not be saved. Please try again — nothing was charged.",
     );
   }
-  await markGenerationDone(db, args.generationId, r2Key);
+  await markGenerationDone(db, args.generationId, r2Key, generated.model);
 
   // Ready-mail hook: best effort, never blocks the download.
   await sendGenerationReadyEmail({
@@ -1022,7 +1102,13 @@ export async function executeTicketGeneration(
     generationId: args.generationId,
   });
 
-  return { pdfBuffer, provider: generated.provider, model: generated.model, r2Key };
+  return {
+    pdfBuffer,
+    provider: generated.provider,
+    model: generated.model,
+    requestedModel: generated.requestedModel,
+    r2Key,
+  };
 }
 
 /** Download filename for the immediate response. */

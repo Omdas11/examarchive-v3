@@ -26,8 +26,97 @@ import { GENERATION_COST_CREDITS } from "./economy";
 
 export const AI_NOTES_DAILY_FREE_LIMIT = 1;
 export const GEMINI_FLASH_LITE_MODEL = "gemini-3.5-flash-lite";
+export const GEMINI_3_6_FLASH_MODEL = "gemini-3.6-flash";
 export const GEMMA_4_MODEL = "gemma-4-31b-it";
 export const MAX_COMPLETION_TOKENS = 7000;
+
+// ── Model picker (2026-12-06) ────────────────────────────────────────────
+//
+// The user named three models: Gemini 3.6 Flash, GPT-4.1, GPT-5 (default:
+// Gemini 3.6 Flash, the first he named). Reachability, verified
+// 2026-12-06 against the live Worker — do NOT "fix" this from memory:
+// - The Worker has exactly ONE provider key: GEMINI_API_KEY. No GROQ,
+//   OPENROUTER, GITHUB or AZURE secret is set (wrangler secret list), so
+//   the Groq / OpenRouter / GitHub Models fallbacks in the chain below
+//   are skipped in production and the live chain is Gemini-only.
+// - Gemini 3.6 Flash IS callable: model id `gemini-3.6-flash`, GA on the
+//   Gemini API, same endpoint + key the Worker already uses (and the
+//   local OCR runs already used it via AI Studio in Oct 2026).
+// - Full GPT-4.1 / GPT-5 are NOT reachable from the Worker anywhere
+//   configured: GitHub Models lists openai/gpt-4.1 and openai/gpt-5, but
+//   the Worker has no GITHUB_KEYS secret and the gh OAuth token lacks
+//   the models:read scope; OpenRouter would be paid; Azure has no
+//   endpoint/deployment recorded (the doc's example endpoint 404s), no
+//   Worker credential, and the vault key cannot be copied into a Worker
+//   secret from here. So they are listed as available: false — shown in
+//   the picker as "not connected yet", never offered as selectable, and
+//   resolveAiNotesModelId() maps any request for them to the default.
+// - The Kaggle Model Proxy cannot help either: its token is a local file
+//   with a 2h TTL (~/.mp_token.json), not a Worker secret.
+// To wire GPT-4.1 / GPT-5 later, set the provider key as a Worker secret
+// (GITHUB_KEYS for GitHub Models, or AZURE_OPENAI_* for Azure) and flip
+// the matching entry to available: true — nothing else needs to change.
+
+/** One picker option. `available: false` means "shown, not selectable". */
+export interface AiNotesModelOption {
+  id: string;
+  label: string;
+  provider: string;
+  available: boolean;
+  unavailableReason?: string;
+}
+
+export const AI_NOTES_MODEL_OPTIONS: AiNotesModelOption[] = [
+  {
+    id: GEMINI_3_6_FLASH_MODEL,
+    label: "Gemini 3.6 Flash",
+    provider: "gemini",
+    available: true,
+  },
+  {
+    id: "gpt-4.1",
+    label: "GPT-4.1",
+    provider: "github-models",
+    available: false,
+    unavailableReason:
+      "Not connected yet — no GitHub Models key is configured on the Worker.",
+  },
+  {
+    id: "gpt-5",
+    label: "GPT-5",
+    provider: "github-models",
+    available: false,
+    unavailableReason:
+      "Not connected yet — no GitHub Models key is configured on the Worker.",
+  },
+];
+
+export const DEFAULT_AI_NOTES_MODEL_ID = GEMINI_3_6_FLASH_MODEL;
+
+/**
+ * Resolve a client-supplied model id to a model the Worker can actually
+ * call. Unknown ids and unavailable (not-yet-connected) models fall back
+ * to the default — a crafted request can never select a dead provider.
+ */
+export function resolveAiNotesModelId(raw?: string | null): string {
+  const wanted = (raw ?? "").trim();
+  const option = AI_NOTES_MODEL_OPTIONS.find((o) => o.id === wanted);
+  return option && option.available ? option.id : DEFAULT_AI_NOTES_MODEL_ID;
+}
+
+/** Friendly label for a model id, for the PDF header / UI. Unknown ids
+ * print as-is so the header never hides which model actually ran. */
+export function aiNotesModelLabel(modelId: string): string {
+  const option = AI_NOTES_MODEL_OPTIONS.find((o) => o.id === modelId);
+  if (option) return option.label;
+  if (modelId === GEMINI_FLASH_LITE_MODEL) return "Gemini 3.5 Flash Lite";
+  if (modelId === GEMMA_4_MODEL) return "Gemma 4";
+  if (modelId === "llama-3.3-70b-versatile") return "Llama 3.3 70B (Groq)";
+  if (modelId === "meta-llama/llama-3.3-70b-instruct:free")
+    return "Llama 3.3 70B (OpenRouter)";
+  if (modelId === "openai/gpt-4o-mini") return "GPT-4o mini (GitHub Models)";
+  return modelId;
+}
 
 /** Worker env values the AI Notes flow reads. All optional — a provider
  * whose key is missing is skipped, never retried with an empty key. */
@@ -150,21 +239,30 @@ async function callOpenAiCompatible(args: {
 }
 
 /**
- * Generate notes markdown via the free-tier chain, in order:
- * Gemini 3.5 Flash-Lite → Gemma 4 (gemma-4-31b-it, same Gemini key) →
- * Groq → OpenRouter :free → GitHub Models.
- * Providers without a key are skipped. Throws only when all fail.
+ * Generate notes markdown via the provider chain. The picked model (see
+ * AI_NOTES_MODEL_OPTIONS — default Gemini 3.6 Flash) is tried FIRST; on
+ * failure the chain falls back in order: the remaining Gemini models
+ * (Flash-Lite, Gemma 4, same key) → Groq → OpenRouter :free → GitHub
+ * Models. Providers without a key are skipped. Throws only when all fail.
+ * The returned `model` is the model that ACTUALLY produced the text —
+ * callers must record that, not the requested one.
  */
 export async function generateAiNotesText(
   env: AiNotesEnv,
   args: { prompt: string; maxTokens: number; temperature?: number },
+  opts?: { preferredModel?: string },
 ): Promise<GenerateTextResult> {
   const errors: string[] = [];
   const temperature = args.temperature ?? 0.6;
+  // Picked model first, then the rest of the Gemini set (deduped).
+  const preferred = resolveAiNotesModelId(opts?.preferredModel);
+  const geminiModels = [preferred, GEMINI_FLASH_LITE_MODEL, GEMMA_4_MODEL].filter(
+    (m, i, a) => a.indexOf(m) === i,
+  );
 
-  // ── 1 + 2. Gemini native: Flash-Lite, then Gemma 4 on the same key ─────
+  // ── 1 + 2. Gemini native: picked model, then Flash-Lite / Gemma 4 ─────
   if (env.geminiApiKey) {
-    for (const model of [GEMINI_FLASH_LITE_MODEL, GEMMA_4_MODEL]) {
+    for (const model of geminiModels) {
       try {
         const result = await runGeminiCompletion({
           apiKey: env.geminiApiKey,

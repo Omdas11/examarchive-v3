@@ -14,6 +14,11 @@
  *   regeneration the increment is rolled back and the tickets refunded.
  * - Remakes do NOT trigger the 30-minute new-generation cooldown, and do
  *   not count as a new generation for it (remake_of IS NOT NULL).
+ * - Model: a remake regenerates with the SAME model that actually
+ *   generated the original (the parent row's recorded `model`) when one
+ *   is stored; pre-picker generations have none, so those fall back to
+ *   the model currently picked on the form. A remake is a fresh attempt
+ *   at the same generation, not a chance to switch models silently.
  * - Same approval + maintenance gates as POST /api/ai/generate; founder
  *   remakes free.
  */
@@ -39,6 +44,7 @@ import {
   ticketPdfFileName,
 } from "@/lib/ai-ticket-generation";
 import { AI_NOTES_MAINTENANCE } from "@/lib/site-flags";
+import { resolveAiNotesModelId } from "@/lib/ai-notes";
 
 export const maxDuration = 300;
 export const dynamic = "force-dynamic";
@@ -60,7 +66,7 @@ export async function POST(request: NextRequest) {
     );
   }
 
-  let body: { generationId?: string };
+  let body: { generationId?: string; model?: string };
   try {
     body = await request.json();
   } catch {
@@ -153,6 +159,13 @@ export async function POST(request: NextRequest) {
     sourceYear = past.papers[0]?.year ?? 0;
   }
 
+  // Model for the remake: the model that actually generated the original
+  // when it was recorded (a remake is a fresh attempt at the same
+  // generation); pre-picker originals have no recorded model, so those
+  // use the model currently picked on the form instead.
+  const requestedModel =
+    parent.model ?? resolveAiNotesModelId(body.model);
+
   // Deduct FIRST, insert the new row, then claim one remake slot on the
   // parent with a guarded UPDATE (remake_count must still be the value
   // we priced). If the claim fails, a concurrent remake took the slot:
@@ -176,6 +189,7 @@ export async function POST(request: NextRequest) {
       includeQuestions,
       ticketsSpent: cost,
       remakeOf: parent.id,
+      requestedModel,
     });
   } catch (err) {
     if (cost > 0) {
@@ -262,7 +276,12 @@ export async function POST(request: NextRequest) {
       ? `Solved paper ${sourcePaperCode || paperCode}`
       : `AI Notes ${paperCode} — ${syllabus.paperName}`;
 
-  let result: { pdfBuffer: Buffer; provider: string; model: string };
+  let result: {
+    pdfBuffer: Buffer;
+    provider: string;
+    model: string;
+    requestedModel: string;
+  };
   try {
     result = await executeTicketGeneration({
       db,
@@ -276,6 +295,7 @@ export async function POST(request: NextRequest) {
       prompt,
       topic,
       unitHeadings: syllabus.unitHeadings,
+      requestedModel,
     });
   } catch (err) {
     // executeTicketGeneration already refunded + marked the new row
@@ -316,6 +336,7 @@ export async function POST(request: NextRequest) {
       "X-AI-Notes-Remake-Of": parent.id,
       "X-AI-Notes-Provider": result.provider,
       "X-AI-Notes-Model": result.model,
+      "X-AI-Notes-Requested-Model": result.requestedModel,
       "X-AI-Notes-Tickets-Charged": String(cost),
       "X-AI-Notes-Free-Remakes-Left": String(Math.max(0, freeRemakesLeft - 1)),
       "X-AI-Notes-Download-Url": aiNotesDownloadPath(generationId),

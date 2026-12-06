@@ -24,8 +24,48 @@ interface AiGenerationListEntry {
   remakeOf: string | null;
   remakeCount: number;
   status: string;
+  requestedModel: string | null;
+  model: string | null;
   createdAt: number;
   downloadUrl: string | null;
+}
+
+interface AiNotesModelOption {
+  id: string;
+  label: string;
+  provider: string;
+  available: boolean;
+  unavailableReason?: string;
+}
+
+const FALLBACK_MODEL_OPTIONS: AiNotesModelOption[] = [
+  { id: "gemini-3.6-flash", label: "Gemini 3.6 Flash", provider: "gemini", available: true },
+  {
+    id: "gpt-4.1",
+    label: "GPT-4.1",
+    provider: "github-models",
+    available: false,
+    unavailableReason: "Not connected yet — no GitHub Models key is configured on the Worker.",
+  },
+  {
+    id: "gpt-5",
+    label: "GPT-5",
+    provider: "github-models",
+    available: false,
+    unavailableReason: "Not connected yet — no GitHub Models key is configured on the Worker.",
+  },
+];
+const DEFAULT_MODEL_ID = "gemini-3.6-flash";
+
+/** Friendly label for a recorded model id (falls back to the raw id). */
+function modelLabel(modelId: string | null | undefined): string {
+  if (!modelId) return "";
+  const option = FALLBACK_MODEL_OPTIONS.find((o) => o.id === modelId);
+  if (option) return option.label;
+  if (modelId === "gemini-3.5-flash-lite") return "Gemini 3.5 Flash Lite";
+  if (modelId === "gemma-4-31b-it") return "Gemma 4";
+  if (modelId === "openai/gpt-4o-mini") return "GPT-4o mini";
+  return modelId;
 }
 
 interface AiNotesTicketStatus {
@@ -43,6 +83,8 @@ interface AiNotesTicketStatus {
   cooldown: { remainingMs: number; remainingMinutes: number; cooldownMinutes: number };
   maintenance: boolean;
   configured: boolean;
+  models: AiNotesModelOption[];
+  defaultModel: string;
   generations: AiGenerationListEntry[];
 }
 
@@ -85,6 +127,7 @@ export default function AIContentClient({
   const [selected, setSelected] = useState<AiPaperEntry | null>(null);
   const [pickerOpen, setPickerOpen] = useState(false);
   const [kind, setKind] = useState<"notes" | "solved">("notes");
+  const [model, setModel] = useState<string>(DEFAULT_MODEL_ID);
   const [prompt, setPrompt] = useState("");
   const [includeQuestions, setIncludeQuestions] = useState(false);
   const [status, setStatus] = useState<AiNotesTicketStatus | null>(null);
@@ -100,6 +143,7 @@ export default function AIContentClient({
     downloadUrl: string | null;
     ticketsCharged: number;
     provider: string | null;
+    model: string | null;
     paperCode: string;
     kind: string;
   } | null>(null);
@@ -114,6 +158,14 @@ export default function AIContentClient({
   const tickets = status?.tickets ?? null;
   const cooldownMs = status?.cooldown.remainingMs ?? 0;
   const onCooldown = cooldownMs > 0;
+  // Picker options come from the server (single source of truth); the
+  // local fallback only covers the first paint before status loads.
+  const modelOptions = status?.models?.length ? status.models : FALLBACK_MODEL_OPTIONS;
+  const pickedModel =
+    modelOptions.some((o) => o.id === model && o.available)
+      ? model
+      : (status?.defaultModel ?? DEFAULT_MODEL_ID);
+  const unavailableModels = modelOptions.filter((o) => !o.available);
 
   const suggestions = useMemo(() => {
     if (!papers) return [];
@@ -197,12 +249,14 @@ export default function AIContentClient({
     downloadUrl: string | null;
     ticketsCharged: number;
     provider: string | null;
+    model: string | null;
     freeRemakesLeft: number | null;
   }> {
     const blob = await response.blob();
     const generationId = response.headers.get("X-AI-Notes-Generation-Id");
     const downloadUrl = response.headers.get("X-AI-Notes-Download-Url");
     const provider = response.headers.get("X-AI-Notes-Provider");
+    const model = response.headers.get("X-AI-Notes-Model");
     const charged = Number(response.headers.get("X-AI-Notes-Tickets-Charged") ?? "0");
     const freeLeftRaw = response.headers.get("X-AI-Notes-Free-Remakes-Left");
     const disposition = response.headers.get("Content-Disposition") ?? "";
@@ -221,6 +275,7 @@ export default function AIContentClient({
       downloadUrl,
       ticketsCharged: Number.isFinite(charged) ? charged : 0,
       provider,
+      model,
       freeRemakesLeft: freeLeftRaw === null ? null : Number(freeLeftRaw),
     };
   }
@@ -285,16 +340,20 @@ export default function AIContentClient({
           downloadUrl: downloaded.downloadUrl,
           ticketsCharged: downloaded.ticketsCharged,
           provider: downloaded.provider,
+          model: downloaded.model,
           paperCode: opts.paperCode,
           kind: opts.kindLabel,
         });
       }
       dispatchProfileRefreshEvent();
       refreshStatus();
+      const modelNote = downloaded.model
+        ? ` Model: ${modelLabel(downloaded.model)}.`
+        : "";
       const successMessage =
         downloaded.ticketsCharged > 0
-          ? `Your PDF downloaded (${downloaded.ticketsCharged} Tickets used).`
-          : "Your PDF downloaded — no Tickets charged.";
+          ? `Your PDF downloaded (${downloaded.ticketsCharged} Tickets used).${modelNote}`
+          : `Your PDF downloaded — no Tickets charged.${modelNote}`;
       setGenerationStatus({ tone: "success", message: successMessage });
       showToast(successMessage, "success");
     } catch (err) {
@@ -326,6 +385,7 @@ export default function AIContentClient({
         paperCode,
         prompt: prompt.trim() || undefined,
         includeQuestions: kind === "notes" ? includeQuestions : undefined,
+        model: pickedModel,
       },
       { isRemake: false, paperCode, kindLabel: kind },
     );
@@ -334,7 +394,10 @@ export default function AIContentClient({
   async function remake(generationId: string, paperCode: string, kindLabel: string) {
     await runGenerationRequest(
       "/api/ai/remake",
-      { generationId },
+      // The server remakes with the original generation's recorded model
+      // when one exists; the pick below is only the fallback for
+      // pre-picker generations with no recorded model.
+      { generationId, model: pickedModel },
       { isRemake: true, paperCode, kindLabel },
     );
   }
@@ -430,6 +493,45 @@ export default function AIContentClient({
               Solved question paper
             </button>
           </div>
+
+          <div
+            className="mt-3 flex flex-nowrap gap-2"
+            role="group"
+            aria-label="Model"
+          >
+            {modelOptions.map((option) => (
+              <button
+                key={option.id}
+                type="button"
+                onClick={() => setModel(option.id)}
+                disabled={!option.available || generating || !isLoggedIn}
+                aria-pressed={pickedModel === option.id}
+                title={
+                  option.available
+                    ? undefined
+                    : (option.unavailableReason ??
+                      "Not connected yet — needs a provider key on the Worker.")
+                }
+                className={`min-w-0 flex-1 whitespace-nowrap rounded-xl px-2 py-2 text-xs font-semibold sm:px-4 sm:text-sm ${
+                  pickedModel === option.id
+                    ? "btn-primary"
+                    : "border border-outline-variant/40 hover:bg-surface-container-low"
+                } disabled:cursor-not-allowed disabled:opacity-50`}
+              >
+                {option.label}
+              </button>
+            ))}
+          </div>
+          {unavailableModels.length > 0 ? (
+            <p className="mt-1 text-xs text-on-surface-variant">
+              {unavailableModels.map((o) => o.label).join(" and ")}{" "}
+              {unavailableModels.length > 1 ? "aren't" : "isn't"} connected yet —{" "}
+              {unavailableModels.length > 1 ? "they need" : "it needs"} a provider
+              key on the Worker. {modelLabel(pickedModel)} is used for now; if it
+              fails, the chain falls back and the PDF records the model that
+              actually generated it.
+            </p>
+          ) : null}
 
           <div className="mt-4 grid gap-4">
             <div ref={pickerRef} className="relative">
@@ -702,6 +804,10 @@ export default function AIContentClient({
                       </p>
                       <p className="text-xs text-on-surface-variant">
                         {formatWhen(g.createdAt)} · {g.ticketsSpent} Tickets
+                        {g.model ? ` · ${modelLabel(g.model)}` : ""}
+                        {g.requestedModel && g.model && g.requestedModel !== g.model
+                          ? ` (picked ${modelLabel(g.requestedModel)})`
+                          : ""}
                         {g.remakeOf ? " · remake" : ""}
                         {g.remakeCount > 0 ? ` · remade ${g.remakeCount}x` : ""}
                       </p>
