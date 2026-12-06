@@ -152,7 +152,7 @@ export default async function HomePage() {
       <div className="mx-auto px-6 relative" style={{ maxWidth: "var(--max-w)", zIndex: 1 }}>
 
         {/* ── Hero ── */}
-        <section className="py-20 text-center rounded-[2.5rem] relative overflow-hidden mt-6 bg-surface shadow-ambient border border-outline-variant/5">
+        <section className="py-20 text-center rounded-[var(--radius-sm)] relative overflow-hidden mt-6 bg-surface shadow-ambient border border-outline-variant/5">
           {/* Subtle decorative blobs that complement the full-site gradient */}
           <div
             aria-hidden="true"
@@ -332,7 +332,7 @@ export default async function HomePage() {
           <h2 className="mb-12 text-2xl font-extrabold tracking-tight text-center">How It Works</h2>
           <div className="grid gap-6 sm:grid-cols-3">
             {HOW_IT_WORKS.map((step) => (
-              <div key={step.step} className="bg-surface p-8 text-center rounded-[2rem] border border-outline-variant/10 shadow-lift hover:shadow-ambient transition-all">
+              <div key={step.step} className="bg-surface p-8 text-center rounded-[var(--radius-sm)] border border-outline-variant/10 shadow-lift hover:shadow-ambient transition-all">
                 <div
                   className={`mx-auto mb-6 flex h-14 w-14 items-center justify-center rounded-2xl text-xl font-black text-white ${step.colorClass}`}
                 >
@@ -350,7 +350,7 @@ export default async function HomePage() {
         {/* ── Community Contribution ── */}
         <section className="py-10 ea-scroll-in">
           <div
-            className="p-10 sm:p-14 flex flex-col sm:flex-row items-center gap-8 rounded-[3rem] shadow-floating border border-primary/10 relative overflow-hidden"
+            className="p-10 sm:p-14 flex flex-col sm:flex-row items-center gap-8 rounded-[var(--radius-sm)] shadow-floating border border-primary/10 relative overflow-hidden"
             style={{ background: "var(--brand-emerald-soft)" }}
           >
             <div className="absolute top-0 right-0 w-64 h-64 bg-primary opacity-5 rounded-full -mr-20 -mt-20 blur-3xl" />

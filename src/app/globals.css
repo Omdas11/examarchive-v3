@@ -57,9 +57,9 @@
 
   /* Shape tokens - hyper-rounded */
   --radius-sm: 8px;
-  --radius-md: 16px;
-  --radius-lg: 24px;
-  --radius-xl: 32px;
+  --radius-md: 8px;
+  --radius-lg: 8px;
+  --radius-xl: 8px;
   --radius-full: 9999px;
   
   --max-w: 1240px;
@@ -247,7 +247,7 @@ body {
 /* Tailwind v4: `@apply` can only reference real utilities, not plain component
  * classes. `.btn` is @applied by `.btn-primary`, so it is a utility now. */
 @utility btn {
-  @apply inline-flex items-center justify-center px-8 py-3 text-sm font-bold transition-all rounded-full bg-surface-container text-on-surface shadow-sm;
+  @apply inline-flex items-center justify-center px-8 py-3 text-sm font-bold transition-all rounded-sm bg-surface-container text-on-surface shadow-sm;
 }
 
 @layer components {
@@ -256,7 +256,7 @@ body {
     background: var(--color-input-bg);
     color: var(--color-text);
     border: 1px solid var(--color-border);
-    border-radius: var(--radius-full);
+    border-radius: var(--radius-sm);
     @apply transition-all duration-200;
   }
   .input-field:focus {

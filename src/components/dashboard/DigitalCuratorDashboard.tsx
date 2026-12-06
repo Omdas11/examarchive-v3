@@ -300,7 +300,7 @@ export default function DigitalCuratorDashboard({
             {/* CTA Card — keep the site alive */}
             <div
               className={cn(
-                'p-8 rounded-[2rem] gradient-primary',
+                'p-8 rounded-[var(--radius-sm)] gradient-primary',
                 'text-white relative overflow-hidden group shadow-floating border border-white/10'
               )}
             >

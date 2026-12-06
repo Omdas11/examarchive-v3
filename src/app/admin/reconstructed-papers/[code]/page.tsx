@@ -57,7 +57,7 @@ export default async function AdminReconstructedPaperDetailPage({
       userInitials={userInitials}
     >
       <section className="mx-auto px-6 py-6" style={{ maxWidth: "var(--max-w)" }}>
-        <div className="rounded-[2rem] bg-surface px-6 py-5 shadow-lift border border-outline-variant/10">
+        <div className="rounded-[var(--radius-sm)] bg-surface px-6 py-5 shadow-lift border border-outline-variant/10">
           <div className="flex flex-wrap items-center gap-2">
             {paper.paper_type && typeColor && (
               <span

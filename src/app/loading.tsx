@@ -14,7 +14,7 @@ export default function Loading() {
       >
         {/* Soft glow ring */}
         <div
-          className="absolute inset-0 rounded-[2rem]"
+          className="absolute inset-0 rounded-[var(--radius-sm)]"
           style={{
             background:
               "radial-gradient(circle, rgba(16,185,129,0.25) 0%, transparent 70%)",
@@ -27,7 +27,7 @@ export default function Loading() {
           width={112}
           height={112}
           alt=""
-          className="relative rounded-[1.75rem] shadow-lg"
+          className="relative rounded-[var(--radius-sm)] shadow-lg"
           style={{ animation: "ea-logo-pulse 1.6s ease-in-out infinite" }}
         />
       </div>

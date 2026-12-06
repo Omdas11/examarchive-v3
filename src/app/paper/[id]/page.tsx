@@ -185,7 +185,7 @@ export default async function PaperPage({ params }: PaperPageProps) {
       </Link>
 
       {/* ── Paper header card ── */}
-      <div className="bg-surface p-8 sm:p-12 rounded-[2.5rem] shadow-ambient border border-outline-variant/5 relative overflow-hidden">
+      <div className="bg-surface p-8 sm:p-12 rounded-[var(--radius-sm)] shadow-ambient border border-outline-variant/5 relative overflow-hidden">
         <div className="absolute top-0 right-0 w-64 h-64 bg-primary opacity-[0.03] rounded-full -mr-20 -mt-20 blur-3xl" />
         
         <div className="relative z-10">
@@ -438,7 +438,7 @@ export default async function PaperPage({ params }: PaperPageProps) {
               </Link>
             </div>
           ) : (
-            <div className="rounded-[2rem] p-10 text-center bg-surface-container-low border border-dashed border-outline-variant/20">
+            <div className="rounded-[var(--radius-sm)] p-10 text-center bg-surface-container-low border border-dashed border-outline-variant/20">
               <div className="w-12 h-12 rounded-full bg-surface mx-auto flex items-center justify-center text-primary/20 mb-4 shadow-inner">
                 <span className="material-symbols-outlined font-black">inventory_2</span>
               </div>

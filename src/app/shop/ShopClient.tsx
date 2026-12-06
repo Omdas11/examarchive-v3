@@ -158,7 +158,7 @@ export default function ShopClient({
           return (
             <div key={pack.code} className="card p-5 flex flex-col relative overflow-hidden">
               {isBest && (
-                <div className="absolute top-0 right-0 bg-green-600 text-white text-[10px] font-bold px-2 py-0.5 rounded-tr-[22px] rounded-bl-lg">
+                <div className="absolute top-0 right-0 bg-green-600 text-white text-[10px] font-bold px-2 py-0.5 rounded-tr-[var(--radius-sm)] rounded-bl-lg">
                   BEST VALUE
                 </div>
               )}

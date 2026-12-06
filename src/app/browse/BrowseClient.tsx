@@ -734,7 +734,7 @@ export default function BrowseClient({
           ))}
         </div>
       ) : (
-        <div className="mt-6 rounded-[2rem] border border-dashed border-outline-variant/30 bg-surface-container-low px-5 py-8 sm:px-8">
+        <div className="mt-6 rounded-[var(--radius-sm)] border border-dashed border-outline-variant/30 bg-surface-container-low px-5 py-8 sm:px-8">
           <div className="text-center">
             <div className="w-16 h-16 rounded-full bg-surface mx-auto flex items-center justify-center text-on-surface-variant/20 mb-4 shadow-inner">
               <span className="material-symbols-outlined font-black text-3xl">sentiment_dissatisfied</span>

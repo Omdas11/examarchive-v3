@@ -92,10 +92,11 @@ const config: Config = {
       // used anywhere in src/; max-w-* uses the v4 defaults.
       borderRadius: {
         sm: "0.5rem",      // 8px
-        md: "1rem",        // 16px
-        lg: "1.5rem",      // 24px
-        xl: "2rem",        // 32px
-        "2xl": "3rem",     // 48px
+        md: "0.5rem",      // 8px
+        lg: "0.5rem",      // 8px
+        xl: "0.5rem",      // 8px
+        "2xl": "0.5rem",   // 8px
+        "3xl": "0.5rem",   // 8px
         full: "9999px",
       },
       fontSize: {

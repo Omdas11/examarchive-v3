@@ -107,7 +107,7 @@ export default async function BrowsePage({ searchParams }: BrowsePageProps) {
       userInitials={userInitials}
     >
       <section className="mx-auto px-6 py-6" style={{ maxWidth: "var(--max-w)" }}>
-        <div className="rounded-[2rem] bg-surface px-6 py-5 shadow-lift border border-outline-variant/10 relative overflow-hidden">
+        <div className="rounded-[var(--radius-sm)] bg-surface px-6 py-5 shadow-lift border border-outline-variant/10 relative overflow-hidden">
           <div className="absolute top-0 right-0 w-32 h-32 bg-primary opacity-5 rounded-full -mr-10 -mt-10 blur-2xl" />
           <h1 className="text-2xl font-black text-on-surface tracking-tight">Browse Archive</h1>
           <p className="mt-1.5 max-w-2xl text-sm font-medium text-on-surface-variant/80">
@@ -115,7 +115,7 @@ export default async function BrowsePage({ searchParams }: BrowsePageProps) {
           </p>
         </div>
 
-        <div className="mt-6 rounded-[2rem] bg-surface p-6 shadow-ambient border border-outline-variant/5">
+        <div className="mt-6 rounded-[var(--radius-sm)] bg-surface p-6 shadow-ambient border border-outline-variant/5">
           <BrowseClient
             isLoggedIn={!!user}
             initialPapers={papers}
