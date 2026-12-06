@@ -289,7 +289,7 @@ export default function Header({
           <Link
             href="/login"
             className={cn(
-              'flex items-center gap-2 px-6 py-2.5 rounded-full',
+              'flex items-center gap-2 px-6 py-2.5 rounded-[var(--radius-sm)]',
               'gradient-primary text-on-primary',
               'font-bold text-sm transition-all hover:shadow-floating active:scale-95'
             )}

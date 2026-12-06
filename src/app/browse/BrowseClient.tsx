@@ -147,7 +147,7 @@ function RequestPaperForm({
   }
 
   const inputCls =
-    "w-full rounded-full border border-outline-variant/10 bg-surface px-4 py-3 text-sm font-medium outline-none placeholder:text-on-surface-variant/60 focus:ring-2 focus:ring-primary/20";
+    "w-full rounded-[var(--radius-sm)] border border-outline-variant/10 bg-surface px-4 py-3 text-sm font-medium outline-none placeholder:text-on-surface-variant/60 focus:ring-2 focus:ring-primary/20";
   const labelCls = "block text-xs font-bold uppercase tracking-wider opacity-60 mb-1.5";
 
   return (
@@ -234,7 +234,7 @@ function RequestPaperForm({
       <button
         type="submit"
         disabled={status === "sending"}
-        className="mt-5 w-full rounded-full bg-primary py-3.5 text-sm font-bold text-white shadow-lg shadow-primary/20 transition-all hover:brightness-110 active:scale-[0.99] disabled:opacity-60"
+        className="mt-5 w-full rounded-[var(--radius-sm)] bg-primary py-3.5 text-sm font-bold text-white shadow-lg shadow-primary/20 transition-all hover:brightness-110 active:scale-[0.99] disabled:opacity-60"
       >
         {status === "sending" ? "Sending request…" : "Request this paper"}
       </button>
@@ -511,7 +511,7 @@ export default function BrowseClient({
             placeholder="Search by title, code, or name"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="w-full bg-surface-container-low border border-outline-variant/10 rounded-full py-3.5 pl-12 pr-12 text-base font-medium outline-none placeholder:text-on-surface-variant focus:ring-2 focus:ring-primary/20 focus:bg-surface transition-all shadow-sm"
+            className="w-full bg-surface-container-low border border-outline-variant/10 rounded-[var(--radius-sm)] py-3.5 pl-12 pr-12 text-base font-medium outline-none placeholder:text-on-surface-variant focus:ring-2 focus:ring-primary/20 focus:bg-surface transition-all shadow-sm"
           />
           {/* Clear search — appears once the student has typed something */}
           {search.length > 0 && (
