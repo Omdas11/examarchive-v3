@@ -187,6 +187,20 @@ function renderLatexToMathMl(markdown: string): string {
   return renderDollarDelimitedMath(markdown);
 }
 
+/**
+ * Last-resort guard against raw-LaTeX leaks (2026-12-06): if the
+ * markdown has an odd count of $$ delimiters, the last one opens a
+ * display-math fragment with no close. Drop that trailing fragment so
+ * an unclosed delimiter can never reach the PDF even if the
+ * completeness check upstream is bypassed. Balanced math is untouched.
+ */
+export function stripTrailingUnclosedDisplayMath(markdown: string): string {
+  const delimiterCount = markdown.split("$$").length - 1;
+  if (delimiterCount % 2 === 0) return markdown;
+  const lastIndex = markdown.lastIndexOf("$$");
+  return markdown.slice(0, lastIndex).replace(/\s+$/, "");
+}
+
 export function buildAiNotesPdfHtml(args: {
   markdown: string;
   modelName?: string;
@@ -197,7 +211,9 @@ export function buildAiNotesPdfHtml(args: {
 }): string {
   const { markdown, modelName, generatedAtIso, paperCode, paperName, topic } =
     args;
-  const markdownWithRenderedMath = renderLatexToMathMl(markdown);
+  const markdownWithRenderedMath = renderLatexToMathMl(
+    stripTrailingUnclosedDisplayMath(markdown),
+  );
   const parsedHtml = marked.parse(markdownWithRenderedMath);
   const htmlContent = sanitizeGeneratedHtml(
     typeof parsedHtml === "string" ? parsedHtml : "",
@@ -370,9 +386,10 @@ function buildFooterHtml(userEmail?: string): string {
     font-size: 9px;
     opacity: 0.75;
     letter-spacing: 0.02em;
+    margin-right: 12px;
   }
 </style></head><body>
-  <span class="footer-watermark">${footerWatermark}</span>
+  <span class="footer-watermark">${footerWatermark ? `${footerWatermark}&nbsp;·&nbsp;` : ""}</span>
   <span><span class="pageNumber"></span> / <span class="totalPages"></span></span>
 </body></html>`;
 }
@@ -470,6 +487,11 @@ export async function renderAiNotesPdf(args: {
     formData.append("marginBottom", "1.2");
     formData.append("marginLeft", "1");
     formData.append("marginRight", "1");
+    // A4, not Gotenberg's US-Letter default: explicit size + let the
+    // CSS @page rule win when it declares one.
+    formData.append("paperWidth", "8.27");
+    formData.append("paperHeight", "11.69");
+    formData.append("preferCssPageSize", "true");
     formData.append("displayHeaderFooter", "true");
     formData.append("printBackground", "true");
     formData.append("waitDelay", "5s");

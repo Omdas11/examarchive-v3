@@ -18,6 +18,9 @@ export class GeminiServiceError extends Error {
 interface GeminiResult {
   content: string;
   model: string;
+  /** e.g. "STOP", "MAX_TOKENS", "SAFETY" — surfaced so callers can
+   * detect a token-cap truncation instead of silently keeping cut text. */
+  finishReason?: string;
 }
 
 export async function runGeminiCompletion(args: {
@@ -62,11 +65,18 @@ export async function runGeminiCompletion(args: {
   }
 
   const payload = (await response.json()) as {
-    candidates?: Array<{ content?: { parts?: Array<{ text?: string }> } }>;
+    candidates?: Array<{
+      content?: { parts?: Array<{ text?: string }> };
+      finishReason?: string;
+    }>;
   };
   const text = payload.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
   if (!text) {
     throw new GeminiServiceError(503, "Gemini returned an empty response");
   }
-  return { content: text, model };
+  return {
+    content: text,
+    model,
+    finishReason: payload.candidates?.[0]?.finishReason,
+  };
 }

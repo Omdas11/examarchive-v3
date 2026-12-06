@@ -133,6 +133,27 @@ export interface SyllabusGrounding {
   /** "Unit 1 — Title\n<topics>\n\nUnit 2 — ..." (capped). */
   unitsText: string;
   unitCount: number;
+  /** First line of each unit's syllabus_content (the unit title), in
+   * unit order. Used by the completeness check — the model output must
+   * cover every one of these. */
+  unitHeadings: string[];
+}
+
+/**
+ * The unit title is the first non-empty line of a unit's syllabus
+ * content (the stored content is "title + topics" concatenated).
+ * Capped at ~80 chars so it stays usable as a label in prompts/logs.
+ */
+export function extractUnitHeading(content: string): string {
+  const firstLine =
+    (content ?? "")
+      .split("\n")
+      .map((line) => line.trim())
+      .find((line) => line.length > 0) ?? "";
+  if (firstLine.length <= 80) return firstLine;
+  const cut = firstLine.slice(0, 80);
+  const lastSpace = cut.lastIndexOf(" ");
+  return (lastSpace > 40 ? cut.slice(0, lastSpace) : cut).trim();
 }
 
 /**
@@ -171,6 +192,9 @@ export async function getSyllabusGrounding(
     subject: rows[0]?.subject ?? "",
     unitsText,
     unitCount: rows.length,
+    unitHeadings: rows.map((row) =>
+      extractUnitHeading(row.syllabus_content ?? ""),
+    ),
   };
 }
 
@@ -598,11 +622,226 @@ export async function sendGenerationReadyEmail(args: {
   }
 }
 
+// ── Completeness check (truncation guard, 2026-12-06) ─────────────────
+
+/** Lowercase, de-accented, punctuation-free form for tolerant matching. */
+export function normalizeForMatch(text: string): string {
+  return text
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+/** Match key for a unit heading: its first 4 words, normalized. */
+function unitHeadingKey(heading: string): string {
+  return normalizeForMatch(heading).split(" ").slice(0, 4).join(" ");
+}
+
+export interface CompletenessCheck {
+  complete: boolean;
+  reasons: string[];
+  /** 1-based unit numbers whose heading was not found in the output. */
+  missingUnits: number[];
+  /** True when the $$ display-math delimiters are unbalanced. */
+  unbalancedMath: boolean;
+}
+
+/**
+ * Deterministic, cheap completeness check on model output — no model call.
+ * A unit counts as covered when the output has EITHER a "Unit N" heading
+ * (the structure the prompt requires) OR the unit title's first 4 words
+ * (so a paraphrased heading still passes). Display math must have an even
+ * count of $$ delimiters, and a MAX_TOKENS / length stop is incomplete by
+ * definition. Unit headings only apply to notes; solved papers pass
+ * unitHeadings: [] and are checked on math + finish reason only.
+ */
+export function checkGenerationCompleteness(
+  content: string,
+  opts: { unitHeadings?: string[]; finishReason?: string | null },
+): CompletenessCheck {
+  const reasons: string[] = [];
+  const missingUnits: number[] = [];
+  const headings = opts.unitHeadings ?? [];
+  const normalized = normalizeForMatch(content);
+  headings.forEach((heading, idx) => {
+    const unitNo = idx + 1;
+    const key = unitHeadingKey(heading);
+    const hasUnitHeading = new RegExp(`\\bunit\\s*${unitNo}\\b`, "i").test(
+      content,
+    );
+    const hasTitlePhrase = key.length > 0 && normalized.includes(key);
+    if (!hasUnitHeading && !hasTitlePhrase) missingUnits.push(unitNo);
+  });
+  if (missingUnits.length > 0) {
+    reasons.push(
+      `missing unit sections: ${missingUnits.map((n) => `Unit ${n}`).join(", ")}`,
+    );
+  }
+  const delimiterCount = content.split("$$").length - 1;
+  const unbalancedMath = delimiterCount % 2 !== 0;
+  if (unbalancedMath) {
+    reasons.push("unclosed $$ display-math delimiter");
+  }
+  const finishReason = (opts.finishReason ?? "").toUpperCase();
+  if (finishReason === "MAX_TOKENS" || finishReason === "LENGTH") {
+    reasons.push(`stopped early (finishReason ${opts.finishReason})`);
+  }
+  return {
+    complete: reasons.length === 0,
+    reasons,
+    missingUnits,
+    unbalancedMath,
+  };
+}
+
+/** Thrown when the output is still incomplete after all retries. */
+export class IncompleteGenerationError extends Error {
+  constructor(public readonly reasons: string[]) {
+    super(`Incomplete generation: ${reasons.join("; ")}`);
+  }
+}
+
+/** Initial attempt + 2 additional attempts, all inside one generation. */
+const MAX_COMPLETION_ATTEMPTS = 3;
+/** A partial shorter than this is barely started — retry fresh instead
+ * of continuing from it. */
+const MIN_PARTIAL_CHARS_FOR_CONTINUATION = 800;
+
+function buildContinuationPrompt(args: {
+  paperCode: string;
+  paperName: string;
+  kind: AiGenerationKind;
+  partialContent: string;
+  missingUnits: number[];
+  unitHeadings: string[];
+  unbalancedMath: boolean;
+}): string {
+  const missingList =
+    args.missingUnits.length > 0
+      ? `The following sections are still missing — write them in order: ${args.missingUnits
+          .map(
+            (n) =>
+              `Unit ${n}${args.unitHeadings[n - 1] ? `: ${args.unitHeadings[n - 1]}` : ""}`,
+          )
+          .join("; ")}.`
+      : "Finish the section you were in the middle of, then write the remaining required sections.";
+  const mathLine = args.unbalancedMath
+    ? "The text above ends inside an unfinished math expression — finish that expression first, closing its $$ delimiters, before continuing.\n"
+    : "";
+  const task =
+    args.kind === "solved"
+      ? "solving the question paper"
+      : "writing exam-ready study notes";
+  return (
+    `You were ${task} for paper ${args.paperCode} — ${args.paperName}. ` +
+    `Your previous response was cut off before it was complete.\n\n` +
+    `What you wrote so far:\n---\n${args.partialContent}\n---\n\n` +
+    `Continue from exactly where the text above stopped. Do NOT repeat anything already written and do NOT start over.\n` +
+    `${missingList}\n${mathLine}` +
+    `Use the same format as before: Markdown headings only` +
+    `${args.kind === "solved" ? ' ("## Q<label>" per question)' : ' ("## Unit N: <title>")'}, ` +
+    `$...$ for inline math and $$...$$ on their own lines for display math.`
+  );
+}
+
+/**
+ * Run the provider chain, then verify the output with
+ * checkGenerationCompleteness. On an incomplete result, retry up to 2
+ * more times inside this call: a usable partial is CONTINUED (the model
+ * is handed its own partial text and asked to pick up where it stopped),
+ * a barely-started partial is regenerated fresh from the original
+ * prompt. No extra ticket charge — deduction already happened upstream —
+ * and nothing is written to R2 or marked done until the check passes.
+ * Throws IncompleteGenerationError when still incomplete after all
+ * attempts; provider exhaustion propagates as AiNotesProviderError.
+ */
+async function generateCompleteNotesText(
+  env: AiNotesEnv,
+  args: { prompt: string; maxTokens: number; temperature?: number },
+  opts: {
+    unitHeadings: string[];
+    kind: AiGenerationKind;
+    paperCode: string;
+    paperName: string;
+    generationId: string;
+  },
+): Promise<{ content: string; provider: string; model: string }> {
+  let generated = await generateAiNotesText(env, args);
+  let content = generated.content;
+  let check = checkGenerationCompleteness(content, {
+    unitHeadings: opts.unitHeadings,
+    finishReason: generated.finishReason,
+  });
+  let attempts = 1;
+  while (!check.complete && attempts < MAX_COMPLETION_ATTEMPTS) {
+    attempts += 1;
+    console.warn("[AI Notes] Incomplete generation — retrying", {
+      generationId: opts.generationId,
+      attempt: attempts,
+      provider: generated.provider,
+      model: generated.model,
+      finishReason: generated.finishReason ?? null,
+      reasons: check.reasons,
+    });
+    const useContinuation =
+      content.trim().length >= MIN_PARTIAL_CHARS_FOR_CONTINUATION;
+    const retryPrompt = useContinuation
+      ? buildContinuationPrompt({
+          paperCode: opts.paperCode,
+          paperName: opts.paperName,
+          kind: opts.kind,
+          partialContent: content,
+          missingUnits: check.missingUnits,
+          unitHeadings: opts.unitHeadings,
+          unbalancedMath: check.unbalancedMath,
+        })
+      : args.prompt;
+    const retry = await generateAiNotesText(env, {
+      prompt: retryPrompt,
+      maxTokens: args.maxTokens,
+      temperature: args.temperature,
+    });
+    content = useContinuation
+      ? `${content.trim()}\n\n${retry.content}`
+      : retry.content;
+    generated = { ...retry, content };
+    check = checkGenerationCompleteness(content, {
+      unitHeadings: opts.unitHeadings,
+      finishReason: retry.finishReason,
+    });
+  }
+  if (!check.complete) {
+    console.error("[AI Notes] Generation still incomplete after retries", {
+      generationId: opts.generationId,
+      attempts,
+      reasons: check.reasons,
+    });
+    throw new IncompleteGenerationError(check.reasons);
+  }
+  if (generated.finishReason) {
+    console.log("[AI Notes] Generation finished", {
+      generationId: opts.generationId,
+      provider: generated.provider,
+      model: generated.model,
+      finishReason: generated.finishReason,
+      attempts,
+    });
+  }
+  return { content, provider: generated.provider, model: generated.model };
+}
+
 // ── Execution: chain → PDF → R2 → done (refund on any failure) ──────────
 
 export class TicketGenerationError extends Error {
   constructor(
-    public readonly code: "PROVIDERS_UNAVAILABLE" | "PDF_NOT_CONFIGURED" | "PDF_RENDER_FAILED",
+    public readonly code:
+      | "PROVIDERS_UNAVAILABLE"
+      | "PDF_NOT_CONFIGURED"
+      | "PDF_RENDER_FAILED"
+      | "INCOMPLETE_GENERATION",
     message: string,
     public readonly detail?: string,
   ) {
@@ -622,15 +861,24 @@ export interface ExecuteGenerationArgs {
   prompt: string;
   /** Display topic for the PDF header/filename. */
   topic: string;
+  /** Unit titles from the grounding syllabus (SyllabusGrounding.
+   * unitHeadings). The completeness check requires every one of these
+   * to appear in the model output; only used for kind "notes". */
+  unitHeadings?: string[];
 }
 
 /**
  * Run the existing AI chain + HF Gotenberg PDF step for an already-deducted
  * generation row, store the PDF in R2, mark the row 'done', and fire the
- * ready-mail hook (best effort). On ANY failure: refund the tickets and
- * mark the row 'failed', then throw TicketGenerationError. The caller
- * turns that into the HTTP response — a failed generation costs the user
- * nothing and the PDF is never charged without a delivered file.
+ * ready-mail hook (best effort). The model output first passes the
+ * completeness check (every syllabus unit heading present, balanced $$
+ * delimiters, no MAX_TOKENS stop) with up to 2 continuation/fresh retries
+ * inside this call — the "Your PDF was generated successfully" line in
+ * the PDF is only ever rendered after that check passes. On ANY failure:
+ * refund the tickets and mark the row 'failed', then throw
+ * TicketGenerationError. The caller turns that into the HTTP response —
+ * a failed generation costs the user nothing and the PDF is never charged
+ * without a delivered file.
  */
 export async function executeTicketGeneration(
   args: ExecuteGenerationArgs,
@@ -669,17 +917,39 @@ export async function executeTicketGeneration(
 
   let generated: { content: string; provider: string; model: string };
   try {
-    generated = await generateAiNotesText(env, {
-      prompt: args.prompt,
-      maxTokens: MAX_COMPLETION_TOKENS,
-      temperature: 0.6,
-    });
+    // Unit headings apply to notes only — solved papers are checked on
+    // math balance + finish reason, not on unit sections.
+    generated = await generateCompleteNotesText(
+      env,
+      {
+        prompt: args.prompt,
+        maxTokens: MAX_COMPLETION_TOKENS,
+        temperature: 0.6,
+      },
+      {
+        unitHeadings: args.kind === "notes" ? (args.unitHeadings ?? []) : [],
+        kind: args.kind,
+        paperCode: args.paperCode,
+        paperName: args.paperName,
+        generationId: args.generationId,
+      },
+    );
   } catch (err) {
     await refundGeneration(db, {
       generationId: args.generationId,
       userId: args.userId,
       ticketsSpent: args.ticketsSpent,
     });
+    if (err instanceof IncompleteGenerationError) {
+      console.error(
+        "[AI Notes] Generation incomplete after retries:",
+        err.reasons,
+      );
+      throw new TicketGenerationError(
+        "INCOMPLETE_GENERATION",
+        "The notes came out incomplete — please try again. Nothing was charged.",
+      );
+    }
     console.error("[AI Notes] All providers exhausted:", err);
     throw new TicketGenerationError(
       "PROVIDERS_UNAVAILABLE",

@@ -584,6 +584,11 @@ export async function renderMarkdownToPdfBuffer(args: {
     formData.append("marginBottom", "1.2");
     formData.append("marginLeft", "1");
     formData.append("marginRight", "1");
+    // A4, not Gotenberg's US-Letter default: explicit size + let the
+    // CSS @page rule win when it declares one.
+    formData.append("paperWidth", "8.27");
+    formData.append("paperHeight", "11.69");
+    formData.append("preferCssPageSize", "true");
     formData.append("displayHeaderFooter", "true");
     formData.append("printBackground", "true");
     formData.append("waitDelay", process.env.GOTENBERG_WAIT_DELAY || "5s");
@@ -669,6 +674,10 @@ export async function renderMarkdownPdfToAppwrite(args: {
     formData.append("marginBottom", "1.2");
     formData.append("marginLeft", "1");
     formData.append("marginRight", "1");
+    // A4, not Gotenberg's US-Letter default (see renderAiNotesPdf).
+    formData.append("paperWidth", "8.27");
+    formData.append("paperHeight", "11.69");
+    formData.append("preferCssPageSize", "true");
     formData.append("displayHeaderFooter", "true");
     formData.append("printBackground", "true");
     formData.append("waitDelay", process.env.GOTENBERG_WAIT_DELAY || "5s");

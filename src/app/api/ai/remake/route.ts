@@ -275,6 +275,7 @@ export async function POST(request: NextRequest) {
       ticketsSpent: cost,
       prompt,
       topic,
+      unitHeadings: syllabus.unitHeadings,
     });
   } catch (err) {
     // executeTicketGeneration already refunded + marked the new row

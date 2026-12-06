@@ -373,7 +373,7 @@ export default function AIContentClient({
             <span>Solved paper {status?.costs.solved ?? 5} Tickets</span>
           </div>
           {onCooldown ? (
-            <p className="mt-2 text-xs font-semibold text-amber-700 dark:text-amber-300">
+            <p className="mt-2 text-xs font-semibold text-amber-800 dark:text-amber-200">
               New generations unlock in {status?.cooldown.remainingMinutes ?? 1} minute(s).
               Remakes are not affected.
             </p>

@@ -338,6 +338,7 @@ export async function POST(request: NextRequest) {
       ticketsSpent: cost,
       prompt,
       topic,
+      unitHeadings: syllabus.unitHeadings,
     });
   } catch (err) {
     if (err instanceof TicketGenerationError) {

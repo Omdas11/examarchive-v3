@@ -27,7 +27,7 @@ import { GENERATION_COST_CREDITS } from "./economy";
 export const AI_NOTES_DAILY_FREE_LIMIT = 1;
 export const GEMINI_FLASH_LITE_MODEL = "gemini-3.5-flash-lite";
 export const GEMMA_4_MODEL = "gemma-4-31b-it";
-export const MAX_COMPLETION_TOKENS = 3800;
+export const MAX_COMPLETION_TOKENS = 7000;
 
 /** Worker env values the AI Notes flow reads. All optional — a provider
  * whose key is missing is skipped, never retried with an empty key. */
@@ -74,6 +74,9 @@ export interface GenerateTextResult {
   content: string;
   provider: string;
   model: string;
+  /** Provider stop reason: "MAX_TOKENS" (Gemini) / "length" (OpenAI-
+   * compatible) means the output was cut by the token cap. */
+  finishReason?: string;
 }
 
 export class AiNotesProviderError extends Error {
@@ -102,7 +105,7 @@ async function callOpenAiCompatible(args: {
   maxTokens: number;
   temperature: number;
   headers?: Record<string, string>;
-}): Promise<string> {
+}): Promise<{ content: string; finishReason?: string }> {
   let response: Response;
   try {
     response = await fetch(`${args.baseUrl}/chat/completions`, {
@@ -136,11 +139,14 @@ async function callOpenAiCompatible(args: {
     );
   }
   const payload = (await response.json()) as {
-    choices?: Array<{ message?: { content?: string } }>;
+    choices?: Array<{
+      message?: { content?: string };
+      finish_reason?: string;
+    }>;
   };
   const text = payload.choices?.[0]?.message?.content?.trim();
   if (!text) throw new AiNotesProviderError(args.baseUrl, 503, "Empty response");
-  return text;
+  return { content: text, finishReason: payload.choices?.[0]?.finish_reason };
 }
 
 /**
@@ -167,7 +173,12 @@ export async function generateAiNotesText(
           temperature,
           model,
         });
-        return { content: result.content, provider: "gemini", model: result.model };
+        return {
+          content: result.content,
+          provider: "gemini",
+          model: result.model,
+          finishReason: result.finishReason,
+        };
       } catch (error) {
         const status = error instanceof GeminiServiceError ? error.status : 503;
         errors.push(`${model}: ${error instanceof Error ? error.message : "failed"}`);
@@ -217,7 +228,7 @@ export async function generateAiNotesText(
     }
     for (const key of provider.keys) {
       try {
-        const content = await callOpenAiCompatible({
+        const result = await callOpenAiCompatible({
           baseUrl: provider.baseUrl,
           model: provider.model,
           apiKey: key,
@@ -226,7 +237,12 @@ export async function generateAiNotesText(
           temperature,
           headers: provider.headers,
         });
-        return { content, provider: provider.id, model: provider.model };
+        return {
+          content: result.content,
+          provider: provider.id,
+          model: provider.model,
+          finishReason: result.finishReason,
+        };
       } catch (error) {
         const status = error instanceof AiNotesProviderError ? error.status : 503;
         errors.push(`${provider.id}: ${error instanceof Error ? error.message : "failed"}`);
