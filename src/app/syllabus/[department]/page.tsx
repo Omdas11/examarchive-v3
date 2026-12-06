@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { getD1, getSyllabusStatsD1 } from "@/lib/d1";
 import {
   derivePaperNameFromRows,
+  derivePaperTypeFromRows,
   dedupeSyllabusRowsByUnit,
   normalizePaperCode,
   semesterForPaperCode,
@@ -113,16 +114,21 @@ export default async function SyllabusDepartmentPage({
       // Collapse raw code variants to one row per unit first: without this,
       // lectures would be double-counted for papers stored under two
       // spellings (e.g. "PHYSEC-101" + "PHYSEC101").
+      // Name and type come from the RAW rows, before deduping: practical
+      // courses are stored as a single unit_number = 0 row, which
+      // dedupeSyllabusRowsByUnit drops, so deriving from the deduped rows
+      // would leave them with a code-only title and no type. Units and
+      // lectures still come from the deduped rows (unit-0 must not count).
       const uniqueRows = dedupeSyllabusRowsByUnit(rows);
       papers.push({
         code,
-        name: derivePaperNameFromRows(code, uniqueRows),
+        name: derivePaperNameFromRows(code, rows),
         units: new Set(uniqueRows.map((r) => r.unit_number)).size,
         lectures: uniqueRows.reduce(
           (sum, r) => sum + (typeof r.lectures === "number" ? r.lectures : 0),
           0,
         ),
-        type: uniqueRows.map((r) => r.type.trim()).find((t) => t.length > 0) ?? "",
+        type: derivePaperTypeFromRows(rows),
         semester: semesterForPaperCode(code),
       });
     }
@@ -286,7 +292,9 @@ export default async function SyllabusDepartmentPage({
                         </p>
                         <p className="text-sm font-semibold leading-snug text-on-surface">{p.name}</p>
                         <p className="mt-auto text-xs text-on-surface-variant">
-                          {p.units} unit{p.units !== 1 ? "s" : ""}
+                          {p.type.toLowerCase() === "practical" || p.units === 0
+                            ? "Practical"
+                            : `${p.units} unit${p.units !== 1 ? "s" : ""}`}
                           {p.lectures > 0 ? ` · ${p.lectures} lectures` : ""}
                           {views > 0 ? ` · ${views} views` : ""}
                           {downloads > 0 ? ` · ${downloads} downloads` : ""}

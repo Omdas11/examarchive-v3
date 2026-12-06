@@ -150,6 +150,12 @@ export function normalizePaperCode(paperCode: string): string {
  * Rows with no real unit number (unit_number <= 0) are dropped — they
  * would otherwise render as "Unit 0" and inflate unit counts.
  * Rows are returned sorted by unit number.
+ *
+ * Callers that need the paper's display name or type must derive them
+ * from the RAW rows BEFORE calling this: practical courses are stored as
+ * a single unit_number = 0 row, which this drops, so deriving from the
+ * deduped rows would lose their name and type (code-only title, 0 units).
+ * See derivePaperNameFromRows / derivePaperTypeFromRows — both take raw rows.
  */
 export function dedupeSyllabusRowsByUnit(rows: SyllabusTableRow[]): SyllabusTableRow[] {
   const byUnit = new Map<number, SyllabusTableRow>();
@@ -170,6 +176,9 @@ export function dedupeSyllabusRowsByUnit(rows: SyllabusTableRow[]): SyllabusTabl
  * When rows carry variant spellings of the same name, the longest (most
  * complete) spelling wins. Shared by the syllabus-table API route and the
  * /syllabus/[department] pages so both name a paper the same way.
+ * Pass the RAW rows (before dedupeSyllabusRowsByUnit): practical courses
+ * are stored as a single unit_number = 0 row that deduping drops, and
+ * deriving from the deduped rows would fall back to the bare paper code.
  */
 export function derivePaperNameFromRows(paperCode: string, rows: SyllabusTableRow[]): string {
   const storedPaperName = rows
@@ -182,4 +191,15 @@ export function derivePaperNameFromRows(paperCode: string, rows: SyllabusTableRo
     .find((content) => content.length > 0);
   if (!derivedPaperName) return paperCode;
   return derivePaperNameFromContent(derivedPaperName, paperCode);
+}
+
+/**
+ * Paper type from its syllabus rows: the first non-empty stored type.
+ * Takes the RAW rows (before dedupeSyllabusRowsByUnit), for the same
+ * reason as derivePaperNameFromRows — practical courses are stored as a
+ * single unit_number = 0 row that deduping drops, so deriving the type
+ * from the deduped rows would return "" for them.
+ */
+export function derivePaperTypeFromRows(rows: SyllabusTableRow[]): string {
+  return rows.map((row) => row.type.trim()).find((t) => t.length > 0) ?? "";
 }

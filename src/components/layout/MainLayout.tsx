@@ -290,6 +290,7 @@ export default function MainLayout({
 
       {/* Main Content Area */}
       <main
+        id="content"
         className={cn(
           'flex-1 flex flex-col overflow-hidden bg-surface text-on-surface',
           showRightColumn && 'lg:pr-[var(--current-right-padding)]',

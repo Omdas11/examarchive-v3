@@ -4,7 +4,7 @@ import MainLayout from "@/components/layout/MainLayout";
 import { APP_SIDEBAR_ITEMS } from "@/components/layout/appSidebarItems";
 
 export const metadata: Metadata = {
-  title: "Roles, XP & Streaks | ExamArchive",
+  title: "Roles, XP & Streaks",
   description:
     "How ExamArchive roles, XP points, tiers, and daily streaks work — from Student to Founder.",
   alternates: { canonical: "/roles" },

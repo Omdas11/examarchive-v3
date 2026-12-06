@@ -10,7 +10,7 @@ import PaperCard from "@/components/PaperCard";
 const SITE_URL = "https://www.examarchive.dev";
 
 export const metadata: Metadata = {
-  title: "Assam University Question Papers — Past Papers Free PDF Download | ExamArchive",
+  title: "Assam University Question Papers — Past Papers Free PDF Download",
   description:
     "Download Assam University previous year question papers as free PDFs. CBCS & FYUG papers from Haflong Government College — all 13 departments, semester-wise.",
   keywords: [

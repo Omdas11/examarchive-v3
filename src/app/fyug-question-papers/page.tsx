@@ -10,7 +10,7 @@ import PaperCard from "@/components/PaperCard";
 const SITE_URL = "https://www.examarchive.dev";
 
 export const metadata: Metadata = {
-  title: "FYUG Question Papers — Assam University Past Papers (Free PDF Download) | ExamArchive",
+  title: "FYUG Question Papers — Assam University Past Papers (Free PDF Download)",
   description:
     "Download Assam University FYUG (Four-Year Undergraduate Programme) previous year question papers as free PDFs. NEP 2020 FYUGP papers — DSC, DSM, SEC, IDC, AEC, VAC — from Haflong Government College.",
   keywords: [

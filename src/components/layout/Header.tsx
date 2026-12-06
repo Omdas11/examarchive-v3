@@ -129,6 +129,13 @@ export default function Header({
         className
       )}
     >
+      {/* Skip to content — visible only on keyboard focus */}
+      <a
+        href="#content"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-3 focus:top-3 focus:z-50 focus:rounded-lg focus:bg-surface focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-on-surface focus:shadow-lg"
+      >
+        Skip to content
+      </a>
       {/* Left: Hamburger (mobile only) + Title / Breadcrumbs */}
       <div className="flex items-center gap-3 flex-1 min-w-0">
         {/* Hamburger toggle — only visible on mobile */}
@@ -142,7 +149,7 @@ export default function Header({
           </button>
         )}
         {breadcrumbs && breadcrumbs.length > 0 ? (
-          <nav className="flex items-center gap-2 text-sm ml-2 min-w-0 overflow-x-auto whitespace-nowrap [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          <nav className="flex items-center gap-2 text-sm ml-2 min-w-0 overflow-x-auto whitespace-nowrap no-scrollbar">
             {breadcrumbs.map((crumb, idx) => (
               <React.Fragment key={idx}>
                 {idx > 0 && (

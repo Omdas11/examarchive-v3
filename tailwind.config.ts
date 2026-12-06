@@ -148,7 +148,7 @@ const config: Config = {
     plugin(function (api) {
       api.addUtilities({
         ".glass": {
-          "@apply bg-surface/80 backdrop-blur-md": {},
+          "@apply bg-surface backdrop-blur-md": {},
           "backdrop-filter": "blur(12px)",
           "-webkit-backdrop-filter": "blur(12px)",
         },

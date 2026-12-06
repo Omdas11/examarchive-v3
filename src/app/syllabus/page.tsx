@@ -10,7 +10,7 @@ import { SYLLABUS_DISABLED } from "@/lib/site-flags";
 import SyllabusUnavailable from "@/components/SyllabusUnavailable";
 
 export const metadata: Metadata = {
-  title: "Syllabus Library by Department | ExamArchive",
+  title: "Syllabus Library by Department",
   description:
     "Browse Assam University FYUG syllabus by department — 13 departments from Haflong Government College, 500+ papers with unit-wise syllabus content and free PDF downloads.",
   keywords: [

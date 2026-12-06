@@ -580,9 +580,9 @@ export default function BrowseClient({
       {!myCoursesActive && (
         <div className="mt-6 space-y-4">
           {/* College label — hardcoded to Haflong Government College */}
-          <div className="flex gap-2 items-center">
-            <span className="shrink-0 text-[10px] uppercase tracking-[0.15em] font-black opacity-40 mr-2">College</span>
-            <div className="flex gap-2 overflow-x-auto flex-nowrap no-scrollbar py-0.5">
+          <div className="flex gap-2 items-center min-h-10">
+            <span className="shrink-0 text-xs uppercase tracking-[0.15em] font-black text-on-surface-variant/80 mr-2">College</span>
+            <div className="flex gap-2 overflow-x-auto flex-nowrap no-scrollbar py-0.5 pr-4">
               <span className="shrink-0 rounded-full px-5 py-2 text-xs font-bold border bg-primary text-white border-primary shadow-lg shadow-primary/20">
                 Haflong Government College
               </span>
@@ -590,9 +590,9 @@ export default function BrowseClient({
           </div>
 
           {/* Programme filter */}
-          <div className="flex gap-2 items-center">
-            <span className="shrink-0 text-[10px] uppercase tracking-[0.15em] font-black opacity-40 mr-2">Programme</span>
-            <div className="flex gap-2 overflow-x-auto flex-nowrap no-scrollbar py-0.5">
+          <div className="flex gap-2 items-center min-h-10">
+            <span className="shrink-0 text-xs uppercase tracking-[0.15em] font-black text-on-surface-variant/80 mr-2">Programme</span>
+            <div className="flex gap-2 overflow-x-auto flex-nowrap no-scrollbar py-0.5 pr-4">
             {PROGRAMMES.map((p) => (
               <button
                 key={p}
@@ -608,9 +608,9 @@ export default function BrowseClient({
 
           {/* Paper type filter chips */}
           {availablePaperTypes.length > 0 && (
-            <div className="flex gap-2 items-center">
-              <span className="shrink-0 text-[10px] uppercase tracking-[0.15em] font-black opacity-40 mr-2">Category</span>
-              <div className="flex gap-2 overflow-x-auto flex-nowrap no-scrollbar py-0.5">
+            <div className="flex gap-2 items-center min-h-10">
+              <span className="shrink-0 text-xs uppercase tracking-[0.15em] font-black text-on-surface-variant/80 mr-2">Category</span>
+              <div className="flex gap-2 overflow-x-auto flex-nowrap no-scrollbar py-0.5 pr-4">
               {availablePaperTypes.map((pt) => {
                 const isActive = activePaperType === pt;
                 return (
@@ -630,9 +630,9 @@ export default function BrowseClient({
 
           {/* Stream filter */}
           {streams.length > 0 && (
-            <div className="flex gap-2 items-center">
-              <span className="shrink-0 text-[10px] uppercase tracking-[0.15em] font-black opacity-40 mr-2">Department</span>
-              <div className="flex gap-2 overflow-x-auto flex-nowrap no-scrollbar py-0.5">
+            <div className="flex gap-2 items-center min-h-10">
+              <span className="shrink-0 text-xs uppercase tracking-[0.15em] font-black text-on-surface-variant/80 mr-2">Department</span>
+              <div className="flex gap-2 overflow-x-auto flex-nowrap no-scrollbar py-0.5 pr-4">
               {streams.map((s) => (
                 <button
                   key={s}
@@ -649,9 +649,9 @@ export default function BrowseClient({
 
           {/* Year filter */}
           {years.length > 0 && (
-            <div className="flex gap-2 items-center">
-              <span className="shrink-0 text-[10px] uppercase tracking-[0.15em] font-black opacity-40 mr-2">Year</span>
-              <div className="flex gap-2 overflow-x-auto flex-nowrap no-scrollbar py-0.5">
+            <div className="flex gap-2 items-center min-h-10">
+              <span className="shrink-0 text-xs uppercase tracking-[0.15em] font-black text-on-surface-variant/80 mr-2">Year</span>
+              <div className="flex gap-2 overflow-x-auto flex-nowrap no-scrollbar py-0.5 pr-4">
               {years.map((y) => (
                 <button
                   key={y}
@@ -668,9 +668,9 @@ export default function BrowseClient({
 
           {/* Semester filter — completes the University > Department > Semester > Paper-code drilldown */}
           {semesters.length > 0 && (
-            <div className="flex gap-2 items-center">
-              <span className="shrink-0 text-[10px] uppercase tracking-[0.15em] font-black opacity-40 mr-2">Semester</span>
-              <div className="flex gap-2 overflow-x-auto flex-nowrap no-scrollbar py-0.5">
+            <div className="flex gap-2 items-center min-h-10">
+              <span className="shrink-0 text-xs uppercase tracking-[0.15em] font-black text-on-surface-variant/80 mr-2">Semester</span>
+              <div className="flex gap-2 overflow-x-auto flex-nowrap no-scrollbar py-0.5 pr-4">
               {semesters.map((s) => (
                 <button
                   key={s}

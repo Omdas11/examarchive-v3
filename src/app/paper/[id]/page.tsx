@@ -44,7 +44,8 @@ export async function generateMetadata({ params }: PaperPageProps): Promise<Meta
     if (!paper) return { title: "Paper Not Found" };
     const prog = getProgramme(paper);
     const progLabel = prog === "FYUGP" ? "FYUG" : prog === "CBCS" ? "CBCS" : "";
-    const title = `${paper.title} (${paper.course_code ?? "Paper"}) - Assam University ${paper.year} ${progLabel}`.trim();
+    const codeOrLabel = (paper.course_code && paper.course_code.trim()) ? paper.course_code.trim() : "Paper";
+    const title = `${paper.title} (${codeOrLabel}) - Assam University ${paper.year} ${progLabel}`.trim();
     const desc = `Download ${paper.title} ${paper.course_code ?? ""} Assam University question paper ${paper.year}${progLabel ? ` (${progLabel})` : ""}. Free PDF from Haflong Government College archive.`;
     return {
       title,

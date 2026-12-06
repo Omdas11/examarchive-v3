@@ -427,7 +427,7 @@ export default function ExamTimetableClient({
       <div className="mb-4">
         <span className="mb-1 block text-xs font-semibold">Exam date</span>
         <div
-          className="flex gap-2 overflow-x-auto pb-1"
+          className="flex gap-2 overflow-x-auto no-scrollbar pb-1 pr-4"
           role="group"
           aria-label="Exam date"
         >

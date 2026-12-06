@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 
 interface AnimatedCounterProps {
   value: number;
-  /** Duration of the count-up animation in milliseconds. Default 1400. */
+  /** Duration of the count-up animation in milliseconds. Default 900. */
   duration?: number;
   className?: string;
 }
@@ -13,7 +13,7 @@ interface AnimatedCounterProps {
  * Renders a number that animates from 0 to `value` when it enters the viewport.
  * Falls back to displaying `value` immediately when reduced motion is preferred.
  */
-export default function AnimatedCounter({ value, duration = 1400, className }: AnimatedCounterProps) {
+export default function AnimatedCounter({ value, duration = 900, className }: AnimatedCounterProps) {
   const [displayed, setDisplayed] = useState(0);
   const ref = useRef<HTMLSpanElement>(null);
   const hasAnimated = useRef(false);

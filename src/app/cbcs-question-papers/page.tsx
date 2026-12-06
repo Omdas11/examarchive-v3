@@ -11,7 +11,7 @@ import PaperCard from "@/components/PaperCard";
 const SITE_URL = "https://www.examarchive.dev";
 
 export const metadata: Metadata = {
-  title: "CBCS Question Papers — Assam University Past Papers (Free PDF) | ExamArchive",
+  title: "CBCS Question Papers — Assam University Past Papers (Free PDF)",
   description:
     "Download Assam University CBCS previous year question papers as free PDFs. Honours (HCC), Generic Elective & SEC papers from Haflong Government College.",
   keywords: [

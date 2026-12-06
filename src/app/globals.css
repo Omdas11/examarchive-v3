@@ -155,12 +155,17 @@
 
 /* Hide the scrollbar on horizontal chip rows (browse filters) while keeping them scrollable.
  * A fade at the right edge signals that more chips hide off-screen — without
- * it the row reads as clipped, since no scrollbar is shown. */
+ * it the row reads as clipped, since no scrollbar is shown.
+ * The fade is confined to the last 1rem — exactly the pr-4 right padding of
+ * the scroll rows — so it can never fade a chip's glyphs: when scrolled fully
+ * right the last chip ends where the fade starts. (The old 94% stop faded the
+ * last 6% of the container width, which on any row wider than ~267px reached
+ * past the padding and clipped the last chip's trailing characters.) */
 .no-scrollbar {
   scrollbar-width: none;
   -ms-overflow-style: none;
-  mask-image: linear-gradient(to right, #000 94%, transparent 100%);
-  -webkit-mask-image: linear-gradient(to right, #000 94%, transparent 100%);
+  mask-image: linear-gradient(to right, #000 calc(100% - 1rem), transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 1rem), transparent 100%);
 }
 .no-scrollbar::-webkit-scrollbar {
   display: none;
@@ -229,6 +234,14 @@ body {
   h4 { font-size: 1.05rem; font-weight: 700; }
   h5 { font-size: 0.95rem; font-weight: 600; }
   h6 { font-size: 0.85rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
+
+  /* Visible keyboard-focus ring everywhere (WCAG 2.4.7). Kept in @layer base
+   * so component focus-* utilities can still override it where needed. */
+  :focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(4,120,87,0.22);
+    border-radius: var(--radius-sm);
+  }
 }
 
 /* Tailwind v4: `@apply` can only reference real utilities, not plain component
@@ -275,6 +288,13 @@ body {
   .card:hover {
     box-shadow: var(--shadow-card-hover);
     @apply -translate-y-0.5;
+  }
+
+  /* 8px-radius opt-in for individual cards/popups that want a tighter
+   * corner than the default .card (24px). Unused by default — apply
+   * .card-sm alongside .card on a per-component basis only. */
+  .card-sm {
+    border-radius: var(--radius-sm);
   }
 
   /* MD verification editor: the @uiw/react-md-editor text area and
