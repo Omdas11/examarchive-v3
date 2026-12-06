@@ -356,7 +356,7 @@ export default function AIContentClient({
             AI Notes is experimental — generations may fail or change while we
             improve it. Check every answer against your syllabus.
           </p>
-          <div className="mt-3 inline-flex flex-wrap items-center gap-2 rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold text-primary">
+          <div className="mt-3 inline-flex flex-wrap items-center gap-2 rounded-[var(--radius-sm)] bg-primary/10 px-3 py-1 text-xs font-semibold text-primary">
             <span>
               {typeof tickets === "number" ? `${tickets} Tickets` : "Tickets…"}
             </span>
