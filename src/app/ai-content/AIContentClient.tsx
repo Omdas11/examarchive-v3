@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useToast } from "@/components/ToastContext";
 import AiNotConfiguredNotice from "@/components/AiNotConfiguredNotice";
 import { dispatchProfileRefreshEvent } from "@/lib/profile-events";
-import { IconWarning } from "@/components/Icons";
+import { IconChevronRight, IconWarning } from "@/components/Icons";
 
 const GENERATION_REQUEST_TIMEOUT_MS = 300_000;
 
@@ -118,15 +118,13 @@ export default function AIContentClient({
   const suggestions = useMemo(() => {
     if (!papers) return [];
     const q = query.trim().toLowerCase();
-    if (q.length < 2) return [];
-    return papers
-      .filter(
-        (p) =>
-          p.paperCode.toLowerCase().includes(q) ||
-          p.paperName.toLowerCase().includes(q) ||
-          p.subject.toLowerCase().includes(q),
-      )
-      .slice(0, 8);
+    if (!q) return papers;
+    return papers.filter(
+      (p) =>
+        p.paperCode.toLowerCase().includes(q) ||
+        p.paperName.toLowerCase().includes(q) ||
+        p.subject.toLowerCase().includes(q),
+    );
   }, [papers, query]);
 
   useEffect(() => {
@@ -183,7 +181,15 @@ export default function AIContentClient({
   function resolvePaperCode(): string | null {
     if (selected) return selected.paperCode;
     const typed = query.trim().toUpperCase();
-    return typed || null;
+    if (!typed) return null;
+    // List loaded: only an exact code match counts — otherwise the user
+    // must pick a paper from the dropdown.
+    if (papers) {
+      const match = papers.find((p) => p.paperCode.toUpperCase() === typed);
+      return match ? match.paperCode : null;
+    }
+    // List failed to load: fall back to whatever code was typed.
+    return typed;
   }
 
   async function downloadBlobResponse(response: Response): Promise<{
@@ -343,9 +349,6 @@ export default function AIContentClient({
         <header className="rounded-2xl border border-outline-variant/30 bg-surface-container p-6 shadow-lift">
           <h1 className="flex flex-wrap items-center gap-2 text-3xl font-bold">
             AI Notes
-            <span className="inline-flex items-center rounded-full bg-amber-500/15 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-amber-700 dark:text-amber-300">
-              Experimental
-            </span>
           </h1>
           <p className="mt-2 text-on-surface-variant">
             Generate exam-ready notes for a whole paper, or a fully solved
@@ -399,13 +402,13 @@ export default function AIContentClient({
         ) : null}
 
         <section className="card border border-outline-variant/30 p-5">
-          <div className="flex flex-wrap gap-2" role="group" aria-label="What to generate">
+          <div className="flex flex-nowrap gap-2" role="group" aria-label="What to generate">
             <button
               type="button"
               onClick={() => setKind("notes")}
               disabled={generating || !isLoggedIn}
               aria-pressed={kind === "notes"}
-              className={`rounded-xl px-4 py-2 text-sm font-semibold ${
+              className={`min-w-0 flex-1 whitespace-nowrap rounded-xl px-2 py-2 text-xs font-semibold sm:px-4 sm:text-sm ${
                 kind === "notes"
                   ? "btn-primary"
                   : "border border-outline-variant/40 hover:bg-surface-container-low"
@@ -418,7 +421,7 @@ export default function AIContentClient({
               onClick={() => setKind("solved")}
               disabled={generating || !isLoggedIn}
               aria-pressed={kind === "solved"}
-              className={`rounded-xl px-4 py-2 text-sm font-semibold ${
+              className={`min-w-0 flex-1 whitespace-nowrap rounded-xl px-2 py-2 text-xs font-semibold sm:px-4 sm:text-sm ${
                 kind === "solved"
                   ? "btn-primary"
                   : "border border-outline-variant/40 hover:bg-surface-container-low"
@@ -433,51 +436,98 @@ export default function AIContentClient({
               <label className="mb-1 block text-sm font-semibold" htmlFor="ai-notes-paper">
                 Paper
               </label>
-              <input
-                id="ai-notes-paper"
-                className="input-field w-full"
-                value={query}
-                onChange={(event) => {
-                  setQuery(event.target.value);
-                  setSelected(null);
-                  setPickerOpen(true);
-                }}
-                onFocus={() => setPickerOpen(true)}
-                placeholder="Search by paper code or name — e.g. PHYDSC401T"
-                disabled={generating || !isLoggedIn}
-                maxLength={120}
-                autoComplete="off"
-                role="combobox"
-                aria-expanded={pickerOpen && suggestions.length > 0}
-                aria-controls="ai-notes-paper-list"
-              />
-              {pickerOpen && suggestions.length > 0 ? (
-                <ul
-                  id="ai-notes-paper-list"
-                  role="listbox"
-                  className="absolute z-10 mt-1 max-h-64 w-full overflow-auto rounded-xl border border-outline-variant/40 bg-surface shadow-lift"
-                >
-                  {suggestions.map((paper) => (
-                    <li key={paper.paperCode}>
-                      <button
-                        type="button"
-                        role="option"
-                        aria-selected={selected?.paperCode === paper.paperCode}
-                        onClick={() => pickPaper(paper)}
-                        className="block w-full px-4 py-2 text-left text-sm hover:bg-surface-container-low"
-                      >
-                        <span className="font-semibold">{paper.paperCode}</span>
-                        {" — "}
-                        {paper.paperName}
-                        <span className="block text-xs text-on-surface-variant">
-                          {paper.subject}
-                          {paper.units ? ` · ${paper.units} units` : ""}
-                        </span>
-                      </button>
-                    </li>
-                  ))}
-                </ul>
-              ) : null}
+              {papersFailed ? (
+                <input
+                  id="ai-notes-paper"
+                  className="input-field w-full"
+                  value={query}
+                  onChange={(event) => {
+                    setQuery(event.target.value);
+                    setSelected(null);
+                  }}
+                  placeholder="Type the paper code directly — e.g. PHYDSC401T"
+                  disabled={generating || !isLoggedIn}
+                  maxLength={120}
+                  autoComplete="off"
+                />
+              ) : (
+                <>
+                  <button
+                    type="button"
+                    id="ai-notes-paper"
+                    className="input-field flex items-center justify-between gap-2 text-left"
+                    onClick={() => {
+                      // Fresh search each time the panel opens, so the full
+                      // list shows; the selection itself is kept.
+                      if (!pickerOpen) setQuery("");
+                      setPickerOpen((open) => !open);
+                    }}
+                    disabled={generating || !isLoggedIn}
+                    aria-expanded={pickerOpen}
+                    aria-controls="ai-notes-paper-list"
+                    aria-haspopup="listbox"
+                  >
+                    <span
+                      className={`min-w-0 truncate ${
+                        selected ? "" : "text-on-surface-variant"
+                      }`}
+                    >
+                      {selected
+                        ? `${selected.paperCode} — ${selected.paperName}`
+                        : "Choose a paper…"}
+                    </span>
+                    <IconChevronRight
+                      size={16}
+                      className={`shrink-0 transition-transform ${
+                        pickerOpen ? "rotate-90" : ""
+                      }`}
+                    />
+                  </button>
+                  {pickerOpen ? (
+                    <div className="absolute z-10 mt-1 max-h-64 w-full overflow-auto rounded-xl border border-outline-variant/40 bg-surface shadow-lift">
+                      <div className="sticky top-0 border-b border-outline-variant/30 bg-surface p-2">
+                        <input
+                          className="input-field w-full"
+                          value={query}
+                          onChange={(event) => setQuery(event.target.value)}
+                          placeholder="Search by code or name…"
+                          autoFocus
+                          autoComplete="off"
+                          aria-label="Search papers"
+                        />
+                      </div>
+                      <ul id="ai-notes-paper-list" role="listbox">
+                        {suggestions.map((paper) => (
+                          <li key={paper.paperCode}>
+                            <button
+                              type="button"
+                              role="option"
+                              aria-selected={selected?.paperCode === paper.paperCode}
+                              onClick={() => pickPaper(paper)}
+                              className="block w-full px-4 py-2 text-left text-sm hover:bg-surface-container-low"
+                            >
+                              <span className="font-semibold">{paper.paperCode}</span>
+                              {" — "}
+                              {paper.paperName}
+                              <span className="block text-xs text-on-surface-variant">
+                                {paper.subject}
+                                {paper.units ? ` · ${paper.units} units` : ""}
+                              </span>
+                            </button>
+                          </li>
+                        ))}
+                      </ul>
+                      {suggestions.length === 0 ? (
+                        <p className="px-4 py-3 text-sm text-on-surface-variant">
+                          {papers
+                            ? "No papers match your search."
+                            : "Loading papers…"}
+                        </p>
+                      ) : null}
+                    </div>
+                  ) : null}
+                </>
+              )}
               {papersFailed ? (
                 <p className="mt-1 text-xs text-on-surface-variant">
                   Paper list could not be loaded — type the paper code directly.
