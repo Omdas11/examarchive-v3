@@ -7,7 +7,7 @@ import { APP_SIDEBAR_ITEMS } from "@/components/layout/appSidebarItems";
 
 export const metadata = {
   title: "Bulk Import | Admin",
-  robots: { index: false },
+  robots: { index: false, follow: false },
 };
 
 /**

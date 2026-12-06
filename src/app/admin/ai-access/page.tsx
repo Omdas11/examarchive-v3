@@ -10,6 +10,7 @@ import AiAccessClient from "./AiAccessClient";
 export const metadata: Metadata = {
   title: "AI Notes Access Requests",
   description: "Approve or deny AI Notes access requests.",
+  robots: { index: false, follow: false },
 };
 
 /**

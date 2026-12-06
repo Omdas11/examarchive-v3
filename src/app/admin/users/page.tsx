@@ -13,6 +13,7 @@ import { APP_SIDEBAR_ITEMS } from "@/components/layout/appSidebarItems";
 export const metadata: Metadata = {
   title: "User Management",
   description: "Manage users and roles.",
+  robots: { index: false, follow: false },
 };
 
 export default async function AdminUsersPage() {

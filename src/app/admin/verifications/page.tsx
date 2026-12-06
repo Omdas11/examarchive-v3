@@ -1,9 +1,16 @@
+import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { getServerUser } from "@/lib/auth-cf";
 import { isAdmin } from "@/lib/roles";
 import MainLayout from "@/components/layout/MainLayout";
 import { APP_SIDEBAR_ITEMS } from "@/components/layout/appSidebarItems";
 import VerificationsClient from "./VerificationsClient";
+
+export const metadata: Metadata = {
+  title: "Verification Review",
+  description: "Review submitted question-paper verifications. Admin only.",
+  robots: { index: false, follow: false },
+};
 
 export default async function VerificationsPage() {
   const user = await getServerUser();

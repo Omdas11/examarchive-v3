@@ -12,6 +12,7 @@ export const metadata: Metadata = {
   title: "Platform Stats",
   description: "Live ExamArchive platform statistics.",
   alternates: { canonical: "/stats" },
+  robots: { index: false, follow: false },
 };
 
 interface StatCard {

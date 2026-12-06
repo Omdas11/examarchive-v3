@@ -48,43 +48,50 @@ const DEPARTMENTS = [
  * (517 canonical paper codes; variant spellings of one paper share a
  * single URL). Paper + syllabus data come from the shared caches
  * (papers-cache, 24h; syllabus-cache, 7d), so this costs no fresh reads.
+ *
+ * lastmod policy (Dec 2026, AdSense fix phase 2): only paper routes carry
+ * a lastmod, from the paper's real created_at (the Paper type / cache
+ * carries no updated_at). Every other route OMITS lastmod — a request-time
+ * `new Date()` on every URL made Google treat the dates as unreliable,
+ * and no per-route content date exists for static, department, or syllabus
+ * pages (syllabus rows carry no date field). A missing lastmod beats a
+ * fabricated one. /leaderboard is intentionally NOT listed: it is a
+ * utility page, noindexed in its own metadata.
  */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticRoutes: MetadataRoute.Sitemap = [
-    { url: SITE_URL, lastModified: new Date(), changeFrequency: "daily", priority: 1.0 },
-    { url: `${SITE_URL}/browse`, lastModified: new Date(), changeFrequency: "daily", priority: 0.9 },
-    { url: `${SITE_URL}/syllabus`, lastModified: new Date(), changeFrequency: "weekly", priority: 0.85 },
+    { url: SITE_URL, changeFrequency: "daily", priority: 1.0 },
+    { url: `${SITE_URL}/browse`, changeFrequency: "daily", priority: 0.9 },
+    { url: `${SITE_URL}/syllabus`, changeFrequency: "weekly", priority: 0.85 },
     // NOTE: /ai-content is intentionally NOT listed here. It is a
     // login-gated page (middleware redirects unauthenticated visitors,
     // including Googlebot, to /login with a 307), so listing it made
     // Search Console report "Page with redirect" (Nov 16, 2026) and it
     // can never be indexed. Do not re-add it unless the page is made
     // public.
-    { url: `${SITE_URL}/about`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.5 },
-    { url: `${SITE_URL}/support`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.4 },
-    { url: `${SITE_URL}/contact`, lastModified: new Date(), changeFrequency: "yearly", priority: 0.4 },
-    { url: `${SITE_URL}/guides`, lastModified: new Date(), changeFrequency: "weekly", priority: 0.8 },
-    { url: `${SITE_URL}/notes`, lastModified: new Date(), changeFrequency: "weekly", priority: 0.8 },
-    { url: `${SITE_URL}/notes/phydsc401t`, lastModified: new Date(), changeFrequency: "weekly", priority: 0.7 },
-    { url: `${SITE_URL}/notes/phydsc402t`, lastModified: new Date(), changeFrequency: "weekly", priority: 0.7 },
-    { url: `${SITE_URL}/notes/phydsc403t`, lastModified: new Date(), changeFrequency: "weekly", priority: 0.7 },
-    { url: `${SITE_URL}/notes/chm-dsm-401`, lastModified: new Date(), changeFrequency: "weekly", priority: 0.7 },
-    { url: `${SITE_URL}/terms`, lastModified: new Date(), changeFrequency: "yearly", priority: 0.3 },
-    { url: `${SITE_URL}/privacy`, lastModified: new Date(), changeFrequency: "yearly", priority: 0.3 },
-    { url: `${SITE_URL}/fyug-question-papers`, lastModified: new Date(), changeFrequency: "daily", priority: 0.9 },
-    { url: `${SITE_URL}/assam-university-question-papers`, lastModified: new Date(), changeFrequency: "daily", priority: 0.9 },
-    { url: `${SITE_URL}/cbcs-question-papers`, lastModified: new Date(), changeFrequency: "daily", priority: 0.85 },
-    { url: `${SITE_URL}/colleges`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.8 },
-    { url: `${SITE_URL}/exam-timetable`, lastModified: new Date(), changeFrequency: "weekly", priority: 0.8 },
-    { url: `${SITE_URL}/notices`, lastModified: new Date(), changeFrequency: "daily", priority: 0.8 },
-    { url: `${SITE_URL}/fellowships`, lastModified: new Date(), changeFrequency: "weekly", priority: 0.8 },
-    { url: `${SITE_URL}/leaderboard`, lastModified: new Date(), changeFrequency: "weekly", priority: 0.7 },
+    { url: `${SITE_URL}/about`, changeFrequency: "monthly", priority: 0.5 },
+    { url: `${SITE_URL}/support`, changeFrequency: "monthly", priority: 0.4 },
+    { url: `${SITE_URL}/contact`, changeFrequency: "yearly", priority: 0.4 },
+    { url: `${SITE_URL}/guides`, changeFrequency: "weekly", priority: 0.8 },
+    { url: `${SITE_URL}/notes`, changeFrequency: "weekly", priority: 0.8 },
+    { url: `${SITE_URL}/notes/phydsc401t`, changeFrequency: "weekly", priority: 0.7 },
+    { url: `${SITE_URL}/notes/phydsc402t`, changeFrequency: "weekly", priority: 0.7 },
+    { url: `${SITE_URL}/notes/phydsc403t`, changeFrequency: "weekly", priority: 0.7 },
+    { url: `${SITE_URL}/notes/chm-dsm-401`, changeFrequency: "weekly", priority: 0.7 },
+    { url: `${SITE_URL}/terms`, changeFrequency: "yearly", priority: 0.3 },
+    { url: `${SITE_URL}/privacy`, changeFrequency: "yearly", priority: 0.3 },
+    { url: `${SITE_URL}/fyug-question-papers`, changeFrequency: "daily", priority: 0.9 },
+    { url: `${SITE_URL}/assam-university-question-papers`, changeFrequency: "daily", priority: 0.9 },
+    { url: `${SITE_URL}/cbcs-question-papers`, changeFrequency: "daily", priority: 0.85 },
+    { url: `${SITE_URL}/colleges`, changeFrequency: "monthly", priority: 0.8 },
+    { url: `${SITE_URL}/exam-timetable`, changeFrequency: "weekly", priority: 0.8 },
+    { url: `${SITE_URL}/notices`, changeFrequency: "daily", priority: 0.8 },
+    { url: `${SITE_URL}/fellowships`, changeFrequency: "weekly", priority: 0.8 },
   ];
 
   // Department landing pages (regional SEO)
   const deptRoutes: MetadataRoute.Sitemap = DEPARTMENTS.map((dept) => ({
     url: `${SITE_URL}/papers/${dept}`,
-    lastModified: new Date(),
     changeFrequency: "weekly" as const,
     priority: 0.8,
   }));
@@ -92,7 +99,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // Syllabus department pages (13 HGC departments)
   const syllabusDeptRoutes: MetadataRoute.Sitemap = SYLLABUS_DEPARTMENT_SLUGS.map((slug) => ({
     url: `${SITE_URL}/syllabus/${slug}`,
-    lastModified: new Date(),
     changeFrequency: "weekly" as const,
     priority: 0.8,
   }));
@@ -118,7 +124,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     for (const [code, slug] of codes) {
       syllabusPaperRoutes.push({
         url: `${SITE_URL}/syllabus/paper/${slug}/${code}`,
-        lastModified: new Date(),
         changeFrequency: "monthly" as const,
         priority: 0.7,
       });

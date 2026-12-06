@@ -11,6 +11,7 @@ export const metadata: Metadata = {
   title: "Reconstructed Papers",
   description:
     "Clean, verified question papers rebuilt as markdown from the questions database. Admin only.",
+  robots: { index: false, follow: false },
 };
 
 export default async function AdminReconstructedPapersPage() {

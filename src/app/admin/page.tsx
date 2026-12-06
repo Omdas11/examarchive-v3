@@ -12,6 +12,7 @@ import { APP_SIDEBAR_ITEMS } from "@/components/layout/appSidebarItems";
 export const metadata: Metadata = {
   title: "Admin Dashboard",
   description: "Manage papers, approve uploads, and administer the archive.",
+  robots: { index: false, follow: false },
 };
 
 export default async function AdminPage() {

@@ -12,6 +12,7 @@ import { PAPER_TYPE_COLORS } from "@/components/PaperCard";
 export const metadata: Metadata = {
   title: "Reconstructed Paper",
   description: "Clean, verified question paper rebuilt as markdown. Admin only.",
+  robots: { index: false, follow: false },
 };
 
 /** Strip the YAML frontmatter block so the renderer shows the paper, not the metadata.

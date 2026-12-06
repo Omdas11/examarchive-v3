@@ -12,6 +12,7 @@ export const metadata: Metadata = {
   description:
     "Top ExamArchive contributors ranked by XP. Earn XP by logging in daily and verifying question papers.",
   alternates: { canonical: "/leaderboard" },
+  robots: { index: false, follow: false },
 };
 
 interface LeaderboardRow {
