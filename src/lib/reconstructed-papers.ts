@@ -1,3 +1,4 @@
+import { unstable_cache } from "next/cache";
 import { getD1 } from "@/lib/d1";
 
 /** One reconstructed question paper (admin-only). Built from the verified
@@ -92,4 +93,172 @@ export async function getReconstructedPaper(
     .bind(code.toUpperCase())
     .first<ReconstructedRow>();
   return row ? toReconstructedPaper(row) : null;
+}
+
+// ── Public paper pages (Phase 1: verified question text on /paper/[id]) ──
+
+/** Strip the YAML frontmatter block so the renderer shows the paper, not
+ *  the metadata. Same shape as the admin detail page's helper, but
+ *  matching across lines: the admin regex uses `.` without the `s` flag
+ *  (unavailable under this tsconfig's ES2017 target), so `.` cannot
+ *  cross newlines and a multi-line frontmatter block is never stripped
+ *  (verified in node: the admin regex leaves the frontmatter in place).
+ *  `[\s\S]` is the target-safe equivalent. The admin page is out of
+ *  scope for this change; this copy is the correct version. */
+export function stripFrontmatter(md: string): string {
+  return md.replace(/^---\n[\s\S]*?\n---\n/, "");
+}
+
+/**
+ * Belt-and-braces blocklist: (course_code, year) pairs whose question
+ * text must NEVER render on a public paper page, even if a future looser
+ * join would match them. The 9 FYUG source-defect papers plus CHMDSM301T
+ * (unverified rows in the local questions DB). None of the 10 joins under
+ * the exact join in getReconstructedPaperForPaper below — this is defence
+ * in depth. Codes are stored de-hyphenated; see normalizePaperCode.
+ *
+ * NOTE: ECODSC101T is blocklisted for 2023 ONLY. The bare ECODSC101T
+ * reconstructed row is the 2025 paper, not the 2023 defect — never
+ * blocklist the bare code alone, and never drop the year condition. */
+const BLOCKED_RECONSTRUCTED = new Set([
+  "ZOODSM101T|2023",
+  "ECODSC101T|2023",
+  "ECODSC151T|2024",
+  "ECODSM101T|2025",
+  "ECOIDC151T|2024",
+  "EESVAC151|2025",
+  "HWYVAC101T|2025",
+  "NCCVAC101T|2025",
+  "NSSVAC101T|2025",
+  "CHMDSM301T|2025",
+]);
+
+/** De-hyphenate + uppercase a papers.course_code for matching. The
+ *  papers table stores codes bare (e.g. ENGAEC151T); stripping
+ *  hyphens/spaces makes the helper robust to hyphenated legacy codes. */
+function normalizePaperCode(courseCode: string): string {
+  return courseCode.toUpperCase().replace(/[^A-Z0-9]/g, "");
+}
+
+const RECONSTRUCTED_COLUMNS = `r.paper_code, r.title, r.subject, r.year, r.semester,
+              r.paper_type, r.programme, r.full_marks, r.pass_marks, r.time,
+              r.question_count, r.md_content, r.original_pdf_url`;
+
+/**
+ * The reconstructed (verified question text) row for one `papers` row,
+ * or null when the paper has no verified text. Exact join (verified
+ * live D1: 343 papers rows join to exactly one reconstructed row, 327
+ * to zero, 0 to more than one): a reconstructed row matches iff
+ * `r.year = p.year AND (r.paper_code = p.course_code OR r.paper_code =
+ * p.course_code || '-' || p.year)`. Both twins of a duplicate papers
+ * row get the same text. `paper_questions` is EMPTY — never used.
+ * Cached 24h like getPaperD1. Returns null, never an error, on no match
+ * — a missing-text page renders exactly as before. */
+export const getReconstructedPaperForPaper = unstable_cache(
+  async (
+    courseCode: string,
+    year: number,
+  ): Promise<ReconstructedPaper | null> => {
+    const bare = normalizePaperCode(courseCode);
+    if (!bare || !Number.isFinite(year)) return null;
+    if (BLOCKED_RECONSTRUCTED.has(`${bare}|${year}`)) return null;
+    const db = await getD1();
+    const row = await db
+      .prepare(
+        `SELECT ${RECONSTRUCTED_COLUMNS}
+         FROM reconstructed_papers r
+         WHERE r.year = ? AND (r.paper_code = ? OR r.paper_code = ?)
+         LIMIT 1`,
+      )
+      .bind(year, bare, `${bare}-${year}`)
+      .first<ReconstructedRow>();
+    return row ? toReconstructedPaper(row) : null;
+  },
+  ["reconstructed-for-paper-d1"],
+  { revalidate: 86400 },
+);
+
+// ── Question stats derived from the md (unit breakdown, marks) ───────────
+
+/** Same line patterns as ReconstructedPaperView's parser, so the counts
+ *  match exactly what the sheet renders. */
+const QUESTION_RE = /^(\d+(?:\([a-zA-Z]\d*\))?[a-zA-Z]?)\.\s+(.*)$/;
+const MARKS_RE = /\[(\d+(?:\.\d+)?)\]\s*$/;
+
+export interface QuestionUnitStat {
+  name: string;
+  questionCount: number;
+}
+
+export interface MarksStat {
+  /** Mark value as printed, e.g. "2", "5", "10". */
+  marks: string;
+  count: number;
+}
+
+export interface QuestionStats {
+  totalQuestions: number;
+  units: QuestionUnitStat[];
+  /** Sorted by mark value ascending. Questions without a trailing
+   *  [n] mark are counted in totalQuestions but not here. */
+  marks: MarksStat[];
+}
+
+/**
+ * Derive the unit-wise breakdown and marks distribution from the
+ * frontmatter-stripped markdown. Questions before any `### UNIT` heading
+ * are bucketed under their `## SECTION` heading (or "General" if there
+ * is none). Lines before the first `## ` heading are the paper header,
+ * never questions — same as the view's parser. */
+export function parseQuestionStats(markdown: string): QuestionStats {
+  const units: QuestionUnitStat[] = [];
+  const marksCount = new Map<string, number>();
+  let total = 0;
+  let inBody = false;
+  let currentSection = "";
+  let currentUnit: QuestionUnitStat | null = null;
+
+  const bucketFor = (name: string): QuestionUnitStat => {
+    const existing = units.find((u) => u.name === name);
+    if (existing) return existing;
+    const created: QuestionUnitStat = { name, questionCount: 0 };
+    units.push(created);
+    return created;
+  };
+
+  for (const raw of markdown.split("\n")) {
+    const line = raw.trim();
+    if (!line || line === ".") continue;
+    if (line.startsWith("## ")) {
+      inBody = true;
+      currentSection = line.slice(3).trim();
+      currentUnit = null;
+      continue;
+    }
+    if (!inBody) continue;
+    if (line.startsWith("### ")) {
+      currentUnit = bucketFor(line.slice(4).trim());
+      continue;
+    }
+    if (line === "★★★") continue;
+    const q = line.match(QUESTION_RE);
+    if (!q) continue;
+    total++;
+    if (!currentUnit) {
+      currentUnit = bucketFor(currentSection || "General");
+    }
+    currentUnit.questionCount++;
+    const m = q[2].trim().match(MARKS_RE);
+    if (m) marksCount.set(m[1], (marksCount.get(m[1]) ?? 0) + 1);
+  }
+
+  const marks: MarksStat[] = [...marksCount.entries()]
+    .map(([marksValue, count]) => ({ marks: marksValue, count }))
+    .sort((a, b) => parseFloat(a.marks) - parseFloat(b.marks));
+
+  return {
+    totalQuestions: total,
+    units: units.filter((u) => u.questionCount > 0),
+    marks,
+  };
 }

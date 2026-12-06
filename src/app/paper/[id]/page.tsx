@@ -11,6 +11,13 @@ import { toRoman } from "@/lib/utils";
 import { getProgramme } from "@/lib/programme";
 import { buildPaperJsonLd, serializeJsonLd } from "@/lib/json-ld";
 import { findByPaperCode, type SyllabusRegistryEntry, type SyllabusUnit } from "@/data/syllabus-registry";
+import {
+  getReconstructedPaperForPaper,
+  stripFrontmatter,
+  parseQuestionStats,
+  type ReconstructedPaper,
+} from "@/lib/reconstructed-papers";
+import ReconstructedPaperView from "@/app/admin/reconstructed-papers/ReconstructedPaperView";
 import { syllabusDeptSlugForPaperCode } from "@/lib/syllabus-departments";
 import { PAPER_TYPE_COLORS } from "@/components/PaperCard";
 import MainLayout from "@/components/layout/MainLayout";
@@ -75,6 +82,62 @@ export async function generateMetadata({ params }: PaperPageProps): Promise<Meta
   } catch {
     return { title: "Paper Not Found" };
   }
+}
+
+/** Render a duration in minutes as "3 hours" / "2 hours" / "45 minutes". */
+function formatDurationMinutes(minutes: number): string {
+  if (minutes % 60 === 0) {
+    const hours = minutes / 60;
+    return `${hours} hour${hours === 1 ? "" : "s"}`;
+  }
+  return `${minutes} minutes`;
+}
+
+/**
+ * Short overview for the Questions section, composed ONLY from the D1
+ * paper row + the reconstructed row + counts derived from the md.
+ * A clause is omitted when its field is null — never invented.
+ */
+function buildQuestionsOverview(args: {
+  year: number | undefined;
+  subject: string;
+  courseCode: string | undefined;
+  semRoman: string | null | undefined;
+  totalMarks: number | null;
+  durationLabel: string | null;
+  totalQuestions: number;
+  unitCount: number;
+}): string {
+  const {
+    year,
+    subject,
+    courseCode,
+    semRoman,
+    totalMarks,
+    durationLabel,
+    totalQuestions,
+    unitCount,
+  } = args;
+  const sentences: string[] = [];
+  sentences.push(
+    `This is the${year ? ` ${year}` : ""} question paper for ${subject}` +
+      `${courseCode ? ` (${courseCode})` : ""}` +
+      `${semRoman ? `, semester ${semRoman}` : ""}.`,
+  );
+  const carries: string[] = [];
+  if (totalMarks != null) carries.push(`carries ${totalMarks} marks`);
+  if (durationLabel) carries.push(`runs for ${durationLabel}`);
+  if (carries.length > 0) sentences.push(`It ${carries.join(" and ")}.`);
+  if (totalQuestions > 0) {
+    sentences.push(
+      `The paper has ${totalQuestions} question${totalQuestions === 1 ? "" : "s"}` +
+        `${unitCount > 0 ? ` across ${unitCount} unit${unitCount === 1 ? "" : "s"}` : ""}.`,
+    );
+  }
+  sentences.push(
+    "Attempt it under timed conditions, then check each answer against your notes to find the gaps before the exam.",
+  );
+  return sentences.join(" ");
 }
 
 export default async function PaperPage({ params }: PaperPageProps) {
@@ -151,6 +214,50 @@ export default async function PaperPage({ params }: PaperPageProps) {
       // ignore
     }
   }
+
+  // Verified question text for this paper (Phase 1): joins
+  // reconstructed_papers on year + bare/suffixed code. Null when the
+  // paper has no verified text (or is blocklisted) — the page then
+  // renders exactly as before, with no Questions section.
+  let reconstructed: ReconstructedPaper | null = null;
+  if (courseCode && paper.year != null) {
+    try {
+      reconstructed = await getReconstructedPaperForPaper(
+        courseCode,
+        paper.year,
+      );
+    } catch {
+      reconstructed = null;
+    }
+  }
+
+  // Questions-section data, all derived from the two rows + the md.
+  const strippedQuestionsMd = reconstructed
+    ? stripFrontmatter(reconstructed.md_content)
+    : null;
+  const questionStats = strippedQuestionsMd
+    ? parseQuestionStats(strippedQuestionsMd)
+    : null;
+  // Papers value wins when present; reconstructed only fills nulls.
+  // (Known imperfection: ENGAEC251 2025 has papers.duration 120 vs the
+  // reconstructed "3 hours" — papers-wins, so that page shows 2 hours.)
+  const totalMarks = paper.marks ?? reconstructed?.full_marks ?? null;
+  const durationLabel =
+    paper.duration != null
+      ? formatDurationMinutes(paper.duration)
+      : (reconstructed?.time ?? null);
+  const questionsOverview = reconstructed
+    ? buildQuestionsOverview({
+        year: paper.year,
+        subject: reconstructed.subject,
+        courseCode,
+        semRoman,
+        totalMarks,
+        durationLabel,
+        totalQuestions: questionStats?.totalQuestions ?? reconstructed.question_count,
+        unitCount: questionStats?.units.length ?? 0,
+      })
+    : null;
 
   return (
     <MainLayout
@@ -276,6 +383,65 @@ export default async function PaperPage({ params }: PaperPageProps) {
           </CaptchaDownloadButton>
         </div>
       </div>
+
+      {/* ── Questions: verified question text (Phase 1) ── */}
+      {reconstructed && strippedQuestionsMd && (
+        <div className="bg-surface p-8 rounded-[var(--radius-sm)] shadow-lift border border-outline-variant/10">
+          <div className="flex flex-wrap items-center gap-3 mb-4">
+            <span className="w-1.5 h-6 rounded-full bg-primary" />
+            <h2 className="text-xl font-extrabold tracking-tight">Questions</h2>
+            <div className="ml-auto flex flex-wrap gap-2">
+              {totalMarks != null && (
+                <span
+                  className="inline-block rounded-full px-4 py-1.5 text-[11px] font-bold uppercase tracking-wider shadow-sm border border-primary/10"
+                  style={{ background: "var(--brand-emerald-soft)", color: "var(--brand-emerald-dark)" }}
+                >
+                  {totalMarks} marks
+                </span>
+              )}
+              {durationLabel && (
+                <span
+                  className="inline-block rounded-full px-4 py-1.5 text-[11px] font-bold uppercase tracking-wider shadow-sm border border-primary/10"
+                  style={{ background: "var(--brand-emerald-soft)", color: "var(--brand-emerald-dark)" }}
+                >
+                  {durationLabel}
+                </span>
+              )}
+            </div>
+          </div>
+          {questionsOverview && (
+            <p className="text-sm leading-relaxed" style={{ color: "var(--color-text-muted)" }}>
+              {questionsOverview}
+            </p>
+          )}
+          <div className="mt-6">
+            <ReconstructedPaperView markdown={strippedQuestionsMd} />
+          </div>
+          {questionStats && questionStats.units.length > 0 && (
+            <div className="mt-8">
+              <h3 className="text-sm font-extrabold uppercase tracking-widest mb-3">Unit-wise breakdown</h3>
+              <div className="flex flex-wrap gap-2">
+                {questionStats.units.map((u) => (
+                  <span
+                    key={u.name}
+                    className="inline-block rounded-full bg-surface-container-low border border-outline-variant/10 px-4 py-1.5 text-[11px] font-bold uppercase tracking-wider"
+                  >
+                    {u.name} — {u.questionCount} question{u.questionCount === 1 ? "" : "s"}
+                  </span>
+                ))}
+              </div>
+            </div>
+          )}
+          {questionStats && questionStats.marks.length > 0 && (
+            <div className="mt-6">
+              <h3 className="text-sm font-extrabold uppercase tracking-widest mb-3">Marks distribution</h3>
+              <p className="text-sm font-bold">
+                {questionStats.marks.map((m) => `${m.marks}-mark: ${m.count}`).join(" · ")}
+              </p>
+            </div>
+          )}
+        </div>
+      )}
 
       {/* ── About this paper: original summary, so the page is more than a download link ── */}
       <div className="bg-surface p-8 rounded-3xl shadow-lift border border-outline-variant/10">

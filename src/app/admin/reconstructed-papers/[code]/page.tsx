@@ -14,9 +14,13 @@ export const metadata: Metadata = {
   description: "Clean, verified question paper rebuilt as markdown. Admin only.",
 };
 
-/** Strip the YAML frontmatter block so the renderer shows the paper, not the metadata. */
+/** Strip the YAML frontmatter block so the renderer shows the paper, not the metadata.
+ * NOTE: `.` cannot cross newlines without the `s` flag (rejected by this
+ * tsconfig, TS1501), so the character class `[\s\S]` is used instead —
+ * the old `/^---\n.*?\n---\n/` only matched a one-line frontmatter block
+ * and left multi-line frontmatter in place. */
 function stripFrontmatter(md: string): string {
-  return md.replace(/^---\n.*?\n---\n/, "");
+  return md.replace(/^---\n[\s\S]*?\n---\n/, "");
 }
 
 export default async function AdminReconstructedPaperDetailPage({
