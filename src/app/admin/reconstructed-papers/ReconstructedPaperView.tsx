@@ -5,141 +5,35 @@ import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import remarkMath from "remark-math";
 import rehypeKatex from "rehype-katex";
+import {
+  parseReconstructedMarkdown,
+  groupQuestionCards,
+  isTopLevelQuestionNum,
+  type Block,
+  type QuestionCard,
+} from "@/lib/reconstructed-markdown";
 
 /**
- * Renders a reconstructed paper as a proper question-paper sheet (the way
- * the A5 PDF looks), instead of a generic markdown dump:
- *  - centred paper header: exam, subject, semester, code + title below it,
- *    Full / Pass marks + Time in one row
- *  - centred section headings, italic instruction lines
- *  - questions with a hanging number and the marks in the right margin
- *  - Times New Roman / Liberation Serif, justified question text
- *  - inline maths via KaTeX, bold / blanks via the normal markdown pipe
+ * Renders a reconstructed paper two ways:
  *
- * The input is the rebuilt markdown (frontmatter already stripped). The
- * format is fixed by the rebuild script, so a small line parser is enough.
- * Anything the parser does not recognise falls back to a plain paragraph,
- * so a paper never renders blank.
+ *  - `variant="sheet"` (default, admin verification view): the paper as
+ *    a proper question-paper sheet (the way the A5 PDF looks) — centred
+ *    paper header, centred section headings, italic instruction lines,
+ *    questions with a hanging number and the marks in the right margin,
+ *    Times New Roman / Liberation Serif, justified question text.
+ *  - `variant="cards"` (public paper pages): one card per top-level
+ *    numbered question, in the site's normal sans font — the paper
+ *    header block is dropped (the paper page already has its own header
+ *    card and overview), section/unit headings become full-width
+ *    dividers and are also repeated as a small muted label in each
+ *    card's header.
+ *
+ * Both variants share the same line parser (`parseReconstructedMarkdown`)
+ * and the same inline renderer (`Inline`, below) — that is what keeps
+ * KaTeX working in both. The input is the rebuilt markdown (frontmatter
+ * already stripped). Anything the parser does not recognise falls back
+ * to a plain paragraph, so a paper never renders blank.
  */
-
-type Block =
-  | { kind: "section"; text: string }
-  | { kind: "unit"; text: string }
-  | { kind: "instruction"; text: string }
-  | { kind: "question"; num: string; text: string; marks: string | null }
-  | { kind: "endmark" }
-  | { kind: "para"; text: string };
-
-interface PaperHeader {
-  exam: string;
-  subject: string;
-  semester: string;
-  code: string;
-  title: string;
-  fullMarks: string;
-  passMarks: string;
-  time: string;
-  note: string;
-}
-
-const QUESTION_RE = /^(\d+(?:\([a-zA-Z]\d*\))?[a-zA-Z]?)\.\s+(.*)$/;
-const MARKS_RE = /\[(\d+(?:\.\d+)?)\]\s*$/;
-
-function parse(markdown: string): { header: PaperHeader; blocks: Block[] } {
-  const header: PaperHeader = {
-    exam: "",
-    subject: "",
-    semester: "",
-    code: "",
-    title: "",
-    fullMarks: "",
-    passMarks: "",
-    time: "",
-    note: "",
-  };
-  const blocks: Block[] = [];
-  let inHeader = true;
-  let sawCode = false;
-  let afterSection = false;
-
-  for (const raw of markdown.split("\n")) {
-    const line = raw.trim();
-    if (!line) continue;
-    // A bare "." is a junk empty row from the questions database (a blank
-    // row in the source question index) — the rebuild script wrote it as
-    // ". " and it carries no question. Skip it, don't show it.
-    if (line === ".") continue;
-
-    if (line.startsWith("# ")) {
-      header.exam = line.slice(2).trim();
-      inHeader = true;
-      continue;
-    }
-    if (line.startsWith("## ")) {
-      blocks.push({ kind: "section", text: line.slice(3).trim() });
-      inHeader = false;
-      afterSection = true;
-      continue;
-    }
-    if (line.startsWith("### ")) {
-      blocks.push({ kind: "unit", text: line.slice(4).trim() });
-      inHeader = false;
-      afterSection = false;
-      continue;
-    }
-    if (line === "★★★") {
-      blocks.push({ kind: "endmark" });
-      inHeader = false;
-      afterSection = false;
-      continue;
-    }
-
-    if (inHeader) {
-      if (line.startsWith("Paper Code:")) {
-        header.code = line.slice("Paper Code:".length).trim();
-        sawCode = true;
-      } else if (line.startsWith("Full Marks:")) {
-        header.fullMarks = line.slice("Full Marks:".length).trim();
-      } else if (line.startsWith("Pass Marks:")) {
-        header.passMarks = line.slice("Pass Marks:".length).trim();
-      } else if (line.startsWith("Time:")) {
-        header.time = line.slice("Time:".length).trim();
-      } else if (line.startsWith("The figures in the margin")) {
-        header.note = line;
-      } else if (line.startsWith("(") && line.endsWith(")")) {
-        if (!sawCode) header.semester = line;
-        else header.title = line;
-      } else if (!header.subject) {
-        header.subject = line;
-      }
-      continue;
-    }
-
-    const q = line.match(QUESTION_RE);
-    if (q) {
-      let text = q[2].trim();
-      const m = text.match(MARKS_RE);
-      const marks = m ? m[1] : null;
-      if (m) text = text.slice(0, m.index).trim();
-      blocks.push({ kind: "question", num: q[1], text, marks });
-      afterSection = false;
-      continue;
-    }
-
-    // Instruction line: English "Answer ..." or anything sitting directly
-    // under a section heading before the first question (Bengali ones too).
-    if (line.startsWith("Answer") || afterSection) {
-      blocks.push({ kind: "instruction", text: line });
-      afterSection = false;
-      continue;
-    }
-
-    blocks.push({ kind: "para", text: line });
-    afterSection = false;
-  }
-
-  return { header, blocks };
-}
 
 /** Inline markdown (bold, blanks, $...$ maths) rendered without a <p> wrapper. */
 function Inline({ text }: { text: string }) {
@@ -157,8 +51,188 @@ function Inline({ text }: { text: string }) {
 
 const PAPER_FONT = "'Times New Roman', 'Liberation Serif', Georgia, serif";
 
-export default function ReconstructedPaperView({ markdown }: { markdown: string }) {
-  const { header, blocks } = useMemo(() => parse(markdown), [markdown]);
+/** Full-width divider: hairline — small `OR` label — hairline. */
+function OrDivider() {
+  return (
+    <div className="flex items-center gap-3 py-1" aria-label="or">
+      <span className="h-px flex-1 bg-outline-variant/40" />
+      <span
+        className="text-[10px] font-bold uppercase tracking-widest"
+        style={{ color: "var(--color-text-muted)" }}
+      >
+        OR
+      </span>
+      <span className="h-px flex-1 bg-outline-variant/40" />
+    </div>
+  );
+}
+
+function QuestionCardView({ card }: { card: QuestionCard }) {
+  const label = [card.section, card.unit].filter(Boolean).join(" · ");
+  // Only a card opened by a top-level question hides its number in the
+  // first row (the header already says Qn and carries its marks chip).
+  // A card opened by a sub-part group (1(a)–1(d), no `1.` line) must
+  // show each sub-part's own number on its row, or the parts lose
+  // their identity.
+  const first = card.items[0];
+  const firstIsTopLevel =
+    first.kind === "question" && isTopLevelQuestionNum(first.num);
+  return (
+    <article className="bg-surface rounded-[var(--radius-sm)] shadow-lift border border-outline-variant/10 p-4 sm:p-5">
+      <header className="mb-2 flex flex-wrap items-baseline gap-x-3 gap-y-1">
+        <span className="text-sm font-extrabold">Q{card.topNum}</span>
+        {label && (
+          <span
+            className="text-[10px] font-bold uppercase tracking-widest"
+            style={{ color: "var(--color-text-muted)" }}
+          >
+            {label}
+          </span>
+        )}
+        {card.topMarks != null && (
+          <span
+            className="ml-auto rounded-full px-3 py-1 text-[11px] font-bold"
+            style={{
+              background: "var(--brand-emerald-soft)",
+              color: "var(--brand-emerald-dark)",
+            }}
+          >
+            {card.topMarks} mark{card.topMarks === "1" ? "" : "s"}
+          </span>
+        )}
+      </header>
+      {/* Long KaTeX display math scrolls inside the card instead of
+          breaking page width on a phone. */}
+      <div className="overflow-x-auto text-[15px] leading-7">
+        <div className="min-w-0 break-words">
+          {card.items.map((it, j) => {
+            if (it.kind === "or") return <OrDivider key={j} />;
+            if (it.kind === "question") {
+              // First row of a top-level-opened card: its number is in
+              // the header (Qn) and its marks in the header chip, so the
+              // row shows text only — no repeated number or marks.
+              if (j === 0 && firstIsTopLevel) {
+                return (
+                  <div key={j} className="min-w-0 break-words">
+                    <Inline text={it.text} />
+                  </div>
+                );
+              }
+              // Sub-part (or a merged same-number alternative): its own
+              // row with number column, text, and its own marks inline.
+              return (
+                <div key={j} className="flex gap-2 py-0.5">
+                  <span className="w-10 shrink-0 text-right font-semibold">
+                    {it.num}.
+                  </span>
+                  <span className="min-w-0 flex-1 break-words">
+                    <Inline text={it.text} />
+                  </span>
+                  <span className="w-8 shrink-0 text-right font-semibold">
+                    {it.marks ?? ""}
+                  </span>
+                </div>
+              );
+            }
+            if (it.kind === "instruction") {
+              return (
+                <p
+                  key={j}
+                  className="text-center text-sm italic"
+                  style={{ color: "var(--color-text-muted)" }}
+                >
+                  <Inline text={it.text} />
+                </p>
+              );
+            }
+            // Only `para` blocks can reach here: `section` / `unit` /
+            // `endmark` never occur inside a card (grouping closes the
+            // card on those), but the type allows them, so anything else
+            // renders nothing rather than reading `.text` off an endmark.
+            if (it.kind === "para") {
+              return (
+                <p key={j} className="min-w-0 break-words">
+                  <Inline text={it.text} />
+                </p>
+              );
+            }
+            return null;
+          })}
+        </div>
+      </div>
+    </article>
+  );
+}
+
+function QuestionCards({ blocks }: { blocks: Block[] }) {
+  const items = useMemo(() => groupQuestionCards(blocks), [blocks]);
+
+  return (
+    <div className="space-y-3 sm:space-y-4">
+      {items.map((item, i) => {
+        switch (item.kind) {
+          case "section":
+            return (
+              <h2
+                key={i}
+                className="pt-3 text-center text-base font-bold tracking-wide first:pt-0"
+              >
+                {item.text}
+              </h2>
+            );
+          case "unit":
+            return (
+              <h3 key={i} className="pt-3 text-base font-bold first:pt-0">
+                {item.text}
+              </h3>
+            );
+          case "instruction":
+            return (
+              <p
+                key={i}
+                className="text-center text-sm italic"
+                style={{ color: "var(--color-text-muted)" }}
+              >
+                <Inline text={item.text} />
+              </p>
+            );
+          case "para":
+            return (
+              <p key={i} className="text-[15px] leading-7 break-words">
+                <Inline text={item.text} />
+              </p>
+            );
+          case "or":
+            return <OrDivider key={i} />;
+          case "endmark":
+            return (
+              <p key={i} className="pt-3 text-center text-base tracking-[0.3em]">
+                ★★★
+              </p>
+            );
+          default:
+            return <QuestionCardView key={i} card={item.card} />;
+        }
+      })}
+    </div>
+  );
+}
+
+export default function ReconstructedPaperView({
+  markdown,
+  variant = "sheet",
+}: {
+  markdown: string;
+  variant?: "cards" | "sheet";
+}) {
+  const { header, blocks } = useMemo(
+    () => parseReconstructedMarkdown(markdown),
+    [markdown],
+  );
+
+  if (variant === "cards") {
+    return <QuestionCards blocks={blocks} />;
+  }
 
   return (
     <div

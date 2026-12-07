@@ -386,7 +386,7 @@ export default async function PaperPage({ params }: PaperPageProps) {
 
       {/* ── Questions: verified question text (Phase 1) ── */}
       {reconstructed && strippedQuestionsMd && (
-        <div className="bg-surface p-8 rounded-[var(--radius-sm)] shadow-lift border border-outline-variant/10">
+        <div className="bg-surface p-4 sm:p-8 rounded-[var(--radius-sm)] shadow-lift border border-outline-variant/10">
           <div className="flex flex-wrap items-center gap-3 mb-4">
             <span className="w-1.5 h-6 rounded-full bg-primary" />
             <h2 className="text-xl font-extrabold tracking-tight">Questions</h2>
@@ -415,7 +415,7 @@ export default async function PaperPage({ params }: PaperPageProps) {
             </p>
           )}
           <div className="mt-6">
-            <ReconstructedPaperView markdown={strippedQuestionsMd} />
+            <ReconstructedPaperView markdown={strippedQuestionsMd} variant="cards" />
           </div>
           {questionStats && questionStats.units.length > 0 && (
             <div className="mt-8">
