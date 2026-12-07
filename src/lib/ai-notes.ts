@@ -194,8 +194,18 @@ async function callOpenAiCompatible(args: {
   maxTokens: number;
   temperature: number;
   headers?: Record<string, string>;
+  /**
+   * Caller deadline (e.g. the generation-wide deadline from
+   * executeTicketGeneration). Combined with the per-call 120s timeout
+   * so a deadline abort also kills this call.
+   */
+  signal?: AbortSignal;
 }): Promise<{ content: string; finishReason?: string }> {
   let response: Response;
+  const timeoutSignal = AbortSignal.timeout(120_000);
+  const requestSignal = args.signal
+    ? AbortSignal.any([timeoutSignal, args.signal])
+    : timeoutSignal;
   try {
     response = await fetch(`${args.baseUrl}/chat/completions`, {
       method: "POST",
@@ -210,7 +220,7 @@ async function callOpenAiCompatible(args: {
         max_tokens: args.maxTokens,
         temperature: args.temperature,
       }),
-      signal: AbortSignal.timeout(120_000),
+      signal: requestSignal,
     });
   } catch (error) {
     throw new AiNotesProviderError(
@@ -250,7 +260,17 @@ async function callOpenAiCompatible(args: {
 export async function generateAiNotesText(
   env: AiNotesEnv,
   args: { prompt: string; maxTokens: number; temperature?: number },
-  opts?: { preferredModel?: string },
+  opts?: {
+    preferredModel?: string;
+    /**
+     * Caller deadline covering the whole text-generation phase. Passed
+     * through to runGeminiCompletion (which combines it with its own
+     * 120s per-call timeout) and to callOpenAiCompatible, so a deadline
+     * abort kills the in-flight call instead of letting the chain run
+     * past the route's maxDuration.
+     */
+    signal?: AbortSignal;
+  },
 ): Promise<GenerateTextResult> {
   const errors: string[] = [];
   const temperature = args.temperature ?? 0.6;
@@ -270,6 +290,7 @@ export async function generateAiNotesText(
           maxTokens: args.maxTokens,
           temperature,
           model,
+          signal: opts?.signal,
         });
         return {
           content: result.content,
@@ -334,6 +355,7 @@ export async function generateAiNotesText(
           maxTokens: args.maxTokens,
           temperature,
           headers: provider.headers,
+          signal: opts?.signal,
         });
         return {
           content: result.content,

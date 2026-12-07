@@ -77,6 +77,23 @@ export const REMAKE_TICKETS = 2;
 export const FREE_REMAKE_COUNT = 2;
 /** Cooldown between NEW generations per user (remakes exempt). */
 export const NEW_GENERATION_COOLDOWN_MS = 30 * 60 * 1000;
+/**
+ * A 'pending' ai_generations row older than this is dead, not running:
+ * a healthy run finishes in ~2-4 min and the route's maxDuration is
+ * 5 min, so anything still 'pending' after 10 min was killed mid-flight
+ * (e.g. the Worker hitting maxDuration) and must not hold the cooldown.
+ */
+export const STALE_PENDING_GENERATION_MS = 10 * 60 * 1000;
+/**
+ * Global deadline for the whole text-generation phase (all completeness
+ * attempts, all provider models). Leaves ~90s headroom for the PDF
+ * render (45s max, already bounded in ai-notes-pdf.ts) + R2 upload +
+ * response, keeping the total under the route's maxDuration of 300s.
+ * Without this, one call can take 3 x 120s = 360s across the Gemini
+ * chain — past maxDuration — and the Worker is killed mid-chain,
+ * leaving the ai_generations row 'pending' forever.
+ */
+export const GENERATION_DEADLINE_MS = 210_000;
 
 /** Grounding text is capped so prompts stay inside provider limits. */
 const MAX_SYLLABUS_CHARS = 10_000;
@@ -309,6 +326,13 @@ export async function getPastYearQuestionsForSolved(
  * NULL — a remake never counts as a new generation. Returns 0 when the
  * table has no rows for the user (or does not exist yet — the caller
  * surfaces that separately).
+ *
+ * Status matters: a 'failed' row never starts a cooldown, and a
+ * 'pending' row older than STALE_PENDING_GENERATION_MS is dead (the
+ * Worker was killed mid-generation) and also frees the user. Only a
+ * 'done' row, or a fresh 'pending' row that may still be running,
+ * holds the cooldown — the fresh-pending case stops a second
+ * concurrent generation from starting.
  */
 export async function getCooldownRemainingMs(
   db: D1Database,
@@ -318,14 +342,21 @@ export async function getCooldownRemainingMs(
   try {
     const row = await db
       .prepare(
-        "SELECT created_at FROM ai_generations WHERE user_id = ? " +
+        "SELECT created_at, status FROM ai_generations WHERE user_id = ? " +
           "AND remake_of IS NULL AND kind IN ('notes', 'solved') " +
           "ORDER BY created_at DESC LIMIT 1",
       )
       .bind(userId)
-      .first<{ created_at: number }>();
+      .first<{ created_at: number; status: string }>();
     if (!row) return 0;
     const elapsed = nowMs - Number(row.created_at);
+    if (row.status === "failed") return 0;
+    if (
+      row.status === "pending" &&
+      elapsed > STALE_PENDING_GENERATION_MS
+    ) {
+      return 0;
+    }
     return Math.max(0, NEW_GENERATION_COOLDOWN_MS - elapsed);
   } catch {
     return 0;
@@ -792,6 +823,13 @@ async function generateCompleteNotesText(
     paperCode: string;
     paperName: string;
     generationId: string;
+    /**
+     * Global deadline for the whole text-generation phase (all attempts
+     * in this function). Aborts the in-flight provider call when it
+     * fires; the error propagates to executeTicketGeneration's catch,
+     * which refunds + marks the row 'failed'.
+     */
+    signal?: AbortSignal;
   },
 ): Promise<{
   content: string;
@@ -803,7 +841,7 @@ async function generateCompleteNotesText(
   let generated = await generateAiNotesText(
     env,
     args,
-    { preferredModel: requestedModel },
+    { preferredModel: requestedModel, signal: opts.signal },
   );
   let content = generated.content;
   let check = checkGenerationCompleteness(content, {
@@ -841,7 +879,7 @@ async function generateCompleteNotesText(
         maxTokens: args.maxTokens,
         temperature: args.temperature,
       },
-      { preferredModel: requestedModel },
+      { preferredModel: requestedModel, signal: opts.signal },
     );
     content = useContinuation
       ? `${content.trim()}\n\n${retry.content}`
@@ -989,6 +1027,11 @@ export async function executeTicketGeneration(
     model: string;
     requestedModel: string;
   };
+  // Global deadline for the WHOLE text-generation phase (all attempts,
+  // all models) — see GENERATION_DEADLINE_MS. Created here so it spans
+  // generateCompleteNotesText end to end; the PDF render / R2 store
+  // below run outside it, inside the ~90s headroom it leaves.
+  const deadlineSignal = AbortSignal.timeout(GENERATION_DEADLINE_MS);
   try {
     // Unit headings apply to notes only — solved papers are checked on
     // math balance + finish reason, not on unit sections.
@@ -1010,6 +1053,7 @@ export async function executeTicketGeneration(
         paperCode: args.paperCode,
         paperName: args.paperName,
         generationId: args.generationId,
+        signal: deadlineSignal,
       },
     );
   } catch (err) {
@@ -1027,6 +1071,11 @@ export async function executeTicketGeneration(
         "INCOMPLETE_GENERATION",
         "The notes came out incomplete — please try again. Nothing was charged.",
       );
+    }
+    if (deadlineSignal.aborted) {
+      console.error("[AI Notes] Generation hit the deadline", {
+        generationId: args.generationId,
+      });
     }
     console.error("[AI Notes] All providers exhausted:", err);
     throw new TicketGenerationError(
