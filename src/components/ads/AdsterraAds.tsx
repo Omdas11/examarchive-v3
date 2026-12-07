@@ -9,80 +9,79 @@
  *      do NOT enable its Interstitial mode.
  *   2. Native Banner — on paper pages, below the paper details / above
  *      the Download button area (below the header card, before Questions).
- *   3. Display Banner — homepage below the hero (728x90 desktop,
- *      320x50 mobile — create one unit per size in Adsterra if needed).
+ *   3. Display Banner — homepage below the hero. 320x50 on mobile,
+ *      728x90 on desktop (Adsterra banners are not responsive, so each
+ *      size is its own unit — only ONE size ever mounts, picked by
+ *      viewport width, so the two units never fight over window.atOptions).
  *
  * NEVER: Popunder, Interstitial, In-Page Push interstitial mode, Smartlink.
  *
- * HOW TO FINISH SETUP: paste each unit's FULL "GET CODE" snippet, exactly
- * as Adsterra gives it, into ADSTERRA_CODES below. Do not edit the code.
- * Then set ADSTERRA_ENABLED = true in src/lib/site-flags.ts, build, and
- * deploy only with the user's go-ahead. The injector below re-creates
- * <script> tags from the pasted HTML so they actually execute — scripts
- * inserted via innerHTML alone do not run in browsers.
+ * Implementation (v2, 2026-12-07): each unit loads its Adsterra script by
+ * creating a real <script> element and appending it to the page — the
+ * same thing as pasting the snippet into plain HTML. The v1 injector
+ * (innerHTML + re-created script tags) rendered only the "Advertisement"
+ * label live with zero iframes and no Social Bar after 90s, so it was
+ * replaced. If ads still do not render with this version, the cause is
+ * on Adsterra's side (no fill for a brand-new placement), not the code.
  *
- * Until the codes are pasted AND the flag is true, every component here
- * renders nothing. Nothing is live yet.
+ * Codes below are the Adsterra GET CODE values, exactly as given
+ * (2026-12-07, approved). Placements: Native Banner 32710616,
+ * Social Bar 32710617, Banner 320x50 32710618, Banner 728x90 32710619.
+ * Gated by ADSTERRA_ENABLED in src/lib/site-flags.ts.
  */
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ADSTERRA_ENABLED } from "@/lib/site-flags";
 
-// Codes pasted exactly as Adsterra gave them (2026-12-07, approved).
-// Banner 320x50 (placement 32710618) + Banner 728x90 (placement 32710619)
-// All 4 units received: Native Banner 32710616, Social Bar 32710617,
-// Banner 320x50 32710618, Banner 728x90 32710619.
-// NOTE: `<\/script>` in the strings below is just the escaped form of
-// `</script>` so the snippet text stays intact inside this .tsx file;
-// the injector rebuilds real script tags from it at runtime.
-const ADSTERRA_CODES = {
-  socialBar: `<script data-cfasync="false" src="https://bauval.org/14/72ca8de9aaa47662907d6fd70b0be10f"><\/script>`,
-  nativeBanner: `<script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/7fe71c1c108e340983565276fd871e2f"><\/script>
-<div id="container-7fe71c1c108e340983565276fd871e2f"></div>`,
-  displayBannerMobile: `<script>
-  atOptions = {
-    'key' : '9c3f9af12dd8524acf9cb6ff205f1d69',
-    'format' : 'iframe',
-    'height' : 50,
-    'width' : 320,
-    'params' : {}
-  };
-<\/script>
-<script data-cfasync="false" src="https://bauval.org/22/9c3f9af12dd8524acf9cb6ff205f1d69"><\/script>`,
-  displayBannerDesktop: `<script>
-  atOptions = {
-    'key' : 'e9206c408ab715ef5b56d9bab91c7a95',
-    'format' : 'iframe',
-    'height' : 90,
-    'width' : 728,
-    'params' : {}
-  };
-<\/script>
-<script data-cfasync="false" src="https://bauval.org/22/e9206c408ab715ef5b56d9bab91c7a95"><\/script>`,
+const SOCIAL_BAR_SRC =
+  "https://bauval.org/14/72ca8de9aaa47662907d6fd70b0be10f";
+const NATIVE_BANNER_SRC =
+  "https://bauval.org/21/7fe71c1c108e340983565276fd871e2f";
+const NATIVE_CONTAINER_ID = "container-7fe71c1c108e340983565276fd871e2f";
+
+const BANNER_MOBILE = {
+  key: "9c3f9af12dd8524acf9cb6ff205f1d69",
+  src: "https://bauval.org/22/9c3f9af12dd8524acf9cb6ff205f1d69",
+  width: 320,
+  height: 50,
+};
+const BANNER_DESKTOP = {
+  key: "e9206c408ab715ef5b56d9bab91c7a95",
+  src: "https://bauval.org/22/e9206c408ab715ef5b56d9bab91c7a95",
+  width: 728,
+  height: 90,
 };
 
-function CodeInjector({ html }: { html: string }) {
-  const ref = useRef<HTMLDivElement>(null);
+declare global {
+  interface Window {
+    atOptions?: {
+      key: string;
+      format: string;
+      height: number;
+      width: number;
+      params: Record<string, never>;
+    };
+  }
+}
 
+/** Append a real <script> element once; remove it on unmount. */
+function useAdScript(
+  target: HTMLElement | null,
+  src: string,
+  attrs: Record<string, string>,
+) {
   useEffect(() => {
-    const el = ref.current;
-    if (!el || !html) return;
-    el.innerHTML = html;
-    // Re-create each script tag so the browser executes it.
-    const scripts = Array.from(el.querySelectorAll("script"));
-    scripts.forEach((old) => {
-      const next = document.createElement("script");
-      Array.from(old.attributes).forEach((attr) =>
-        next.setAttribute(attr.name, attr.value),
-      );
-      if (old.src) next.src = old.src;
-      else next.textContent = old.textContent;
-      old.replaceWith(next);
-    });
-  }, [html]);
-
-  if (!html) return null;
-  return <div ref={ref} />;
+    if (!ADSTERRA_ENABLED || !target || !src) return;
+    if (target.querySelector(`script[src="${src}"]`)) return;
+    const script = document.createElement("script");
+    Object.entries(attrs).forEach(([k, v]) => script.setAttribute(k, v));
+    script.src = src;
+    target.appendChild(script);
+    return () => {
+      script.remove();
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [target, src]);
 }
 
 function AdLabel() {
@@ -95,41 +94,83 @@ function AdLabel() {
 
 /** Site-wide Social Bar script. Rendered once in the root layout. */
 export function AdsterraSocialBar() {
-  if (!ADSTERRA_ENABLED || !ADSTERRA_CODES.socialBar) return null;
-  return <CodeInjector html={ADSTERRA_CODES.socialBar} />;
+  useAdScript(
+    typeof document !== "undefined" ? document.body : null,
+    SOCIAL_BAR_SRC,
+    { "data-cfasync": "false" },
+  );
+  return null;
 }
 
 /** Native Banner: paper pages, below the header card, before Questions. */
 export function AdsterraNativeBanner() {
-  if (!ADSTERRA_ENABLED || !ADSTERRA_CODES.nativeBanner) return null;
+  const containerRef = useRef<HTMLDivElement>(null);
+  const [container, setContainer] = useState<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    setContainer(containerRef.current);
+  }, []);
+
+  useAdScript(container?.parentElement ?? null, NATIVE_BANNER_SRC, {
+    async: "true",
+    fetchpriority: "high",
+    "data-cfasync": "false",
+  });
+
+  if (!ADSTERRA_ENABLED) return null;
   return (
     <div className="mx-auto w-full" style={{ maxWidth: "var(--max-w)" }}>
       <AdLabel />
-      <CodeInjector html={ADSTERRA_CODES.nativeBanner} />
+      <div ref={containerRef} id={NATIVE_CONTAINER_ID} />
     </div>
   );
 }
 
-/** Display Banner: homepage below the hero.
- * 320x50 on mobile, 728x90 on desktop (Adsterra banners are not
- * responsive, so each size is its own unit). */
+/** Display Banner: homepage below the hero. One size only, by viewport. */
 export function AdsterraDisplayBanner() {
-  const { displayBannerMobile, displayBannerDesktop } = ADSTERRA_CODES;
-  if (!ADSTERRA_ENABLED || (!displayBannerMobile && !displayBannerDesktop))
-    return null;
+  const slotRef = useRef<HTMLDivElement>(null);
+  const [isDesktop, setIsDesktop] = useState(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 640px)");
+    setIsDesktop(mq.matches);
+    const onChange = (e: MediaQueryListEvent) => setIsDesktop(e.matches);
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
+  }, []);
+
+  const unit = isDesktop ? BANNER_DESKTOP : BANNER_MOBILE;
+
+  // Set atOptions synchronously, then load that unit's script — never
+  // both sizes at once, so atOptions can never be overwritten mid-load.
+  useEffect(() => {
+    if (!ADSTERRA_ENABLED || !slotRef.current) return;
+    window.atOptions = {
+      key: unit.key,
+      format: "iframe",
+      height: unit.height,
+      width: unit.width,
+      params: {},
+    };
+    const script = document.createElement("script");
+    script.setAttribute("data-cfasync", "false");
+    script.src = unit.src;
+    slotRef.current.appendChild(script);
+    return () => {
+      script.remove();
+      // Drop the old size's iframe too, so switching viewport sizes
+      // never stacks two banners in the slot.
+      if (slotRef.current) slotRef.current.innerHTML = "";
+    };
+  }, [unit]);
+
+  if (!ADSTERRA_ENABLED) return null;
   return (
     <div className="mx-auto w-full overflow-hidden px-6">
       <AdLabel />
-      {displayBannerMobile && (
-        <div className="flex justify-center sm:hidden">
-          <CodeInjector html={displayBannerMobile} />
-        </div>
-      )}
-      {displayBannerDesktop && (
-        <div className="hidden justify-center sm:flex">
-          <CodeInjector html={displayBannerDesktop} />
-        </div>
-      )}
+      <div className="flex justify-center">
+        <div ref={slotRef} />
+      </div>
     </div>
   );
 }
