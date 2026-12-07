@@ -15,6 +15,7 @@ import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Analytics } from "@vercel/analytics/next";
 import GoogleAnalytics from "@/components/GoogleAnalytics";
 import CookieConsent from "@/components/CookieConsent";
+import { AdsterraSocialBar } from "@/components/ads/AdsterraAds";
 import SimpleAnalytics from "@/components/SimpleAnalytics";
 import MaterialSymbolsLoader from "@/components/MaterialSymbolsLoader";
 import VisitLogger from "@/components/VisitLogger";
@@ -201,6 +202,9 @@ export default async function RootLayout({
         <SimpleAnalytics />
         <GoogleAnalytics />
         <CookieConsent />
+        {/* Adsterra Social Bar (clean-only). Renders nothing until
+            ADSTERRA_ENABLED is true and the code is pasted in. */}
+        <AdsterraSocialBar />
         <Suspense fallback={null}>
           <VisitLogger />
         </Suspense>

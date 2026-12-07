@@ -31,3 +31,12 @@ export const AI_NOTES_MAINTENANCE = false;
 // (users.whatsapp_channel_joined) and localStorage/sessionStorage state are
 // untouched. The cookie consent banner is NOT gated by this flag.
 export const POPUPS_PAUSED_FOR_ADSENSE = true;
+
+// Adsterra, clean-only (user decision 2026-12-07, reversing the 2026-12-05
+// "AdSense only" choice). ONLY Social Bar + Native Banner + Display Banner.
+// NEVER Popunder, Interstitial, In-Page Push interstitial mode, or Smartlink
+// on a download button — those would break AdSense policy on shared pages
+// and ruin trust with students. AdSense reapply is PAUSED while Adsterra
+// runs. Set to true only after the three real GET CODE snippets are pasted
+// into src/components/ads/AdsterraAds.tsx (ADSTERRA_CODES) and verified.
+export const ADSTERRA_ENABLED = true;
