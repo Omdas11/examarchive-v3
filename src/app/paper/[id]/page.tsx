@@ -22,7 +22,6 @@ import { syllabusDeptSlugForPaperCode } from "@/lib/syllabus-departments";
 import { PAPER_TYPE_COLORS } from "@/components/PaperCard";
 import MainLayout from "@/components/layout/MainLayout";
 import CaptchaDownloadButton from "@/components/CaptchaDownloadButton";
-import { AdsterraNativeBanner } from "@/components/ads/AdsterraAds";
 import { APP_SIDEBAR_ITEMS } from "@/components/layout/appSidebarItems";
 
 const SITE_URL = "https://www.examarchive.dev";
@@ -384,10 +383,6 @@ export default async function PaperPage({ params }: PaperPageProps) {
           </CaptchaDownloadButton>
         </div>
       </div>
-
-      {/* ── Adsterra Native Banner (clean-only). Renders nothing until
-          ADSTERRA_ENABLED is true and the code is pasted in. ── */}
-      <AdsterraNativeBanner />
 
       {/* ── Questions: verified question text (Phase 1) ── */}
       {reconstructed && strippedQuestionsMd && (

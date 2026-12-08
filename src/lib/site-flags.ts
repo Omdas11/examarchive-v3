@@ -32,11 +32,12 @@ export const AI_NOTES_MAINTENANCE = false;
 // untouched. The cookie consent banner is NOT gated by this flag.
 export const POPUPS_PAUSED_FOR_ADSENSE = true;
 
-// Adsterra, clean-only (user decision 2026-12-07, reversing the 2026-12-05
-// "AdSense only" choice). ONLY Social Bar + Native Banner + Display Banner.
-// NEVER Popunder, Interstitial, In-Page Push interstitial mode, or Smartlink
-// on a download button — those would break AdSense policy on shared pages
-// and ruin trust with students. AdSense reapply is PAUSED while Adsterra
-// runs. Set to true only after the three real GET CODE snippets are pasted
-// into src/components/ads/AdsterraAds.tsx (ADSTERRA_CODES) and verified.
-export const ADSTERRA_ENABLED = true;
+// Adsterra REMOVED 2026-12-08 (user decision): clean-only ran 2026-12-07
+// to 2026-12-08 — 630 impressions, 28 clicks, $0 revenue (CPM $0.002–
+// $0.006). It pays ~nothing for this traffic, so the placements were
+// taken off the site and replaced by the Supporter marquee (Rs 29/month)
+// to cover the domain renewal. The code stays in
+// src/components/ads/AdsterraAds.tsx, dormant behind this flag, and the
+// three render spots were removed; set this true AND re-add the imports
+// to bring it back.
+export const ADSTERRA_ENABLED = false;

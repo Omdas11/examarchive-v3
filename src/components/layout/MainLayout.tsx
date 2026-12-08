@@ -226,6 +226,27 @@ export default function MainLayout({
     return () => clearTimeout(timer);
   }, [profileChecked, sidebarProfile, pathname, whatsappPopup]);
 
+  // Supporter popup, on demand: the top marquee's "Support ₹29/mo"
+  // button dispatches `ea:open-supporter`. This is user-initiated, so it
+  // bypasses the paused auto-show gate (POPUPS_PAUSED_FOR_ADSENSE) —
+  // the gate only stops the popup appearing on its own. Supporters
+  // (localStorage flag) never get it opened for them.
+  const [supporterOpenRequested, setSupporterOpenRequested] = useState(false);
+  useEffect(() => {
+    const open = () => {
+      try {
+        if (localStorage.getItem("ea_supporter") === "1") return;
+      } catch {
+        // storage unavailable; open anyway
+      }
+      setSupporterInitialMinimized(false);
+      setSupporterPopup(true);
+      setSupporterOpenRequested(true);
+    };
+    window.addEventListener("ea:open-supporter", open);
+    return () => window.removeEventListener("ea:open-supporter", open);
+  }, []);
+
   // Effective login identity: server-provided page props are the source of
   // truth when present (dynamic pages — no change, no flash). On static pages
   // the props are logged-out defaults, so fall back to the fetched profile.
@@ -439,8 +460,10 @@ export default function MainLayout({
           `stacked` moves the card to the top-right while the WhatsApp
           modal is open, so both stay visible instead of overlapping.
           Temporarily hidden while POPUPS_PAUSED_FOR_ADSENSE is true
-          (AdSense review) — set the flag false to restore. */}
-      {!POPUPS_PAUSED_FOR_ADSENSE && supporterPopup && (
+          (AdSense review) — set the flag false to restore. Exception: a
+          user-initiated open from the top marquee (supporterOpenRequested)
+          still shows it, because the visitor asked for it. */}
+      {supporterPopup && (!POPUPS_PAUSED_FOR_ADSENSE || supporterOpenRequested) && (
         <SupporterPopup
           open={supporterPopup}
           initialMinimized={supporterInitialMinimized}

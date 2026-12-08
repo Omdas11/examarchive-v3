@@ -349,6 +349,24 @@ body {
   }
 }
 
+/* ── Supporter marquee (top bar, 2026-12-08) ── */
+@keyframes ea-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+.animate-ea-marquee {
+  animation: ea-marquee 22s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .animate-ea-marquee {
+    animation-play-state: paused;
+  }
+}
+
 /* ── Toast animation ── */
 @keyframes toast-in {
   from {

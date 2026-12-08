@@ -15,7 +15,7 @@ import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Analytics } from "@vercel/analytics/next";
 import GoogleAnalytics from "@/components/GoogleAnalytics";
 import CookieConsent from "@/components/CookieConsent";
-import { AdsterraSocialBar } from "@/components/ads/AdsterraAds";
+import SupporterMarquee from "@/components/SupporterMarquee";
 import SimpleAnalytics from "@/components/SimpleAnalytics";
 import MaterialSymbolsLoader from "@/components/MaterialSymbolsLoader";
 import VisitLogger from "@/components/VisitLogger";
@@ -186,6 +186,10 @@ export default async function RootLayout({
         </script>
       </head>
       <body className="font-sans antialiased">
+        {/* Supporter marquee (2026-12-08, replaces Adsterra): slim bar at
+            the very top of every page. Its button opens the Supporter
+            subscription popup on demand via the ea:open-supporter event. */}
+        <SupporterMarquee />
         <div className="flex min-h-screen flex-col">
           <ToastProvider>
             {children}
@@ -202,9 +206,6 @@ export default async function RootLayout({
         <SimpleAnalytics />
         <GoogleAnalytics />
         <CookieConsent />
-        {/* Adsterra Social Bar (clean-only). Renders nothing until
-            ADSTERRA_ENABLED is true and the code is pasted in. */}
-        <AdsterraSocialBar />
         <Suspense fallback={null}>
           <VisitLogger />
         </Suspense>

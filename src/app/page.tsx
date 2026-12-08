@@ -7,7 +7,6 @@ import PaperCard from "@/components/PaperCard";
 import AnimatedCounter from "@/components/AnimatedCounter";
 import RotatingExamWord from "@/components/RotatingExamWord";
 import MainLayout from "@/components/layout/MainLayout";
-import { AdsterraDisplayBanner } from "@/components/ads/AdsterraAds";
 import { APP_SIDEBAR_ITEMS } from "@/components/layout/appSidebarItems";
 import { getHomepageStatsD1 } from "@/lib/d1";
 
@@ -229,10 +228,6 @@ export default async function HomePage() {
             </div>
           </div>
         </section>
-
-        {/* ── Adsterra Display Banner (clean-only). Renders nothing until
-            ADSTERRA_ENABLED is true and the code is pasted in. ── */}
-        <AdsterraDisplayBanner />
 
         {/* ── Transparency Statement ── */}
         <section className="py-8">
