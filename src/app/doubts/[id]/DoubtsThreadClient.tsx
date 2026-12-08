@@ -483,6 +483,7 @@ export default function DoubtsThreadClient({
             <MarkdownEditor
               value={qBody}
               onChange={setQBody}
+              placeholder="Describe your doubt in detail — what you tried, where you got stuck…"
               rows={5}
               maxLength={5000}
               ariaLabel="Question details"
@@ -665,6 +666,7 @@ export default function DoubtsThreadClient({
                   <MarkdownEditor
                     value={editAnswerBody}
                     onChange={setEditAnswerBody}
+                    placeholder="Write your answer — show working where it helps."
                     rows={4}
                     ariaLabel="Edit answer"
                   />

@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useState } from "react";
 import { useRouter } from "next/navigation";
 import type { DoubtQuestion } from "@/lib/doubts";
 import { relativeTime, netScore } from "./relativeTime";
@@ -82,7 +82,6 @@ export default function DoubtsListClient({
   const [loadingMore, setLoadingMore] = useState(false);
   const [loadMoreError, setLoadMoreError] = useState<string | null>(null);
   const [hasMore, setHasMore] = useState(initialQuestions.length >= 21);
-  const fileInputRef = useRef<HTMLInputElement | null>(null);
 
   const teaser = questions[0] ?? null;
   const rest = questions.slice(1);
@@ -110,9 +109,7 @@ export default function DoubtsListClient({
     setComposerOpen((v) => !v);
   }
 
-  function onFilesPicked(list: FileList | null) {
-    if (!list) return;
-    const picked = Array.from(list);
+  function onFilesPicked(picked: File[]) {
     // Real API caps at 5 attachments per question.
     if (files.length + picked.length > 5) {
       setFormError("At most 5 attachments per question.");
@@ -304,6 +301,9 @@ export default function DoubtsListClient({
             rows={5}
             maxLength={5000}
             ariaLabel="Doubt details"
+            onAttachFiles={onFilesPicked}
+            attachments={files}
+            onRemoveAttachment={(i) => setFiles((prev) => prev.filter((_, j) => j !== i))}
           />
           <input
             value={paperCode}
@@ -312,39 +312,6 @@ export default function DoubtsListClient({
             maxLength={20}
             className="input-field"
           />
-          <div>
-            <input
-              ref={fileInputRef}
-              type="file"
-              accept="image/*,application/pdf"
-              multiple
-              className="hidden"
-              onChange={(e) => onFilesPicked(e.target.files)}
-            />
-            <button
-              type="button"
-              onClick={() => fileInputRef.current?.click()}
-              className="btn rounded-[var(--radius-sm)] px-4 py-2 text-sm font-semibold"
-            >
-              Attach photos / PDF
-            </button>
-            {files.length > 0 && (
-              <ul className="mt-2 space-y-1 text-xs" style={{ color: "var(--color-text-muted)" }}>
-                {files.map((f, i) => (
-                  <li key={`${f.name}-${i}`} className="flex items-center gap-2">
-                    <span className="min-w-0 flex-1 break-words">{f.name}</span>
-                    <button
-                      type="button"
-                      onClick={() => setFiles((prev) => prev.filter((_, j) => j !== i))}
-                      className="shrink-0 font-semibold underline"
-                    >
-                      Remove
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </div>
           {formError && <p className="text-sm text-red-600">{formError}</p>}
           <div className="flex gap-2">
             <button

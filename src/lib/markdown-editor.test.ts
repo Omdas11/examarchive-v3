@@ -1,9 +1,11 @@
 import {
   applyBlockPrefix,
   applyCodeBlock,
+  applyHeading,
   applyInlineWrap,
   applyLink,
   applyNumberedList,
+  extractFilesFromTransfer,
 } from "./markdown-editor";
 import { markdownToHtmlWithKatex } from "./client-markdown";
 
@@ -127,6 +129,75 @@ describe("applyNumberedList", () => {
     expect(edit.value).toBe("1. ");
     expect(edit.selectionStart).toBe(3);
     expect(edit.selectionEnd).toBe(3);
+  });
+});
+
+describe("applyHeading", () => {
+  it("inserts ## at the start of the current line on an empty cursor", () => {
+    const edit = applyHeading("hello", 5, 5);
+    expect(edit.value).toBe("## hello");
+    expect(edit.selectionStart).toBe(0);
+    expect(edit.selectionEnd).toBe(8);
+  });
+
+  it("inserts ## with the cursor after it on an empty line", () => {
+    const edit = applyHeading("", 0, 0);
+    expect(edit.value).toBe("## ");
+    expect(edit.selectionStart).toBe(3);
+    expect(edit.selectionEnd).toBe(3);
+  });
+
+  it("wraps a whole-line selection as ## <selection>", () => {
+    const edit = applyHeading("hello world", 0, 11);
+    expect(edit.value).toBe("## hello world");
+    expect(edit.selectionStart).toBe(0);
+    expect(edit.selectionEnd).toBe(14);
+  });
+
+  it("prefixes the touched line with ## when only part of it is selected", () => {
+    const edit = applyHeading("hello world", 6, 11);
+    expect(edit.value).toBe("## hello world");
+  });
+
+  it("prefixes every touched line of a multi-line selection", () => {
+    const edit = applyHeading("one\ntwo", 0, 7);
+    expect(edit.value).toBe("## one\n## two");
+  });
+
+  it("does not double-prefix a line that already has a ## heading (no-op, selection kept)", () => {
+    const edit = applyHeading("## hello", 3, 8);
+    expect(edit.value).toBe("## hello");
+    expect(edit.selectionStart).toBe(3);
+    expect(edit.selectionEnd).toBe(8);
+  });
+
+  it("does not double-prefix a line that already has a # or ### heading", () => {
+    expect(applyHeading("# hello", 0, 7).value).toBe("# hello");
+    expect(applyHeading("### hello", 0, 9).value).toBe("### hello");
+  });
+
+  it("prefixes only the un-headed lines when some already have a heading", () => {
+    const edit = applyHeading("## one\ntwo", 0, 10);
+    expect(edit.value).toBe("## one\n## two");
+  });
+});
+
+describe("extractFilesFromTransfer", () => {
+  const png = new File(["x"], "pic.png", { type: "image/png" });
+  const pdf = new File(["y"], "doc.pdf", { type: "application/pdf" });
+
+  it("returns the files from a paste/drop source", () => {
+    expect(extractFilesFromTransfer({ files: [png, pdf] })).toEqual([png, pdf]);
+  });
+
+  it("returns [] when the source has no files (plain text paste)", () => {
+    expect(extractFilesFromTransfer({ files: [] })).toEqual([]);
+    expect(extractFilesFromTransfer({})).toEqual([]);
+  });
+
+  it("returns [] for a null or undefined source", () => {
+    expect(extractFilesFromTransfer(null)).toEqual([]);
+    expect(extractFilesFromTransfer(undefined)).toEqual([]);
   });
 });
 

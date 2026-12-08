@@ -188,3 +188,51 @@ export function applyNumberedList(
     selectionEnd: lineStart + numbered.length,
   };
 }
+
+const HEADING_PATTERN = /^#{1,6}\s/;
+
+/**
+ * Prefix every touched line with `## ` (a Markdown heading). A line
+ * that already starts with a heading (`# ` … `###### `) is left alone,
+ * so re-applying never double-prefixes — if every touched line is
+ * already a heading the edit is a no-op returning the original value
+ * and selection. Cursor behaviour matches applyBlockPrefix: an empty
+ * cursor on an empty line lands after the inserted `## `, otherwise
+ * the modified lines end up selected.
+ */
+export function applyHeading(
+  value: string,
+  selectionStart: number,
+  selectionEnd: number,
+): TextEdit {
+  const { lineStart, lineEnd, lines } = lineRange(value, selectionStart, selectionEnd);
+  const headed = lines.map((line) => (HEADING_PATTERN.test(line) ? line : `## ${line}`));
+  const prefixed = headed.join("\n");
+  const newValue = value.slice(0, lineStart) + prefixed + value.slice(lineEnd);
+  if (prefixed === value.slice(lineStart, lineEnd)) {
+    return { value, selectionStart, selectionEnd };
+  }
+  if (selectionStart === selectionEnd && lines.length === 1 && lines[0] === "") {
+    const cursor = lineStart + 3; // after "## "
+    return { value: newValue, selectionStart: cursor, selectionEnd: cursor };
+  }
+  return {
+    value: newValue,
+    selectionStart: lineStart,
+    selectionEnd: lineStart + prefixed.length,
+  };
+}
+
+/**
+ * Pull the files out of a paste / drop source (`ClipboardEvent` /
+ * `DragEvent` `.clipboardData` / `.dataTransfer`, or any object with a
+ * `files` list). Returns `[]` when there are no files, so the caller
+ * can tell a file paste/drop (route to the attachment flow, never into
+ * the Markdown text) from a plain text paste (leave alone).
+ */
+export function extractFilesFromTransfer(
+  source: { files?: ArrayLike<File> | null } | null | undefined,
+): File[] {
+  if (!source || !source.files) return [];
+  return Array.from(source.files);
+}
