@@ -64,9 +64,11 @@ function normalizeListResponse(data: unknown): DoubtQuestion[] {
 export default function DoubtsListClient({
   initialQuestions,
   isLoggedIn,
+  userEmail,
 }: {
   initialQuestions: DoubtQuestion[];
   isLoggedIn: boolean;
+  userEmail: string;
 }) {
   const router = useRouter();
   const [questions, setQuestions] = useState<DoubtQuestion[]>(initialQuestions);
@@ -83,6 +85,19 @@ export default function DoubtsListClient({
   const [loadMoreError, setLoadMoreError] = useState<string | null>(null);
   const [hasMore, setHasMore] = useState(initialQuestions.length >= 21);
 
+  // "Request a paper" form state (POST /api/paper-requests).
+  const [requestFormOpen, setRequestFormOpen] = useState(false);
+  const [reqPaperCode, setReqPaperCode] = useState("");
+  const [reqPaperName, setReqPaperName] = useState("");
+  const [reqSubject, setReqSubject] = useState("");
+  const [reqSemester, setReqSemester] = useState("");
+  const [reqInstitution, setReqInstitution] = useState("");
+  const [reqEmail, setReqEmail] = useState(userEmail);
+  const [reqSubmitting, setReqSubmitting] = useState(false);
+  const [reqFormError, setReqFormError] = useState<string | null>(null);
+  // Set on 201: the confirmation replaces the form in place.
+  const [reqConfirmationEmail, setReqConfirmationEmail] = useState<string | null>(null);
+
   const teaser = questions[0] ?? null;
   const rest = questions.slice(1);
 
@@ -90,6 +105,7 @@ export default function DoubtsListClient({
     setSignInTitle(titleText);
     setShowSignIn(true);
     setComposerOpen(false);
+    setRequestFormOpen(false);
   }
 
   function openQuestion(q: DoubtQuestion) {
@@ -106,7 +122,82 @@ export default function DoubtsListClient({
       return;
     }
     setShowSignIn(false);
+    setRequestFormOpen(false);
+    setReqConfirmationEmail(null);
     setComposerOpen((v) => !v);
+  }
+
+  function onRequestClick() {
+    if (!isLoggedIn) {
+      promptSignIn("Sign in to request a paper");
+      return;
+    }
+    setShowSignIn(false);
+    setComposerOpen(false);
+    setReqConfirmationEmail(null);
+    setRequestFormOpen((v) => !v);
+  }
+
+  async function submitPaperRequest(e: React.FormEvent) {
+    e.preventDefault();
+    setReqFormError(null);
+    const paperCode = reqPaperCode.trim().toUpperCase();
+    const paperName = reqPaperName.trim();
+    const email = reqEmail.trim();
+    if (!paperCode || !paperName || !email) {
+      setReqFormError("Paper code, paper name and email are required.");
+      return;
+    }
+    setReqSubmitting(true);
+    try {
+      const res = await fetch("/api/paper-requests", {
+        method: "POST",
+        credentials: "include",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          paper_code: paperCode,
+          paper_name: paperName,
+          subject: reqSubject.trim() || null,
+          semester: reqSemester.trim() || null,
+          institution: reqInstitution.trim() || null,
+          email,
+        }),
+      });
+      if (res.status === 429) {
+        const data = (await res.json().catch(() => null)) as {
+          error?: string;
+          retryAfterMs?: number;
+        } | null;
+        const mins =
+          typeof data?.retryAfterMs === "number"
+            ? Math.ceil(data.retryAfterMs / 60000)
+            : null;
+        setReqFormError(
+          (data?.error ??
+            "You requested a paper recently. Please wait before requesting another.") +
+            (mins ? ` Try again in about ${mins} minute${mins === 1 ? "" : "s"}.` : ""),
+        );
+        return;
+      }
+      if (!res.ok) {
+        const data = (await res.json().catch(() => null)) as { error?: string } | null;
+        throw new Error(data?.error ?? "Could not submit your paper request. Please try again.");
+      }
+      setReqPaperCode("");
+      setReqPaperName("");
+      setReqSubject("");
+      setReqSemester("");
+      setReqInstitution("");
+      setReqEmail(userEmail);
+      setRequestFormOpen(false);
+      setReqConfirmationEmail(email);
+    } catch (err) {
+      setReqFormError(
+        err instanceof Error ? err.message : "Could not submit your paper request. Please try again.",
+      );
+    } finally {
+      setReqSubmitting(false);
+    }
   }
 
   function onFilesPicked(picked: File[]) {
@@ -264,6 +355,13 @@ export default function DoubtsListClient({
         >
           Ask a doubt
         </button>
+        <button
+          type="button"
+          onClick={onRequestClick}
+          className="btn rounded-[var(--radius-sm)] px-5 py-2.5 text-sm font-semibold"
+        >
+          Request a paper
+        </button>
         <p className="text-xs" style={{ color: "var(--color-text-muted)" }}>
           {isLoggedIn
             ? "Signed-in students can ask and answer. One question per 10 minutes."
@@ -330,6 +428,132 @@ export default function DoubtsListClient({
             </button>
           </div>
         </form>
+      )}
+
+      {requestFormOpen && isLoggedIn && (
+        <form
+          onSubmit={submitPaperRequest}
+          className="mt-4 space-y-3 rounded-[var(--radius-sm)] border p-4"
+          style={{ borderColor: "var(--color-border)", background: "var(--color-surface)" }}
+        >
+          <p className="text-sm font-semibold" style={{ color: "var(--color-text)" }}>
+            Request a paper
+          </p>
+          <p className="text-xs" style={{ color: "var(--color-text-muted)" }}>
+            Can&apos;t find a paper on the site? Tell us which one — we&apos;ll email it to you once we find it.
+          </p>
+          <label className="block">
+            <span className="mb-1 block text-xs font-semibold" style={{ color: "var(--color-text)" }}>
+              Paper code *
+            </span>
+            <input
+              value={reqPaperCode}
+              onChange={(e) => setReqPaperCode(e.target.value)}
+              placeholder="PHYDSC401T"
+              maxLength={20}
+              className="input-field"
+            />
+          </label>
+          <label className="block">
+            <span className="mb-1 block text-xs font-semibold" style={{ color: "var(--color-text)" }}>
+              Paper name *
+            </span>
+            <input
+              value={reqPaperName}
+              onChange={(e) => setReqPaperName(e.target.value)}
+              placeholder="Mathematical Physics III"
+              maxLength={200}
+              className="input-field"
+            />
+          </label>
+          <label className="block">
+            <span className="mb-1 block text-xs font-semibold" style={{ color: "var(--color-text)" }}>
+              Subject
+            </span>
+            <input
+              value={reqSubject}
+              onChange={(e) => setReqSubject(e.target.value)}
+              placeholder="Physics"
+              maxLength={100}
+              className="input-field"
+            />
+          </label>
+          <label className="block">
+            <span className="mb-1 block text-xs font-semibold" style={{ color: "var(--color-text)" }}>
+              Semester / class
+            </span>
+            <input
+              value={reqSemester}
+              onChange={(e) => setReqSemester(e.target.value)}
+              placeholder="7th Semester"
+              maxLength={50}
+              className="input-field"
+            />
+          </label>
+          <label className="block">
+            <span className="mb-1 block text-xs font-semibold" style={{ color: "var(--color-text)" }}>
+              School / board / college / university
+            </span>
+            <input
+              value={reqInstitution}
+              onChange={(e) => setReqInstitution(e.target.value)}
+              placeholder="Assam University"
+              maxLength={200}
+              className="input-field"
+            />
+          </label>
+          <label className="block">
+            <span className="mb-1 block text-xs font-semibold" style={{ color: "var(--color-text)" }}>
+              Email *
+            </span>
+            <input
+              type="email"
+              value={reqEmail}
+              onChange={(e) => setReqEmail(e.target.value)}
+              placeholder="you@example.com"
+              maxLength={200}
+              className="input-field"
+            />
+          </label>
+          {reqFormError && <p className="text-sm text-red-600">{reqFormError}</p>}
+          <div className="flex gap-2">
+            <button
+              type="submit"
+              disabled={reqSubmitting}
+              className="btn-primary rounded-[var(--radius-sm)] px-5 py-2.5 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-60"
+            >
+              {reqSubmitting ? "Sending…" : "Request paper"}
+            </button>
+            <button
+              type="button"
+              onClick={() => setRequestFormOpen(false)}
+              className="btn rounded-[var(--radius-sm)] px-4 py-2.5 text-sm font-semibold"
+            >
+              Cancel
+            </button>
+          </div>
+        </form>
+      )}
+
+      {reqConfirmationEmail && !requestFormOpen && (
+        <div
+          className="mt-4 rounded-[var(--radius-sm)] border p-4"
+          style={{ borderColor: "var(--color-border)", background: "var(--color-surface)" }}
+        >
+          <p className="text-sm font-semibold" style={{ color: "var(--color-text)" }}>
+            Request received
+          </p>
+          <p className="mt-1 text-sm leading-relaxed" style={{ color: "var(--color-text-muted)" }}>
+            We&apos;ll email the paper to <span className="font-semibold" style={{ color: "var(--color-text)" }}>{reqConfirmationEmail}</span> once we find it.
+          </p>
+          <button
+            type="button"
+            onClick={() => setReqConfirmationEmail(null)}
+            className="btn mt-3 rounded-[var(--radius-sm)] px-4 py-2 text-sm font-semibold"
+          >
+            Done
+          </button>
+        </div>
       )}
 
       {questions.length === 0 ? (

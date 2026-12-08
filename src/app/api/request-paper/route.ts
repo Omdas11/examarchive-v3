@@ -68,7 +68,7 @@ export async function POST(req: NextRequest) {
     }
     await db
       .prepare(
-        "INSERT INTO paper_requests (id, course_code, paper_name, semester, year, department, email, status, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, 'requested', ?, ?)",
+        "INSERT INTO paper_requests (id, course_code, paper_name, semester, year, department, email, status, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, 'pending', ?, ?)",
       )
       .bind(
         randomUUID(),

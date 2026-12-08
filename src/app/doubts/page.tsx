@@ -53,7 +53,7 @@ export default async function DoubtsPage() {
         </p>
 
         <div className="mt-6">
-          <DoubtsListClient initialQuestions={questions} isLoggedIn={!!user} />
+          <DoubtsListClient initialQuestions={questions} isLoggedIn={!!user} userEmail={user?.email ?? ""} />
         </div>
       </section>
     </MainLayout>

@@ -95,13 +95,21 @@ export default async function AdminDoubtsReportsPage() {
       userInitials={userInitials}
     >
       <section className="mx-auto px-4 py-10" style={{ maxWidth: "var(--max-w)" }}>
-        <div className="mb-6">
-          <h1 className="text-2xl font-bold">Doubts reports</h1>
-          <p className="mt-1 text-sm" style={{ color: "var(--color-text-muted)" }}>
-            Reports on doubt questions and answers, newest first. Mark a
-            report reviewed once you have dealt with it, or dismiss it if
-            there is nothing to act on.
-          </p>
+        <div className="mb-6 flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <h1 className="text-2xl font-bold">Doubts reports</h1>
+            <p className="mt-1 text-sm" style={{ color: "var(--color-text-muted)" }}>
+              Reports on doubt questions and answers, newest first. Mark a
+              report reviewed once you have dealt with it, or dismiss it if
+              there is nothing to act on.
+            </p>
+          </div>
+          <a
+            href="/admin/paper-requests"
+            className="btn rounded-[var(--radius-sm)] px-3 py-1.5 text-xs font-semibold"
+          >
+            Paper requests →
+          </a>
         </div>
 
         <DoubtsReportsClient
