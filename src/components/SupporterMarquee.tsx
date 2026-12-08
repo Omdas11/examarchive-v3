@@ -14,6 +14,18 @@ import { useEffect, useState } from "react";
  * Hidden for existing supporters (localStorage ea_supporter=1, same flag
  * the subscribe flow sets) so people already paying never see the ask.
  * The scroll pauses under prefers-reduced-motion (see globals.css).
+ *
+ * Positioning: `sticky top-0 z-50` — the bar is the only top chrome that
+ * was in normal flow, so on any window scroll (wheel over the header,
+ * keyboard, scroll restore) it slid up out of view while the fixed
+ * sidebars stayed pinned, and the top-right corner lost its green strip.
+ * Sticky keeps it in flow (no layout shift, the page keeps its current
+ * top offset) while pinning it to the viewport top. z-50 sits above the
+ * sticky header (z-40) and the right sidebar (z-20) so the green spans
+ * the main content AND the right-sidebar strip at every scroll position;
+ * it ties with the left sidebar (z-50, later in the DOM), so the
+ * full-height left rail still covers the bar's far-left end and its logo
+ * is never sliced — raising it above that would cut the logo in half.
  */
 
 const MESSAGE =
@@ -37,7 +49,7 @@ export default function SupporterMarquee() {
   };
 
   return (
-    <div className="flex w-full items-center gap-3 bg-emerald-700 px-3 py-2 text-white">
+    <div className="sticky top-0 z-50 flex w-full items-center gap-3 bg-emerald-700 px-3 py-2 text-white">
       {/* Scrolling message — duplicated for a seamless loop. */}
       <div
         className="min-w-0 flex-1 overflow-hidden"
