@@ -66,6 +66,11 @@ export const APP_SIDEBAR_ITEMS: AppSidebarItem[] = [
     href: "/notices",
   },
   {
+    label: "Doubts",
+    icon: "forum",
+    href: "/doubts",
+  },
+  {
     label: "Fellowships",
     icon: "workspace_premium",
     href: "/fellowships",
