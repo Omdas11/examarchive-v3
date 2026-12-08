@@ -88,6 +88,8 @@ export interface DoubtQuestion {
   upvotes: number;
   downvotes: number;
   status: DoubtQuestionStatus;
+  /** Pinned by the author — pinned questions sort first in the list. */
+  isPinned: boolean;
   createdAt: number;
   updatedAt: number;
   deletedAt: number | null;
@@ -234,6 +236,7 @@ function toDoubtQuestion(row: QuestionRow): DoubtQuestion {
     upvotes: num(row.upvotes),
     downvotes: num(row.downvotes),
     status: (row.status as DoubtQuestionStatus) ?? "open",
+    isPinned: num(row.is_pinned) === 1,
     createdAt: num(row.created_at),
     updatedAt: num(row.updated_at),
     deletedAt: row.deleted_at == null ? null : num(row.deleted_at),
@@ -308,10 +311,16 @@ export async function getDoubtsCooldownRemainingMs(
 // ── Questions: list / get / insert ───────────────────────────────────────
 
 /**
- * Newest first, excluding soft-deleted rows, with answerCount + author
- * display info (LEFT JOIN users; NULL author handled gracefully).
- * `before` is a created_at cursor (ms) for pagination — only rows
- * older than it are returned.
+ * Pinned first, then newest, excluding soft-deleted rows, with
+ * answerCount + author display info (LEFT JOIN users; NULL author
+ * handled gracefully). `before` is a created_at cursor (ms) for
+ * pagination — only rows older than it are returned.
+ *
+ * Cursor caveat: the `before` cursor is created_at-based, so if pinned
+ * questions ever exceeded the page size (20 by default), older pinned
+ * rows past the cursor would be skipped on later pages. Phase 1 pins
+ * are expected to stay tiny (far below a page), so the cursor is kept
+ * as-is — revisit if pinning becomes common.
  */
 export async function listDoubtsQuestions(
   db: D1Database,
@@ -322,7 +331,8 @@ export async function listDoubtsQuestions(
   const { results } = await db
     .prepare(
       "SELECT q.id, q.user_id, q.title, q.body, q.paper_code, " +
-        "q.attachments, q.upvotes, q.downvotes, q.status, q.created_at, " +
+        "q.attachments, q.upvotes, q.downvotes, q.status, q.is_pinned, " +
+        "q.created_at, " +
         "q.updated_at, q.deleted_at, " +
         `${QUESTION_AUTHOR_COLS}, ` +
         "(SELECT COUNT(*) FROM doubts_answers a WHERE a.question_id = q.id " +
@@ -330,7 +340,7 @@ export async function listDoubtsQuestions(
         "FROM doubts_questions q LEFT JOIN users u ON u.id = q.user_id " +
         "WHERE q.deleted_at IS NULL " +
         (hasBefore ? "AND q.created_at < ? " : "") +
-        "ORDER BY q.created_at DESC LIMIT ?",
+        "ORDER BY q.is_pinned DESC, q.created_at DESC LIMIT ?",
     )
     .bind(...(hasBefore ? [opts.before as number] : []), limit)
     .all<QuestionRow>();
@@ -350,7 +360,8 @@ export async function getDoubtsQuestion(
   const row = await db
     .prepare(
       "SELECT q.id, q.user_id, q.title, q.body, q.paper_code, " +
-        "q.attachments, q.upvotes, q.downvotes, q.status, q.created_at, " +
+        "q.attachments, q.upvotes, q.downvotes, q.status, q.is_pinned, " +
+        "q.created_at, " +
         "q.updated_at, q.deleted_at, " +
         `${QUESTION_AUTHOR_COLS}, ` +
         "(SELECT COUNT(*) FROM doubts_answers a WHERE a.question_id = q.id " +
@@ -737,6 +748,29 @@ export async function updateDoubtsQuestion(
       `UPDATE doubts_questions SET ${sets.join(", ")} WHERE id = ?`,
     )
     .bind(...params, args.id)
+    .run();
+}
+
+/**
+ * Pin or unpin a question — only the OWNER may pin (user_id must
+ * match). Moderators get NO exception here: pinning is author-only
+ * per spec, unlike soft-delete. Sets is_pinned and updated_at.
+ * Throws when the row is missing, soft-deleted, or the caller is not
+ * the owner. Requires the is_pinned column (migration 0026).
+ */
+export async function setDoubtsQuestionPinned(
+  db: D1Database,
+  args: { id: string; userId: string; pinned: boolean },
+): Promise<void> {
+  const row = await getEditableRow(db, "doubts_questions", "Question", args.id);
+  if (row.user_id !== args.userId) {
+    throw new Error("Only the question author can pin this question.");
+  }
+  await db
+    .prepare(
+      "UPDATE doubts_questions SET is_pinned = ?, updated_at = ? WHERE id = ?",
+    )
+    .bind(args.pinned ? 1 : 0, Date.now(), args.id)
     .run();
 }
 

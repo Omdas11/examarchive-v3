@@ -30,6 +30,7 @@ import {
   getDoubtsQuestion,
   reviewDoubtsReport,
   sanitizeDoubtsFileName,
+  setDoubtsQuestionPinned,
   softDeleteDoubtsAnswer,
   softDeleteDoubtsQuestion,
   updateDoubtsAnswer,
@@ -201,14 +202,19 @@ function createFakeDb(opts: { withBatch?: boolean } = {}): FakeDbHandle {
   function execAll(sql: string, params: unknown[]): Row[] {
     if (sql.includes("FROM doubts_questions q LEFT JOIN users")) {
       let rows = tables.questions.filter((q) => q.deleted_at == null);
-      if (sql.includes("ORDER BY q.created_at DESC")) {
-        // listDoubtsQuestions: params [before?, limit]
+      if (sql.includes("ORDER BY q.is_pinned DESC, q.created_at DESC")) {
+        // listDoubtsQuestions: pinned first, then newest.
+        // params [before?, limit]
         const limit = Number(params[params.length - 1]);
         if (params.length === 2) {
           rows = rows.filter((q) => Number(q.created_at) < Number(params[0]));
         }
         return rows
-          .sort((a, b) => Number(b.created_at) - Number(a.created_at))
+          .sort(
+            (a, b) =>
+              Number(b.is_pinned ?? 0) - Number(a.is_pinned ?? 0) ||
+              Number(b.created_at) - Number(a.created_at),
+          )
           .slice(0, limit)
           .map(withAnswerCount);
       }
@@ -570,6 +576,111 @@ describe("insertDoubtsQuestion / listDoubtsQuestions / getDoubtsQuestion", () =>
       before: page1[1].createdAt,
     });
     expect(page2.map((q) => q.id)).toEqual(["q3"]);
+  });
+});
+
+// ── Pinning ──────────────────────────────────────────────────────────────
+
+describe("setDoubtsQuestionPinned / pinned list ordering", () => {
+  it("lets the owner pin and unpin, and getDoubtsQuestion reports isPinned", async () => {
+    const { db, tables } = createFakeDb();
+    addQuestionRow(tables, { id: "q1", updated_at: NOW - 60 * MIN });
+    const before = Date.now();
+    await setDoubtsQuestionPinned(db, { id: "q1", userId: "u1", pinned: true });
+    expect(tables.questions[0].is_pinned).toBe(1);
+    // updated_at is stamped with the real clock (Date.now()), not the
+    // fixed NOW constant used for seeded rows.
+    expect(Number(tables.questions[0].updated_at)).toBeGreaterThanOrEqual(before);
+    expect(Number(tables.questions[0].updated_at)).toBeLessThanOrEqual(Date.now());
+    await expect(getDoubtsQuestion(db, "q1")).resolves.toMatchObject({
+      isPinned: true,
+    });
+    await setDoubtsQuestionPinned(db, { id: "q1", userId: "u1", pinned: false });
+    expect(tables.questions[0].is_pinned).toBe(0);
+    await expect(getDoubtsQuestion(db, "q1")).resolves.toMatchObject({
+      isPinned: false,
+    });
+  });
+
+  it("rejects pinning by a non-owner, and by a moderator pinning someone else's question", async () => {
+    const { db, tables } = createFakeDb();
+    addQuestionRow(tables, { id: "q1" });
+    await expect(
+      setDoubtsQuestionPinned(db, { id: "q1", userId: "u2", pinned: true }),
+    ).rejects.toThrow(/Only the question author/);
+    // Moderators get NO exception: pinning is author-only per spec,
+    // unlike soft-delete.
+    await expect(
+      setDoubtsQuestionPinned(db, { id: "q1", userId: "mod1", pinned: true }),
+    ).rejects.toThrow(/Only the question author/);
+    await expect(
+      setDoubtsQuestionPinned(db, { id: "q1", userId: "founder1", pinned: true }),
+    ).rejects.toThrow(/Only the question author/);
+    expect(tables.questions[0].is_pinned).toBeUndefined();
+  });
+
+  it("throws for a missing or soft-deleted question", async () => {
+    const { db, tables } = createFakeDb();
+    addQuestionRow(tables, { id: "q1", deleted_at: NOW });
+    await expect(
+      setDoubtsQuestionPinned(db, { id: "missing", userId: "u1", pinned: true }),
+    ).rejects.toThrow(/not found/);
+    await expect(
+      setDoubtsQuestionPinned(db, { id: "q1", userId: "u1", pinned: true }),
+    ).rejects.toThrow(/deleted/);
+  });
+
+  it("lists pinned first, then newest, and issues the pinned-first ORDER BY", async () => {
+    const handle = createFakeDb();
+    addQuestionRow(handle.tables, { id: "q-new", created_at: NOW });
+    addQuestionRow(handle.tables, { id: "q-mid", created_at: NOW - 5 * MIN });
+    addQuestionRow(handle.tables, {
+      id: "q-old-pinned",
+      created_at: NOW - 60 * MIN,
+      is_pinned: 1,
+    });
+    addQuestionRow(handle.tables, {
+      id: "q-newer-pinned",
+      created_at: NOW - 1 * MIN,
+      is_pinned: 1,
+    });
+    const list = await listDoubtsQuestions(handle.db, { limit: 10 });
+    expect(list.map((q) => q.id)).toEqual([
+      "q-newer-pinned",
+      "q-old-pinned",
+      "q-new",
+      "q-mid",
+    ]);
+    expect(list[0].isPinned).toBe(true);
+    expect(list[1].isPinned).toBe(true);
+    expect(list[2].isPinned).toBe(false);
+    expect(handle.seenSql.join(" ")).toMatch(
+      /ORDER BY q\.is_pinned DESC, q\.created_at DESC/,
+    );
+  });
+
+  it("unpinning restores plain newest-first order", async () => {
+    const { db, tables } = createFakeDb();
+    addQuestionRow(tables, { id: "q-new", created_at: NOW });
+    addQuestionRow(tables, { id: "q-mid", created_at: NOW - 5 * MIN });
+    addQuestionRow(tables, { id: "q-old", created_at: NOW - 60 * MIN });
+    await setDoubtsQuestionPinned(db, { id: "q-old", userId: "u1", pinned: true });
+    expect(
+      (await listDoubtsQuestions(db, { limit: 10 })).map((q) => q.id),
+    ).toEqual(["q-old", "q-new", "q-mid"]);
+    await setDoubtsQuestionPinned(db, { id: "q-old", userId: "u1", pinned: false });
+    expect(
+      (await listDoubtsQuestions(db, { limit: 10 })).map((q) => q.id),
+    ).toEqual(["q-new", "q-mid", "q-old"]);
+  });
+
+  it("defaults isPinned to false for rows without the column value", async () => {
+    const { db, tables } = createFakeDb();
+    addQuestionRow(tables, { id: "q1" });
+    await expect(getDoubtsQuestion(db, "q1")).resolves.toMatchObject({
+      isPinned: false,
+    });
+    expect((await listDoubtsQuestions(db, {}))[0].isPinned).toBe(false);
   });
 });
 

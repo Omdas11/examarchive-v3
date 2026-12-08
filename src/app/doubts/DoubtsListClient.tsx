@@ -37,6 +37,20 @@ function PaperCodeTag({ code }: { code: string }) {
   );
 }
 
+function PinnedBadge() {
+  return (
+    <span
+      className="inline-flex items-center gap-0.5 rounded-[var(--radius-sm)] px-2 py-0.5 text-[11px] font-bold"
+      style={{ color: "#92400e", background: "#fef3c7" }}
+    >
+      <span className="material-symbols-outlined text-[13px] leading-none" aria-hidden="true">
+        push_pin
+      </span>
+      Pinned
+    </span>
+  );
+}
+
 /** Accept either { questions: [...] } or a bare array from the list API. */
 function normalizeListResponse(data: unknown): DoubtQuestion[] {
   if (Array.isArray(data)) return data as DoubtQuestion[];
@@ -370,6 +384,7 @@ export default function DoubtsListClient({
                   <span className="text-base font-semibold leading-snug" style={{ color: "var(--color-text)" }}>
                     {teaser.title}
                   </span>
+                  {teaser.isPinned && <PinnedBadge />}
                   {teaser.paperCode && <PaperCodeTag code={teaser.paperCode} />}
                 </span>
                 <p className="mt-2 whitespace-pre-wrap break-words text-sm leading-relaxed" style={{ color: "var(--color-text)" }}>
@@ -400,6 +415,7 @@ export default function DoubtsListClient({
                   <span className="min-w-0 flex-1 text-sm font-semibold leading-snug" style={{ color: "var(--color-text)" }}>
                     {q.title}
                   </span>
+                  {q.isPinned && <PinnedBadge />}
                   {q.paperCode && <PaperCodeTag code={q.paperCode} />}
                 </span>
                 <p className="mt-1 line-clamp-2 break-words text-sm leading-relaxed" style={{ color: "var(--color-text-muted)" }}>
