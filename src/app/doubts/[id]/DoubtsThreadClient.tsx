@@ -1,8 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import type { DoubtAnswer, DoubtQuestion } from "@/lib/doubts";
+import { markdownToHtmlWithKatex } from "@/lib/client-markdown";
 import { relativeTime, netScore } from "../relativeTime";
 
 // Same strings as DOUBTS_REPORT_REASONS in src/lib/doubts.ts (that lib
@@ -31,12 +32,64 @@ function AiBadge() {
   );
 }
 
+function PinnedBadge() {
+  return (
+    <span
+      className="inline-flex items-center gap-0.5 rounded-[var(--radius-sm)] px-2 py-0.5 text-[11px] font-bold"
+      style={{ color: "#92400e", background: "#fef3c7" }}
+    >
+      <span className="material-symbols-outlined text-[13px] leading-none" aria-hidden="true">
+        push_pin
+      </span>
+      Pinned
+    </span>
+  );
+}
+
 function attachmentUrl(key: string): string {
   return `/api/doubts/attachments/${key.split("/").map(encodeURIComponent).join("/")}`;
 }
 
 async function apiJson(res: Response): Promise<{ error?: string } | null> {
   return (await res.json().catch(() => null)) as { error?: string } | null;
+}
+
+// Spacing for the block elements the Markdown renderer emits (paragraphs,
+// lists, display-math blocks), scoped to this wrapper so the output keeps
+// the thread's own typography (text-sm, leading-relaxed, --color-text)
+// instead of bringing in another stylesheet's styles.
+const RENDERED_BODY_SPACING =
+  "[&_p]:my-2 [&_p:first-child]:mt-0 [&_p:last-child]:mb-0 " +
+  "[&_ul]:my-2 [&_ul]:list-disc [&_ul]:pl-5 [&_ol]:my-2 [&_ol]:list-decimal [&_ol]:pl-5 [&_li]:my-0.5 " +
+  "[&_.equation-block]:my-2 [&_.katex-display]:overflow-x-auto [&_.katex-display]:overflow-y-hidden";
+
+// Renders a stored Markdown body through the existing client-markdown
+// renderer (marked + KaTeX, DOMPurify-sanitized), so $...$ / $$...$$ math
+// and **bold** / lists render instead of showing as raw text. The renderer
+// needs `window` (DOMPurify has no sanitize function in Node — verified),
+// and this is a server-rendered client component, so the HTML is computed
+// in an effect after mount; SSR / first paint show the same plain text as
+// before, then swap to the rendered output with no hydration mismatch
+// (server and first client render are identical).
+function RenderedBody({ body, className }: { body: string; className: string }) {
+  const [html, setHtml] = useState<string | null>(null);
+  useEffect(() => {
+    setHtml(markdownToHtmlWithKatex(body));
+  }, [body]);
+  if (html === null) {
+    return (
+      <p className={`${className} whitespace-pre-wrap`} style={{ color: "var(--color-text)" }}>
+        {body}
+      </p>
+    );
+  }
+  return (
+    <div
+      className={`${className} ${RENDERED_BODY_SPACING}`}
+      style={{ color: "var(--color-text)" }}
+      dangerouslySetInnerHTML={{ __html: html }}
+    />
+  );
 }
 
 export default function DoubtsThreadClient({
@@ -300,6 +353,33 @@ export default function DoubtsThreadClient({
     }
   }
 
+  async function togglePin() {
+    // Pinning is OWNER ONLY in the real API (POST .../pin 403s for
+    // anyone else, including moderators) — the UI mirrors that by
+    // showing the button only to the question author (canEditQuestion).
+    const next = !question.isPinned;
+    setBusy("pin-q");
+    setError(null);
+    try {
+      const res = await fetch(`/api/doubts/questions/${question.id}/pin`, {
+        method: "POST",
+        credentials: "include",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ pinned: next }),
+      });
+      if (!res.ok) {
+        const data = await apiJson(res);
+        throw new Error(data?.error ?? "Could not change the pin.");
+      }
+      const data = (await res.json()) as { is_pinned: boolean };
+      setQuestion((q) => ({ ...q, isPinned: data.is_pinned }));
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Could not change the pin.");
+    } finally {
+      setBusy(null);
+    }
+  }
+
   async function saveAnswerEdit(answerId: string) {
     if (!editAnswerBody.trim()) {
       setError("An answer cannot be empty.");
@@ -444,6 +524,7 @@ export default function DoubtsThreadClient({
               <h1 className="min-w-0 flex-1 text-lg font-bold leading-snug" style={{ color: "var(--color-text)" }}>
                 {question.title}
               </h1>
+              {question.isPinned && <PinnedBadge />}
               {question.paperCode && (
                 <span
                   className="inline-flex items-center rounded-[var(--radius-sm)] px-2 py-0.5 text-[11px] font-bold"
@@ -456,9 +537,7 @@ export default function DoubtsThreadClient({
                 </span>
               )}
             </span>
-            <p className="mt-3 whitespace-pre-wrap break-words text-sm leading-relaxed" style={{ color: "var(--color-text)" }}>
-              {question.body}
-            </p>
+            <RenderedBody body={question.body} className="mt-3 break-words text-sm leading-relaxed" />
             {question.attachments && question.attachments.length > 0 && (
               <div className="mt-4 space-y-3">
                 {question.attachments.map((a) =>
@@ -511,6 +590,17 @@ export default function DoubtsThreadClient({
               style={{ color: "var(--color-text-muted)" }}
             >
               Edit
+            </button>
+          )}
+          {canEditQuestion && !editingQ && (
+            <button
+              type="button"
+              onClick={() => void togglePin()}
+              disabled={busy === "pin-q"}
+              className="text-xs font-semibold underline disabled:opacity-60"
+              style={{ color: "var(--color-text-muted)" }}
+            >
+              {question.isPinned ? "Unpin" : "Pin"}
             </button>
           )}
           {canManageQuestion && (
@@ -598,9 +688,7 @@ export default function DoubtsThreadClient({
                   </div>
                 </div>
               ) : (
-                <p className="mt-2 whitespace-pre-wrap break-words text-sm leading-relaxed" style={{ color: "var(--color-text)" }}>
-                  {a.body}
-                </p>
+                <RenderedBody body={a.body} className="mt-2 break-words text-sm leading-relaxed" />
               )}
               <div className="mt-3 flex flex-wrap items-center gap-3 border-t pt-3" style={{ borderColor: "var(--color-border)" }}>
                 {voteButtons("answer", a.id, a.upvotes, a.downvotes)}
