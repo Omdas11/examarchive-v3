@@ -135,7 +135,11 @@ export default function Sidebar({
 
     <aside
       className={cn(
-        'fixed left-0 top-0 h-dvh flex flex-col bg-surface',
+        // Starts below the 40px Supporter marquee (top-10) and spans to
+        // the viewport bottom, so the green bar runs full-width above it
+        // on desktop AND in the mobile drawer. If the marquee height
+        // ever changes, this top offset must change with it.
+        'fixed left-0 top-10 bottom-0 flex flex-col bg-surface',
         'z-50',
         'border-r border-outline-variant/10',
         'transition-all duration-300 ease-in-out',

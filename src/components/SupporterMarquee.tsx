@@ -22,10 +22,13 @@ import { useEffect, useState } from "react";
  * Sticky keeps it in flow (no layout shift, the page keeps its current
  * top offset) while pinning it to the viewport top. z-50 sits above the
  * sticky header (z-40) and the right sidebar (z-20) so the green spans
- * the main content AND the right-sidebar strip at every scroll position;
- * it ties with the left sidebar (z-50, later in the DOM), so the
- * full-height left rail still covers the bar's far-left end and its logo
- * is never sliced — raising it above that would cut the logo in half.
+ * the main content AND the right-sidebar strip at every scroll position.
+ *
+ * Fixed height `h-10` (40px) so the bar is full-width at the very top:
+ * the left sidebar (Sidebar.tsx) starts at `top-10 bottom-0`, directly
+ * below the bar, so the green spans the full viewport width including
+ * the left-rail strip — no sidebar overlap, no logo sliced in half.
+ * If this height ever changes, Sidebar's `top-10` must change with it.
  */
 
 const MESSAGE =
@@ -49,7 +52,7 @@ export default function SupporterMarquee() {
   };
 
   return (
-    <div className="sticky top-0 z-50 flex w-full items-center gap-3 bg-emerald-700 px-3 py-2 text-white">
+    <div className="sticky top-0 z-50 flex h-10 w-full items-center gap-3 bg-emerald-700 px-3 text-white">
       {/* Scrolling message — duplicated for a seamless loop. */}
       <div
         className="min-w-0 flex-1 overflow-hidden"
