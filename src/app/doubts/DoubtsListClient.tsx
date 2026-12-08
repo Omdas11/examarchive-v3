@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import type { DoubtQuestion } from "@/lib/doubts";
 import { relativeTime, netScore } from "./relativeTime";
 import DoubtsSignInPrompt from "./SignInPrompt";
+import MarkdownEditor from "./MarkdownEditor";
 
 // Max sizes mirror src/lib/doubts.ts (DOUBTS_MAX_IMAGE_BYTES /
 // DOUBTS_MAX_PDF_BYTES). The lib is server-only code, so the values are
@@ -296,13 +297,13 @@ export default function DoubtsListClient({
             maxLength={200}
             className="input-field"
           />
-          <textarea
+          <MarkdownEditor
             value={body}
-            onChange={(e) => setBody(e.target.value)}
+            onChange={setBody}
             placeholder="Describe your doubt in detail — what you tried, where you got stuck…"
             rows={5}
             maxLength={5000}
-            className="input-field resize-y"
+            ariaLabel="Doubt details"
           />
           <input
             value={paperCode}

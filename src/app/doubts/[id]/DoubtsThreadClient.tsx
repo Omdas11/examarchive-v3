@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import type { DoubtAnswer, DoubtQuestion } from "@/lib/doubts";
 import { markdownToHtmlWithKatex } from "@/lib/client-markdown";
+import MarkdownEditor from "../MarkdownEditor";
 import { relativeTime, netScore } from "../relativeTime";
 
 // Same strings as DOUBTS_REPORT_REASONS in src/lib/doubts.ts (that lib
@@ -479,13 +480,12 @@ export default function DoubtsThreadClient({
               className="input-field"
               aria-label="Question title"
             />
-            <textarea
+            <MarkdownEditor
               value={qBody}
-              onChange={(e) => setQBody(e.target.value)}
+              onChange={setQBody}
               rows={5}
               maxLength={5000}
-              className="input-field resize-y"
-              aria-label="Question details"
+              ariaLabel="Question details"
             />
             <input
               value={qPaperCode}
@@ -662,12 +662,11 @@ export default function DoubtsThreadClient({
               </span>
               {editingAnswerId === a.id ? (
                 <div className="mt-3 space-y-3">
-                  <textarea
+                  <MarkdownEditor
                     value={editAnswerBody}
-                    onChange={(e) => setEditAnswerBody(e.target.value)}
+                    onChange={setEditAnswerBody}
                     rows={4}
-                    className="input-field resize-y"
-                    aria-label="Edit answer"
+                    ariaLabel="Edit answer"
                   />
                   <div className="flex gap-2">
                     <button
@@ -729,13 +728,13 @@ export default function DoubtsThreadClient({
         style={{ borderColor: "var(--color-border)", background: "var(--color-surface)" }}
       >
         <h2 className="text-base font-bold">Your answer</h2>
-        <textarea
+        <MarkdownEditor
           value={answerBody}
-          onChange={(e) => setAnswerBody(e.target.value)}
+          onChange={setAnswerBody}
           placeholder="Write your answer — show working where it helps."
           rows={4}
           maxLength={5000}
-          className="input-field resize-y"
+          ariaLabel="Your answer"
         />
         <button
           type="submit"
