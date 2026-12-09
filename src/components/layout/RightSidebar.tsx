@@ -32,13 +32,14 @@ export interface SidebarProfileResponse {
   /** Daily login reward awarded on this call, if this is the user's first
    * authenticated visit of the UTC day; null otherwise. */
   daily_reward?: { xp: number; streak: number } | null;
-  /** True once the user clicked Join on the WhatsApp channel popup. */
+  /** True once the user clicked Join on the WhatsApp channel invite
+   * (formerly the popup; the invite now lives in the top marquee). */
   whatsapp_channel_joined?: boolean;
   /**
    * True while the user holds an active Supporter pass (paid subscription),
-   * from /api/profile — the popup gate uses this, not just the role flag,
-   * so a subscriber whose verify never ran still stops seeing the popup
-   * once the pass is active. Null expiry when not a supporter.
+   * from /api/profile — the supporter checks use this, not just the role
+   * flag, so a subscriber whose verify never ran still counts as a
+   * supporter once the pass is active. Null expiry when not a supporter.
    */
   is_supporter?: boolean;
   supporter_expires_at?: number | null;

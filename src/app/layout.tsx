@@ -187,8 +187,10 @@ export default async function RootLayout({
       </head>
       <body className="font-sans antialiased">
         {/* Supporter marquee (2026-12-08, replaces Adsterra): slim bar at
-            the very top of every page. Its button opens the Supporter
-            subscription popup on demand via the ea:open-supporter event. */}
+            the very top of every page. Carries both the Supporter ask
+            (button links to /maintenance-cost) and the WhatsApp channel
+            invite (Join button opens the channel in a new tab). The
+            WhatsApp + Supporter popups were removed 2026-12-09. */}
         <SupporterMarquee />
         <div className="flex min-h-screen flex-col">
           <ToastProvider>

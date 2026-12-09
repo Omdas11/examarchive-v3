@@ -249,9 +249,10 @@ export async function GET() {
   } catch {
     // ignore
   }
-  // WhatsApp channel popup: has this user clicked Join already? Separate
-  // lookup so a missing column (migration not applied) never breaks the
-  // profile response — it just means the popup shows.
+  // WhatsApp channel: has this user clicked Join already? (Recorded by
+  // the old popup's join handler; the invite now lives in the top
+  // marquee.) Separate lookup so a missing column (migration not
+  // applied) never breaks the profile response.
   let whatsapp_channel_joined = false;
   try {
     const db = await getD1();
@@ -263,7 +264,7 @@ export async function GET() {
       .first<{ whatsapp_channel_joined: number | null }>();
     whatsapp_channel_joined = (flagRow?.whatsapp_channel_joined ?? 0) === 1;
   } catch {
-    // ignore — popup shows
+    // ignore — defaults to false
   }
 
   // Leaderboard name consent: has this user chosen whether their real name
@@ -309,12 +310,12 @@ export async function GET() {
     // ignore
   }
 
-  // Supporter pass (paid subscription) — the popup gate and the badge use
-  // this, not just the role flag: the role is only granted by the verify
-  // endpoint, so a subscriber whose verify never ran (closed tab after
-  // paying) would keep seeing the popup. An active pass here also heals
-  // the role, so the profile badge shows too. Best-effort: failures just
-  // mean is_supporter stays false.
+  // Supporter pass (paid subscription) — the supporter checks and the
+  // badge use this, not just the role flag: the role is only granted by
+  // the verify endpoint, so a subscriber whose verify never ran (closed
+  // tab after paying) would otherwise not count as a supporter. An
+  // active pass here also heals the role, so the profile badge shows
+  // too. Best-effort: failures just mean is_supporter stays false.
   let is_supporter = false;
   let supporter_expires_at: number | null = null;
   let effectiveSecondaryRole: string | null = user.secondary_role ?? null;
@@ -355,7 +356,7 @@ export async function GET() {
       }
     }
   } catch {
-    // ignore — popup shows, role unchanged
+    // ignore — is_supporter stays false, role unchanged
   }
 
   return NextResponse.json({

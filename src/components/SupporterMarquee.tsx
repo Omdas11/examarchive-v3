@@ -1,19 +1,27 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
+
+/** ExamArchive WhatsApp channel — the one place exam papers and updates go first. */
+export const WHATSAPP_CHANNEL_URL =
+  "https://whatsapp.com/channel/0029Vb7pK5JEKyZ9443MJR2m";
 
 /**
  * Supporter marquee — slim bar at the very top of every page (user
  * decision 2026-12-08, replacing Adsterra, which earned $0 in 2 days).
  *
- * Scrolling message + a fixed "Support ₹29/mo" button. The button does
- * not navigate anywhere: it dispatches `ea:open-supporter`, and MainLayout
- * opens the Supporter subscription popup on demand (user-initiated, so it
- * bypasses the paused auto-show gate POPUPS_PAUSED_FOR_ADSENSE).
+ * Carries BOTH asks since the popups were removed (2026-12-09): the
+ * Supporter ask and the WhatsApp channel invite scroll together in one
+ * strip, with a fixed button for each on the right so both are always
+ * tappable. The Support button links to /maintenance-cost (the support
+ * page); the Join button opens the WhatsApp channel in a new tab.
  *
- * Hidden for existing supporters (localStorage ea_supporter=1, same flag
- * the subscribe flow sets) so people already paying never see the ask.
- * The scroll pauses under prefers-reduced-motion (see globals.css).
+ * Hidden for existing supporters is gone as a whole-bar rule: supporters
+ * (localStorage ea_supporter=1, same flag the subscribe flow sets) no
+ * longer see the Support message or its button, but they still see the
+ * WhatsApp message and the Join button. The scroll pauses under
+ * prefers-reduced-motion (see globals.css).
  *
  * Positioning: `sticky top-0 z-50` — the bar is the only top chrome that
  * was in normal flow, so on any window scroll (wheel over the header,
@@ -31,48 +39,66 @@ import { useEffect, useState } from "react";
  * If this height ever changes, Sidebar's `top-10` must change with it.
  */
 
-const MESSAGE =
+const SUPPORT_MESSAGE =
   "Support ExamArchive to keep it free for students — just ₹29/month";
+const WHATSAPP_MESSAGE =
+  "Join our WhatsApp channel for new papers and updates";
 
 export default function SupporterMarquee() {
-  const [hidden, setHidden] = useState(true);
+  const [isSupporter, setIsSupporter] = useState(false);
+  const [ready, setReady] = useState(false);
 
   useEffect(() => {
     try {
-      if (localStorage.getItem("ea_supporter") !== "1") setHidden(false);
+      setIsSupporter(localStorage.getItem("ea_supporter") === "1");
     } catch {
-      setHidden(false);
+      // storage unavailable; show both messages
     }
+    setReady(true);
   }, []);
 
-  if (hidden) return null;
+  // Render nothing until the supporter check has run, so supporters
+  // never flash the Support message on first paint.
+  if (!ready) return null;
 
-  const openSupporter = () => {
-    window.dispatchEvent(new CustomEvent("ea:open-supporter"));
-  };
+  // Supporters see only the WhatsApp invite; everyone else sees both
+  // messages scrolling together, separated by bullets.
+  const messages = isSupporter
+    ? [WHATSAPP_MESSAGE]
+    : [SUPPORT_MESSAGE, WHATSAPP_MESSAGE];
+  const scrollText = messages.join("  •  ") + "  •  ";
 
   return (
-    <div className="sticky top-0 z-50 flex h-10 w-full items-center gap-3 bg-emerald-700 px-3 text-white">
-      {/* Scrolling message — duplicated for a seamless loop. */}
+    <div className="sticky top-0 z-50 flex h-10 w-full items-center gap-2 bg-emerald-700 px-3 text-white sm:gap-3">
+      {/* Scrolling messages — duplicated for a seamless loop. */}
       <div
         className="min-w-0 flex-1 overflow-hidden"
-        aria-label={MESSAGE}
+        aria-label={scrollText}
       >
         <div className="animate-ea-marquee flex w-max whitespace-nowrap text-sm font-semibold">
-          <span className="pr-8">{MESSAGE} &nbsp;•&nbsp; </span>
+          <span className="pr-8">{scrollText}</span>
           <span className="pr-8" aria-hidden="true">
-            {MESSAGE} &nbsp;•&nbsp;{" "}
+            {scrollText}
           </span>
         </div>
       </div>
-      {/* Fixed CTA — stays put while the message scrolls, so it is always tappable. */}
-      <button
-        type="button"
-        onClick={openSupporter}
-        className="shrink-0 rounded-lg bg-white px-3 py-1 text-xs font-bold text-emerald-800 transition-opacity hover:opacity-90 sm:text-sm"
+      {/* Fixed CTAs — stay put while the messages scroll, so they are always tappable. */}
+      <a
+        href={WHATSAPP_CHANNEL_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="shrink-0 rounded-lg border border-white/70 px-2.5 py-1 text-xs font-bold text-white transition-opacity hover:opacity-90 sm:px-3 sm:text-sm"
       >
-        Support ₹29/mo
-      </button>
+        Join WhatsApp
+      </a>
+      {!isSupporter && (
+        <Link
+          href="/maintenance-cost"
+          className="shrink-0 rounded-lg bg-white px-2.5 py-1 text-xs font-bold text-emerald-800 transition-opacity hover:opacity-90 sm:px-3 sm:text-sm"
+        >
+          Support ₹29/mo
+        </Link>
+      )}
     </div>
   );
 }

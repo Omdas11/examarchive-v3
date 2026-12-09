@@ -23,15 +23,6 @@ export const SYLLABUS_DISABLED = false;
 // only the founder can generate at launch.
 export const AI_NOTES_MAINTENANCE = false;
 
-// TEMPORARY for the AdSense review (rejected again 2026-12-04, resubmitting
-// now the 529 syllabus pages are live): hide the WhatsApp channel popup and
-// the Supporter popup so a reviewer's first paint is content, not pop-ups.
-// Set to false to turn both popups back on after AdSense approves. This
-// only gates rendering in MainLayout — the components, their D1 state
-// (users.whatsapp_channel_joined) and localStorage/sessionStorage state are
-// untouched. The cookie consent banner is NOT gated by this flag.
-export const POPUPS_PAUSED_FOR_ADSENSE = true;
-
 // Adsterra REMOVED 2026-12-08 (user decision): clean-only ran 2026-12-07
 // to 2026-12-08 — 630 impressions, 28 clicks, $0 revenue (CPM $0.002–
 // $0.006). It pays ~nothing for this traffic, so the placements were
