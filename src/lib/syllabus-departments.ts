@@ -1,7 +1,9 @@
 import { extractSubjectCode } from "@/lib/syllabus-table";
 
 /**
- * The 13 Haflong Government College departments in the syllabus library.
+ * The 13 Haflong Government College departments in the syllabus library,
+ * plus Ecology and Environmental Science (EES) — an Assam University
+ * department whose IDC and VAC papers HGC students take.
  *
  * Single source of truth for the /syllabus department directory, the
  * /syllabus/[department] pages, and the sitemap. The `subjectCode` is the
@@ -124,6 +126,14 @@ export const SYLLABUS_DEPARTMENTS: Record<string, SyllabusDeptInfo> = {
     blurb:
       "Animal Diversity, Physiology and Genetics — honours and DSC papers.",
     keywords: ["Assam University Zoology syllabus", "Zoology FYUG syllabus", "Zoology syllabus PDF"],
+  },
+  ees: {
+    slug: "ees",
+    name: "Ecology and Environmental Science",
+    subjectCode: "EES",
+    blurb:
+      "Ecology and Environmental Science — IDC and VAC papers.",
+    keywords: ["Assam University EES syllabus", "Ecology and Environmental Science FYUG syllabus", "EES syllabus PDF"],
   },
 };
 
