@@ -3623,28 +3623,6 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     category: "IDC",
     full_marks: 100,
   },
-  {
-    paper_code: "CHEAEC101T",
-    paper_name: "MIL-101",
-    semester: 1,
-    subject: "Chemistry",
-    credits: 2,
-    programme: "FYUGP",
-    university: "Assam University",
-    category: "AEC",
-    full_marks: 50,
-  },
-  {
-    paper_code: "CHEVAC101T",
-    paper_name: "NSS/NCC/DTS/Sports/HW/Yoga/GCS/UI",
-    semester: 1,
-    subject: "Chemistry",
-    credits: 3,
-    programme: "FYUGP",
-    university: "Assam University",
-    category: "VAC",
-    full_marks: 100,
-  },
 
   // ── Semester II ────────────────────────────────────────────────────────
 
@@ -3701,28 +3679,6 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     programme: "FYUGP",
     university: "Assam University",
     category: "IDC",
-    full_marks: 100,
-  },
-  {
-    paper_code: "CHEAEC151T",
-    paper_name: "EL-151",
-    semester: 2,
-    subject: "Chemistry",
-    credits: 2,
-    programme: "FYUGP",
-    university: "Assam University",
-    category: "AEC",
-    full_marks: 50,
-  },
-  {
-    paper_code: "CHEVAC151T",
-    paper_name: "Environmental Studies (EVS)",
-    semester: 2,
-    subject: "Chemistry",
-    credits: 3,
-    programme: "FYUGP",
-    university: "Assam University",
-    category: "VAC",
     full_marks: 100,
   },
 
@@ -3783,17 +3739,6 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     category: "IDC",
     full_marks: 100,
   },
-  {
-    paper_code: "CHEAEC201T",
-    paper_name: "MIL-201",
-    semester: 3,
-    subject: "Chemistry",
-    credits: 2,
-    programme: "FYUGP",
-    university: "Assam University",
-    category: "AEC",
-    full_marks: 50,
-  },
 
   // ── Semester IV ────────────────────────────────────────────────────────
 
@@ -3852,17 +3797,6 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     category: "DSM",
     full_marks: 100,
   },
-  {
-    paper_code: "CHEAEC251T",
-    paper_name: "MIL-201",
-    semester: 4,
-    subject: "Chemistry",
-    credits: 2,
-    programme: "FYUGP",
-    university: "Assam University",
-    category: "AEC",
-    full_marks: 50,
-  },
 
   // ── Semester V ─────────────────────────────────────────────────────────
 
@@ -3920,17 +3854,6 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     university: "Assam University",
     category: "DSM",
     full_marks: 100,
-  },
-  {
-    paper_code: "CHEVAC301T",
-    paper_name: "Internship with Industry / Community Engagement / Field Study",
-    semester: 5,
-    subject: "Chemistry",
-    credits: 2,
-    programme: "FYUGP",
-    university: "Assam University",
-    category: "VAC",
-    full_marks: 50,
   },
 
   // ── Semester VI ────────────────────────────────────────────────────────
