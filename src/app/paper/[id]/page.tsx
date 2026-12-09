@@ -180,9 +180,24 @@ export default async function PaperPage({ params }: PaperPageProps) {
   // design is still to come — see the migration doc, Section 2.
   // (Previously: recordPaperViewIfHuman(...) fired here.)
 
-  // Live totals, read fresh: the paper itself comes from a 24h cache, so
-  // the cached view_count would hide today's views until tomorrow.
-  const liveCounts = await getPaperCountsD1(paper.id);
+  // Live totals, related papers, and verified question text are
+  // independent of each other (all derive from `paper`), so fetch them
+  // in parallel instead of sequentially — previously three sequential
+  // round trips (D1/cache) added up on every paper page load.
+  // Live totals are read fresh: the paper itself comes from a 24h cache,
+  // so the cached view_count would hide today's views until tomorrow.
+  const courseCode = paper.course_code;
+  const [liveCounts, relatedPapers, reconstructed] = await Promise.all([
+    getPaperCountsD1(paper.id),
+    courseCode
+      ? getRelatedPapers(courseCode, paper.id).catch(() => [] as Paper[])
+      : Promise.resolve([] as Paper[]),
+    courseCode && paper.year != null
+      ? getReconstructedPaperForPaper(courseCode, paper.year).catch(
+          () => null as ReconstructedPaper | null,
+        )
+      : Promise.resolve(null as ReconstructedPaper | null),
+  ]);
   const viewCount = liveCounts.view_count;
   const downloadCount = liveCounts.download_count;
 
@@ -200,36 +215,9 @@ export default async function PaperPage({ params }: PaperPageProps) {
     : null;
 
   // Look up structured syllabus data from the registry by course_code.
-  const courseCode = paper.course_code;
   const syllabusEntry: SyllabusRegistryEntry | undefined = courseCode
     ? findByPaperCode(courseCode)
     : undefined;
-
-  // Fetch all approved papers with the same paper_code for multi-year view.
-  let relatedPapers: Paper[] = [];
-  if (courseCode) {
-    try {
-      relatedPapers = await getRelatedPapers(courseCode, paper!.id);
-    } catch {
-      // ignore
-    }
-  }
-
-  // Verified question text for this paper (Phase 1): joins
-  // reconstructed_papers on year + bare/suffixed code. Null when the
-  // paper has no verified text (or is blocklisted) — the page then
-  // renders exactly as before, with no Questions section.
-  let reconstructed: ReconstructedPaper | null = null;
-  if (courseCode && paper.year != null) {
-    try {
-      reconstructed = await getReconstructedPaperForPaper(
-        courseCode,
-        paper.year,
-      );
-    } catch {
-      reconstructed = null;
-    }
-  }
 
   // Questions-section data, all derived from the two rows + the md.
   const strippedQuestionsMd = reconstructed

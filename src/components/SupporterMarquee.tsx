@@ -57,9 +57,19 @@ export default function SupporterMarquee() {
     setReady(true);
   }, []);
 
-  // Render nothing until the supporter check has run, so supporters
-  // never flash the Support message on first paint.
-  if (!ready) return null;
+  // Reserve the 40px bar from first paint: render the (empty) bar shell
+  // before the supporter check runs, so the page never jumps down 40px
+  // when the marquee hydrates in (that jump was the biggest desktop CLS
+  // contributor). Supporters still never flash the Support message — the
+  // text/buttons only appear after `ready`.
+  if (!ready) {
+    return (
+      <div
+        className="sticky top-0 z-50 flex h-10 w-full items-center gap-2 bg-emerald-700 px-3 text-white sm:gap-3"
+        aria-hidden="true"
+      />
+    );
+  }
 
   // Supporters see only the WhatsApp invite; everyone else sees both
   // messages scrolling together, separated by bullets.
