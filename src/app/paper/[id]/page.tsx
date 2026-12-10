@@ -17,7 +17,7 @@ import {
   parseQuestionStats,
   type ReconstructedPaper,
 } from "@/lib/reconstructed-papers";
-import ReconstructedPaperView from "@/app/admin/reconstructed-papers/ReconstructedPaperView";
+import QuestionCards from "./QuestionCards";
 import { syllabusDeptSlugForPaperCode } from "@/lib/syllabus-departments";
 import { PAPER_TYPE_COLORS } from "@/components/PaperCard";
 import MainLayout from "@/components/layout/MainLayout";
@@ -403,7 +403,7 @@ export default async function PaperPage({ params }: PaperPageProps) {
             </p>
           )}
           <div className="mt-6">
-            <ReconstructedPaperView markdown={strippedQuestionsMd} variant="cards" />
+            <QuestionCards markdown={strippedQuestionsMd} />
           </div>
           {questionStats && questionStats.units.length > 0 && (
             <div className="mt-8">

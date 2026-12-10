@@ -18,8 +18,8 @@
  *   text/html, and carry no `Set-Cookie` header.
  * - Denylist: never cache /api/*, /admin, /_next/*, /auth/*, /login,
  *   /dashboard, /profile, /settings, /devtool, /stats.
- * - TTL: 5 minutes (Cache-Control: public, max-age=300 on the stored
- *   copy). New papers/notices reach guests within 5 minutes; entries
+ * - TTL: 15 minutes (Cache-Control: public, max-age=900 on the stored
+ *   copy). New papers/notices reach guests within 15 minutes; entries
  *   expire on their own (TTL-based invalidation, no purge list).
  * - Fail-open: any cache error falls through to the origin worker and
  *   the request is served normally. Caching must never break a page.
@@ -49,8 +49,16 @@ export { DOQueueHandler, DOShardedTagCache, BucketCachePurge };
 /** Session cookie — a request carrying it is signed-in (or trying to be). */
 const SESSION_COOKIE = "ea_cf_session";
 
-/** Guest HTML cache TTL in seconds (5 minutes). */
-const GUEST_HTML_TTL_SECONDS = 300;
+/** Guest HTML cache TTL in seconds (15 minutes). Raised from 5 min on
+ *  2026-12-10: MISS renders are 1.6–3.0s site-wide and intermittently
+ *  trip the Worker CPU limit (exceededResources 503s). A longer TTL
+ *  cuts the guest MISS rate ~3x, so far fewer slow renders happen.
+ *  Content changes slowly (papers/syllabus are added in batches, not
+ *  real-time); the fund total is read from /api/support/stats (an API
+ *  route, never cached HTML), and homepage stats are KV-cached 1h, so
+ *  15 min staleness is safe. New papers/notices reach guests within
+ *  15 minutes; entries expire on their own (TTL-based invalidation). */
+const GUEST_HTML_TTL_SECONDS = 900;
 
 /** Path prefixes that must never be cached. */
 const NO_CACHE_PREFIXES = [
@@ -133,7 +141,7 @@ export default {
     const response = await generatedWorker.fetch(request, env, ctx);
 
     // Mark the fresh response, and store a copy for the next guest.
-    // The stored copy gets a public 5-minute TTL (overriding the
+    // The stored copy gets a public 15-minute TTL (overriding the
     // origin's private/no-cache, which is what keeps Worker HTML out
     // of the edge cache in the first place).
     // NOTE: the body is buffered fully before storing. A streaming
