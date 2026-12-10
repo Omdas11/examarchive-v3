@@ -92,19 +92,17 @@ export async function GET(
   const signedUserId = request.nextUrl.searchParams.get("uid") || "";
   const signedExpires = request.nextUrl.searchParams.get("exp") || "";
   const signedToken = request.nextUrl.searchParams.get("token") || "";
+  // Both token checks are pure HMAC (no I/O) — run them FIRST. The
+  // session check below costs a SHA-256 plus two D1 reads for a signed-in
+  // user, so it must not run on the common path: a download carrying a
+  // valid Turnstile token (the normal gate flow) should not pay for
+  // session validation before a single byte is served.
   const hasValidSignedToken = isValidSignedPdfDownloadToken({
     fileId,
     userId: signedUserId,
     expires: signedExpires,
     token: signedToken,
   });
-
-  // Admins open the original PDF straight from the admin pages — no human
-  // check there. Moderators and the founder are trusted; the Turnstile gate
-  // below still applies to every other logged-in user and to guests.
-  const adminUser = await getServerUser();
-  const isAdminBypass =
-    !!adminUser && isModerator(adminUser.role);
 
   // A download needs a Turnstile token (`ctoken`, issued after passing
   // the Turnstile check) or a signed token (AI-generated PDF links). A
@@ -115,6 +113,18 @@ export async function GET(
     fileId,
     token: turnstileToken,
   });
+
+  // Admins open the original PDF straight from the admin pages — no human
+  // check there. Moderators and the founder are trusted; the Turnstile gate
+  // still applies to every other logged-in user and to guests. The session
+  // is only consulted when neither token grants access (admin bypass, and
+  // to decide between redirect-to-login and 403 on the failure path).
+  let adminUser: Awaited<ReturnType<typeof getServerUser>> = null;
+  let isAdminBypass = false;
+  if (!hasValidSignedToken && !hasValidTurnstileToken) {
+    adminUser = await getServerUser();
+    isAdminBypass = !!adminUser && isModerator(adminUser.role);
+  }
   if (!hasValidSignedToken && !hasValidTurnstileToken && !isAdminBypass) {
     if (!adminUser) {
       // Redirect unauthenticated visitors to the login page instead of
@@ -152,27 +162,30 @@ export async function GET(
       return new NextResponse("Paper not found", { status: 404 });
     }
 
-    const pdfBytes = await object.arrayBuffer();
-
-    if (shouldDownload) {
-      const fileName = fileNameFromKey(paper.fileKey);
-      const encodedFileName = encodeURIComponent(fileName);
-      return new NextResponse(pdfBytes, {
-        headers: {
-          "Content-Type": "application/pdf",
-          "Cache-Control": "private, max-age=3600",
-          "Content-Disposition": `attachment; filename="${fileName}"; filename*=UTF-8''${encodedFileName}`,
-        },
-      });
+    // Stream the R2 object straight to the client. The old code did
+    // `await object.arrayBuffer()` first, buffering the whole PDF in
+    // memory — no byte was sent until the entire file was read, so a
+    // 1.7 MB paper stalled PDF viewers on "Loading PDF..." (and burned
+    // Worker CPU/memory) before anything rendered. `object.body` is a
+    // ReadableStream, so the first byte goes out immediately and the
+    // rest follows. Content-Length from `object.size` lets viewers show
+    // progress and a total size instead of loading forever.
+    const fileName = fileNameFromKey(paper.fileKey);
+    const encodedFileName = encodeURIComponent(fileName);
+    const headers: Record<string, string> = {
+      "Content-Type": "application/pdf",
+      "Cache-Control": "private, max-age=3600",
+      "Content-Length": String(object.size),
+      "Content-Disposition": shouldDownload
+        ? `attachment; filename="${fileName}"; filename*=UTF-8''${encodedFileName}`
+        : "inline",
+    };
+    if (object.body) {
+      return new NextResponse(object.body, { headers });
     }
-
-    return new NextResponse(pdfBytes, {
-      headers: {
-        "Content-Type": "application/pdf",
-        "Cache-Control": "private, max-age=3600",
-        "Content-Disposition": "inline",
-      },
-    });
+    // Fallback (should not happen for R2 objects): buffer and send.
+    const pdfBytes = await object.arrayBuffer();
+    return new NextResponse(pdfBytes, { headers });
   } catch (err: unknown) {
     console.error("[api/files/papers] Error fetching paper from R2:", err);
     return new NextResponse("Failed to fetch paper", { status: 500 });

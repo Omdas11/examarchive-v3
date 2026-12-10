@@ -90,6 +90,14 @@ export default function CaptchaDownloadButton({
   const [error, setError] = useState<string | null>(null);
   const widgetHostRef = useRef<HTMLDivElement | null>(null);
   const widgetIdRef = useRef<string | null>(null);
+  // The Turnstile widget keeps the `callback` it was rendered with. If the
+  // handler identity ever changed, the widget would keep calling a stale
+  // closure and the success callback could silently never run. Keep the
+  // latest handler in a ref and have the widget call the ref, so the
+  // success callback always invokes the current handler.
+  const handleVerifiedRef = useRef<(token: string) => Promise<void>>(
+    async () => {},
+  );
 
   const siteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || "";
 
@@ -114,6 +122,12 @@ export default function CaptchaDownloadButton({
       }
       setBusy(true);
       setError(null);
+      // The verification POST must never hang forever: under CPU pressure
+      // a slow or stuck request left the modal sitting on "Success!" with
+      // no error and no way to retry. Abort after 20s so a hung request
+      // surfaces a clear error and the widget resets for another try.
+      const controller = new AbortController();
+      const timeoutId = window.setTimeout(() => controller.abort(), 20000);
       try {
         const res = await fetch("/api/turnstile-download", {
           method: "POST",
@@ -123,8 +137,19 @@ export default function CaptchaDownloadButton({
             turnstileToken,
             download: mode === "download",
           }),
+          signal: controller.signal,
         });
-        const data = (await res.json()) as { url?: string; error?: string };
+        // Defensive parse: a 503 from the Worker is an HTML error page,
+        // not JSON — `res.json()` would throw a confusing SyntaxError.
+        // Read text first and parse leniently so any failure shows a
+        // clean, actionable message instead of a JSON error.
+        const text = await res.text();
+        let data: { url?: string; error?: string } = {};
+        try {
+          data = JSON.parse(text) as { url?: string; error?: string };
+        } catch {
+          data = {};
+        }
         if (!res.ok || !data.url) {
           throw new Error(data.error || "Verification failed. Please try again.");
         }
@@ -151,9 +176,13 @@ export default function CaptchaDownloadButton({
         a.click();
         a.remove();
       } catch (e) {
-        setError(
-          e instanceof Error ? e.message : "Something went wrong. Please try again.",
-        );
+        const message =
+          e instanceof DOMException && e.name === "AbortError"
+            ? "Verification timed out. Please try again."
+            : e instanceof Error
+              ? e.message
+              : "Something went wrong. Please try again.";
+        setError(message);
         if (widgetIdRef.current && window.turnstile) {
           try {
             window.turnstile.reset(widgetIdRef.current);
@@ -162,11 +191,18 @@ export default function CaptchaDownloadButton({
           }
         }
       } finally {
+        window.clearTimeout(timeoutId);
         setBusy(false);
       }
     },
     [fileId, mode, closeChallenge],
   );
+
+  // Keep the ref pointing at the latest handler after every render, so
+  // the widget's callback (which reads the ref) never goes stale.
+  useEffect(() => {
+    handleVerifiedRef.current = handleVerified;
+  });
 
   useEffect(() => {
     if (!showChallenge || !widgetHostRef.current) return;
@@ -183,7 +219,11 @@ export default function CaptchaDownloadButton({
         widgetIdRef.current = window.turnstile.render(widgetHostRef.current, {
           sitekey: siteKey,
           theme: "light",
-          callback: (token: string) => handleVerified(token),
+          // Call through the ref so the widget always invokes the latest
+          // handler, even if it was re-created after the widget rendered.
+          callback: (token: string) => {
+            void handleVerifiedRef.current(token);
+          },
           "expired-callback": () => {
             widgetIdRef.current = null;
             setError("Check expired — please try again.");
@@ -201,7 +241,7 @@ export default function CaptchaDownloadButton({
     return () => {
       cancelled = true;
     };
-  }, [showChallenge, siteKey, handleVerified]);
+  }, [showChallenge, siteKey]);
 
   if (!fileId && !fileUrl) {
     // No file at all: a dead button helps nobody — say so plainly.
