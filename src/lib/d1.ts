@@ -282,6 +282,37 @@ export const getPaperD1 = unstable_cache(
   { revalidate: 86400 },
 );
 
+/**
+ * One paper by a human-readable <CODE>-<YEAR> slug (e.g. "BOTDSC101T-2025"),
+ * so shareable paper links resolve. The /paper/[id] route only takes a D1 id
+ * or legacy Appwrite id, so a slug used to land on "Paper Not Found" even
+ * though the paper exists — the site's own PaperCard links use the UUID, but
+ * readers (and the team) share code-year slugs. Cached 24h like getPaperD1.
+ * Returns null when the id is not a CODE-YEAR slug or no approved paper
+ * matches that code+year. Course codes are compared compact (hyphens, spaces
+ * and dots stripped), the same normalisation the search uses.
+ */
+export const getPaperByCodeYearD1 = unstable_cache(
+  async (slug: string): Promise<Paper | null> => {
+    const m = slug.trim().toUpperCase().match(/^(.+)-(\d{4})$/);
+    if (!m) return null;
+    const code = m[1].replace(/[^A-Z0-9]/g, "");
+    const year = Number(m[2]);
+    if (!code || !Number.isFinite(year)) return null;
+    const db = await getD1();
+    const columns = PAPER_COLUMNS.join(", ");
+    const row = await db
+      .prepare(
+        `SELECT ${columns} FROM papers WHERE approved = 1 AND REPLACE(REPLACE(REPLACE(course_code, '-', ''), ' ', ''), '.', '') = ? AND year = ? ORDER BY created_at DESC LIMIT 1`,
+      )
+      .bind(code, year)
+      .first<PaperRow>();
+    return row ? toPaperFromRow(row) : null;
+  },
+  ["paper-by-code-year-d1"],
+  { revalidate: 86400 },
+);
+
 /** Papers sharing a course code (multi-year view), cached 24h per code. */
 export const getRelatedPapersD1 = unstable_cache(
   async (courseCode: string, excludeId: string): Promise<Paper[]> => {

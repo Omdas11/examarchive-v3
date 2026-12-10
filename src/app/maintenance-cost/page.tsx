@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import Script from "next/script";
 import { getServerUser } from "@/lib/auth-cf";
-import { getD1 } from "@/lib/d1";
+import { getD1, getHomepageStatsD1 } from "@/lib/d1";
 import MainLayout from "@/components/layout/MainLayout";
 import { APP_SIDEBAR_ITEMS } from "@/components/layout/appSidebarItems";
 import SupportForm from "./SupportForm";
@@ -186,12 +186,6 @@ const COSTS = [
   },
 ];
 
-const HERO_CHIPS = [
-  { icon: "description", label: "670 papers" },
-  { icon: "school", label: "529 syllabi" },
-  { icon: "savings", label: "Rs 0 hosting" },
-];
-
 export default async function MaintenanceCostPage() {
   const user = await getServerUser();
   const userName = user ? user.name || user.username || "Scholar" : "";
@@ -215,6 +209,27 @@ export default async function MaintenanceCostPage() {
   }
   const percent = Math.min(100, Math.round((raisedPaise / DOMAIN_COST_PAISE) * 100));
   const remainingPaise = Math.max(0, DOMAIN_COST_PAISE - raisedPaise);
+
+  // Hero chips show the LIVE archive size, from the same homepage-stats query
+  // the homepage uses (KV-cached 1h). They were hardcoded ("670 papers" /
+  // "529 syllabi") and drifted from the real counts (659 papers / 550
+  // syllabi), so the two pages disagreed. Never hardcode these again.
+  let heroChips = [
+    { icon: "description", label: "— papers" },
+    { icon: "school", label: "— syllabi" },
+    { icon: "savings", label: "Rs 0 hosting" },
+  ];
+  try {
+    const stats = await getHomepageStatsD1();
+    heroChips = [
+      { icon: "description", label: `${stats.papersTotal} papers` },
+      { icon: "school", label: `${stats.syllabusTotal} syllabi` },
+      { icon: "savings", label: "Rs 0 hosting" },
+    ];
+  } catch {
+    // Keep the placeholder chips; the fund figures above are the point of
+    // this page, and a stats failure must not break the whole render.
+  }
 
   // Funding milestones: locked/unlocked state is derived from the live fund
   // total (raisedPaise, straight from the D1 donations ledger — the same
@@ -260,7 +275,7 @@ export default async function MaintenanceCostPage() {
               pays exactly one bill — the domain name. Even Rs 20 counts.
             </p>
             <div className="mt-5 flex flex-wrap gap-2">
-              {HERO_CHIPS.map((chip) => (
+              {heroChips.map((chip) => (
                 <span
                   key={chip.label}
                   className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1.5 text-xs font-bold backdrop-blur"

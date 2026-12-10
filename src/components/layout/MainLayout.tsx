@@ -84,10 +84,14 @@ export default function MainLayout({
   // pages (e.g. /about) whose server props are logged-out defaults. For guests
   // the route 401s before any DB work (getServerUser returns null), so this
   // costs 0 reads. The profile also feeds the header avatar/tier/role.
+  // Skip the round-trip entirely when there is no session cookie: without
+  // `ea_cf_session` the route would 401 anyway, and guests are the majority
+  // of traffic, so this removes one request from every guest page mount.
   useEffect(() => {
     let cancelled = false;
     async function loadSidebarProfile() {
       try {
+        if (!document.cookie.includes("ea_cf_session=")) return;
         const res = await fetch('/api/profile', { credentials: 'include' });
         if (!res.ok) return;
         const data = (await res.json()) as SidebarProfileResponse;

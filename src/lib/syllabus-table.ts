@@ -13,6 +13,8 @@ export interface SyllabusTableRow {
   lectures?: number;
   /** Expected learning outcomes for the paper (same text on every row). */
   learning_outcomes?: string;
+  /** Source PDF the syllabus was verified against (e.g. PHYSICS-revised-2026.pdf). */
+  source_reference?: string;
   tags: string[];
   status?: "pending" | "published";
 }
@@ -82,6 +84,10 @@ export function toSyllabusTableRow(doc: Record<string, unknown>): SyllabusTableR
     learning_outcomes:
       typeof doc.learning_outcomes === "string" && doc.learning_outcomes.trim().length > 0
         ? doc.learning_outcomes.trim()
+        : undefined,
+    source_reference:
+      typeof doc.source_reference === "string" && doc.source_reference.trim().length > 0
+        ? doc.source_reference.trim()
         : undefined,
     tags,
     status: (doc.status === "pending" || doc.status === "published") ? doc.status : undefined,

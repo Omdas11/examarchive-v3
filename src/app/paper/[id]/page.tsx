@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { permanentRedirect } from "next/navigation";
 import { getServerUser } from "@/lib/auth-cf";
 import {
   getPaperD1,
+  getPaperByCodeYearD1,
   getRelatedPapersD1,
   getPaperCountsD1,
 } from "@/lib/d1";
@@ -47,7 +49,11 @@ const getRelatedPapers = getRelatedPapersD1;
 export async function generateMetadata({ params }: PaperPageProps): Promise<Metadata> {
   const { id } = await params;
   try {
-    const paper = await getPaperById(id);
+    // A <CODE>-<YEAR> slug (e.g. BOTDSC101T-2025) is not a D1 id; resolve it
+    // so the slug URL carries the paper's real title instead of "Paper Not
+    // Found". The page itself 308-redirects the slug to the canonical UUID.
+    let paper = await getPaperById(id);
+    if (!paper) paper = await getPaperByCodeYearD1(id);
     if (!paper) return { title: "Paper Not Found" };
     const prog = getProgramme(paper);
     const progLabel = prog === "FYUGP" ? "FYUG" : prog === "CBCS" ? "CBCS" : "";
@@ -145,7 +151,14 @@ export default async function PaperPage({ params }: PaperPageProps) {
   const userName = user ? (user.name || user.username || "Scholar") : "";
   const userInitials = userName ? userName.slice(0, 2).toUpperCase() : "";
   const { id } = await params;
-  const paper = await getPaperById(id);
+  let paper = await getPaperById(id);
+  // Human-readable <CODE>-<YEAR> slugs (e.g. /paper/BOTDSC101T-2025) are not
+  // D1 ids, so resolve them to the paper and send the reader to its canonical
+  // UUID URL instead of showing "Paper Not Found" for a paper that exists.
+  if (!paper) {
+    const slugPaper = await getPaperByCodeYearD1(id);
+    if (slugPaper) permanentRedirect(`/paper/${slugPaper.id}`);
+  }
 
   if (!paper) {
     return (

@@ -357,6 +357,11 @@ export default async function SyllabusPaperPage({ params }: PageProps) {
           <p className="mt-2 text-xs text-on-surface-variant">
             {[first.university, first.course].filter(Boolean).join(" · ")}
           </p>
+          {first.source_reference && (
+            <p className="mt-1 text-xs text-on-surface-variant">
+              Source: {first.source_reference}
+            </p>
+          )}
           {(syllabusStats.view_count > 0 || syllabusStats.download_count > 0) && (
             <p className="mt-2 flex items-center gap-3 text-xs text-on-surface-variant">
               {syllabusStats.view_count > 0 && (
