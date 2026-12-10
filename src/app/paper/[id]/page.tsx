@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { permanentRedirect } from "next/navigation";
 import { getServerUser } from "@/lib/auth-cf";
 import {
   getPaperD1,
@@ -51,7 +50,8 @@ export async function generateMetadata({ params }: PaperPageProps): Promise<Meta
   try {
     // A <CODE>-<YEAR> slug (e.g. BOTDSC101T-2025) is not a D1 id; resolve it
     // so the slug URL carries the paper's real title instead of "Paper Not
-    // Found". The page itself 308-redirects the slug to the canonical UUID.
+    // Found". The slug URL renders the paper directly; the canonical below
+    // points at the UUID URL so search engines consolidate there.
     let paper = await getPaperById(id);
     if (!paper) paper = await getPaperByCodeYearD1(id);
     if (!paper) return { title: "Paper Not Found" };
@@ -63,10 +63,10 @@ export async function generateMetadata({ params }: PaperPageProps): Promise<Meta
     return {
       title,
       description: desc,
-      alternates: { canonical: `/paper/${id}` },
+      alternates: { canonical: `/paper/${paper.id}` },
       openGraph: {
         type: "article",
-        url: `${SITE_URL}/paper/${id}`,
+        url: `${SITE_URL}/paper/${paper.id}`,
         title: `${title} | ExamArchive`,
         description: desc,
         images: [
@@ -153,12 +153,11 @@ export default async function PaperPage({ params }: PaperPageProps) {
   const { id } = await params;
   let paper = await getPaperById(id);
   // Human-readable <CODE>-<YEAR> slugs (e.g. /paper/BOTDSC101T-2025) are not
-  // D1 ids, so resolve them to the paper and send the reader to its canonical
-  // UUID URL instead of showing "Paper Not Found" for a paper that exists.
-  if (!paper) {
-    const slugPaper = await getPaperByCodeYearD1(id);
-    if (slugPaper) permanentRedirect(`/paper/${slugPaper.id}`);
-  }
+  // D1 ids, so resolve them and render the paper directly at the slug URL
+  // (canonical points at the UUID URL). Do NOT use permanentRedirect here:
+  // in this OpenNext build it returns a 200 with the redirect only in the
+  // RSC flight payload, so non-JS clients get an empty shell, not the paper.
+  if (!paper) paper = await getPaperByCodeYearD1(id);
 
   if (!paper) {
     return (

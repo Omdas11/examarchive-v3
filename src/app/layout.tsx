@@ -11,8 +11,6 @@ import DebugPanel from "@/components/DebugPanel";
 import { ToastProvider } from "@/components/ToastContext";
 import CourseSetupWrapper from "@/components/CourseSetupWrapper";
 import LeaderboardConsentWrapper from "@/components/LeaderboardConsentWrapper";
-import { SpeedInsights } from "@vercel/speed-insights/next";
-import { Analytics } from "@vercel/analytics/next";
 import GoogleAnalytics from "@/components/GoogleAnalytics";
 import CookieConsent from "@/components/CookieConsent";
 import SupporterMarquee from "@/components/SupporterMarquee";
@@ -203,8 +201,6 @@ export default async function RootLayout({
               )}
           </ToastProvider>
         </div>
-        <SpeedInsights />
-        <Analytics />
         <SimpleAnalytics />
         <GoogleAnalytics />
         <CookieConsent />
