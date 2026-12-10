@@ -10,6 +10,7 @@ import {
   DOMAIN_COST_PAISE,
   DOMAIN_COST_RUPEES,
   DOMAIN_RENEWAL_DATE,
+  FUND_MILESTONES,
   formatRupees,
 } from "@/lib/support";
 
@@ -87,6 +88,60 @@ const COST_ICONS = {
   ),
 };
 
+/** Stroke SVG icons for the funding milestones (same 24x24 style as CostIcon). */
+const MILESTONE_ICONS = {
+  palette: (
+    <CostIcon>
+      <path d="M12 3a9 9 0 1 0 0 18c1.4 0 2-.8 2-1.9 0-1.1-1-1.6-1-2.7 0-1.2 1-2 2.3-2H17a4 4 0 0 0 4-4c0-4.2-4-7.4-9-7.4Z" />
+      <circle cx="7.5" cy="10.5" r="0.9" fill="currentColor" stroke="none" />
+      <circle cx="12" cy="7.5" r="0.9" fill="currentColor" stroke="none" />
+      <circle cx="16.5" cy="10.5" r="0.9" fill="currentColor" stroke="none" />
+    </CostIcon>
+  ),
+  badge: (
+    <CostIcon>
+      <path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5Z" />
+      <path d="m8.5 12 2.5 2.5 4.5-5" />
+    </CostIcon>
+  ),
+  download: (
+    <CostIcon>
+      <path d="M12 3v12" />
+      <path d="m7 10 5 5 5-5" />
+      <path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" />
+    </CostIcon>
+  ),
+  quiz: (
+    <CostIcon>
+      <path d="M13 2 4 14h6l-1 8 9-12h-6Z" />
+    </CostIcon>
+  ),
+  sparkles: (
+    <CostIcon>
+      <path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9Z" />
+      <path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9Z" />
+    </CostIcon>
+  ),
+  vote: (
+    <CostIcon>
+      <rect x="4" y="10" width="16" height="10" rx="1" />
+      <path d="M9 10V6h6v4" />
+      <path d="m9 15 2 2 4-4" />
+    </CostIcon>
+  ),
+  lock: (
+    <CostIcon>
+      <rect x="4" y="11" width="16" height="10" rx="2" />
+      <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+    </CostIcon>
+  ),
+  check: (
+    <CostIcon>
+      <path d="m4 12.5 5 5L20 6.5" />
+    </CostIcon>
+  ),
+};
+
 /** Costs, exactly as they stand. No padding, no rounding games. */
 const COSTS = [
   {
@@ -160,6 +215,15 @@ export default async function MaintenanceCostPage() {
   }
   const percent = Math.min(100, Math.round((raisedPaise / DOMAIN_COST_PAISE) * 100));
   const remainingPaise = Math.max(0, DOMAIN_COST_PAISE - raisedPaise);
+
+  // Funding milestones: locked/unlocked state is derived from the live fund
+  // total (raisedPaise, straight from the D1 donations ledger — the same
+  // query /api/support/stats serves). Nothing here is hardcoded.
+  const nextMilestone = FUND_MILESTONES.find((m) => raisedPaise < m.amountPaise);
+  const nextAwayPaise = nextMilestone ? nextMilestone.amountPaise - raisedPaise : 0;
+  const nextProgress = nextMilestone
+    ? Math.min(100, Math.round((raisedPaise / nextMilestone.amountPaise) * 100))
+    : 100;
 
   return (
     <MainLayout
@@ -269,6 +333,144 @@ export default async function MaintenanceCostPage() {
             next year&apos;s renewal.
           </p>
         </div>
+
+        {/* ── Funding milestones ── */}
+        <h2 className="mc-anim-up mt-10 flex items-center gap-2 text-lg font-bold" style={{ animationDelay: "0.16s" }}>
+          <span className="material-symbols-outlined" style={{ color: "#047857" }} aria-hidden="true">
+            flag
+          </span>
+          Funding milestones
+        </h2>
+        <p className="mc-anim-up mt-1 text-sm" style={{ color: "var(--color-text-muted)", animationDelay: "0.18s" }}>
+          Every milestone unlocks a feature for everyone — not just supporters —
+          as soon as the pool reaches it.
+        </p>
+
+        {nextMilestone ? (
+          <div
+            className="mc-anim-up mt-3 rounded-lg border p-4"
+            style={{
+              borderColor: "var(--color-border)",
+              background: "var(--color-surface)",
+              animationDelay: "0.2s",
+            }}
+          >
+            <div className="flex flex-wrap items-baseline justify-between gap-2 text-sm">
+              <span>
+                <span className="font-bold">Next up: {formatRupees(nextMilestone.amountPaise)}</span>
+                {" — "}
+                {nextMilestone.unlock}
+              </span>
+              <span className="font-black" style={{ color: "#047857" }}>
+                {formatRupees(nextAwayPaise)} away · {nextProgress}% there
+              </span>
+            </div>
+            <div
+              className="relative mt-3 h-2.5 w-full overflow-hidden rounded-full"
+              style={{ background: "var(--color-surface-muted)" }}
+              role="progressbar"
+              aria-valuenow={nextProgress}
+              aria-valuemin={0}
+              aria-valuemax={100}
+              aria-label={`Progress to the ${formatRupees(nextMilestone.amountPaise)} milestone`}
+            >
+              <div
+                className="mc-progress-fill h-full rounded-full"
+                style={{
+                  width: `${nextProgress}%`,
+                  background: "linear-gradient(90deg,#059669,#047857,#0284c7)",
+                }}
+              />
+            </div>
+          </div>
+        ) : (
+          <p
+            className="mc-anim-up mt-3 rounded-lg px-4 py-3 text-sm font-bold"
+            style={{ color: "#047857", background: "var(--color-accent-soft)", animationDelay: "0.2s" }}
+          >
+            All milestones unlocked — thank you to every supporter.
+          </p>
+        )}
+
+        <ol
+          className="mc-anim-up mt-3 overflow-hidden rounded-lg border"
+          style={{
+            borderColor: "var(--color-border)",
+            background: "var(--color-surface)",
+            animationDelay: "0.22s",
+          }}
+        >
+          {FUND_MILESTONES.map((m) => {
+            const unlocked = raisedPaise >= m.amountPaise;
+            const isNext = nextMilestone === m;
+            return (
+              <li
+                key={m.amountPaise}
+                className="flex items-center gap-3 border-t px-4 py-3 first:border-t-0"
+                style={{
+                  borderColor: "var(--color-border)",
+                  background: isNext
+                    ? "color-mix(in srgb, #059669 7%, var(--color-surface))"
+                    : undefined,
+                }}
+              >
+                <span
+                  className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full"
+                  style={
+                    unlocked
+                      ? {
+                          color: "#047857",
+                          background: "color-mix(in srgb, #059669 12%, var(--color-surface))",
+                        }
+                      : {
+                          color: "var(--color-text-muted)",
+                          background: "var(--color-surface-muted)",
+                        }
+                  }
+                  aria-hidden="true"
+                >
+                  {MILESTONE_ICONS[m.icon]}
+                </span>
+                <span className="min-w-0 flex-1">
+                  <span className="block text-sm">
+                    <span className="font-bold">{formatRupees(m.amountPaise)}</span>
+                    {" — "}
+                    {m.unlock}
+                  </span>
+                  {isNext && (
+                    <span className="block text-xs font-semibold" style={{ color: "#047857" }}>
+                      {formatRupees(nextAwayPaise)} away — the next unlock
+                    </span>
+                  )}
+                </span>
+                {unlocked ? (
+                  <span
+                    className="inline-flex shrink-0 items-center gap-1 rounded-full px-2.5 py-1 text-xs font-black text-white"
+                    style={{ background: "linear-gradient(90deg,#047857,#0284c7)" }}
+                  >
+                    <span className="flex h-3.5 w-3.5 items-center justify-center [&>svg]:h-3.5 [&>svg]:w-3.5" aria-hidden="true">
+                      {MILESTONE_ICONS.check}
+                    </span>
+                    Unlocked
+                  </span>
+                ) : (
+                  <span
+                    className="inline-flex shrink-0 items-center gap-1 rounded-full px-2.5 py-1 text-xs font-bold"
+                    style={{
+                      color: "var(--color-text-muted)",
+                      background: "var(--color-surface-muted)",
+                    }}
+                  >
+                    <span className="flex h-3.5 w-3.5 items-center justify-center [&>svg]:h-3.5 [&>svg]:w-3.5" aria-hidden="true">
+                      {MILESTONE_ICONS.lock}
+                    </span>
+                    {isNext ? `Next · ${formatRupees(nextAwayPaise)} away` : "Locked"}
+                  </span>
+                )}
+              </li>
+            );
+          })}
+        </ol>
 
         {/* ── Cost breakdown ── */}
         <h2 className="mc-anim-up mt-10 flex items-center gap-2 text-lg font-bold" style={{ animationDelay: "0.16s" }}>

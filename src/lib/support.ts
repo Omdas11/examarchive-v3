@@ -21,3 +21,27 @@ export function formatRupees(paise: number): string {
     maximumFractionDigits: 2,
   })}`;
 }
+
+/**
+ * Funding milestones — each unlocks a site feature for everyone when the
+ * pool reaches that amount. These amounts are thresholds only; the live
+ * fund total is never hardcoded — it always comes from the D1 donations
+ * ledger (the same query /api/support/stats serves), and locked/unlocked
+ * state is derived from it at render time.
+ */
+export type MilestoneIcon = "palette" | "badge" | "download" | "quiz" | "sparkles" | "vote";
+
+export interface FundingMilestone {
+  amountPaise: number;
+  unlock: string;
+  icon: MilestoneIcon;
+}
+
+export const FUND_MILESTONES: FundingMilestone[] = [
+  { amountPaise: 10000, unlock: "Custom theme picker", icon: "palette" },
+  { amountPaise: 20000, unlock: "Supporter badge on your profile + supporters wall", icon: "badge" },
+  { amountPaise: 40000, unlock: "Bulk download — a whole subject as one zip", icon: "download" },
+  { amountPaise: 80000, unlock: "Quiz sprint game from the question bank", icon: "quiz" },
+  { amountPaise: 150000, unlock: "Free AI Notes weekend for everyone", icon: "sparkles" },
+  { amountPaise: 200000, unlock: "Supporters vote the next feature", icon: "vote" },
+];
