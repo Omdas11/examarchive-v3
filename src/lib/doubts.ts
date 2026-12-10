@@ -276,6 +276,34 @@ function clampLimit(limit: number | undefined, fallback = 20, max = 100): number
   return Math.min(Math.floor(limit as number), max);
 }
 
+/**
+ * Batched answer counts for a set of question ids: ONE grouped COUNT
+ * instead of a correlated subquery per row (2026-12-10 /doubts 503 fix).
+ * The old per-row `(SELECT COUNT(*) FROM doubts_answers ...)` ran a scan
+ * for every listed question; with the grouped query the whole list costs
+ * one indexed scan. Returns a map id -> non-deleted answer count.
+ */
+async function getAnswerCounts(
+  db: D1Database,
+  questionIds: string[],
+): Promise<Map<string, number>> {
+  const counts = new Map<string, number>();
+  if (questionIds.length === 0) return counts;
+  const placeholders = questionIds.map(() => "?").join(", ");
+  const { results } = await db
+    .prepare(
+      "SELECT question_id, COUNT(*) AS n FROM doubts_answers " +
+        `WHERE question_id IN (${placeholders}) AND deleted_at IS NULL ` +
+        "GROUP BY question_id",
+    )
+    .bind(...questionIds)
+    .all<{ question_id: string; n: number }>();
+  for (const row of results ?? []) {
+    counts.set(String(row.question_id), num(row.n));
+  }
+  return counts;
+}
+
 // Shared author-join select fragments (LEFT JOIN users — the 'muse-ai'
 // sentinel has no users row, so author columns may be NULL).
 const QUESTION_AUTHOR_COLS =
@@ -334,9 +362,7 @@ export async function listDoubtsQuestions(
         "q.attachments, q.upvotes, q.downvotes, q.status, q.is_pinned, " +
         "q.created_at, " +
         "q.updated_at, q.deleted_at, " +
-        `${QUESTION_AUTHOR_COLS}, ` +
-        "(SELECT COUNT(*) FROM doubts_answers a WHERE a.question_id = q.id " +
-        "AND a.deleted_at IS NULL) AS answer_count " +
+        `${QUESTION_AUTHOR_COLS} ` +
         "FROM doubts_questions q LEFT JOIN users u ON u.id = q.user_id " +
         "WHERE q.deleted_at IS NULL " +
         (hasBefore ? "AND q.created_at < ? " : "") +
@@ -344,7 +370,13 @@ export async function listDoubtsQuestions(
     )
     .bind(...(hasBefore ? [opts.before as number] : []), limit)
     .all<QuestionRow>();
-  return (results ?? []).map(toDoubtQuestion);
+  const questions = (results ?? []).map(toDoubtQuestion);
+  const counts = await getAnswerCounts(
+    db,
+    questions.map((q) => q.id),
+  );
+  for (const q of questions) q.answerCount = counts.get(q.id) ?? 0;
+  return questions;
 }
 
 /**
@@ -357,23 +389,27 @@ export async function getDoubtsQuestion(
   id: string,
   opts: { includeDeleted?: boolean } = {},
 ): Promise<DoubtQuestion | null> {
-  const row = await db
-    .prepare(
-      "SELECT q.id, q.user_id, q.title, q.body, q.paper_code, " +
-        "q.attachments, q.upvotes, q.downvotes, q.status, q.is_pinned, " +
-        "q.created_at, " +
-        "q.updated_at, q.deleted_at, " +
-        `${QUESTION_AUTHOR_COLS}, ` +
-        "(SELECT COUNT(*) FROM doubts_answers a WHERE a.question_id = q.id " +
-        "AND a.deleted_at IS NULL) AS answer_count " +
-        "FROM doubts_questions q LEFT JOIN users u ON u.id = q.user_id " +
-        "WHERE q.id = ? " +
-        (opts.includeDeleted ? "" : "AND q.deleted_at IS NULL ") +
-        "LIMIT 1",
-    )
-    .bind(id)
-    .first<QuestionRow>();
-  return row ? toDoubtQuestion(row) : null;
+  const [row, counts] = await Promise.all([
+    db
+      .prepare(
+        "SELECT q.id, q.user_id, q.title, q.body, q.paper_code, " +
+          "q.attachments, q.upvotes, q.downvotes, q.status, q.is_pinned, " +
+          "q.created_at, " +
+          "q.updated_at, q.deleted_at, " +
+          `${QUESTION_AUTHOR_COLS} ` +
+          "FROM doubts_questions q LEFT JOIN users u ON u.id = q.user_id " +
+          "WHERE q.id = ? " +
+          (opts.includeDeleted ? "" : "AND q.deleted_at IS NULL ") +
+          "LIMIT 1",
+      )
+      .bind(id)
+      .first<QuestionRow>(),
+    getAnswerCounts(db, [id]),
+  ]);
+  if (!row) return null;
+  const question = toDoubtQuestion(row);
+  question.answerCount = counts.get(id) ?? 0;
+  return question;
 }
 
 export interface InsertDoubtsQuestionArgs {
@@ -521,16 +557,20 @@ export async function listUnansweredDoubtsQuestions(
       "SELECT q.id, q.user_id, q.title, q.body, q.paper_code, " +
         "q.attachments, q.upvotes, q.downvotes, q.status, q.created_at, " +
         "q.updated_at, q.deleted_at, " +
-        `${QUESTION_AUTHOR_COLS}, ` +
-        "(SELECT COUNT(*) FROM doubts_answers a WHERE a.question_id = q.id " +
-        "AND a.deleted_at IS NULL) AS answer_count " +
+        `${QUESTION_AUTHOR_COLS} ` +
         "FROM doubts_questions q LEFT JOIN users u ON u.id = q.user_id " +
         "WHERE q.status = 'open' AND q.deleted_at IS NULL " +
         "ORDER BY q.created_at ASC LIMIT ?",
     )
     .bind(limit)
     .all<QuestionRow>();
-  return (results ?? []).map(toDoubtQuestion);
+  const questions = (results ?? []).map(toDoubtQuestion);
+  const counts = await getAnswerCounts(
+    db,
+    questions.map((q) => q.id),
+  );
+  for (const q of questions) q.answerCount = counts.get(q.id) ?? 0;
+  return questions;
 }
 
 // ── Votes ────────────────────────────────────────────────────────────────

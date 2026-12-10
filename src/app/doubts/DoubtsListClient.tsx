@@ -2,10 +2,28 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import dynamic from "next/dynamic";
 import type { DoubtQuestion } from "@/lib/doubts";
 import { relativeTime, netScore } from "./relativeTime";
 import DoubtsSignInPrompt from "./SignInPrompt";
-import MarkdownEditor from "./MarkdownEditor";
+
+/**
+ * The Markdown editor (marked + KaTeX + DOMPurify, ~350 KB of server
+ * JS) is only rendered when a signed-in user opens the Ask form — never
+ * on first paint. It used to be a static import, so every /doubts list
+ * render loaded and evaluated KaTeX/DOMPurify server-side and the render
+ * sometimes exceeded the Worker resource limit (HTTP 503, 2026-12-10).
+ * Loaded on demand with no SSR instead: the list page's server bundle
+ * drops KaTeX entirely, and the editor chunk loads when the form opens.
+ */
+const MarkdownEditor = dynamic(() => import("./MarkdownEditor"), {
+  ssr: false,
+  loading: () => (
+    <p className="text-sm" style={{ color: "var(--color-text-muted)" }}>
+      Loading editor…
+    </p>
+  ),
+});
 
 // Max sizes mirror src/lib/doubts.ts (DOUBTS_MAX_IMAGE_BYTES /
 // DOUBTS_MAX_PDF_BYTES). The lib is server-only code, so the values are
