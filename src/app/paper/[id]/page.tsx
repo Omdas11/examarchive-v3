@@ -461,19 +461,9 @@ export default async function PaperPage({ params, searchParams }: PaperPageProps
                   ← Previous questions
                 </Link>
               )}
-              {questionChunks.map((_, i) => {
-                const n = i + 1;
-                return (
-                  <Link
-                    key={n}
-                    href={n === 1 ? `/paper/${id}` : `/paper/${id}?questions=${n}`}
-                    aria-current={n === questionsChunk ? "page" : undefined}
-                    className={`rounded-full w-9 h-9 inline-flex items-center justify-center text-xs font-bold border ${n === questionsChunk ? "bg-primary text-white border-primary shadow-lg shadow-primary/20" : "bg-surface text-on-surface-variant border-outline-variant/10 hover:border-primary/30"}`}
-                  >
-                    {n}
-                  </Link>
-                );
-              })}
+              <span className="text-xs font-bold" style={{ color: "var(--color-text-muted)" }}>
+                Questions page {questionsChunk} of {questionChunks.length}
+              </span>
               {questionsChunk < questionChunks.length && (
                 <Link
                   href={`/paper/${id}?questions=${questionsChunk + 1}`}
