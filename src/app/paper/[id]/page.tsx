@@ -19,6 +19,7 @@ import {
   type ReconstructedPaper,
 } from "@/lib/reconstructed-papers";
 import QuestionCards from "./QuestionCards";
+import { chunkQuestionMarkdown } from "@/lib/reconstructed-markdown";
 import { syllabusDeptSlugForPaperCode } from "@/lib/syllabus-departments";
 import { PAPER_TYPE_COLORS } from "@/components/PaperCard";
 import MainLayout from "@/components/layout/MainLayout";
@@ -30,6 +31,13 @@ const OG_IMAGE_URL = `${SITE_URL}/branding/logo.png`;
 
 interface PaperPageProps {
   params: Promise<{ id: string }>;
+  searchParams?: Promise<{ questions?: string }>;
+}
+
+/** Crawlable question-chunk number from ?questions=N (1-based). */
+function parseQuestionsChunk(raw: string | undefined): number {
+  const n = raw ? parseInt(raw, 10) : NaN;
+  return Number.isNaN(n) || n < 1 ? 1 : n;
 }
 
 /** One paper by id — cached 24h: the page fetched it fresh twice per visit
@@ -45,8 +53,9 @@ const getPaperById = getPaperD1;
  * Cloudflare migration (Phase 6): reads from D1 via `src/lib/d1.ts`. */
 const getRelatedPapers = getRelatedPapersD1;
 
-export async function generateMetadata({ params }: PaperPageProps): Promise<Metadata> {
+export async function generateMetadata({ params, searchParams }: PaperPageProps): Promise<Metadata> {
   const { id } = await params;
+  const chunk = parseQuestionsChunk((await searchParams)?.questions);
   try {
     // A <CODE>-<YEAR> slug (e.g. BOTDSC101T-2025) is not a D1 id; resolve it
     // so the slug URL carries the paper's real title instead of "Paper Not
@@ -58,15 +67,21 @@ export async function generateMetadata({ params }: PaperPageProps): Promise<Meta
     const prog = getProgramme(paper);
     const progLabel = prog === "FYUGP" ? "FYUG" : prog === "CBCS" ? "CBCS" : "";
     const code = paper.course_code?.trim();
-    const title = `${paper.title}${code ? ` (${code})` : ""} - Assam University ${paper.year} ${progLabel}`.trim();
+    const baseTitle = `${paper.title}${code ? ` (${code})` : ""} - Assam University ${paper.year} ${progLabel}`.trim();
+    // Question chunks (?questions=2…) are real crawlable pages holding
+    // the later questions' text, so they canonicalise to themselves —
+    // pointing them at chunk 1 would hide that text from the index.
+    const title = chunk > 1 ? `${baseTitle} - Questions page ${chunk}` : baseTitle;
+    const canonical =
+      chunk > 1 ? `/paper/${paper.id}?questions=${chunk}` : `/paper/${paper.id}`;
     const desc = `Download ${paper.title} ${paper.course_code ?? ""} Assam University question paper ${paper.year}${progLabel ? ` (${progLabel})` : ""}. Free PDF from Haflong Government College archive.`;
     return {
       title,
       description: desc,
-      alternates: { canonical: `/paper/${paper.id}` },
+      alternates: { canonical },
       openGraph: {
         type: "article",
-        url: `${SITE_URL}/paper/${paper.id}`,
+        url: `${SITE_URL}${canonical}`,
         title: `${title} | ExamArchive`,
         description: desc,
         images: [
@@ -146,7 +161,7 @@ function buildQuestionsOverview(args: {
   return sentences.join(" ");
 }
 
-export default async function PaperPage({ params }: PaperPageProps) {
+export default async function PaperPage({ params, searchParams }: PaperPageProps) {
   const user = await getServerUser();
   const userName = user ? (user.name || user.username || "Scholar") : "";
   const userInitials = userName ? userName.slice(0, 2).toUpperCase() : "";
@@ -235,6 +250,18 @@ export default async function PaperPage({ params }: PaperPageProps) {
   const strippedQuestionsMd = reconstructed
     ? stripFrontmatter(reconstructed.md_content)
     : null;
+  // Crawlable question chunking: only ~10 questions ship per page
+  // (?questions=N, real anchor links below), so the initial payload
+  // and client KaTeX render drop, while every chunk's text stays
+  // reachable and indexable. Stats/overview still use the full md.
+  const questionChunks = strippedQuestionsMd
+    ? chunkQuestionMarkdown(strippedQuestionsMd)
+    : [];
+  const questionsChunk = Math.min(
+    parseQuestionsChunk((await searchParams)?.questions),
+    Math.max(1, questionChunks.length),
+  );
+  const chunkMd = questionChunks[questionsChunk - 1] ?? strippedQuestionsMd;
   const questionStats = strippedQuestionsMd
     ? parseQuestionStats(strippedQuestionsMd)
     : null;
@@ -415,8 +442,48 @@ export default async function PaperPage({ params }: PaperPageProps) {
             </p>
           )}
           <div className="mt-6">
-            <QuestionCards markdown={strippedQuestionsMd} />
+            <QuestionCards markdown={chunkMd} />
           </div>
+          {questionChunks.length > 1 && (
+            <nav
+              aria-label="Question pages"
+              className="mt-8 flex flex-wrap items-center justify-center gap-2"
+            >
+              {questionsChunk > 1 && (
+                <Link
+                  href={
+                    questionsChunk === 2
+                      ? `/paper/${id}`
+                      : `/paper/${id}?questions=${questionsChunk - 1}`
+                  }
+                  className="rounded-full px-5 py-2 text-xs font-bold border bg-surface text-on-surface-variant border-outline-variant/10 hover:border-primary/30"
+                >
+                  ← Previous questions
+                </Link>
+              )}
+              {questionChunks.map((_, i) => {
+                const n = i + 1;
+                return (
+                  <Link
+                    key={n}
+                    href={n === 1 ? `/paper/${id}` : `/paper/${id}?questions=${n}`}
+                    aria-current={n === questionsChunk ? "page" : undefined}
+                    className={`rounded-full w-9 h-9 inline-flex items-center justify-center text-xs font-bold border ${n === questionsChunk ? "bg-primary text-white border-primary shadow-lg shadow-primary/20" : "bg-surface text-on-surface-variant border-outline-variant/10 hover:border-primary/30"}`}
+                  >
+                    {n}
+                  </Link>
+                );
+              })}
+              {questionsChunk < questionChunks.length && (
+                <Link
+                  href={`/paper/${id}?questions=${questionsChunk + 1}`}
+                  className="rounded-full px-5 py-2 text-xs font-bold border bg-surface text-on-surface-variant border-outline-variant/10 hover:border-primary/30"
+                >
+                  More questions →
+                </Link>
+              )}
+            </nav>
+          )}
           {questionStats && questionStats.units.length > 0 && (
             <div className="mt-8">
               <h3 className="text-sm font-extrabold uppercase tracking-widest mb-3">Unit-wise breakdown</h3>

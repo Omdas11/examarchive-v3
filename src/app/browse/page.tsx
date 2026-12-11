@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import type { Paper } from "@/types";
 import { getAllApprovedPapers } from "@/lib/papers-cache";
+import { paginateBrowsePapers, parseBrowseFilters } from "@/lib/browse-papers";
 import { getServerUser } from "@/lib/auth-cf";
 import { isModerator } from "@/lib/roles";
 import MainLayout from "@/components/layout/MainLayout";
@@ -29,11 +30,25 @@ export const metadata: Metadata = {
 };
 
 interface BrowsePageProps {
-  searchParams: Promise<{ q?: string; department?: string; year?: string; semester?: string; programme?: string }>;
+  searchParams: Promise<{
+    q?: string;
+    search?: string;
+    department?: string;
+    year?: string;
+    semester?: string;
+    programme?: string;
+    type?: string;
+    sort?: string;
+    page?: string;
+    university?: string;
+  }>;
 }
 
 export default async function BrowsePage({ searchParams }: BrowsePageProps) {
-  const { q, department, year, semester, programme } = await searchParams;
+  const sp = await searchParams;
+  const { department, year, programme } = sp;
+  const q = sp.q ?? sp.search;
+  const semester = sp.semester;
   const user = await getServerUser();
   const userName = user?.name || "Guest";
   const userInitials = user ? userName.substring(0, 2).toUpperCase() : "";
@@ -95,6 +110,21 @@ export default async function BrowsePage({ searchParams }: BrowsePageProps) {
     }
   }
 
+  // Server-side pagination: only the first 24-paper slice ships in the
+  // HTML (was all ~661 papers, ~541 KB). BrowseClient fetches further
+  // slices from /api/browse using the same shared filter logic.
+  const filters = parseBrowseFilters(sp);
+  const initial = paginateBrowsePapers(papers, {
+    ...filters,
+    q: q ?? "",
+    department: department ? department.toUpperCase() : null,
+    year: year ? parseInt(year, 10) : null,
+    semester: normalizedSemester,
+    programme: programme ?? "ALL",
+    university: sp.university ?? defaultUniversity,
+    coursePrefs: null,
+  });
+
   return (
     <MainLayout
       title="Browse Papers"
@@ -118,7 +148,11 @@ export default async function BrowsePage({ searchParams }: BrowsePageProps) {
         <div className="mt-6 rounded-[var(--radius-sm)] bg-surface p-6 shadow-ambient border border-outline-variant/5">
           <BrowseClient
             isLoggedIn={!!user}
-            initialPapers={papers}
+            initialPapers={initial.papers}
+            initialTotal={initial.total}
+            initialPage={initial.page}
+            initialSort={filters.sort ?? "newest"}
+            initialPaperType={filters.paperType ?? null}
             availableYears={availableYears}
             availableStreams={availableStreams}
             availablePaperTypes={availablePaperTypes}

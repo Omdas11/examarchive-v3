@@ -363,3 +363,60 @@ export function groupQuestionCards(blocks: Block[]): CardViewItem[] {
   flushCard();
   return items;
 }
+
+// ── Question chunking (public paper pages, 2026-12-11) ──────────────────
+
+/** Questions per chunk on a public paper page. */
+export const QUESTIONS_PER_CHUNK = 10;
+
+/**
+ * Split frontmatter-stripped reconstructed markdown into chunks of
+ * about `perChunk` question lines each, for crawlable pagination on
+ * paper pages (?questions=1, ?questions=2, …). Only the requested
+ * chunk ships in the page payload; every chunk is reachable through a
+ * real anchor link, so all question text stays indexable — unlike a
+ * click-to-fetch design, which would hide later questions from
+ * crawlers that never click.
+ *
+ * Splits happen only BEFORE a question line, never inside one. The
+ * paper header block stays with chunk 1 (the card view drops it
+ * anyway). Later chunks re-state the current `## SECTION` / `### UNIT`
+ * headings so cards keep their section/unit labels. A paper with no
+ * recognisable question lines returns a single chunk (unchanged).
+ */
+export function chunkQuestionMarkdown(
+  markdown: string,
+  perChunk: number = QUESTIONS_PER_CHUNK,
+): string[] {
+  const lines = markdown.split("\n");
+  const chunks: string[][] = [];
+  let current: string[] = [];
+  let questionsInChunk = 0;
+  let inBody = false;
+  let lastSection: string | null = null;
+  let lastUnit: string | null = null;
+
+  for (const raw of lines) {
+    const line = raw.trim();
+    if (line.startsWith("## ")) {
+      inBody = true;
+      if (!isMetadataSection(line.slice(3))) lastSection = raw;
+      lastUnit = null;
+    } else if (line.startsWith("### ")) {
+      inBody = true;
+      lastUnit = raw;
+    }
+    const isQuestion = inBody && QUESTION_RE.test(line);
+    if (isQuestion && questionsInChunk >= perChunk) {
+      chunks.push(current);
+      current = [];
+      if (lastSection) current.push(lastSection, "");
+      if (lastUnit) current.push(lastUnit, "");
+      questionsInChunk = 0;
+    }
+    current.push(raw);
+    if (isQuestion) questionsInChunk++;
+  }
+  if (current.some((l) => l.trim())) chunks.push(current);
+  return chunks.length > 0 ? chunks.map((c) => c.join("\n")) : [markdown];
+}

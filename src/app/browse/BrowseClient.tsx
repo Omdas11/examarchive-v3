@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo, useCallback, useEffect, type FormEvent } from "react";
+import { useState, useMemo, useCallback, useEffect, useRef, type FormEvent } from "react";
 import PaperCard from "@/components/PaperCard";
 import CustomSelect from "@/components/CustomSelect";
 import Breadcrumb from "@/components/Breadcrumb";
@@ -9,15 +9,19 @@ import type { Paper } from "@/types";
 import {
   COURSE_PREFS_UPDATED_EVENT,
   loadCoursePrefs,
-  matchesCoursePreferenceSelection,
   syncLocalCoursePrefsIfNeeded,
   type CoursePreferences,
 } from "@/data/course-selection-data";
-import { getProgramme } from "@/lib/programme";
 import { IconCheck } from "@/components/Icons";
 
 interface BrowseClientProps {
+  /** First server-rendered slice only (24 papers) — further slices are
+      fetched from /api/browse. Never the full archive. */
   initialPapers: Paper[];
+  initialTotal: number;
+  initialPage?: number;
+  initialSort?: SortKey;
+  initialPaperType?: string | null;
   availableYears: number[];
   availableStreams: string[];
   availablePaperTypes: string[];
@@ -54,12 +58,6 @@ function useDebounce(value: string, delay: number) {
     return () => clearTimeout(timer);
   }, [value, delay]);
   return debounced;
-}
-
-/** Search that ignores hyphens, spaces, dots and case, so "COMDSC" also
-    finds "COM-DSC" and "com dsc 152" finds "COMDSC-152T". */
-function normalizeSearch(s: string): string {
-  return s.toLowerCase().replace(/[^a-z0-9]/g, "");
 }
 
 /** Papers shown per page in the browse grid. */
@@ -247,6 +245,10 @@ function RequestPaperForm({
 
 export default function BrowseClient({
   initialPapers,
+  initialTotal,
+  initialPage = 1,
+  initialSort = "newest",
+  initialPaperType = null,
   availableYears,
   availableStreams,
   availablePaperTypes,
@@ -266,20 +268,23 @@ export default function BrowseClient({
   const [activeProgramme, setActiveProgramme] = useState(
     PROGRAMMES.includes(initialProgramme) ? initialProgramme : "ALL"
   );
-  const [activePaperType, setActivePaperType] = useState<string | null>(null);
+  const [activePaperType, setActivePaperType] = useState<string | null>(initialPaperType);
   const [activeStream, setActiveStream] = useState<string | null>(
     initialDepartment ? initialDepartment.toUpperCase() : null
   );
   const [activeYear, setActiveYear] = useState<number | null>(initialYear);
   const [activeSemester, setActiveSemester] = useState<string | null>(initialSemester);
   const [activeUniversity, setActiveUniversity] = useState<string | null>(defaultUniversity);
-  const [sortKey, setSortKey] = useState<SortKey>("newest");
+  const [sortKey, setSortKey] = useState<SortKey>(initialSort);
   const [hiddenIds, setHiddenIds] = useState<Set<string>>(new Set());
   const [deleting, setDeleting] = useState<string | null>(null);
-  const [showSkeleton, setShowSkeleton] = useState(true);
+  const [showSkeleton, setShowSkeleton] = useState(false);
   const [coursePrefs, setCoursePrefs] = useState<CoursePreferences | null>(null);
   const [myCoursesActive, setMyCoursesActive] = useState(false);
-  const [page, setPage] = useState(1);
+  const [page, setPage] = useState(initialPage);
+  const [papers, setPapers] = useState<Paper[]>(initialPapers);
+  const [total, setTotal] = useState(initialTotal);
+  const [loadingResults, setLoadingResults] = useState(false);
 
   // Simulate initial skeleton loading — no mountedRef guard so this works
   // correctly under React Strict Mode's double-invoke of effects.
@@ -310,8 +315,14 @@ export default function BrowseClient({
     };
   }, []);
 
-  // Reset to the first page whenever the result set changes.
+  // Reset to the first page whenever the result set changes (but not on
+  // mount, so a ?page=3 deep link keeps its server-rendered page).
+  const firstFilterRun = useRef(true);
   useEffect(() => {
+    if (firstFilterRun.current) {
+      firstFilterRun.current = false;
+      return;
+    }
     setPage(1);
   }, [debouncedSearch, activeProgramme, activePaperType, activeStream, activeYear, activeSemester, activeUniversity, sortKey, myCoursesActive]);
 
@@ -324,94 +335,81 @@ export default function BrowseClient({
     if (activeYear) params.set("year", String(activeYear));
     if (activeSemester) params.set("semester", activeSemester);
     if (activeProgramme !== "ALL") params.set("programme", activeProgramme);
+    if (activePaperType) params.set("type", activePaperType);
+    if (sortKey !== "newest") params.set("sort", sortKey);
+    if (page > 1) params.set("page", String(page));
     const qs = params.toString();
     const newUrl = qs ? `/browse?${qs}` : "/browse";
     window.history.replaceState(null, "", newUrl);
-  }, [debouncedSearch, activeStream, activeYear, activeSemester, activeProgramme]);
+  }, [debouncedSearch, activeStream, activeYear, activeSemester, activeProgramme, activePaperType, sortKey, page]);
 
-  const filtered = useMemo(() => {
-    let list = initialPapers.filter((p) => !hiddenIds.has(p.id));
-
-    // "My Courses" filter — show only papers matching the saved subject for the paper type
+  // Server-side pagination: fetch the current 24-paper slice from
+  // /api/browse whenever filters/search/sort/page change. The first
+  // slice arrived server-rendered, so the mount run is skipped when
+  // the query still matches it.
+  const initialQueryRef = useRef<string | null>(null);
+  useEffect(() => {
+    const params = new URLSearchParams();
+    if (debouncedSearch.trim()) params.set("q", debouncedSearch.trim());
     if (myCoursesActive && coursePrefs) {
-      list = list.filter(
-        (p) =>
-          matchesCoursePreferenceSelection({
-            prefs: coursePrefs,
-            category: p.paper_type,
-            fallbackCode: p.course_code,
-            subjectFields: [p.department, p.course_name],
-            valueFields: [p.title, p.course_name, p.course_code],
-          }),
-      );
+      params.set("mycourses", "1");
+      params.set("mc_semester", coursePrefs.semester);
+      params.set("mc_dsc", coursePrefs.dsc);
+      params.set("mc_dsm1", coursePrefs.dsm1);
+      params.set("mc_dsm2", coursePrefs.dsm2);
+      params.set("mc_sec", coursePrefs.sec);
+      params.set("mc_idc", coursePrefs.idc);
+      params.set("mc_aec", coursePrefs.aec);
+      params.set("mc_vac", coursePrefs.vac);
+    } else {
+      if (activeProgramme !== "ALL") params.set("programme", activeProgramme);
+      if (activePaperType) params.set("type", activePaperType);
+      if (activeStream) params.set("department", activeStream);
+      if (activeYear) params.set("year", String(activeYear));
+      if (activeSemester) params.set("semester", activeSemester);
+      if (activeUniversity) params.set("university", activeUniversity);
     }
-
-    if (debouncedSearch.trim()) {
-      const q = normalizeSearch(debouncedSearch);
-      list = list.filter(
-        (p) =>
-          normalizeSearch(p.title ?? "").includes(q) ||
-          normalizeSearch(p.course_code ?? "").includes(q) ||
-          normalizeSearch(p.course_name).includes(q),
-      );
+    if (sortKey !== "newest") params.set("sort", sortKey);
+    if (page > 1) params.set("page", String(page));
+    const qs = params.toString();
+    if (initialQueryRef.current === null) {
+      initialQueryRef.current = qs;
+      return;
     }
+    if (qs === initialQueryRef.current) return;
+    const controller = new AbortController();
+    setLoadingResults(true);
+    fetch(`/api/browse${qs ? `?${qs}` : ""}`, { signal: controller.signal })
+      .then(async (res) => {
+        if (!res.ok) throw new Error(`browse ${res.status}`);
+        return (await res.json()) as {
+          papers: Paper[];
+          total: number;
+          page: number;
+        };
+      })
+      .then((data) => {
+        setPapers(data.papers);
+        setTotal(data.total);
+        if (data.page !== page) setPage(data.page);
+      })
+      .catch((err) => {
+        if ((err as Error).name !== "AbortError") {
+          console.error("[browse] slice fetch failed:", err);
+        }
+      })
+      .finally(() => {
+        if (!controller.signal.aborted) setLoadingResults(false);
+      });
+    return () => controller.abort();
+  }, [debouncedSearch, activeProgramme, activePaperType, activeStream, activeYear, activeSemester, activeUniversity, sortKey, myCoursesActive, coursePrefs, page]);
 
-    if (!myCoursesActive && activeProgramme !== "ALL") {
-      list = list.filter((p) => getProgramme(p) === activeProgramme);
-    }
-
-    if (!myCoursesActive && activePaperType) {
-      list = list.filter((p) => p.paper_type === activePaperType);
-    }
-
-    if (!myCoursesActive && activeStream) {
-      list = list.filter(
-        (p) =>
-          p.department.toUpperCase().includes(activeStream) ||
-          p.course_name.toUpperCase().includes(activeStream),
-      );
-    }
-
-    if (!myCoursesActive && activeYear) {
-      list = list.filter((p) => p.year === activeYear);
-    }
-
-    if (!myCoursesActive && activeSemester) {
-      list = list.filter((p) => p.semester === activeSemester);
-    }
-
-    if (!myCoursesActive && activeUniversity) {
-      list = list.filter((p) => p.institute === activeUniversity);
-    }
-
-    switch (sortKey) {
-      case "newest":
-        list = [...list].sort(
-          (a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime(),
-        );
-        break;
-      case "oldest":
-        list = [...list].sort(
-          (a, b) => new Date(a.created_at).getTime() - new Date(b.created_at).getTime(),
-        );
-        break;
-      case "title_asc":
-        list = [...list].sort((a, b) => a.title.localeCompare(b.title));
-        break;
-      case "title_desc":
-        list = [...list].sort((a, b) => b.title.localeCompare(a.title));
-        break;
-    }
-
-    return list;
-  }, [initialPapers, hiddenIds, debouncedSearch, activeProgramme, activePaperType, activeStream, activeYear, activeSemester, activeUniversity, sortKey, myCoursesActive, coursePrefs]);
-
-  // Pagination — slice the filtered list into pages.
-  const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+  const visibleTotal = Math.max(0, total - hiddenIds.size);
+  const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
   const safePage = Math.min(page, totalPages);
-  const paged = filtered.slice((safePage - 1) * PAGE_SIZE, safePage * PAGE_SIZE);
-  const pageStart = filtered.length === 0 ? 0 : (safePage - 1) * PAGE_SIZE + 1;
-  const pageEnd = Math.min(safePage * PAGE_SIZE, filtered.length);
+  const paged = papers.filter((p) => !hiddenIds.has(p.id));
+  const pageStart = visibleTotal === 0 ? 0 : (safePage - 1) * PAGE_SIZE + 1;
+  const pageEnd = Math.min(safePage * PAGE_SIZE, visibleTotal);
 
   /** Compact page-number list: 1 … window … N */
   const pageNumbers = useMemo(() => {
@@ -691,9 +689,11 @@ export default function BrowseClient({
           so a student sees the filters worked without scrolling. */}
       <div className="mt-6 flex items-center justify-between gap-3">
         <p className="text-sm font-bold text-on-surface">
-          {filtered.length === 0
-            ? "Showing 0 papers"
-            : `Showing ${pageStart}–${pageEnd} of ${filtered.length} paper${filtered.length !== 1 ? "s" : ""}`}
+          {loadingResults
+            ? "Loading papers…"
+            : visibleTotal === 0
+              ? "Showing 0 papers"
+              : `Showing ${pageStart}–${pageEnd} of ${visibleTotal} paper${visibleTotal !== 1 ? "s" : ""}`}
         </p>
         {hasActiveFilters && (
           <button
@@ -711,7 +711,7 @@ export default function BrowseClient({
       {showSkeleton ? (
         <SkeletonGrid count={6} />
       ) : paged.length > 0 ? (
-        <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className={`mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 ${loadingResults ? "opacity-50 pointer-events-none" : ""}`}>
           {paged.map((p) => (
             <div key={p.id} className="relative group">
               <PaperCard paper={p} />
