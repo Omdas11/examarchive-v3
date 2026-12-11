@@ -111,8 +111,45 @@ function cacheKeyRequest(request) {
   return new Request(request.url, { method: "GET" });
 }
 
+/**
+ * Public notice PDFs: GET /files/notices/<name>.pdf streams the R2
+ * object notices/<name>.pdf from the PAPERS bucket. Notices are
+ * public documents (official AUS/HGC PDFs), so no auth/Turnstile
+ * gate — the link is meant to be shared (WhatsApp channel etc.).
+ * Filename is strictly validated; only the notices/ prefix is
+ * reachable through here, never papers/.
+ */
+async function serveNoticeFile(request, env) {
+  const { pathname } = new URL(request.url);
+  const name = pathname.slice("/files/notices/".length);
+  if (!/^[A-Za-z0-9][A-Za-z0-9._-]*\.pdf$/.test(name) || name.includes("..")) {
+    return new Response("Not found", { status: 404 });
+  }
+  const object = await env.PAPERS.get(`notices/${name}`);
+  if (!object) {
+    return new Response("Not found", { status: 404 });
+  }
+  const headers = new Headers();
+  headers.set("Content-Type", "application/pdf");
+  headers.set("Content-Disposition", `inline; filename="${name}"`);
+  headers.set("Cache-Control", "public, max-age=86400");
+  if (object.size) headers.set("Content-Length", String(object.size));
+  if (object.httpEtag) headers.set("ETag", object.httpEtag);
+  return new Response(request.method === "HEAD" ? null : object.body, {
+    headers,
+  });
+}
+
 export default {
   async fetch(request, env, ctx) {
+    // Public notice PDFs straight from R2 (see serveNoticeFile).
+    if (
+      (request.method === "GET" || request.method === "HEAD") &&
+      new URL(request.url).pathname.startsWith("/files/notices/")
+    ) {
+      return serveNoticeFile(request, env);
+    }
+
     // Only guest HTML navigations go through the cache at all.
     if (!isGuestHtmlRequest(request)) {
       return generatedWorker.fetch(request, env, ctx);
