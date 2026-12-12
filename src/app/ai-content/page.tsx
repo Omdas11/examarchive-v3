@@ -1,16 +1,15 @@
 import { getServerUser } from "@/lib/auth-cf";
-import { getAiAccessStatus } from "@/lib/ai-access";
+import { hasAiNotesAccess } from "@/lib/ai-access";
 import { AI_NOTES_MAINTENANCE } from "@/lib/site-flags";
 import type { Metadata } from "next";
 import MainLayout from "@/components/layout/MainLayout";
 import { APP_SIDEBAR_ITEMS } from "@/components/layout/appSidebarItems";
-import AiNotesRequestAccess from "@/components/AiNotesRequestAccess";
 import AIContentClient from "./AIContentClient";
 
 export const metadata: Metadata = {
   title: "AI Notes",
   description:
-    "Generate AI-powered study notes or a solved question paper as a PDF — 5 Tickets per paper, grounded on your syllabus and past-year questions.",
+    "AI Notes is an experimental, supporter-exclusive feature in early access, launching 1 Jan 2027. Papers and syllabus stay free for everyone.",
   keywords: [
     "AI study notes",
     "exam revision generator",
@@ -33,15 +32,11 @@ export default async function AIContentPage() {
   const userName = user ? user.name || user.username || "Scholar" : "";
   const userInitials = userName ? userName.slice(0, 2).toUpperCase() : "";
   const isFounder = user?.role === "founder";
-  // Maintenance gate — independent of the approval gate below. While the
-  // flag is on, everyone except the founder sees the notice. When the
-  // deploy agent flips the flag off, approved users get the form and
-  // unapproved users still get Request Access.
+  // Maintenance gate — independent of the supporter gate below.
   const underMaintenance = AI_NOTES_MAINTENANCE && !isFounder;
-  // Approval gate — independent of maintenance. getAiAccessStatus returns
-  // 'approved' for the founder, so the founder always reaches the form.
-  const access = !underMaintenance && user ? await getAiAccessStatus(user) : "none";
-  const canGenerate = !!user && access === "approved";
+  // Supporter gate (2026-12-12): generation is for Supporters plus
+  // founder/admin. Early access now, launching 1 Jan 2027.
+  const canGenerate = !underMaintenance && !!user && (await hasAiNotesAccess(user));
 
   return (
     <MainLayout
@@ -71,25 +66,47 @@ export default async function AIContentPage() {
             content, so the notes match your actual exams. Check back soon.
           </p>
         </div>
-      ) : !user ? (
-        <div className="mx-auto max-w-2xl rounded-2xl border border-amber-500/40 bg-amber-500/10 p-5">
-          <p className="text-sm font-semibold text-amber-800 dark:text-amber-200">
-            Sign in to use AI Notes
-          </p>
-          <p className="mt-1 text-sm text-on-surface-variant">
-            You need a free ExamArchive account to generate notes — 5 Tickets
-            per paper, grounded on your syllabus and past-year questions.
-          </p>
-          <a
-            href="/login?redirect=/ai-content"
-            className="btn-primary mt-3 inline-flex items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold"
-          >
-            Sign in with Google
-          </a>
-        </div>
       ) : !canGenerate ? (
-        <div className="mx-auto max-w-2xl">
-          <AiNotesRequestAccess initialStatus={access} isLoggedIn />
+        <div className="mx-auto max-w-2xl rounded-2xl border border-amber-500/40 bg-amber-500/10 p-6">
+          <p className="text-xs font-bold uppercase tracking-wide text-amber-800 dark:text-amber-200">
+            Supporter exclusive · Experimental · Early access
+          </p>
+          <h2 className="mt-2 text-xl font-bold">
+            AI Notes is for Supporters — launching 1 Jan 2027
+          </h2>
+          <p className="mt-2 text-sm text-on-surface-variant">
+            Generate exam-ready notes or a solved past-year paper as a PDF,
+            grounded on your syllabus and the real question papers. AI Notes
+            is an experimental feature in early access for Supporters, ahead
+            of its 1 Jan 2027 launch.
+          </p>
+          <p className="mt-2 text-sm text-on-surface-variant">
+            Question papers and the syllabus stay free for everyone, always.
+            Support ExamArchive to unlock AI Notes early and keep the site
+            free for students.
+          </p>
+          <div className="mt-4 flex flex-wrap gap-2">
+            <a
+              href="/store"
+              className="btn-primary inline-flex items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold"
+            >
+              Become a Supporter — Rs 29/month
+            </a>
+            <a
+              href="/maintenance-cost"
+              className="inline-flex items-center justify-center gap-2 rounded-xl border border-outline-variant/40 px-5 py-2.5 text-sm font-semibold"
+            >
+              Support ExamArchive
+            </a>
+            {!user ? (
+              <a
+                href="/login?redirect=/ai-content"
+                className="inline-flex items-center justify-center gap-2 rounded-xl border border-outline-variant/40 px-5 py-2.5 text-sm font-semibold"
+              >
+                Sign in
+              </a>
+            ) : null}
+          </div>
         </div>
       ) : (
         <AIContentClient isLoggedIn />

@@ -12,7 +12,7 @@
  *   ('pending' | 'approved' | 'denied'), decided_at INTEGER (nullable).
  */
 import { getD1 } from "./d1";
-import { isFounder } from "./roles";
+import { isAdmin, isFounder } from "./roles";
 import type { UserProfile } from "@/types";
 
 /**
@@ -99,6 +99,31 @@ export async function getAiAccessStatus(
   } catch {
     // Table not created yet or D1 down: treat as no request.
     return "none";
+  }
+}
+
+/**
+ * AI Notes supporter gate (2026-12-12): generation is exclusive to
+ * Supporters (active Rs 29/month pass), plus founder/admin. This
+ * replaces the manual Request Access approval as the generation gate;
+ * the request table/admin page remain as history only. Early access
+ * framing, public launch 1 Jan 2027 — supporters generate now.
+ */
+export async function hasAiNotesAccess(user: UserProfile): Promise<boolean> {
+  if (user.id === FOUNDER_USER_ID || isFounder(user.role) || isAdmin(user.role)) {
+    return true;
+  }
+  try {
+    const db = await getD1();
+    const row = await db
+      .prepare(
+        "SELECT id FROM user_passes WHERE user_id = ? AND pass_id = 'supporter' AND status = 'active' AND expires_at > ? LIMIT 1",
+      )
+      .bind(user.id, Date.now())
+      .first<{ id: string }>();
+    return !!row;
+  } catch {
+    return false;
   }
 }
 

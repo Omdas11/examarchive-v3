@@ -8,7 +8,7 @@ import { MAX_SUPPORT_RUPEES, MIN_SUPPORT_RUPEES } from "@/lib/support";
  * POST /api/support/create-order — start a support payment.
  * Body: { amountRupees: number, donorName?: string }
  * Guests may donate; logged-in users get their id recorded.
- * Minimum ₹20, maximum ₹10,000 — enforced here, not just in the UI.
+ * Minimum Rs 50, maximum Rs 10,000 — enforced here, not just in the UI.
  * Returns { keyId, orderId, amount, currency } for Razorpay Checkout.
  * Fails with 503 until RAZORPAY_KEY_ID / RAZORPAY_KEY_SECRET are set as
  * Worker secrets in the Cloudflare dashboard.

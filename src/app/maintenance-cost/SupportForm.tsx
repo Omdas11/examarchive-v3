@@ -9,10 +9,10 @@ declare global {
   }
 }
 
-const QUICK_AMOUNTS = [20, 50, 100, 200];
+const QUICK_AMOUNTS = [50, 100, 200, 500];
 
 /**
- * Support form: amount (min Rs 20) + optional name → Razorpay Checkout.
+ * Support form: amount (min Rs 50) + optional name → Razorpay Checkout.
  * No login required. After a successful payment the progress numbers
  * refresh from /api/support/stats.
  */

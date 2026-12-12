@@ -323,9 +323,6 @@ export default function AIContentClient({
             failureMessage = data.error;
           }
           code = data?.code ?? "";
-          if (code === "INSUFFICIENT_TICKETS") {
-            failureMessage += " Get more Tickets from the Shop.";
-          }
         } catch {
           // Keep the default message.
         }
@@ -350,10 +347,7 @@ export default function AIContentClient({
       const modelNote = downloaded.model
         ? ` Model: ${modelLabel(downloaded.model)}.`
         : "";
-      const successMessage =
-        downloaded.ticketsCharged > 0
-          ? `Your PDF downloaded (${downloaded.ticketsCharged} Tickets used).${modelNote}`
-          : `Your PDF downloaded — no Tickets charged.${modelNote}`;
+      const successMessage = `Your PDF downloaded.${modelNote}`;
       setGenerationStatus({ tone: "success", message: successMessage });
       showToast(successMessage, "success");
     } catch (err) {
@@ -423,17 +417,13 @@ export default function AIContentClient({
             improve it. Check every answer against your syllabus.
           </p>
           <div className="mt-3 inline-flex flex-wrap items-center gap-2 rounded-[var(--radius-sm)] bg-primary/10 px-3 py-1 text-xs font-semibold text-primary">
-            <span>
-              {typeof tickets === "number" ? `${tickets} Tickets` : "Tickets…"}
-            </span>
+            <span>Supporter exclusive</span>
             <span aria-hidden="true">·</span>
-            <span>Notes {status?.costs.notes ?? 5} Tickets</span>
+            <span>Experimental early access</span>
             <span aria-hidden="true">·</span>
-            <span>
-              Notes + past-year questions {status?.costs.notesWithQuestions ?? 8} Tickets
-            </span>
+            <span>Launching 1 Jan 2027</span>
             <span aria-hidden="true">·</span>
-            <span>Solved paper {status?.costs.solved ?? 5} Tickets</span>
+            <span>Included with Supporter</span>
           </div>
           {onCooldown ? (
             <p className="mt-2 text-xs font-semibold text-amber-800 dark:text-amber-200">
@@ -452,8 +442,8 @@ export default function AIContentClient({
               Sign in to use AI Notes
             </p>
             <p className="mt-1 text-sm text-on-surface-variant">
-              You need a free ExamArchive account to generate notes — 5 Tickets
-              per paper.
+              AI Notes is for Supporters. Sign in, then become a Supporter
+              to generate notes in early access.
             </p>
             <a
               href="/login?redirect=/ai-content"
@@ -675,7 +665,7 @@ export default function AIContentClient({
                   disabled={generating || !isLoggedIn}
                 />
                 <span>
-                  Include past-year questions (+{status?.costs.questionsExtra ?? 3} Tickets)
+                  Include past-year questions
                   <span className="block text-xs text-on-surface-variant">
                     Adds the paper&apos;s real past-year questions into the notes, with
                     answer pointers. Only papers with a verified past-year paper can
@@ -694,21 +684,7 @@ export default function AIContentClient({
 
           <div className="mt-4 space-y-3">
             <p className="text-sm" aria-live="polite">
-              Cost: <strong>{cost} Tickets</strong>
-              {typeof tickets === "number" ? (
-                <>
-                  {" "}· your balance: <strong>{tickets} Tickets</strong>
-                  {tickets < cost && !status?.isFounder ? (
-                    <>
-                      {" "}—{" "}
-                      <a href="/shop" className="font-semibold text-primary underline">
-                        get more Tickets
-                      </a>
-                    </>
-                  ) : null}
-                </>
-              ) : null}
-              {status?.isFounder ? " · founder — free" : ""}
+              Included with your Supporter access — no per-generation charge.
             </p>
             <button
               onClick={() => void generate()}
@@ -726,9 +702,9 @@ export default function AIContentClient({
               ) : onCooldown ? (
                 `Wait ${status?.cooldown.remainingMinutes ?? 1} min for a new generation`
               ) : kind === "solved" ? (
-                `Generate solved paper — ${cost} Tickets`
+                "Generate solved paper"
               ) : (
-                `Generate AI Notes PDF — ${cost} Tickets`
+                "Generate AI Notes PDF"
               )}
             </button>
             {lastGeneration?.downloadUrl ? (
@@ -753,14 +729,13 @@ export default function AIContentClient({
                 >
                   {remakingId === lastGeneration.id
                     ? "Remaking…"
-                    : "Remake this PDF (first 2 remakes free)"}
+                    : "Remake this PDF"}
                 </button>
               </div>
             ) : null}
             <p className="text-xs text-on-surface-variant">
-              First 2 remakes of a generation are free; the 3rd remake onwards
-              costs {status?.costs.remake ?? 2} Tickets each. Remakes never trigger
-              the 30-minute cooldown. A failed generation is refunded in full.
+              Remakes are included for Supporters and never trigger the
+              30-minute cooldown.
             </p>
           </div>
           {generationStatus ? (
@@ -803,7 +778,7 @@ export default function AIContentClient({
                         {g.kind === "solved" ? "Solved paper" : "Notes"} — {g.paperCode}
                       </p>
                       <p className="text-xs text-on-surface-variant">
-                        {formatWhen(g.createdAt)} · {g.ticketsSpent} Tickets
+                        {formatWhen(g.createdAt)}
                         {g.model ? ` · ${modelLabel(g.model)}` : ""}
                         {g.requestedModel && g.model && g.requestedModel !== g.model
                           ? ` (picked ${modelLabel(g.requestedModel)})`
@@ -828,9 +803,7 @@ export default function AIContentClient({
                     >
                       {remakingId === g.id
                         ? "Remaking…"
-                        : freeLeft > 0
-                          ? `Remake (free, ${freeLeft} left)`
-                          : `Remake (${remakeCost} Tickets)`}
+                        : "Remake"}
                     </button>
                   </li>
                 );

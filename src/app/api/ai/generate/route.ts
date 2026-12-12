@@ -31,7 +31,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { getServerUser } from "@/lib/auth-cf";
 import { getD1 } from "@/lib/d1";
-import { getAiAccessStatus } from "@/lib/ai-access";
+import { hasAiNotesAccess } from "@/lib/ai-access";
 import { getTicketBalance, recordTicketTx } from "@/lib/tickets";
 import {
   FREE_REMAKE_COUNT,
@@ -113,16 +113,14 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: "Invalid request body." }, { status: 400 });
   }
 
-  // ── Approval gate (founder bypasses: getAiAccessStatus returns
-  // 'approved' for the founder) ─────────────────────────────────────────
-  const access = await getAiAccessStatus(user);
-  if (access !== "approved") {
+  // ── Supporter gate (2026-12-12): Supporters + founder/admin only.
+  // Enforced server-side, not just hidden UI. ────────────────────────
+  if (!(await hasAiNotesAccess(user))) {
     return NextResponse.json(
       {
         error:
-          "AI Notes needs approval first. Request access from the AI Notes page and wait for an admin to approve it.",
-        code: "ACCESS_NOT_APPROVED",
-        access,
+          "AI Notes is a supporter-exclusive feature in early access, launching 1 Jan 2027. Become a Supporter to generate notes.",
+        code: "SUPPORTER_ONLY",
       },
       { status: 403 },
     );
@@ -209,11 +207,8 @@ export async function POST(request: NextRequest) {
   }
 
   // ── Pricing + balance check ───────────────────────────────────────────
-  const cost = isFounder
-    ? 0
-    : kind === "solved"
-      ? SOLVED_TICKETS
-      : NOTES_TICKETS + (includeQuestions ? QUESTIONS_EXTRA_TICKETS : 0);
+  // Tickets stopped 2026-12-12: generation is included for Supporters.
+  const cost = 0;
   const reason =
     kind === "solved"
       ? "solved_paper"
@@ -407,9 +402,8 @@ export async function GET() {
   }
 
   const db = await getD1();
-  const [access, balance, cooldownMs, recent] = await Promise.all([
-    getAiAccessStatus(user),
-    getTicketBalance(user.id).catch(() => 0),
+  const [canAccess, cooldownMs, recent] = await Promise.all([
+    hasAiNotesAccess(user),
     getCooldownRemainingMs(db, user.id),
     getRecentGenerations(db, user.id, 10),
   ]);
@@ -427,15 +421,15 @@ export async function GET() {
   }
 
   return NextResponse.json({
-    access,
+    access: canAccess ? "supporter" : "none",
     isFounder: user.role === "founder",
-    tickets: balance,
+    tickets: 0,
     costs: {
-      notes: NOTES_TICKETS,
-      questionsExtra: QUESTIONS_EXTRA_TICKETS,
-      notesWithQuestions: NOTES_TICKETS + QUESTIONS_EXTRA_TICKETS,
-      solved: SOLVED_TICKETS,
-      remake: REMAKE_TICKETS,
+      notes: 0,
+      questionsExtra: 0,
+      notesWithQuestions: 0,
+      solved: 0,
+      remake: 0,
       freeRemakes: FREE_REMAKE_COUNT,
     },
     cooldown: {

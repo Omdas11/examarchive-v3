@@ -50,8 +50,9 @@ export default async function AdminAiAccessPage() {
         <div className="mb-6">
           <h1 className="text-2xl font-bold">AI Notes access requests</h1>
           <p className="mt-1 text-sm" style={{ color: "var(--color-text-muted)" }}>
-            Approve or deny requests for AI Notes access. Approving lets the
-            user generate notes with Tickets (5 per paper&apos;s notes).
+            Historical record only. Since 12 Dec 2026 AI Notes generation
+            is supporter-exclusive (early access, launching 1 Jan 2027);
+            approving a request here no longer grants generation.
             {pendingCount > 0
               ? ` ${pendingCount} request${pendingCount !== 1 ? "s are" : " is"} waiting for a decision.`
               : " No requests are waiting for a decision."}

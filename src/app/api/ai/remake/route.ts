@@ -25,7 +25,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { getServerUser } from "@/lib/auth-cf";
 import { getD1 } from "@/lib/d1";
-import { getAiAccessStatus } from "@/lib/ai-access";
+import { hasAiNotesAccess } from "@/lib/ai-access";
 import { getTicketBalance, recordTicketTx } from "@/lib/tickets";
 import {
   FREE_REMAKE_COUNT,
@@ -77,13 +77,12 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: "generationId is required." }, { status: 400 });
   }
 
-  const access = await getAiAccessStatus(user);
-  if (access !== "approved") {
+  if (!(await hasAiNotesAccess(user))) {
     return NextResponse.json(
       {
-        error: "AI Notes needs approval first.",
-        code: "ACCESS_NOT_APPROVED",
-        access,
+        error:
+          "AI Notes is a supporter-exclusive feature in early access, launching 1 Jan 2027.",
+        code: "SUPPORTER_ONLY",
       },
       { status: 403 },
     );
@@ -109,7 +108,8 @@ export async function POST(request: NextRequest) {
   }
 
   const freeRemakesLeft = Math.max(0, FREE_REMAKE_COUNT - parent.remake_count);
-  const cost = isFounder ? 0 : freeRemakesLeft > 0 ? 0 : REMAKE_TICKETS;
+  // Tickets stopped 2026-12-12: remakes included for Supporters.
+  const cost = 0;
   if (cost > 0) {
     const balance = await getTicketBalance(user.id);
     if (balance < cost) {
