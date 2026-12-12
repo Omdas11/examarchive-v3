@@ -1,6 +1,9 @@
 import type { MetadataRoute } from "next";
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.examarchive.dev";
+// Canonical host is the apex: OAuth callbacks are registered on
+// examarchive.dev, so www 301s here (worker.js). Hardcoded so a stale
+// NEXT_PUBLIC_SITE_URL env var cannot point robots at www again.
+const SITE_URL = "https://examarchive.dev";
 
 /**
  * Generates /robots.txt via the Next.js Metadata API.

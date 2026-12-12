@@ -11,6 +11,11 @@ export const metadata: Metadata = {
   alternates: { canonical: "/notices" },
 };
 
+/** Server-side slice, same 24/page pattern as Browse. The full list
+ *  made this page 156 KB; one page of notices is a fraction of that,
+ *  and ?page=N links are crawlable so older notices stay indexable. */
+const PAGE_SIZE = 24;
+
 const CATEGORY_LABELS: Record<string, string> = {
   exam: "Exam",
   results: "Results",
@@ -36,7 +41,12 @@ function formatDate(iso: string | null): string {
   return `${d} ${MONTHS[m - 1]} ${y}`;
 }
 
-export default async function NoticesPage() {
+export default async function NoticesPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ page?: string }>;
+}) {
+  const { page: pageParam } = await searchParams;
   const user = await getServerUser();
   const userName = user ? user.name || user.username || "Scholar" : "";
   const userInitials = userName ? userName.slice(0, 2).toUpperCase() : "";
@@ -50,6 +60,15 @@ export default async function NoticesPage() {
 
   const ausCount = notices.filter((n) => n.source === "AUS").length;
   const hgcCount = notices.filter((n) => n.source === "HGC").length;
+
+  const totalPages = Math.max(1, Math.ceil(notices.length / PAGE_SIZE));
+  const page = Math.min(
+    totalPages,
+    Math.max(1, Number.parseInt(pageParam ?? "1", 10) || 1),
+  );
+  const pageNotices = notices.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
+  const rangeStart = notices.length === 0 ? 0 : (page - 1) * PAGE_SIZE + 1;
+  const rangeEnd = (page - 1) * PAGE_SIZE + pageNotices.length;
 
   return (
     <MainLayout
@@ -102,7 +121,7 @@ export default async function NoticesPage() {
               soon as the university or college publishes them.
             </p>
           )}
-          {notices.map((notice) => {
+          {pageNotices.map((notice) => {
             const cat = notice.category ?? "college";
             const catStyle = CATEGORY_COLORS[cat] ?? CATEGORY_COLORS.college;
             const isAus = notice.source === "AUS";
@@ -176,6 +195,60 @@ export default async function NoticesPage() {
             );
           })}
         </div>
+
+        {totalPages > 1 && (
+          <nav
+            className="mt-6 flex flex-wrap items-center gap-2"
+            aria-label="Notices pages"
+          >
+            <span
+              className="mr-2 text-xs"
+              style={{ color: "var(--color-text-muted)" }}
+            >
+              Showing {rangeStart}–{rangeEnd} of {notices.length}
+            </span>
+            {page > 1 && (
+              <a
+                href={page === 2 ? "/notices" : `/notices?page=${page - 1}`}
+                className="rounded-lg border px-3 py-1.5 text-sm font-semibold no-underline"
+                style={{
+                  borderColor: "var(--color-border)",
+                  color: "var(--color-text)",
+                }}
+              >
+                ← Previous
+              </a>
+            )}
+            {Array.from({ length: totalPages }, (_, i) => i + 1).map((p) => (
+              <a
+                key={p}
+                href={p === 1 ? "/notices" : `/notices?page=${p}`}
+                aria-current={p === page ? "page" : undefined}
+                className="rounded-lg border px-3 py-1.5 text-sm font-semibold no-underline"
+                style={{
+                  borderColor:
+                    p === page ? "#047857" : "var(--color-border)",
+                  background: p === page ? "#047857" : "transparent",
+                  color: p === page ? "#fff" : "var(--color-text)",
+                }}
+              >
+                {p}
+              </a>
+            ))}
+            {page < totalPages && (
+              <a
+                href={`/notices?page=${page + 1}`}
+                className="rounded-lg border px-3 py-1.5 text-sm font-semibold no-underline"
+                style={{
+                  borderColor: "var(--color-border)",
+                  color: "var(--color-text)",
+                }}
+              >
+                Next →
+              </a>
+            )}
+          </nav>
+        )}
 
         <p className="mt-6 text-xs leading-relaxed" style={{ color: "var(--color-text-muted)" }}>
           Notices are copied from the official Assam University examination

@@ -23,7 +23,7 @@ import { SYLLABUS_DEPARTMENTS, syllabusDeptForSubjectValue } from "@/lib/syllabu
 import { SYLLABUS_DISABLED } from "@/lib/site-flags";
 import SyllabusUnavailable from "@/components/SyllabusUnavailable";
 
-const SITE_URL = "https://www.examarchive.dev";
+const SITE_URL = "https://examarchive.dev";
 
 interface PaperSummary {
   code: string;

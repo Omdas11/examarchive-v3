@@ -28,7 +28,7 @@ import {
   syllabusDeptSlugForPaperCode,
 } from "@/lib/syllabus-departments";
 
-const SITE_URL = "https://www.examarchive.dev";
+const SITE_URL = "https://examarchive.dev";
 
 interface PageProps {
   params: Promise<{ department: string; paper_code: string }>;

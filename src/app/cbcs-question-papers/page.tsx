@@ -8,7 +8,7 @@ import { toPaper } from "@/types";
 import { getProgramme } from "@/lib/programme";
 import PaperCard from "@/components/PaperCard";
 
-const SITE_URL = "https://www.examarchive.dev";
+const SITE_URL = "https://examarchive.dev";
 
 export const metadata: Metadata = {
   title: "CBCS Question Papers — Assam University Past Papers (Free PDF)",

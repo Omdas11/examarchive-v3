@@ -7,7 +7,7 @@ import { getAllApprovedPapers } from "@/lib/papers-cache";
 import { toPaper } from "@/types";
 import PaperCard from "@/components/PaperCard";
 
-const SITE_URL = "https://www.examarchive.dev";
+const SITE_URL = "https://examarchive.dev";
 
 export const metadata: Metadata = {
   title: "FYUG Question Papers — Assam University Past Papers (Free PDF Download)",

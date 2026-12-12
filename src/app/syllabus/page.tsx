@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     title: "Syllabus Library | ExamArchive",
     description:
       "Assam University FYUG syllabus by department — 13 departments, 500+ papers, unit-wise content and free PDF downloads.",
-    url: "https://www.examarchive.dev/syllabus",
+    url: "https://examarchive.dev/syllabus",
     type: "website",
   },
 };

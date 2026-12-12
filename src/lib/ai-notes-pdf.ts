@@ -247,7 +247,7 @@ export function buildAiNotesPdfHtml(args: {
          <div class="cover-meta">${coverDetails}</div>
        </section>`
     : "";
-  const thankYouHtml = `<p class="thank-you-inline">Thank you for learning with ExamArchive. Your PDF was generated successfully. <a href="https://www.examarchive.dev" target="_blank" rel="noopener noreferrer">Visit ExamArchive homepage</a>.</p>`;
+  const thankYouHtml = `<p class="thank-you-inline">Thank you for learning with ExamArchive. Your PDF was generated successfully. <a href="https://examarchive.dev" target="_blank" rel="noopener noreferrer">Visit ExamArchive homepage</a>.</p>`;
   return `<!DOCTYPE html>
 <html lang="en">
 <head>

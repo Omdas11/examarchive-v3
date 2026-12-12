@@ -44,10 +44,10 @@ describe("paper route generateMetadata", () => {
     });
 
     expect(metadata.openGraph?.url).toBe(
-      "https://www.examarchive.dev/paper/paper-1",
+      "https://examarchive.dev/paper/paper-1",
     );
     expect(metadata.twitter?.images).toEqual([
-      "https://www.examarchive.dev/branding/logo.png",
+      "https://examarchive.dev/branding/logo.png",
     ]);
   });
 

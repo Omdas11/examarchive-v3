@@ -36,7 +36,7 @@ export const metadata: Metadata = {
     title: "ExamArchive – Free FYUGP Past Papers & Syllabi · Haflong Government College",
     description:
       "Free verified question papers, syllabi & study resources for Haflong Government College FYUGP (Assam University) students. Community-driven, verified archive.",
-    url: "https://www.examarchive.dev",
+    url: "https://examarchive.dev",
     siteName: "ExamArchive",
     type: "website",
   },

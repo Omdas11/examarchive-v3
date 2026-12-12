@@ -111,23 +111,38 @@ export default function CaptchaSyllabusDownloadButton({
       }
       setBusy(true);
       setError(null);
+      // Same fix as the paper download button (10 Dec): the
+      // verification POST must never hang forever — under CPU
+      // pressure a stuck request left the modal on "Verifying…"
+      // with no error and no retry. Abort after 20s; the abort
+      // covers the PDF fetch too.
+      const controller = new AbortController();
+      const timeoutId = window.setTimeout(() => controller.abort(), 20000);
       try {
         const res = await fetch("/api/turnstile-syllabus", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ paperCode, subjectCode, turnstileToken }),
+          signal: controller.signal,
         });
-        const data = (await res.json()) as { url?: string; error?: string };
+        // Defensive parse: a 503 from the Worker is an HTML error
+        // page, not JSON — res.json() would throw a SyntaxError.
+        const text = await res.text();
+        let data: { url?: string; error?: string } = {};
+        try {
+          data = JSON.parse(text) as { url?: string; error?: string };
+        } catch {
+          data = {};
+        }
         if (!res.ok || !data.url) {
           throw new Error(data.error || "Verification failed. Please try again.");
         }
-        closeChallenge();
         // The table route now requires a login, so fetch the signed URL
         // first: a guest (or an expired session) gets a 401, which shows
         // a login prompt here. A blind anchor click would instead land
         // the browser on a raw 401 JSON page. On success, download the
         // bytes we already fetched instead of requesting the PDF twice.
-        const pdfRes = await fetch(data.url);
+        const pdfRes = await fetch(data.url, { signal: controller.signal });
         if (pdfRes.status === 401) {
           setLoginRequired(true);
           setError("Please log in to download the syllabus PDF.");
@@ -149,10 +164,18 @@ export default function CaptchaSyllabusDownloadButton({
         document.body.appendChild(a);
         a.click();
         a.remove();
+        closeChallenge();
         window.setTimeout(() => URL.revokeObjectURL(blobUrl), 5000);
       } catch (e) {
+        // Modal stays open on failure so the error is visible and
+        // the reset widget lets the user retry immediately.
+        setShowChallenge(true);
         setError(
-          e instanceof Error ? e.message : "Something went wrong. Please try again.",
+          e instanceof DOMException && e.name === "AbortError"
+            ? "Verification timed out. Please try again."
+            : e instanceof Error
+              ? e.message
+              : "Something went wrong. Please try again.",
         );
         if (widgetIdRef.current && window.turnstile) {
           try {
@@ -162,6 +185,7 @@ export default function CaptchaSyllabusDownloadButton({
           }
         }
       } finally {
+        window.clearTimeout(timeoutId);
         setBusy(false);
       }
     },

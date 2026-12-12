@@ -69,7 +69,7 @@ function getProviders(): OpenAIProviderConfig[] {
       model: process.env.OPENROUTER_MODEL || "meta-llama/llama-3.3-70b-instruct:free",
       keys: parseKeys(process.env.OPENROUTER_KEYS || process.env.OPENROUTER_API_KEY),
       headers: {
-        "HTTP-Referer": "https://www.examarchive.dev",
+        "HTTP-Referer": "https://examarchive.dev",
         "X-Title": "ExamArchive",
       },
     },

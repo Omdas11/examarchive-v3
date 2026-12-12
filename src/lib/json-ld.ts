@@ -1,6 +1,6 @@
 import type { Paper } from "@/types";
 
-const SITE_URL = "https://www.examarchive.dev";
+const SITE_URL = "https://examarchive.dev";
 
 export function buildPaperJsonLd(paper: Paper) {
   return {

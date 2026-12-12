@@ -9,7 +9,7 @@ import Breadcrumb from "@/components/Breadcrumb";
 import MainLayout from "@/components/layout/MainLayout";
 import { APP_SIDEBAR_ITEMS } from "@/components/layout/appSidebarItems";
 
-const SITE_URL = "https://www.examarchive.dev";
+const SITE_URL = "https://examarchive.dev";
 
 interface DeptInfo {
   slug: string;

@@ -142,6 +142,24 @@ async function serveNoticeFile(request, env) {
 
 export default {
   async fetch(request, env, ctx) {
+    // Canonical host: apex. Google/Discord OAuth callbacks are
+    // registered on examarchive.dev (see src/lib/google-oauth.ts), so
+    // www must redirect TO apex, not the reverse — an apex->www 301
+    // would bounce every OAuth callback through a redirect. Session
+    // cookie domain is .examarchive.dev, so signed-in www visitors
+    // stay signed in after the hop. 301 for GET/HEAD; 308 for other
+    // methods so POST bodies/methods are preserved. Done in the
+    // Worker (not a dashboard Redirect Rule) so it is versioned with
+    // the code and runs before the guest cache, whose key is the
+    // full URL — www pages are never cached or served.
+    const requestUrl = new URL(request.url);
+    if (requestUrl.hostname === "www.examarchive.dev") {
+      requestUrl.hostname = "examarchive.dev";
+      const status =
+        request.method === "GET" || request.method === "HEAD" ? 301 : 308;
+      return Response.redirect(requestUrl.toString(), status);
+    }
+
     // Public notice PDFs straight from R2 (see serveNoticeFile).
     if (
       (request.method === "GET" || request.method === "HEAD") &&

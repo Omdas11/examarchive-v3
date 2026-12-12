@@ -7,7 +7,7 @@ import {
 } from "@/lib/syllabus-departments";
 import { normalizePaperCode } from "@/lib/syllabus-table";
 
-const SITE_URL = "https://www.examarchive.dev";
+const SITE_URL = "https://examarchive.dev";
 
 // The sitemap itself is cached for a day: it only changes when papers are
 // added, which is rare. (It used to run two uncached full-table scans —

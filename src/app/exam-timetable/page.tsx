@@ -9,6 +9,7 @@ import {
 } from "@/lib/syllabus-table";
 import { syllabusDeptSlugForPaperCode } from "@/lib/syllabus-departments";
 import {
+  defaultExamDate,
   HGC_EXAM_DATES,
   HGC_EXAM_ITEMS,
 } from "@/lib/hgc-exam-timetable";
@@ -20,12 +21,32 @@ import ExamTimetableClient, {
   type TimetableLookupEntry,
 } from "./ExamTimetableClient";
 
-export const metadata: Metadata = {
-  title: "HGC Exam Timetable Nov-Dec 2026",
-  description:
-    "Haflong Government College exam timetable, 21 Nov – 22 Dec 2026 (FYUGP 1st / 3rd / 5th Semester & CBCS Arrear). Every slot shows whether its question paper is on ExamArchive, with links to past papers.",
-  alternates: { canonical: "/exam-timetable" },
-};
+/**
+ * Server-sliced by exam date (2026-12-12): the old page shipped all
+ * 267 slots + the full lookup + a subjects x dates grid in one
+ * 326 KB HTML document. Now each ?date=YYYY-MM-DD URL renders only
+ * that day's slots (default: today / next upcoming exam), date chips
+ * are crawlable links, and ?q= / ?filter= are server-side too.
+ */
+export async function generateMetadata({
+  searchParams,
+}: {
+  searchParams: Promise<{ date?: string; q?: string }>;
+}): Promise<Metadata> {
+  const { date, q } = await searchParams;
+  const validDate = HGC_EXAM_DATES.some((d) => d.iso === date) ? date : null;
+  return {
+    title: "HGC Exam Timetable Nov-Dec 2026",
+    description:
+      "Haflong Government College exam timetable, 21 Nov – 22 Dec 2026 (FYUGP 1st / 3rd / 5th Semester & CBCS Arrear). Every slot shows whether its question paper is on ExamArchive, with links to past papers.",
+    alternates: {
+      canonical: validDate
+        ? `/exam-timetable?date=${validDate}`
+        : "/exam-timetable",
+    },
+    ...(q ? { robots: { index: false, follow: true } } : {}),
+  };
+}
 
 /**
  * Bengali papers are stored under BNG* (e.g. BENDSM201T as BNGDSM201T)
@@ -47,8 +68,22 @@ function aliasVariants(normalizedCode: string): string[] {
   return variants;
 }
 
-export default async function ExamTimetablePage() {
+export default async function ExamTimetablePage({
+  searchParams,
+}: {
+  searchParams: Promise<{ date?: string; q?: string; filter?: string }>;
+}) {
+  const params = await searchParams;
   const user = await getServerUser();
+  const todayIso = new Date().toISOString().slice(0, 10);
+  const selectedDate = HGC_EXAM_DATES.some((d) => d.iso === params.date)
+    ? (params.date as string)
+    : defaultExamDate(todayIso);
+  const query = (params.q ?? "").trim().slice(0, 40);
+  const filter =
+    params.filter === "have" || params.filter === "missing"
+      ? params.filter
+      : "all";
 
   // Approved papers come from the 6-hour KV cache (timetable-papers.ts),
   // so a public page view costs ~0 D1 reads. Syllabus rows come from the
@@ -93,66 +128,38 @@ export default async function ExamTimetablePage() {
     syllabusByCode.set(key, list);
   }
 
-  const distinctCodes = [
-    ...new Set(
-      HGC_EXAM_ITEMS.map((item) => item.canonicalCode).filter(
-        (code): code is string => code !== null,
-      ),
-    ),
-  ];
-
-  const lookup: Record<string, TimetableLookupEntry> = {};
-  for (const code of distinctCodes) {
-    const papersByYear: Record<string, RelatedPaperLink[]> = {};
+  const papersForCode = (code: string): RelatedPaperLink[] => {
+    const seen = new Set<string>();
+    const out: RelatedPaperLink[] = [];
     for (const variant of aliasVariants(code)) {
       for (const paper of papersByCode.get(variant) ?? []) {
         if (paper.year < 2023 || paper.year > 2026) continue;
-        const yearKey = String(paper.year);
-        const list = papersByYear[yearKey] ?? [];
-        if (!list.some((p) => p.id === paper.id)) list.push(paper);
-        papersByYear[yearKey] = list;
+        if (seen.has(paper.id)) continue;
+        seen.add(paper.id);
+        out.push(paper);
       }
     }
-    for (const list of Object.values(papersByYear)) {
-      list.sort((a, b) => a.paperName.localeCompare(b.paperName));
-    }
+    return out;
+  };
 
-    const rows: typeof syllabusRows = [];
-    for (const variant of aliasVariants(code)) {
-      rows.push(...(syllabusByCode.get(variant) ?? []));
-    }
-    const syllabusUnits = dedupeSyllabusRowsByUnit(rows).length;
-    const deptSlug = syllabusDeptSlugForPaperCode(code);
-    lookup[code] = {
-      papersByYear,
-      syllabusUnits,
-      // Syllabus pages are disabled site-wide (503) until verified, so
-      // never link to them from the public page; the unit count is still
-      // shown as plain text.
-      syllabusHref:
-        !SYLLABUS_DISABLED && deptSlug && syllabusUnits > 0
-          ? `/syllabus/paper/${deptSlug}/${code}`
-          : null,
-    };
-  }
-
+  // Status for every slot (for summary + date-chip counts) without
+  // serialising the full lookup into the page.
   let have = 0;
   let missingByCode = 0;
   let labelOnly = 0;
+  const countsByDate: Record<string, { have: number; total: number }> = {};
   for (const item of HGC_EXAM_ITEMS) {
+    const c = countsByDate[item.date] ?? { have: 0, total: 0 };
+    c.total += 1;
     if (!item.canonicalCode) {
       labelOnly += 1;
-      continue;
+    } else if (papersForCode(item.canonicalCode).length > 0) {
+      have += 1;
+      c.have += 1;
+    } else {
+      missingByCode += 1;
     }
-    const entry = lookup[item.canonicalCode];
-    const count = entry
-      ? Object.values(entry.papersByYear).reduce(
-          (n, list) => n + list.length,
-          0,
-        )
-      : 0;
-    if (count > 0) have += 1;
-    else missingByCode += 1;
+    countsByDate[item.date] = c;
   }
   const summary: ExamTimetableSummary = {
     total: HGC_EXAM_ITEMS.length,
@@ -162,9 +169,57 @@ export default async function ExamTimetablePage() {
     labelOnly,
   };
 
+  // The slice actually rendered: search results across all dates, or
+  // the selected date's slots. Filter applied server-side.
+  const normalizedQuery = normalizePaperCode(query);
+  const slice = (
+    normalizedQuery
+      ? HGC_EXAM_ITEMS.filter(
+          (item) =>
+            normalizePaperCode(item.code).includes(normalizedQuery) ||
+            (item.canonicalCode ?? "").includes(normalizedQuery),
+        )
+      : HGC_EXAM_ITEMS.filter((item) => item.date === selectedDate)
+  ).filter((item) => {
+    if (filter === "all") return true;
+    if (!item.canonicalCode) return false;
+    const has = papersForCode(item.canonicalCode).length > 0;
+    return filter === "have" ? has : !has;
+  });
+
+  // Lookup only for codes in the rendered slice.
+  const lookup: Record<string, TimetableLookupEntry> = {};
+  for (const item of slice) {
+    const code = item.canonicalCode;
+    if (!code || lookup[code]) continue;
+    const papersByYear: Record<string, RelatedPaperLink[]> = {};
+    for (const paper of papersForCode(code)) {
+      const yearKey = String(paper.year);
+      const list = papersByYear[yearKey] ?? [];
+      list.push(paper);
+      papersByYear[yearKey] = list;
+    }
+    for (const list of Object.values(papersByYear)) {
+      list.sort((a, b) => a.paperName.localeCompare(b.paperName));
+    }
+    const rows: typeof syllabusRows = [];
+    for (const variant of aliasVariants(code)) {
+      rows.push(...(syllabusByCode.get(variant) ?? []));
+    }
+    const syllabusUnits = dedupeSyllabusRowsByUnit(rows).length;
+    const deptSlug = syllabusDeptSlugForPaperCode(code);
+    lookup[code] = {
+      papersByYear,
+      syllabusUnits,
+      syllabusHref:
+        !SYLLABUS_DISABLED && deptSlug && syllabusUnits > 0
+          ? `/syllabus/paper/${deptSlug}/${code}`
+          : null,
+    };
+  }
+
   const userName = user ? user.name || user.username || "Scholar" : "";
   const userInitials = userName ? userName.slice(0, 2).toUpperCase() : "";
-  const todayIso = new Date().toISOString().slice(0, 10);
 
   return (
     <MainLayout
@@ -194,10 +249,14 @@ export default async function ExamTimetablePage() {
 
         <ExamTimetableClient
           dates={HGC_EXAM_DATES}
-          items={HGC_EXAM_ITEMS}
+          countsByDate={countsByDate}
+          selectedDate={selectedDate}
+          items={slice}
           lookup={lookup}
           summary={summary}
           todayIso={todayIso}
+          query={query}
+          filter={filter}
           syllabusLinksEnabled={!SYLLABUS_DISABLED}
         />
       </section>

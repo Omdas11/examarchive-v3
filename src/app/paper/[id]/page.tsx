@@ -26,7 +26,7 @@ import MainLayout from "@/components/layout/MainLayout";
 import CaptchaDownloadButton from "@/components/CaptchaDownloadButton";
 import { APP_SIDEBAR_ITEMS } from "@/components/layout/appSidebarItems";
 
-const SITE_URL = "https://www.examarchive.dev";
+const SITE_URL = "https://examarchive.dev";
 const OG_IMAGE_URL = `${SITE_URL}/branding/logo.png`;
 
 interface PaperPageProps {

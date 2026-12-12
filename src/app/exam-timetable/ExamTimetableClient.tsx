@@ -1,13 +1,11 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   defaultExamDate,
-  getItemsForDate,
   type HgcExamDate,
   type HgcExamItem,
 } from "@/lib/hgc-exam-timetable";
-import { normalizePaperCode } from "@/lib/syllabus-table";
 
 export interface RelatedPaperLink {
   id: string;
@@ -29,19 +27,24 @@ export interface ExamTimetableSummary {
   labelOnly: number;
 }
 
+type Filter = "all" | "have" | "missing";
+
 interface Props {
   dates: HgcExamDate[];
+  countsByDate: Record<string, { have: number; total: number }>;
+  /** Date slice rendered by the server (?date=, default next exam). */
+  selectedDate: string;
+  /** Only the rendered slice: selected date, or search results. */
   items: HgcExamItem[];
   lookup: Record<string, TimetableLookupEntry>;
   summary: ExamTimetableSummary;
-  /** UTC date (YYYY-MM-DD) at request time; corrected to the visitor's local date on mount. */
   todayIso: string;
-  /** False while syllabus pages are disabled site-wide: unit counts are shown as plain text, no links. */
+  query: string;
+  filter: Filter;
   syllabusLinksEnabled: boolean;
 }
 
 const YEARS = [2023, 2024, 2025, 2026];
-
 const SUBMIT_FORM_URL = "https://forms.gle/kDnGMqF7L4ic9oho8";
 
 function localTodayIso(): string {
@@ -57,38 +60,30 @@ function dateLabel(dates: HgcExamDate[], iso: string): string {
   return found ? `${found.weekday}, ${found.label} 2026` : iso;
 }
 
-type Filter = "all" | "have" | "missing";
-
 export default function ExamTimetableClient({
   dates,
+  countsByDate,
+  selectedDate,
   items,
   lookup,
   summary,
   todayIso,
+  query,
+  filter,
   syllabusLinksEnabled,
 }: Props) {
-  const [selectedDate, setSelectedDate] = useState(() =>
-    defaultExamDate(todayIso),
-  );
-  const [focusMode, setFocusMode] = useState<"grey" | "hide">("grey");
-  const [query, setQuery] = useState("");
-  const [filter, setFilter] = useState<Filter>("all");
+  const searching = query.trim().length > 0;
 
-  // Correct the default date to the visitor's local date once mounted.
-  // (Server renders with its UTC date; exams run on IST daytime.)
+  const [localToday, setLocalToday] = useState(todayIso);
   useEffect(() => {
-    setSelectedDate((prev) => {
-      const local = defaultExamDate(localTodayIso());
-      return local === prev ? prev : local;
-    });
+    setLocalToday(localTodayIso());
   }, []);
+  const nextDateIso = defaultExamDate(localToday);
+  const programmeOver = localToday > dates[dates.length - 1].iso;
+  const nextCounts = countsByDate[nextDateIso];
+  const nextIsToday = nextDateIso === localToday;
 
-  // Keep the selected date pill visible: the pills row scrolls
-  // horizontally, so without this the selected pill can sit clipped at the
-  // right edge on load (e.g. "Mon 7 D..."). Runs on mount and whenever the
-  // selection changes (including the local-date correction above).
-  // Guarded: no-op when there is no selected pill.
-  const selectedPillRef = useRef<HTMLButtonElement | null>(null);
+  const selectedPillRef = useRef<HTMLAnchorElement | null>(null);
   useEffect(() => {
     selectedPillRef.current?.scrollIntoView({
       inline: "center",
@@ -111,10 +106,7 @@ export default function ExamTimetableClient({
     return count > 0 ? "have" : "missing";
   };
 
-  /** Newest paper on the site for this slot, for the one-tap button. */
-  const latestPaperFor = (
-    item: HgcExamItem,
-  ): RelatedPaperLink | null => {
+  const latestPaperFor = (item: HgcExamItem): RelatedPaperLink | null => {
     const entry = entryFor(item);
     if (!entry) return null;
     for (const year of [...YEARS].sort((a, b) => b - a)) {
@@ -124,85 +116,17 @@ export default function ExamTimetableClient({
     return null;
   };
 
-  const countsByDate = useMemo(() => {
-    const map = new Map<string, { have: number; total: number }>();
-    for (const item of items) {
-      const c = map.get(item.date) ?? { have: 0, total: 0 };
-      c.total += 1;
-      if (statusFor(item) === "have") c.have += 1;
-      map.set(item.date, c);
-    }
-    return map;
-    // statusFor/lookup are stable props; recompute when items change.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [items, lookup]);
-
-  const visibleDates = useMemo(
-    () =>
-      focusMode === "hide"
-        ? dates.filter((d) => d.iso === selectedDate)
-        : dates,
-    [dates, focusMode, selectedDate],
-  );
-
-  const itemsByDateSubject = useMemo(() => {
-    const map = new Map<string, HgcExamItem[]>();
-    for (const item of items) {
-      const key = `${item.date}|${item.subject}`;
-      const list = map.get(key) ?? [];
-      list.push(item);
-      map.set(key, list);
-    }
-    return map;
-  }, [items]);
-
-  const subjects = useMemo(
-    () => [...new Set(items.map((i) => i.subject))],
-    [items],
-  );
-
-  const normalizedQuery = normalizePaperCode(query);
-  const searching = normalizedQuery.length > 0;
-  const searchResults = useMemo(() => {
-    if (!searching) return [];
-    return items.filter((item) => {
-      const hay = normalizePaperCode(item.code);
-      const canonical = item.canonicalCode ?? "";
-      return (
-        hay.includes(normalizedQuery) || canonical.includes(normalizedQuery)
-      );
-    });
-  }, [items, searching, normalizedQuery]);
-
-  const selectedItems = useMemo(
-    () => getItemsForDate(selectedDate),
-    [selectedDate],
-  );
-
-  const applyFilter = (list: HgcExamItem[]) =>
-    filter === "all"
-      ? list
-      : list.filter((item) => statusFor(item) === filter);
-
-  // Next exam from the visitor's local date: today when it is an exam
-  // date, otherwise the next upcoming one; null once the programme is over.
-  const [localToday, setLocalToday] = useState(todayIso);
-  useEffect(() => {
-    setLocalToday(localTodayIso());
-  }, []);
-  const nextDateIso = defaultExamDate(localToday);
-  const programmeOver = localToday > dates[dates.length - 1].iso;
-  const nextCounts = countsByDate.get(nextDateIso);
-  const nextIsToday = nextDateIso === localToday;
+  const dateHref = (iso: string) =>
+    `/exam-timetable?date=${iso}${filter !== "all" ? `&filter=${filter}` : ""}`;
+  const filterHref = (f: Filter) =>
+    searching
+      ? `/exam-timetable?q=${encodeURIComponent(query)}${f !== "all" ? `&filter=${f}` : ""}`
+      : `/exam-timetable?date=${selectedDate}${f !== "all" ? `&filter=${f}` : ""}`;
 
   const renderPaperCard = (item: HgcExamItem, key: string) => {
     const status = statusFor(item);
     const entry = entryFor(item);
     const latest = latestPaperFor(item);
-    // Only show the "filed as" note for the BEN/BNG and POL/PLS aliases,
-    // where the stored code genuinely looks different from the programme
-    // code. Variant slots (COMIDC201AT filed as COMIDC201TA) differ only
-    // by letter position, so no note there.
     const aliasNote =
       item.canonicalCode &&
       item.canonicalCode !== item.code &&
@@ -352,6 +276,7 @@ export default function ExamTimetableClient({
 
   const havePct =
     summary.total > 0 ? Math.round((summary.have / summary.total) * 100) : 0;
+  const selectedTotal = countsByDate[selectedDate]?.total ?? items.length;
 
   return (
     <div>
@@ -361,8 +286,7 @@ export default function ExamTimetableClient({
           className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-lg border p-4"
           style={{
             borderColor: "var(--color-border)",
-            background:
-              "linear-gradient(120deg, #ecfdf5, #eff6ff)",
+            background: "linear-gradient(120deg, #ecfdf5, #eff6ff)",
           }}
         >
           <div>
@@ -382,14 +306,13 @@ export default function ExamTimetableClient({
                 : "Every paper for that day is on the site."}
             </p>
           </div>
-          <button
-            type="button"
-            onClick={() => setSelectedDate(nextDateIso)}
-            className="rounded-lg px-4 py-2 text-sm font-bold text-white"
+          <a
+            href={dateHref(nextDateIso)}
+            className="rounded-lg px-4 py-2 text-sm font-bold text-white no-underline"
             style={{ background: "#047857" }}
           >
             View that day
-          </button>
+          </a>
         </div>
       )}
 
@@ -400,8 +323,10 @@ export default function ExamTimetableClient({
       >
         <div className="flex flex-wrap items-baseline justify-between gap-2 text-sm">
           <span>
-            <strong>{summary.have} of {summary.total}</strong> exam slots
-            have a paper on the site
+            <strong>
+              {summary.have} of {summary.total}
+            </strong>{" "}
+            exam slots have a paper on the site
           </span>
           <span style={{ color: "var(--color-text-muted)" }}>
             {summary.missingByCode} missing by code · {summary.labelOnly}{" "}
@@ -436,7 +361,7 @@ export default function ExamTimetableClient({
         </p>
       )}
 
-      {/* Date chips */}
+      {/* Date chips: crawlable links, one server slice per date */}
       <div className="mb-4">
         <span className="mb-1 block text-xs font-semibold">Exam date</span>
         <div
@@ -445,21 +370,18 @@ export default function ExamTimetableClient({
           aria-label="Exam date"
         >
           {dates.map((d) => {
-            const c = countsByDate.get(d.iso) ?? { have: 0, total: 0 };
-            const selected = d.iso === selectedDate;
+            const c = countsByDate[d.iso] ?? { have: 0, total: 0 };
+            const selected = d.iso === selectedDate && !searching;
             const past = d.iso < localToday;
             return (
-              <button
+              <a
                 key={d.iso}
-                type="button"
+                href={dateHref(d.iso)}
                 ref={selected ? selectedPillRef : undefined}
-                onClick={() => setSelectedDate(d.iso)}
-                aria-pressed={selected}
-                className="shrink-0 rounded-lg border px-3 py-2 text-left text-xs"
+                aria-current={selected ? "page" : undefined}
+                className="shrink-0 rounded-lg border px-3 py-2 text-left text-xs no-underline"
                 style={{
-                  borderColor: selected
-                    ? "#047857"
-                    : "var(--color-border)",
+                  borderColor: selected ? "#047857" : "var(--color-border)",
                   background: selected ? "#047857" : "#fff",
                   color: selected ? "#fff" : "inherit",
                   opacity: past && !selected ? 0.6 : 1,
@@ -478,52 +400,14 @@ export default function ExamTimetableClient({
                 >
                   {c.have}/{c.total} papers
                 </span>
-              </button>
+              </a>
             );
           })}
         </div>
       </div>
 
-      {/* Focus mode + filter + search */}
+      {/* Filter links + search (server-side via query params) */}
       <div className="mb-6 flex flex-wrap items-end gap-4">
-        <div>
-          <span className="mb-1 block text-xs font-semibold">
-            Other dates
-          </span>
-          <div
-            className="inline-flex overflow-hidden rounded-lg border"
-            style={{ borderColor: "var(--color-border)" }}
-            role="group"
-            aria-label="Focus mode"
-          >
-            <button
-              type="button"
-              onClick={() => setFocusMode("grey")}
-              aria-pressed={focusMode === "grey"}
-              className="px-3 py-2 text-sm"
-              style={{
-                background:
-                  focusMode === "grey" ? "#047857" : "#fff",
-                color: focusMode === "grey" ? "#fff" : "inherit",
-              }}
-            >
-              Grey out others
-            </button>
-            <button
-              type="button"
-              onClick={() => setFocusMode("hide")}
-              aria-pressed={focusMode === "hide"}
-              className="px-3 py-2 text-sm"
-              style={{
-                background:
-                  focusMode === "hide" ? "#047857" : "#fff",
-                color: focusMode === "hide" ? "#fff" : "inherit",
-              }}
-            >
-              Hide others
-            </button>
-          </div>
-        </div>
         <div>
           <span className="mb-1 block text-xs font-semibold">Show</span>
           <div
@@ -533,184 +417,69 @@ export default function ExamTimetableClient({
             aria-label="Filter by availability"
           >
             {(["all", "have", "missing"] as Filter[]).map((f) => (
-              <button
+              <a
                 key={f}
-                type="button"
-                onClick={() => setFilter(f)}
-                aria-pressed={filter === f}
-                className="px-3 py-2 text-sm capitalize"
+                href={filterHref(f)}
+                aria-current={filter === f ? "page" : undefined}
+                className="px-3 py-2 text-sm capitalize no-underline"
                 style={{
                   background: filter === f ? "#047857" : "#fff",
                   color: filter === f ? "#fff" : "inherit",
                 }}
               >
-                {f === "all"
-                  ? "All"
-                  : f === "have"
-                    ? "Have paper"
-                    : "Missing"}
-              </button>
+                {f === "all" ? "All" : f === "have" ? "Have paper" : "Missing"}
+              </a>
             ))}
           </div>
         </div>
-        <div className="min-w-52 flex-1">
+        <form method="get" action="/exam-timetable" className="min-w-52 flex-1">
           <label
             htmlFor="code-search"
             className="mb-1 block text-xs font-semibold"
           >
             Search paper code
           </label>
-          <input
-            id="code-search"
-            type="search"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder="e.g. PHYDSC301T"
-            className="w-full rounded-lg border bg-white px-3 py-2 text-sm"
-            style={{ borderColor: "var(--color-border)" }}
-          />
-        </div>
+          <div className="flex gap-2">
+            <input
+              id="code-search"
+              type="search"
+              name="q"
+              defaultValue={query}
+              placeholder="e.g. PHYDSC301T"
+              className="w-full rounded-lg border bg-white px-3 py-2 text-sm"
+              style={{ borderColor: "var(--color-border)" }}
+            />
+            <button
+              type="submit"
+              className="shrink-0 rounded-lg px-4 py-2 text-sm font-bold text-white"
+              style={{ background: "#047857" }}
+            >
+              Search
+            </button>
+          </div>
+        </form>
       </div>
 
-      {/* Full timetable grid.
-          Fixed layout + explicit col widths: every date column is
-          guaranteed 152px, so no column can ever collapse to zero
-          width and one day's codes can never print on top of the
-          next day's (Mon 23 Nov was rendering at zero width, its
-          DSM201T codes overlapping Sat 21 Nov's DSC301T codes). */}
-      <div
-        className="mb-8 overflow-x-auto rounded-lg"
-        style={{ border: "1px solid var(--color-border)" }}
-      >
-        <table className="zebra-table sticky-col-table table-fixed min-w-full text-sm">
-          <colgroup>
-            <col style={{ width: 200 }} />
-            {visibleDates.map((d) => (
-              <col key={d.iso} style={{ width: 152 }} />
-            ))}
-          </colgroup>
-          <thead>
-            <tr>
-              <th className="whitespace-nowrap text-left text-xs font-semibold">
-                Subject
-              </th>
-              {visibleDates.map((d) => (
-                <th
-                  key={d.iso}
-                  className="whitespace-nowrap text-left text-xs font-semibold"
-                  style={
-                    d.iso === selectedDate
-                      ? { background: "#047857", color: "#fff" }
-                      : undefined
-                  }
-                >
-                  <button
-                    type="button"
-                    onClick={() => setSelectedDate(d.iso)}
-                    className="text-left font-semibold"
-                    style={
-                      d.iso === selectedDate
-                        ? { color: "#fff" }
-                        : undefined
-                    }
-                    title={`Show ${d.weekday}, ${d.label}`}
-                  >
-                    {d.weekday} {d.label}
-                  </button>
-                </th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {subjects.map((subject) => (
-              <tr key={subject}>
-                <th className="whitespace-nowrap text-left text-xs font-semibold">
-                  {subject}
-                </th>
-                {visibleDates.map((d) => {
-                  const cellItems =
-                    itemsByDateSubject.get(`${d.iso}|${subject}`) ?? [];
-                  const dimmed =
-                    focusMode === "grey" && d.iso !== selectedDate;
-                  return (
-                    <td
-                      key={d.iso}
-                      className="align-top text-xs"
-                      style={
-                        dimmed
-                          ? { opacity: 0.35 }
-                          : d.iso === selectedDate
-                            ? { background: "#ecfdf5" }
-                            : undefined
-                      }
-                    >
-                      <div className="flex flex-col gap-1.5">
-                      {cellItems.map((item) => {
-                        const st = statusFor(item);
-                        return (
-                          <div key={item.code} className="flex items-center gap-1.5">
-                            <span
-                              aria-hidden="true"
-                              className="inline-block h-2 w-2 shrink-0 rounded-full"
-                              style={{
-                                background:
-                                  st === "have"
-                                    ? "#059669"
-                                    : st === "missing"
-                                      ? "#dc2626"
-                                      : "#94a3b8",
-                              }}
-                              title={
-                                st === "have"
-                                  ? "Paper on site"
-                                  : st === "missing"
-                                    ? "Paper missing"
-                                    : "No paper code"
-                              }
-                            />
-                            <span className="whitespace-nowrap font-semibold">{item.code}</span>{" "}
-                            <span
-                              className="inline-block shrink-0 rounded px-1 text-[10px] font-semibold"
-                              style={{
-                                background:
-                                  item.session === "AM" ? "#e0e7ff" : "#fef3c7",
-                                color:
-                                  item.session === "AM" ? "#3730a3" : "#92400e",
-                              }}
-                            >
-                              {item.session}
-                            </span>
-                          </div>
-                        );
-                      })}
-                      </div>
-                    </td>
-                  );
-                })}
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-
-      {/* Expanded date / search results */}
+      {/* Rendered slice */}
       {searching ? (
         <section>
           <h2 className="mb-3 text-lg font-bold">
-            Search: {applyFilter(searchResults).length} matching paper
-            {applyFilter(searchResults).length !== 1 ? "s" : ""} for “
-            {query.trim()}”
+            Search: {items.length} matching paper
+            {items.length !== 1 ? "s" : ""} for “{query.trim()}”
           </h2>
-          {applyFilter(searchResults).length === 0 ? (
+          {items.length === 0 ? (
             <p
               className="text-sm"
               style={{ color: "var(--color-text-muted)" }}
             >
-              No timetable slot matches that code.
+              No timetable slot matches that code.{" "}
+              <a href="/exam-timetable" className="text-emerald-700 underline">
+                Back to the timetable
+              </a>
             </p>
           ) : (
             <div className="space-y-3">
-              {applyFilter(searchResults).map((item) => (
+              {items.map((item) => (
                 <div key={`${item.date}|${item.subject}|${item.code}`}>
                   <p
                     className="mb-1 text-xs font-semibold"
@@ -730,18 +499,26 @@ export default function ExamTimetableClient({
       ) : (
         <section>
           <h2 className="mb-3 text-lg font-bold">
-            {dateLabel(dates, selectedDate)} —{" "}
-            {applyFilter(selectedItems).length} of {selectedItems.length}{" "}
-            papers
+            {dateLabel(dates, selectedDate)} — {items.length} of{" "}
+            {selectedTotal} papers
           </h2>
-          <div className="space-y-3">
-            {applyFilter(selectedItems).map((item) =>
-              renderPaperCard(
-                item,
-                `${item.date}|${item.subject}|${item.code}`,
-              ),
-            )}
-          </div>
+          {items.length === 0 ? (
+            <p
+              className="text-sm"
+              style={{ color: "var(--color-text-muted)" }}
+            >
+              No papers match this filter for that day.
+            </p>
+          ) : (
+            <div className="space-y-3">
+              {items.map((item) =>
+                renderPaperCard(
+                  item,
+                  `${item.date}|${item.subject}|${item.code}`,
+                ),
+              )}
+            </div>
+          )}
         </section>
       )}
     </div>

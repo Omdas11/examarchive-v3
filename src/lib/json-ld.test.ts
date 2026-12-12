@@ -10,7 +10,7 @@ describe("json-ld helpers", () => {
     } as never);
 
     expect(jsonLd["@type"]).toBe("ScholarlyArticle");
-    expect(jsonLd.url).toBe("https://www.examarchive.dev/paper/paper-1");
+    expect(jsonLd.url).toBe("https://examarchive.dev/paper/paper-1");
   });
 
   it("serializeJsonLd escapes script-breaking sequences", () => {

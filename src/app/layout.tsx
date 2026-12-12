@@ -18,7 +18,7 @@ import SimpleAnalytics from "@/components/SimpleAnalytics";
 import MaterialSymbolsLoader from "@/components/MaterialSymbolsLoader";
 import VisitLogger from "@/components/VisitLogger";
 
-const SITE_URL = "https://www.examarchive.dev";
+const SITE_URL = "https://examarchive.dev";
 const OG_IMAGE_URL = `${SITE_URL}/og-image.png`;
 const LOGO_URL = `${SITE_URL}/branding/logo.png`;
 const SITE_NAME = "ExamArchive";

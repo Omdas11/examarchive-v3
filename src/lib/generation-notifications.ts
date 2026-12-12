@@ -47,7 +47,7 @@ function sanitizeAndEncodeHtmlInterpolation(value: string): string {
 function getSiteUrl(): string {
   return (
     process.env.NEXT_PUBLIC_SITE_URL ||
-    "https://www.examarchive.dev"
+    "https://examarchive.dev"
   ).replace(/\/+$/, "");
 }
 

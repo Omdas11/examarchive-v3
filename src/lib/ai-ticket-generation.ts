@@ -630,7 +630,7 @@ export async function sendGenerationReadyEmail(args: {
   if (!apiKey) {
     return { attempted: false, sent: false, reason: "RESEND_API_KEY not set" };
   }
-  const downloadUrl = `https://www.examarchive.dev${aiNotesDownloadPath(args.generationId)}`;
+  const downloadUrl = `https://examarchive.dev${aiNotesDownloadPath(args.generationId)}`;
   const title =
     args.kind === "solved"
       ? `Solved Paper ${args.paperCode}`

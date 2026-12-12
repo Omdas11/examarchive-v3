@@ -329,7 +329,7 @@ export async function generateAiNotesText(
       model: "meta-llama/llama-3.3-70b-instruct:free",
       keys: env.openrouterKeys,
       headers: {
-        "HTTP-Referer": "https://www.examarchive.dev",
+        "HTTP-Referer": "https://examarchive.dev",
         "X-Title": "ExamArchive",
       },
     },
