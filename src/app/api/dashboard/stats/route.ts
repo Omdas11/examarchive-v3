@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { getServerUser } from "@/lib/auth-cf";
-import { getD1, getHomepageStatsD1, getRecentUserActivityD1 } from "@/lib/d1";
+import { getD1, getHomepageStatsD1, getRecentUserActivityD1, getRecentVisitActivityD1 } from "@/lib/d1";
 import { xpTier, tierLabel, XP_TIERS } from "@/lib/roles";
 
 /**
@@ -12,8 +12,10 @@ import { xpTier, tierLabel, XP_TIERS } from "@/lib/roles";
  * - verifications_count: rows in content_verifications by this user.
  * - papers_total / syllabi_total / new_papers: KV-cached homepage stats
  *   (1h TTL, ~0 D1 reads on a hit).
- * - recent_activity: the user's own views + downloads from user_activity,
- *   merged newest-first (same source as /profile).
+ * - recent_activity: the user's own papers viewed + pages visited from
+ *   visit_logs (user_id set only for signed-in visits), merged with any
+ *   downloads recorded in user_activity, newest-first. user_activity's
+ *   view writers still point at Appwrite, so visits are the live source.
  *
  * Deliberately NOT here: streak_days (nothing updates it — showing it
  * would be a stale number) and the user's own uploads (uploaded_by is
@@ -27,7 +29,7 @@ export async function GET() {
     }
 
     const db = await getD1();
-    const [userRow, verifications, views, downloads, home] = await Promise.all([
+    const [userRow, verifications, visits, downloads, home] = await Promise.all([
       db
         .prepare("SELECT xp, ai_credits FROM users WHERE id = ?")
         .bind(user.id)
@@ -36,7 +38,7 @@ export async function GET() {
         .prepare("SELECT COUNT(*) AS n FROM content_verifications WHERE user_id = ?")
         .bind(user.id)
         .first<{ n: number }>(),
-      getRecentUserActivityD1(user.id, "view", 5),
+      getRecentVisitActivityD1(user.id, 10),
       getRecentUserActivityD1(user.id, "download", 5),
       // Homepage stats are KV-cached; if the cache read fails the dashboard
       // still loads with zeros for the archive numbers.
@@ -48,9 +50,9 @@ export async function GET() {
     const idx = XP_TIERS.reduce((acc, t, i) => (xp >= t.xp ? i : acc), 0);
     const next = XP_TIERS[idx + 1] ?? null;
 
-    const activity = [...views, ...downloads]
+    const activity = [...visits, ...downloads]
       .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime())
-      .slice(0, 5)
+      .slice(0, 10)
       .map((a) => ({
         action: a.action,
         title: a.title,

@@ -115,13 +115,18 @@ export default function DigitalCuratorDashboard({
     ? Math.min(((xp - prevTierXp) / (nextTierXp - prevTierXp)) * 100, 100)
     : 100;
 
-  // Real activity: the user's own views + downloads, newest first.
+  // Real activity: the user's own papers viewed + pages visited, newest first.
   const activityItems: ActivityItem[] = stats?.recent_activity?.length
     ? stats.recent_activity.map((a) => ({
-        id: `${a.action}-${a.paper_ref}-${a.created_at}`,
-        icon: a.action === 'download' ? 'download' : 'visibility',
+        id: `${a.action}-${a.href}-${a.created_at}`,
+        icon: a.action === 'download' ? 'download' : a.action === 'page' ? 'web' : 'visibility',
         title: a.title,
-        description: a.action === 'download' ? 'Downloaded from the archive.' : 'Viewed in the archive.',
+        description:
+          a.action === 'download'
+            ? 'Downloaded from the archive.'
+            : a.action === 'page'
+              ? 'Page visited.'
+              : 'Paper viewed.',
         status: 'info',
         timestamp: relativeTime(new Date(a.created_at).toISOString()),
         tags: [a.paper_ref].filter(Boolean),
@@ -132,7 +137,7 @@ export default function DigitalCuratorDashboard({
           id: 'placeholder',
           icon: 'history',
           title: 'No activity yet',
-          description: 'Papers you view or download will show up here.',
+          description: 'Papers you view will show up here.',
           status: 'info',
           timestamp: '',
           tags: [],
@@ -258,7 +263,7 @@ export default function DigitalCuratorDashboard({
             <ActivityLog
               items={activityItems}
               title="Recent Activity"
-              maxItems={5}
+              maxItems={10}
             />
           </div>
 

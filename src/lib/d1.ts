@@ -462,6 +462,151 @@ export async function getRecentUserActivityD1(
   }
 }
 
+export interface RecentVisitEntry {
+  action: "view" | "page";
+  title: string;
+  href: string;
+  paper_ref: string;
+  createdAt: string;
+}
+
+const PAGE_NAMES: Record<string, string> = {
+  "/": "Home",
+  "/browse": "Browse papers",
+  "/syllabus": "Syllabus",
+  "/doubts": "Doubts",
+  "/profile": "Your profile",
+  "/ai-content": "AI Notes",
+  "/maintenance-cost": "Maintenance costs",
+  "/notices": "Notices",
+  "/fellowships": "Fellowships",
+  "/exam-timetable": "Exam timetable",
+  "/shop": "Shop",
+  "/submit-paper": "Submit a paper",
+  "/support": "Support ExamArchive",
+};
+
+function prettifyPath(path: string): string {
+  const seg = path.split("/").filter(Boolean);
+  if (seg.length === 0) return "Home";
+  if (seg[0] === "papers" && seg[1]) return `${titleCase(seg[1])} papers`;
+  if (seg[0] === "syllabus" && seg[1] && seg[1] !== "paper")
+    return `${titleCase(seg[1])} syllabus`;
+  return seg.map(titleCase).join(" · ");
+}
+
+function titleCase(s: string): string {
+  return decodeURIComponent(s)
+    .replace(/[-_]+/g, " ")
+    .replace(/\b\w/g, (c) => c.toUpperCase());
+}
+
+/**
+ * The signed-in user's own recent activity from visit_logs (the live
+ * page-view beacon; user_id is set only for signed-in visits), newest
+ * first, deduped by path. Paper paths resolve to code + title via the
+ * papers table. This replaces user_activity as the dashboard source:
+ * that table's writers still point at Appwrite, so it holds only stale
+ * rows. Own rows only — caller passes the session user's id.
+ */
+export async function getRecentVisitActivityD1(
+  userId: string,
+  limit = 10,
+): Promise<RecentVisitEntry[]> {
+  try {
+    const db = await getD1();
+    const { results } = await db
+      .prepare(
+        `SELECT path, MAX(created_at) AS created_at FROM visit_logs
+         WHERE user_id = ? AND path != ''
+           AND path NOT LIKE '/api/%'
+           AND path NOT IN ('/dashboard', '/login')
+           AND path NOT LIKE '/auth%'
+         GROUP BY path ORDER BY created_at DESC LIMIT ?`,
+      )
+      .bind(userId, Math.max(limit * 4, 40))
+      .all<{ path: string; created_at: number }>();
+    const rows = (results ?? []).filter((r) => r.path);
+
+    // Resolve paper paths (/paper/<uuid> or /paper/<CODE>-<YEAR>) in one query.
+    const paperIds: string[] = [];
+    const slugs: Array<{ code: string; year: number }> = [];
+    for (const r of rows) {
+      const m = r.path.match(/^\/paper\/([^/?#]+)$/);
+      if (!m) continue;
+      const slug = m[1].match(/^(.+)-(\d{4})$/);
+      if (slug && !/^[0-9a-f-]{20,}$/i.test(m[1])) {
+        slugs.push({ code: slug[1], year: Number(slug[2]) });
+      } else {
+        paperIds.push(m[1]);
+      }
+    }
+    const byId = new Map<string, { id: string; course_code: string; paper_name: string; year: number }>();
+    const bySlug = new Map<string, { id: string; course_code: string; paper_name: string; year: number }>();
+    if (paperIds.length || slugs.length) {
+      const clauses: string[] = [];
+      const binds: Array<string | number> = [];
+      if (paperIds.length) {
+        clauses.push(`id IN (${paperIds.map(() => "?").join(",")})`);
+        binds.push(...paperIds);
+      }
+      for (const s of slugs) {
+        clauses.push("(course_code = ? AND year = ?)");
+        binds.push(s.code, s.year);
+      }
+      const { results: papers } = await db
+        .prepare(
+          `SELECT id, course_code, paper_name, year FROM papers WHERE ${clauses.join(" OR ")}`,
+        )
+        .bind(...binds)
+        .all<{ id: string; course_code: string; paper_name: string; year: number }>();
+      for (const p of papers ?? []) {
+        byId.set(p.id, p);
+        bySlug.set(`${p.course_code}-${p.year}`, p);
+      }
+    }
+
+    const seen = new Set<string>();
+    const out: RecentVisitEntry[] = [];
+    for (const r of rows) {
+      const createdAt = new Date(r.created_at).toISOString();
+      const paperMatch = r.path.match(/^\/paper\/([^/?#]+)$/);
+      if (paperMatch) {
+        const paper = byId.get(paperMatch[1]) ?? bySlug.get(paperMatch[1]);
+        const key = `paper:${paper?.id ?? paperMatch[1]}`;
+        if (seen.has(key)) continue;
+        seen.add(key);
+        out.push({
+          action: "view",
+          title: paper
+            ? [paper.course_code, paper.paper_name].filter(Boolean).join(" — ")
+            : "Question paper",
+          href: paper ? `/paper/${paper.id}` : r.path,
+          paper_ref: paper ? `${paper.course_code} ${paper.year}` : "",
+          createdAt,
+        });
+      } else {
+        if (seen.has(r.path)) continue;
+        seen.add(r.path);
+        const syllabusMatch = r.path.match(/^\/syllabus\/paper\/[^/]+\/([^/?#]+)$/);
+        out.push({
+          action: "page",
+          title: syllabusMatch
+            ? `Syllabus — ${syllabusMatch[1]}`
+            : (PAGE_NAMES[r.path] ?? prettifyPath(r.path)),
+          href: r.path,
+          paper_ref: syllabusMatch ? syllabusMatch[1] : "",
+          createdAt,
+        });
+      }
+      if (out.length >= limit) break;
+    }
+    return out;
+  } catch {
+    return [];
+  }
+}
+
 // ── File serving (R2) ────────────────────────────────────────────────────
 
 /** The R2 bucket binding (wrangler.jsonc: `PAPERS` -> examarchive-papers). */
