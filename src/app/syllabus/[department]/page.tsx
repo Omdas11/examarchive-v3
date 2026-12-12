@@ -6,8 +6,11 @@ import {
   derivePaperNameFromRows,
   derivePaperTypeFromRows,
   dedupeSyllabusRowsByUnit,
+  countSyllabusSlots,
+  formatSyllabusPaperCount,
   normalizePaperCode,
   semesterForPaperCode,
+  syllabusSlotKey,
   toSyllabusTableRow,
 } from "@/lib/syllabus-table";
 import { getAllSyllabusRows } from "@/lib/syllabus-cache";
@@ -137,7 +140,17 @@ export default async function SyllabusDepartmentPage({
     // DB unreachable — page still renders with an empty list
   }
 
-  const totalUnits = papers.reduce((sum, p) => sum + p.units, 0);
+  // Slot-based header count: variants fill one of the 40 FYUG slots
+  // (EES counted as-is). Units likewise count once per held slot
+  // (max across variant codes), unit-0 rows already excluded upstream.
+  const isEes = info.slug === "ees";
+  const heldPapers = isEes ? papers.length : countSyllabusSlots(papers.map((p) => p.code));
+  const slotUnits = new Map<string, number>();
+  for (const p of papers) {
+    const key = isEes ? p.code : syllabusSlotKey(p.code);
+    if (key) slotUnits.set(key, Math.max(slotUnits.get(key) ?? 0, p.units));
+  }
+  const totalUnits = [...slotUnits.values()].reduce((sum, u) => sum + u, 0);
 
   // View/download totals for the listed papers (one Appwrite query for
   // the whole page). Missing entries mean never viewed/downloaded.
@@ -165,7 +178,7 @@ export default async function SyllabusDepartmentPage({
         name: `Where can I download the Assam University ${info.name} syllabus?`,
         acceptedAnswer: {
           "@type": "Answer",
-          text: `ExamArchive offers the Assam University ${info.name} FYUG syllabus from Haflong Government College — ${papers.length} papers with unit-wise syllabus content, free to browse, with PDF downloads.`,
+          text: `ExamArchive offers the Assam University ${info.name} FYUG syllabus from Haflong Government College — ${formatSyllabusPaperCount(heldPapers, !isEes)} with unit-wise syllabus content, free to browse, with PDF downloads.`,
         },
       },
       {
@@ -173,7 +186,7 @@ export default async function SyllabusDepartmentPage({
         name: `Is the Haflong Government College ${info.name} syllabus free?`,
         acceptedAnswer: {
           "@type": "Answer",
-          text: `Yes, all ${papers.length} ${info.name} syllabus papers on ExamArchive are free to browse, covering the FYUGP programme.`,
+          text: `Yes, all ${formatSyllabusPaperCount(heldPapers, !isEes)} ${info.name} syllabus papers on ExamArchive are free to browse, covering the FYUGP programme.`,
         },
       },
     ],
@@ -205,7 +218,7 @@ export default async function SyllabusDepartmentPage({
           </h1>
           <p className="mt-2 max-w-3xl text-sm leading-relaxed text-on-surface-variant">{info.blurb}</p>
           <p className="mt-2 text-sm text-on-surface-variant">
-            {papers.length} papers · {totalUnits} units · Haflong Government College · FYUGP
+            {formatSyllabusPaperCount(heldPapers, !isEes)} · {totalUnits} units · Haflong Government College · FYUGP
           </p>
           <div className="mt-5 flex flex-wrap gap-2">
             <Link
@@ -248,7 +261,7 @@ export default async function SyllabusDepartmentPage({
         )}
 
         <section aria-label={`${info.name} syllabus papers`} className="mt-8">
-          <h2 className="text-xl font-bold text-on-surface">Papers by semester ({papers.length})</h2>
+          <h2 className="text-xl font-bold text-on-surface">Papers by semester ({heldPapers})</h2>
           {papers.length > 0 ? (
             <>
               <nav aria-label="Semesters" className="mt-3 flex flex-wrap gap-2">

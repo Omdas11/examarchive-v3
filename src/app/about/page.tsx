@@ -201,8 +201,8 @@ const CREDIT_POLICY = [
   { event: "Experimental Feature", rule: "AI features are experimental and may vary in cost or availability." },
 ];
 
-/** Platform stats, hardcoded — verified live 2026-11-17. No DB reads for stats; the page costs at most 1 auth read (logged-in users only) via getServerUser(). */
-const STATS = { papers: 670, syllabi: 529, users: 3 };
+/** Platform stats, hardcoded — verified live 2026-12-12, slot-based syllabus count. No DB reads for stats; the page costs at most 1 auth read (logged-in users only) via getServerUser(). */
+const STATS = { papers: 661, syllabi: 513, users: 3 };
 
 export default async function AboutPage() {
   const user = await getServerUser();

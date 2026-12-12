@@ -23,6 +23,7 @@
 import { getCloudflareContext } from "@opennextjs/cloudflare";
 import { unstable_cache } from "next/cache";
 import { toPaper, type Paper } from "@/types";
+import { totalSyllabusSlotCount } from "@/lib/syllabus-table";
 
 /** The D1 database binding (wrangler.jsonc: `DB` -> examarchive-db). Exported
  * for the auth layer (src/lib/auth-cf.ts), which needs the same binding. */
@@ -743,7 +744,7 @@ export interface HomepageStats {
 }
 
 /**
- * Homepage numbers: approved paper count, distinct syllabus paper count,
+ * Homepage numbers: approved paper count, slot-based syllabus count,
  * user count, 8 newest papers, 3 approved feedback entries.
  *
  * Cached in KV (shared across Worker isolates) for 1h. The old
@@ -783,11 +784,11 @@ async function fetchHomepageStatsD1(): Promise<HomepageStats> {
         .prepare("SELECT COUNT(*) AS total FROM papers WHERE approved = 1")
         .first<{ total: number }>(),
       db.prepare("SELECT COUNT(*) AS total FROM users").first<{ total: number }>(),
+      // Slot-based syllabus total (40 FYUG slots/dept, variants fill one
+      // slot, EES as-is) — computed from distinct subject+code pairs.
       db
-        .prepare(
-          "SELECT COUNT(DISTINCT paper_code) AS total FROM syllabus_table",
-        )
-        .first<{ total: number }>(),
+        .prepare("SELECT DISTINCT subject, paper_code FROM syllabus_table")
+        .all<{ subject: string; paper_code: string }>(),
       db
         .prepare(
           `SELECT ${columns} FROM papers WHERE approved = 1 ORDER BY created_at DESC LIMIT 8`,
@@ -802,7 +803,7 @@ async function fetchHomepageStatsD1(): Promise<HomepageStats> {
 
   return {
     papersTotal: papersCount?.total ?? 0,
-    syllabusTotal: syllabusCount?.total ?? 0,
+    syllabusTotal: totalSyllabusSlotCount(syllabusCount?.results ?? []),
     usersTotal: usersCount?.total ?? 0,
     recentPapers: (recentRes.results ?? []).map(toPaperFromRow),
     feedbackEntries: (feedbackRes.results ?? []).map((f) => ({

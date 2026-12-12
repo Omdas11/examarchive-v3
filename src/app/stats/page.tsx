@@ -3,6 +3,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { getCloudflareContext } from "@opennextjs/cloudflare";
 import { getD1 } from "@/lib/d1";
+import { totalSyllabusSlotCount } from "@/lib/syllabus-table";
 import { getServerUser } from "@/lib/auth-cf";
 import { isModerator } from "@/lib/roles";
 import MainLayout from "@/components/layout/MainLayout";
@@ -85,13 +86,13 @@ async function fetchPlatformStatsUncached() {
       )
       .first<{ subjects: number; codes: number }>(),
     db
-      .prepare("SELECT COUNT(DISTINCT paper_code) AS n FROM syllabus_table")
-      .first<{ n: number }>(),
+      .prepare("SELECT DISTINCT subject, paper_code FROM syllabus_table")
+      .all<{ subject: string; paper_code: string }>(),
   ]);
 
   const syllabusSubjects = Number(syllabusAgg?.subjects ?? 0);
   const syllabusCodes = Number(syllabusAgg?.codes ?? 0);
-  const syllabusTablePapersCount = Number(syllabusTablePapers?.n ?? 0);
+  const syllabusTablePapersCount = totalSyllabusSlotCount(syllabusTablePapers?.results ?? []);
 
   // Visitor counts for the last 24 hours, bucketed by hour (IST).
   // visit_logs stores one row per page view with created_at (epoch ms).
@@ -119,7 +120,7 @@ async function fetchPlatformStatsUncached() {
 
   const papersApprovedCount = Number(papersApproved?.n ?? 0);
   const usersCount = Number(usersTotal?.n ?? 0);
-  // Total pages on the site: approved papers + distinct syllabus papers +
+  // Total pages on the site: approved papers + slot-based syllabus count +
   // study-notes units (20). Static routes (home, browse, about, ...) are
   // not counted — this is the content-page total.
   const NOTES_UNITS = 20;

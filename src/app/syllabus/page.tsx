@@ -4,7 +4,7 @@ import { getServerUser } from "@/lib/auth-cf";
 import MainLayout from "@/components/layout/MainLayout";
 import { APP_SIDEBAR_ITEMS } from "@/components/layout/appSidebarItems";
 import { SYLLABUS_DEPARTMENTS, SYLLABUS_DEPARTMENT_SLUGS, syllabusDeptForSubjectValue } from "@/lib/syllabus-departments";
-import { normalizePaperCode } from "@/lib/syllabus-table";
+import { countSyllabusSlots, formatSyllabusPaperCount, normalizePaperCode, syllabusSlotKey } from "@/lib/syllabus-table";
 import { getAllSyllabusRows } from "@/lib/syllabus-cache";
 import { SYLLABUS_DISABLED } from "@/lib/site-flags";
 import SyllabusUnavailable from "@/components/SyllabusUnavailable";
@@ -54,25 +54,35 @@ export default async function SyllabusPage() {
   // from Appwrite on every visit.
   const counts = new Map<string, DeptCounts>();
   try {
-    // subject -> paper code -> distinct unit numbers
-    const bySubject = new Map<string, Map<string, Set<number>>>();
+    // Slot-based counts: variants/duplicate prefixes fill one of the 40
+    // FYUG slots per department (see syllabusSlotKey). Units are the
+    // union of real unit numbers (>0) per held slot, so variant papers
+    // do not double-count and unit-0 practical rows do not inflate.
+    // EES has no slot structure: its papers count as-is.
+    const bySubject = new Map<string, { codes: string[]; slotUnits: Map<string, Set<number>> }>();
     const rows = await getAllSyllabusRows();
     for (const row of rows) {
       const dept = syllabusDeptForSubjectValue(String(row.subject ?? ""));
       if (!dept) continue;
-      const subject = dept.slug;
-      // Canonical code: "PHYSEC-101" and "PHYSEC101" are one paper, not two.
       const code = normalizePaperCode(String(row.paper_code ?? ""));
       if (!code) continue;
-      if (!bySubject.has(subject)) bySubject.set(subject, new Map());
-      const papers = bySubject.get(subject)!;
-      if (!papers.has(code)) papers.set(code, new Set());
-      papers.get(code)!.add(Number(row.unit_number ?? 0));
+      if (!bySubject.has(dept.slug)) bySubject.set(dept.slug, { codes: [], slotUnits: new Map() });
+      const entry = bySubject.get(dept.slug)!;
+      entry.codes.push(code);
+      const unitKey = dept.slug === "ees" ? code : syllabusSlotKey(code);
+      const unit = Number(row.unit_number ?? 0);
+      if (unitKey && unit > 0) {
+        if (!entry.slotUnits.has(unitKey)) entry.slotUnits.set(unitKey, new Set());
+        entry.slotUnits.get(unitKey)!.add(unit);
+      }
     }
-    for (const [subject, papers] of bySubject.entries()) {
+    for (const [subject, entry] of bySubject.entries()) {
       let units = 0;
-      for (const unitSet of papers.values()) units += unitSet.size;
-      counts.set(subject, { papers: papers.size, units });
+      for (const unitSet of entry.slotUnits.values()) units += unitSet.size;
+      const papers = subject === "ees"
+        ? new Set(entry.codes).size
+        : countSyllabusSlots(entry.codes);
+      counts.set(subject, { papers, units });
     }
   } catch {
     // DB unreachable — directory still renders with zero counts
@@ -124,7 +134,7 @@ export default async function SyllabusPage() {
                 <p className="text-sm leading-relaxed text-on-surface-variant">{info.blurb}</p>
                 <p className="mt-auto pt-2">
                   <span className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-bold text-white shadow-sm transition-all group-hover:opacity-90" style={{ background: "var(--color-primary)" }}>
-                    {c ? `${c.papers} papers · ${c.units} units` : "View syllabus"} →
+                    {c ? `${formatSyllabusPaperCount(c.papers, slug !== "ees")} · ${c.units} units` : "View syllabus"} →
                   </span>
                 </p>
               </Link>

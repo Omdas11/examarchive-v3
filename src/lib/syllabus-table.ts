@@ -150,6 +150,75 @@ export function normalizePaperCode(paperCode: string): string {
 }
 
 /**
+ * FYUG syllabus slots per department: the DSC/DSM/IDC/SEC structure every
+ * department follows (Sem 1-3: DSC x2, DSM, IDC, SEC; Sem 4-5: DSC x3,
+ * DSM x2; Sem 6-7: DSC x4, DSM; Sem 8: DSC451-454, DSM451) = 40 slots.
+ * Syllabus counts site-wide are SLOT counts, not distinct-code counts:
+ * variants (COMDSC452AT/BT, IDC A/B, PHYDSC453A-T/B-T, MTMDSC451RT) and
+ * duplicate prefixes (BEN/BNG, MAT/MTM, POL/PLS, CHE/CHM) fill one slot.
+ * Non-slot codes (MIL, AEC, VAC, project/dissertation 455, internship,
+ * junk like COMVAC101T) never count toward the 40, but their pages stay
+ * reachable. EES has no 40-slot structure; it is counted as-is (4 papers)
+ * and included in site totals.
+ */
+export const FYUG_SYLLABUS_SLOTS_PER_DEPT = 40;
+
+const FYUG_SYLLABUS_SLOT_KEYS = new Set<string>([
+  ...[101, 102, 151, 152, 201, 202, 251, 252, 253, 301, 302, 303,
+    351, 352, 353, 354, 401, 402, 403, 404, 451, 452, 453, 454].map((n) => `DSC${n}`),
+  ...[101, 151, 201, 251, 252, 301, 302, 351, 401, 451].map((n) => `DSM${n}`),
+  ...[101, 151, 201].map((n) => `IDC${n}`),
+  ...[101, 151, 201].map((n) => `SEC${n}`),
+]);
+
+/** Slot key ("DSC452") for a paper code, or null when it fills no FYUG slot. */
+export function syllabusSlotKey(paperCode: string): string | null {
+  const m = normalizePaperCode(paperCode).match(/^[A-Z]*?(DSC|DSM|IDC|SEC)(\d{3})/);
+  if (!m) return null;
+  const key = `${m[1]}${m[2]}`;
+  return FYUG_SYLLABUS_SLOT_KEYS.has(key) ? key : null;
+}
+
+/** Held FYUG slots among a department's paper codes (max 40). */
+export function countSyllabusSlots(codes: Iterable<string>): number {
+  const held = new Set<string>();
+  for (const code of codes) {
+    const key = syllabusSlotKey(code);
+    if (key) held.add(key);
+  }
+  return held.size;
+}
+
+/**
+ * Site-wide syllabus total from (subject, paper_code) pairs: held slots
+ * per subject, except EES whose papers count as-is. Subject values are
+ * the stored syllabus_table values (full names, "MTM" for Mathematics).
+ */
+export function totalSyllabusSlotCount(
+  pairs: Iterable<{ subject: string; paper_code: string }>,
+): number {
+  const bySubject = new Map<string, string[]>();
+  for (const { subject, paper_code } of pairs) {
+    const key = subject.trim().toUpperCase();
+    if (!bySubject.has(key)) bySubject.set(key, []);
+    bySubject.get(key)!.push(paper_code);
+  }
+  let total = 0;
+  for (const [subject, codes] of bySubject.entries()) {
+    total += subject.includes("ECOLOGY")
+      ? new Set(codes.map(normalizePaperCode)).size
+      : countSyllabusSlots(codes);
+  }
+  return total;
+}
+
+/** "40 papers" when full, "30 of 40 papers" when slots are missing. */
+export function formatSyllabusPaperCount(held: number, slotBased = true): string {
+  if (!slotBased || held >= FYUG_SYLLABUS_SLOTS_PER_DEPT) return `${held} papers`;
+  return `${held} of ${FYUG_SYLLABUS_SLOTS_PER_DEPT} papers`;
+}
+
+/**
  * One representative row per unit, for a paper whose rows arrived under
  * several raw code spellings. Prefers the row with the longest stored
  * paper_name (the most complete spelling); ties keep the first row seen.

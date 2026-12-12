@@ -1,5 +1,5 @@
 /**
- * GET /api/ai/papers — the 529 syllabus papers for the AI Notes paper
+ * GET /api/ai/papers — the syllabus papers (every variant code, for grounding) for the AI Notes paper
  * picker. Distinct published paper codes from the KV-cached syllabus
  * table (see @/lib/syllabus-cache — one cached read, no per-request D1
  * scan of the 2,525 rows). Login required, like the rest of /api/ai.

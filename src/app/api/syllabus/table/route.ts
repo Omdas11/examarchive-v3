@@ -10,7 +10,9 @@ import {
   derivePaperNameFromRows,
   derivePaperTypeFromRows,
   extractSubjectCode,
+  countSyllabusSlots,
   normalizePaperCode,
+  syllabusSlotKey,
   type SyllabusTablePaperSummary,
   type SyllabusTableRow,
 } from "@/lib/syllabus-table";
@@ -425,21 +427,29 @@ export async function GET(request: NextRequest) {
       .sort((a, b) => a.paperCode.localeCompare(b.paperCode));
 
     // Keep subject groups keyed by subjectCode to ensure Dept PDF prefix filter stays correct.
-    const subjectStats = Array.from(
-      papers.reduce<Map<string, { subjectCode: string; subjectName: string; papers: number; units: number }>>((acc, paper) => {
-        const key = paper.subjectCode;
-        const current = acc.get(key) ?? {
-          subjectCode: paper.subjectCode,
-          subjectName: paper.subject || paper.subjectCode,
-          papers: 0,
-          units: 0,
-        };
-        current.papers += 1;
-        current.units += paper.units;
-        acc.set(key, current);
-        return acc;
-      }, new Map()).values(),
-    ).sort((a, b) => a.subjectName.localeCompare(b.subjectName));
+    // Slot-based subject counts (40 FYUG slots/dept; EES as-is), units
+    // once per held slot — same rules as the syllabus pages.
+    const subjectGroups = new Map<string, { subjectName: string; codes: string[]; slotUnits: Map<string, number> }>();
+    for (const paper of papers) {
+      const key = paper.subjectCode;
+      const group = subjectGroups.get(key) ?? {
+        subjectName: paper.subject || paper.subjectCode,
+        codes: [],
+        slotUnits: new Map<string, number>(),
+      };
+      group.codes.push(paper.paperCode);
+      const unitKey = key === "EES" ? paper.paperCode : syllabusSlotKey(paper.paperCode);
+      if (unitKey) group.slotUnits.set(unitKey, Math.max(group.slotUnits.get(unitKey) ?? 0, paper.units));
+      subjectGroups.set(key, group);
+    }
+    const subjectStats = Array.from(subjectGroups.entries())
+      .map(([subjectCode, group]) => ({
+        subjectCode,
+        subjectName: group.subjectName,
+        papers: subjectCode === "EES" ? new Set(group.codes).size : countSyllabusSlots(group.codes),
+        units: [...group.slotUnits.values()].reduce((sum, u) => sum + u, 0),
+      }))
+      .sort((a, b) => a.subjectName.localeCompare(b.subjectName));
 
     return NextResponse.json({ papers, subjects: subjectStats });
   } catch (err: unknown) {
