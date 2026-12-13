@@ -43,13 +43,18 @@ export function buildAffiliateLink(asin: string): string {
 }
 
 /**
- * Static Amazon CDN thumbnail pattern — works for most standard products.
- * Replace with the PA API-provided URL once PA API is configured for higher
- * reliability.
+ * Product image URLs are explicit per product below. The old
+ * images-na.../images/P/<ASIN>.01._SL200_.jpg pattern returned blank or
+ * wrong imagery for this catalogue (verified live 2026-12-13: 0/6 correct),
+ * so do not reintroduce it. Each URL below was checked on 2026-12-13 to
+ * return an image with a cross-origin Referer.
+ *
+ * Prices are approximate India retail prices researched on 2026-12-13.
+ * Amazon.in blocked direct verification from our browser that day, so treat
+ * staticPriceInPaise as "approx." until the Creators/PA API is available
+ * (needs 10 qualifying sales in 30 days) or prices are rechecked manually.
  */
-function staticThumbnail(asin: string): string {
-  return `https://images-na.ssl-images-amazon.com/images/P/${asin}.01._SL200_.jpg`;
-}
+export const AMAZON_PRICE_CHECKED_ON = "13 Dec 2026";
 
 // ── Curated product catalogue ──────────────────────────────────────────────
 //
@@ -62,43 +67,44 @@ export const STATIC_AMAZON_PRODUCTS: AmazonProduct[] = [
     asin: "B07DFBS5D7",
     title: "Casio FX-991EX ClassWiz Scientific Calculator",
     category: "Calculator",
-    staticPriceInPaise: 189900,
-    thumbnailUrl: staticThumbnail("B07DFBS5D7"),
+    staticPriceInPaise: 149000,
+    thumbnailUrl: "https://m.media-amazon.com/images/I/71mCfR49bYL.jpg",
   },
   {
     asin: "B01LYI79I5",
     title: "Apsara Platinum Extra Dark Pencils (pack of 10)",
     category: "Stationery",
-    staticPriceInPaise: 8500,
-    thumbnailUrl: staticThumbnail("B01LYI79I5"),
+    staticPriceInPaise: 5800,
+    thumbnailUrl:
+      "https://res.cloudinary.com/dcvzq6clv/image/upload/v1782283778/jamd-products/aoiij8vomhwt0hbciwjj.jpg",
   },
   {
     asin: "B07V6XZZGK",
     title: "Classmate Pulse Spiral Notebook 200 Pages",
     category: "Notebook",
-    staticPriceInPaise: 10900,
-    thumbnailUrl: staticThumbnail("B07V6XZZGK"),
+    staticPriceInPaise: 7600,
+    thumbnailUrl: "https://images-na.ssl-images-amazon.com/images/I/61uJauT5THL.jpg",
   },
   {
     asin: "B07M6XH1SQ",
     title: "Luxor Ball Pens Assorted (pack of 25)",
     category: "Stationery",
     staticPriceInPaise: 24900,
-    thumbnailUrl: staticThumbnail("B07M6XH1SQ"),
+    thumbnailUrl: "https://m.media-amazon.com/images/I/51aWRcfZ8PL.jpg",
   },
   {
     asin: "B082YNZK9X",
     title: "Staedtler Engineering Drawing Instrument Set",
     category: "Drawing",
-    staticPriceInPaise: 89900,
-    thumbnailUrl: staticThumbnail("B082YNZK9X"),
+    staticPriceInPaise: 36000,
+    thumbnailUrl: "https://m.media-amazon.com/images/I/71nZIvfCzuL._UF894,1000_QL80_.jpg",
   },
   {
     asin: "B07V7SVVWQ",
     title: "Kokuyo Camlin Exam Pad A4",
     category: "Stationery",
-    staticPriceInPaise: 22900,
-    thumbnailUrl: staticThumbnail("B07V7SVVWQ"),
+    staticPriceInPaise: 9900,
+    thumbnailUrl: "https://m.media-amazon.com/images/I/51t5T7d9fpL.jpg",
   },
 ];
 

@@ -6,6 +6,7 @@ import { APP_SIDEBAR_ITEMS } from "@/components/layout/appSidebarItems";
 import { IconBooks, IconShoppingBag, IconStar } from "@/components/Icons";
 import { getServerUser } from "@/lib/auth-cf";
 import {
+  AMAZON_PRICE_CHECKED_ON,
   STATIC_AMAZON_PRODUCTS,
   buildAffiliateLink,
   getAffiliateTag,
@@ -95,8 +96,9 @@ export default async function ShopPage() {
             color: "var(--color-text-muted)",
           }}
         >
-          As an Amazon Associate I earn from qualifying purchases. Prices and
-          availability are checked on Amazon, and any commission comes at no
+          As an Amazon Associate I earn from qualifying purchases. Prices
+          shown are approximate, checked {AMAZON_PRICE_CHECKED_ON}, and may
+          change - the final price is on Amazon. Any commission comes at no
           extra cost to you.
         </p>
 
@@ -124,7 +126,10 @@ export default async function ShopPage() {
                 <p className="flex-1 text-sm leading-relaxed" style={{ color: "var(--color-text-muted)" }}>
                   {card.body}
                 </p>
-                <span className="mt-2 block rounded-[var(--radius-sm)] bg-[#FF9900] px-3 py-2 text-center text-xs font-semibold text-white transition-colors hover:bg-[#e8890c]">
+                <span
+                  className="mt-2 block rounded-[var(--radius-sm)] px-3 py-2 text-center text-xs font-semibold text-white transition-opacity hover:opacity-90"
+                  style={{ background: "var(--brand-emerald)" }}
+                >
                   {card.cta}
                 </span>
               </a>
@@ -148,7 +153,7 @@ export default async function ShopPage() {
               rel="noopener noreferrer sponsored"
               className="card card-sm flex flex-col gap-3 p-4 transition-shadow hover:shadow-md"
             >
-              <div className="relative flex h-32 w-full items-center justify-center overflow-hidden rounded-[var(--radius-sm)] bg-gray-50">
+              <div className="relative flex h-40 w-full items-center justify-center overflow-hidden rounded-[var(--radius-sm)] bg-white">
                 {product.thumbnailUrl ? (
                   <Image
                     src={product.thumbnailUrl}
@@ -176,17 +181,25 @@ export default async function ShopPage() {
                 <p className="mt-0.5 line-clamp-2 text-sm font-medium text-on-surface">
                   {product.title}
                 </p>
-                <p className="mt-1.5 text-xs" style={{ color: "var(--color-text-muted)" }}>
-                  Check price on Amazon
+                <p className="mt-1.5 text-base font-bold" style={{ color: "var(--brand-emerald-dark)" }}>
+                  Approx. Rs{" "}
+                  {(product.staticPriceInPaise / 100).toLocaleString("en-IN")}
                 </p>
               </div>
 
-              <span className="mt-auto block rounded-[var(--radius-sm)] bg-[#FF9900] px-3 py-1.5 text-center text-xs font-semibold text-white transition-colors hover:bg-[#e8890c]">
+              <span
+                className="mt-auto block rounded-[var(--radius-sm)] px-3 py-1.5 text-center text-xs font-semibold text-white transition-opacity hover:opacity-90"
+                style={{ background: "var(--brand-emerald)" }}
+              >
                 Buy from Amazon
               </span>
             </a>
           ))}
         </div>
+        <p className="mt-3 text-xs" style={{ color: "var(--color-text-muted)" }}>
+          Prices checked {AMAZON_PRICE_CHECKED_ON} and may change - final
+          price on Amazon.
+        </p>
 
         {/* Compact supporter strip — tickets stay stopped, AI Notes is supporter-exclusive. */}
         <div
