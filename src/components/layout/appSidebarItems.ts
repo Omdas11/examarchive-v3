@@ -106,9 +106,9 @@ export const APP_SIDEBAR_ITEMS: AppSidebarItem[] = [
     href: "/study-resources",
   },
   {
-    label: "Store",
+    label: "Shop",
     icon: "shopping_cart",
-    href: "/store",
+    href: "/shop",
   },
   {
     label: "Leaderboard",

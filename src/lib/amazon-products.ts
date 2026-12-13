@@ -31,7 +31,9 @@ export interface AmazonProduct {
 // ── Env helpers ────────────────────────────────────────────────────────────
 
 export function getAffiliateTag(): string {
-  return process.env.AMAZON_AFFILIATE_TAG ?? "";
+  // Default is the current Associates tag (created 2026-12-13); the env var
+  // still overrides it so the tag can be rotated without a code change.
+  return process.env.AMAZON_AFFILIATE_TAG?.trim() || "examarchive03-21";
 }
 
 export function buildAffiliateLink(asin: string): string {
