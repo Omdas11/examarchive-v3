@@ -102,7 +102,7 @@ export default function SupporterMarquee() {
         Join WhatsApp
       </a>
       {!isSupporter && (
-        <Link
+        <Link prefetch={false}
           href="/maintenance-cost"
           className="shrink-0 rounded-lg bg-white px-2.5 py-1 text-xs font-bold text-emerald-800 transition-opacity hover:opacity-90 sm:px-3 sm:text-sm"
         >

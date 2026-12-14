@@ -157,7 +157,7 @@ export default function RightSidebar({
           </dl>
         )}
 
-        <Link
+        <Link prefetch={false}
           href="/profile"
           className="mt-4 inline-flex w-full items-center justify-center rounded-lg bg-surface-container px-3 py-2 text-sm text-on-surface transition-colors hover:bg-surface-container-high"
         >
@@ -168,10 +168,10 @@ export default function RightSidebar({
       <div className="card card-sm p-4">
         <p className="text-xs font-semibold uppercase tracking-[0.12em] text-primary">Quick Access</p>
         <div className="mt-3 space-y-2 text-sm">
-          <Link href="/browse" className="block rounded-lg px-3 py-2 hover:bg-surface-container-low transition-colors">
+          <Link prefetch={false} href="/browse" className="block rounded-lg px-3 py-2 hover:bg-surface-container-low transition-colors">
             Browse
           </Link>
-          <Link href="/syllabus" className="block rounded-lg px-3 py-2 hover:bg-surface-container-low transition-colors">
+          <Link prefetch={false} href="/syllabus" className="block rounded-lg px-3 py-2 hover:bg-surface-container-low transition-colors">
             Syllabus
           </Link>
         </div>

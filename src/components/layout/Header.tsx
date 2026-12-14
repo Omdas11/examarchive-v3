@@ -160,7 +160,7 @@ export default function Header({
                   </span>
                 )}
                 {crumb.href ? (
-                  <Link
+                  <Link prefetch={false}
                     href={crumb.href}
                     className="text-on-surface-variant hover:text-on-surface transition-colors font-medium shrink-0"
                   >
@@ -267,7 +267,7 @@ export default function Header({
               </div>
             </button>
           ) : (
-            <Link
+            <Link prefetch={false}
               href="/profile"
               className={cn(
                 'flex items-center gap-0 sm:gap-3 p-1.5 sm:pr-4 rounded-full',
@@ -286,7 +286,7 @@ export default function Header({
             </Link>
           )
         ) : (
-          <Link
+          <Link prefetch={false}
             href="/login"
             className={cn(
               'flex items-center gap-2 px-6 py-2.5 rounded-[var(--radius-sm)]',

@@ -53,7 +53,7 @@ export default function BottomNav() {
   return (
     <nav className="bottom-nav" aria-label="Mobile navigation">
       {items.map((item) => (
-        <Link
+        <Link prefetch={false}
           key={item.href}
           href={item.href}
           className={isActive(item.href) ? "active" : ""}

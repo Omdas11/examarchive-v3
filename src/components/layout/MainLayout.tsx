@@ -241,7 +241,7 @@ export default function MainLayout({
             <div className="flex-1 min-h-0 min-w-0 overflow-y-auto overflow-x-hidden p-2">
               <nav aria-label="Quick access" className="flex min-w-0 flex-col gap-2">
                 {RAIL_LINKS.filter((link) => !link.roles || link.roles.includes(userRole ?? 'user')).map((link) => (
-                  <Link
+                  <Link prefetch={false}
                     key={link.href}
                     href={link.href}
                     title={link.label}

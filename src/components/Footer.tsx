@@ -40,15 +40,15 @@ export default function Footer() {
           {/* Resources */}
           <div className="flex flex-col gap-3">
             <h3 className="mb-2 text-xs font-black uppercase tracking-[0.15em] text-primary">Resources</h3>
-            <Link href="/" className="hover:text-primary transition-colors text-sm font-medium">Home</Link>
-            <Link href="/browse" className="hover:text-primary transition-colors text-sm font-medium">Browse Archive</Link>
-            <Link href="/colleges" className="hover:text-primary transition-colors text-sm font-medium">Colleges under Assam University</Link>
-            <Link href="/contact" className="hover:text-primary transition-colors text-sm font-medium">Contact Us</Link>
-            <Link href="/syllabus" className="hover:text-primary transition-colors text-sm font-medium">Syllabus Registry</Link>
-            <Link href="/guides" className="hover:text-primary transition-colors text-sm font-medium">Study Guides</Link>
-            <Link href="/notes" className="hover:text-primary transition-colors text-sm font-medium">7th Semester Notes</Link>
-            <Link href="/about" className="hover:text-primary transition-colors text-sm font-medium">About ExamArchive</Link>
-            <Link href="/maintenance-cost" className="hover:text-primary transition-colors text-sm font-medium">Maintenance Costs — Support Us</Link>
+            <Link prefetch={false} href="/" className="hover:text-primary transition-colors text-sm font-medium">Home</Link>
+            <Link prefetch={false} href="/browse" className="hover:text-primary transition-colors text-sm font-medium">Browse Archive</Link>
+            <Link prefetch={false} href="/colleges" className="hover:text-primary transition-colors text-sm font-medium">Colleges under Assam University</Link>
+            <Link prefetch={false} href="/contact" className="hover:text-primary transition-colors text-sm font-medium">Contact Us</Link>
+            <Link prefetch={false} href="/syllabus" className="hover:text-primary transition-colors text-sm font-medium">Syllabus Registry</Link>
+            <Link prefetch={false} href="/guides" className="hover:text-primary transition-colors text-sm font-medium">Study Guides</Link>
+            <Link prefetch={false} href="/notes" className="hover:text-primary transition-colors text-sm font-medium">7th Semester Notes</Link>
+            <Link prefetch={false} href="/about" className="hover:text-primary transition-colors text-sm font-medium">About ExamArchive</Link>
+            <Link prefetch={false} href="/maintenance-cost" className="hover:text-primary transition-colors text-sm font-medium">Maintenance Costs — Support Us</Link>
           </div>
 
           {/* Platform info */}
@@ -60,7 +60,7 @@ export default function Footer() {
             <span className="text-sm font-medium text-on-surface-variant/80">
               Community-driven · Admin-verified repository for FYUGP students.
             </span>
-            <Link href="/about" className="text-primary font-bold text-sm hover:underline decoration-2 underline-offset-4 transition-all">
+            <Link prefetch={false} href="/about" className="text-primary font-bold text-sm hover:underline decoration-2 underline-offset-4 transition-all">
               Learn more about our mission →
             </Link>
           </div>
@@ -71,10 +71,10 @@ export default function Footer() {
             <FooterContactModal label="Technical Support" />
             <FooterContactModal label="Contact Team" />
             <FooterContactModal label="Send Feedback" />
-            <Link href="/contact" className="hover:text-primary transition-colors text-sm font-medium">Contact Us</Link>
-            <Link href="/terms" className="hover:text-primary transition-colors text-sm font-medium">Terms &amp; Conditions</Link>
-            <Link href="/privacy" className="hover:text-primary transition-colors text-sm font-medium">Privacy Policy</Link>
-            <Link href="/disclaimer" className="hover:text-primary transition-colors text-sm font-medium">Disclaimer</Link>
+            <Link prefetch={false} href="/contact" className="hover:text-primary transition-colors text-sm font-medium">Contact Us</Link>
+            <Link prefetch={false} href="/terms" className="hover:text-primary transition-colors text-sm font-medium">Terms &amp; Conditions</Link>
+            <Link prefetch={false} href="/privacy" className="hover:text-primary transition-colors text-sm font-medium">Privacy Policy</Link>
+            <Link prefetch={false} href="/disclaimer" className="hover:text-primary transition-colors text-sm font-medium">Disclaimer</Link>
             <button
               type="button"
               onClick={openCookieSettings}

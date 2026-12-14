@@ -25,6 +25,9 @@ export default function LeaderboardConsentWrapper() {
     let cancelled = false;
     async function checkConsent() {
       try {
+        // Skip the round-trip for guests: without a session cookie the
+        // route would 401 anyway (matches MainLayout).
+        if (!document.cookie.includes("ea_cf_session=")) return;
         const res = await fetch("/api/profile", { credentials: "include" });
         if (!res.ok) return;
         const data = (await res.json()) as {
