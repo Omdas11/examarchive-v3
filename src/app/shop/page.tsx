@@ -201,15 +201,16 @@ export default async function ShopPage() {
           price on Amazon.
         </p>
 
-        {/* Compact supporter strip — tickets stay stopped, AI Notes is supporter-exclusive. */}
+        {/* Compact supporter strip — voluntary support keeps papers, syllabi and notes free. */}
         <div
           className="mt-8 rounded-[var(--radius-sm)] border px-4 py-4"
           style={{ borderColor: "var(--color-border)" }}
         >
-          <p className="text-sm font-bold">AI Notes is for Supporters</p>
+          <p className="text-sm font-bold">Keep ExamArchive free for students</p>
           <p className="mt-1 text-sm leading-relaxed" style={{ color: "var(--color-text-muted)" }}>
-            Ticket packs have stopped. AI Notes is an experimental,
-            supporter-exclusive feature in early access, launching 1 Jan 2027.
+            Papers, syllabi and notes stay free for everyone. Support is
+            voluntary and helps cover the domain renewal — no feature is
+            locked behind it.
           </p>
           <div className="mt-3 flex flex-wrap gap-2">
             <Link href="/store" className="btn-primary px-5 py-2.5 text-sm font-semibold">
@@ -218,8 +219,8 @@ export default async function ShopPage() {
             <Link href="/maintenance-cost" className="px-5 py-2.5 text-sm font-semibold underline">
               Support ExamArchive
             </Link>
-            <Link href="/ai-content" className="px-5 py-2.5 text-sm font-semibold underline">
-              About AI Notes
+            <Link href="/notes" className="px-5 py-2.5 text-sm font-semibold underline">
+              Free Notes Library
             </Link>
           </div>
         </div>

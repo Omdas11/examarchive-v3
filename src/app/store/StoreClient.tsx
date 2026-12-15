@@ -231,7 +231,7 @@ export default function StoreClient({
           </span>
         </div>
         <p className="mt-2 text-xs text-on-surface-variant">
-          AI-generated PDFs are experimental and cost 10 credits per generation. The platform remains free for everyone.
+          Papers, syllabi and notes stay free for everyone. Support is voluntary and locks nothing behind a paywall.
         </p>
       </div>
 
@@ -356,8 +356,8 @@ export default function StoreClient({
                 {isSupporter && (
                   <ul className="text-xs text-on-surface-variant space-y-0.5 pl-1">
                     <li className="flex items-center gap-1.5">
-                      <CreditIcon size={11} className="text-amber-600 flex-shrink-0" />
-                      <span>Claim 100 Credits every month</span>
+                      <SupporterBadge size={11} />
+                      <span>Helps keep papers, syllabi and notes free</span>
                     </li>
                     <li className="flex items-center gap-1.5">
                       <SupporterBadge size={11} />

@@ -19,7 +19,7 @@ Navigation guide:
 - /syllabus — explore course syllabi with links to related papers.
 - /upload — submit new exam papers (requires login + admin approval).
 - /profile — view your profile, XP, tier, achievements, and course preferences.
-- /ai-content — generate AI-summarised study documents (requires login, 5 per day limit).
+- /notes — free published notes library.
 
 Rules:
 - You assist students with site navigation, finding papers, and study guidance.
@@ -39,7 +39,7 @@ function buildUiAwareHint(message: string): string {
   if (/\b(download|past paper|question paper|pyq)\b/.test(normalized)) {
     return "To find PYQs quickly, use /browse filters: department, semester, year, and paper type.";
   }
-  return "Use quick navigation links when useful: /browse, /syllabus, /upload, /profile, /ai-content.";
+  return "Use quick navigation links when useful: /browse, /syllabus, /notes, /profile.";
 }
 
 export async function POST(request: NextRequest) {

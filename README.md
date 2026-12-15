@@ -11,10 +11,10 @@ Free past-exam-papers and syllabi archive for Haflong Government College (Assam 
 - **670 approved exam papers** (13 HGC departments, Assam University FYUGP) with search, browse by department/semester/year, and PDF view/download. Downloads are gated by Cloudflare Turnstile; guests can download, no login needed. D1 count 2026-12-01: 490 FYUGP, 135 CBCS, 45 with no programme recorded.
 - **Syllabus directory:** 517 syllabus papers, 2,585 syllabus rows in the database — temporarily disabled (see status below).
 - **Notes:** 20 study-note PDFs (7th semester, 534 pages) at [/notes](https://examarchive.dev/notes), no login needed.
-- **Accounts & gamification:** one XP ladder (Bronze 0 / Silver 100 / Gold 300 / Platinum 800 / Diamond 1500+); XP is earned by verifying AI content, plus +10 XP on the first signed-in visit of each UTC day (with a day streak). Virtual currency is called **tokens**; AI credits pay for AI Notes. Course picks (DSC/DSM/SEC/IDC/AEC/VAC) are saved to the database and shown to admins.
-- **AI Notes:** generates a study-notes PDF for a topic — 1 free PDF/day per registered account, then 10 credits per set. Currently in maintenance for everyone except the founder (see status below).
+- **Accounts & gamification:** one XP ladder (Bronze 0 / Silver 100 / Gold 300 / Platinum 800 / Diamond 1500+); XP is earned by verifying content, plus +10 XP on the first signed-in visit of each UTC day (with a day streak). Course picks (DSC/DSM/SEC/IDC/AEC/VAC) are saved to the database and shown to admins.
+- **Notes library:** published notes PDFs/pages from legitimate sources, free for everyone at [/notes](https://examarchive.dev/notes). (Public AI Notes generation was removed 2026-12-15; `/ai-content` redirects to `/notes` and generation APIs return 410. Previously generated files/rows are archived untouched.)
 - **Colleges:** [/colleges](https://examarchive.dev/colleges) lists all 75 Assam University-affiliated colleges (HGC shows "Papers available", the rest "Covering soon").
-- **Support:** [/maintenance-cost](https://examarchive.dev/maintenance-cost) shows the site's running costs (everything Rs 0 except the domain) and takes support via Razorpay (minimum Rs 20).
+- **Support:** [/maintenance-cost](https://examarchive.dev/maintenance-cost) shows the site's running costs (everything Rs 0 except the domain) and takes voluntary support via Razorpay (minimum Rs 50 one-time; Rs 29/month Supporter). Papers, syllabi and notes stay free for everyone — support locks nothing.
 - **XP leaderboard:** [/leaderboard](https://examarchive.dev/leaderboard) ranks users by XP; a mandatory login prompt asks whether to show your name or just your username.
 - **Fellowships & Scholarships:** [/fellowships](https://examarchive.dev/fellowships) lists 13 curated fellowships/scholarships with verified deadlines.
 - **Official notices:** [/notices](https://examarchive.dev/notices) mirrors the latest AUS exam-portal and HGC notices with links to the official PDFs.
@@ -27,7 +27,7 @@ Free past-exam-papers and syllabi archive for Haflong Government College (Assam 
 - **Open 24/7.** The nightly closure was removed permanently on 2026-11-14.
 - **Live on Cloudflare since 2026-11-18** (DNS cut over, SSL on examarchive.dev + www). Google sign-in only; the old Appwrite login is gone.
 - **Syllabus temporarily disabled** — `/syllabus*` returns 503 and syllabus APIs return 503 JSON (flag `SYLLABUS_DISABLED` in `src/lib/site-flags.ts`; set it to `false` to re-enable). No syllabus data was deleted; the 2,585 rows are still in D1.
-- **AI Notes in maintenance** — `/ai-content` shows a maintenance notice and generation returns 503 for everyone except the founder (flag `AI_NOTES_MAINTENANCE`). Flip the flag to reopen.
+- **AI Notes removed (2026-12-15)** — `/ai-content` 308-redirects to `/notes`; generation/remake APIs return 410 for everyone including supporters/admins. Generated files and DB tables are archived, not deleted.
 - **Store is Coming Soon.** Token balances are hidden while the store is closed; the token economy keeps running.
 - **Uploads are team-only** (moderator+). Regular users see a team-handled notice.
 - **Avatar uploads removed.** Google sign-ins use the Google profile photo; everyone else gets initials.
@@ -79,7 +79,6 @@ For local dev, put local-only secrets in `.dev.vars` (gitignored).
 - Upload flow (team-only): [`docs/UPLOAD_FLOW.md`](./docs/UPLOAD_FLOW.md)
 - Contributor + QA playbook: [`docs/CONTRIBUTOR_OPERATIONS_GUIDE.md`](./docs/CONTRIBUTOR_OPERATIONS_GUIDE.md)
 - Ingestion format guardrails: [`docs/MASTER_INGESTION_GUIDE.md`](./docs/MASTER_INGESTION_GUIDE.md)
-- AI notes setup: [`docs/AI_NOTES_SETUP.md`](./docs/AI_NOTES_SETUP.md)
 - HF Gotenberg (PDF rendering) setup: [`docs/HF_GOTENBERG_SETUP.md`](./docs/HF_GOTENBERG_SETUP.md)
 - Cloudflare migration (Phases 1–6): [`docs/cloudflare-migration/`](./docs/cloudflare-migration/)
 - GA4 setup guide: [`docs/launch/GOOGLE_ANALYTICS_SETUP.md`](./docs/launch/GOOGLE_ANALYTICS_SETUP.md)

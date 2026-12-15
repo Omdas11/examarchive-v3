@@ -63,12 +63,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: SITE_URL, changeFrequency: "daily", priority: 1.0 },
     { url: `${SITE_URL}/browse`, changeFrequency: "daily", priority: 0.9 },
     { url: `${SITE_URL}/syllabus`, changeFrequency: "weekly", priority: 0.85 },
-    // NOTE: /ai-content is intentionally NOT listed here. It is a
-    // login-gated page (middleware redirects unauthenticated visitors,
-    // including Googlebot, to /login with a 307), so listing it made
-    // Search Console report "Page with redirect" (Nov 16, 2026) and it
-    // can never be indexed. Do not re-add it unless the page is made
-    // public.
+    // NOTE: /ai-content redirects to /notes (AI Notes removed
+    // 2026-12-15) and is intentionally NOT listed here.
     { url: `${SITE_URL}/about`, changeFrequency: "monthly", priority: 0.5 },
     { url: `${SITE_URL}/support`, changeFrequency: "monthly", priority: 0.4 },
     { url: `${SITE_URL}/contact`, changeFrequency: "yearly", priority: 0.4 },

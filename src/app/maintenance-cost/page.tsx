@@ -272,7 +272,7 @@ export default async function MaintenanceCostPage() {
             </h1>
             <p className="mt-3 max-w-xl text-sm leading-relaxed text-white/85">
               ExamArchive is free for every student, and it stays free. This pool
-              pays exactly one bill — the domain name. Even Rs 20 counts.
+              pays exactly one bill — the domain name. One-time support starts at Rs 50.
             </p>
             <div className="mt-5 flex flex-wrap gap-2">
               {heroChips.map((chip) => (

@@ -69,13 +69,13 @@ export const PASSES: readonly Pass[] = [
     id: "supporter",
     label: "Be a Supporter",
     description:
-      "Support ExamArchive for Rs 29/month. Supporter badge + name on the supporters wall, ask the team directly, 100 AI credits every month (coming soon), 2 free AI Notes PDFs a day (coming soon), priority paper requests, early access to new papers and features.",
+      "Support ExamArchive voluntarily for Rs 29/month to keep papers, syllabi and notes free for everyone. Supporter badge + name on the supporters wall, ask the team directly, and priority paper requests. No archive content is locked behind support.",
     oneTimePaise: 2900,
     subscribedPaise: 2900,
     billingPeriod: "month",
     dailyCredits: 0,
     durationDays: 30,
-    perks: ["supporter_badge", "monthly_100credits_claim"],
+    perks: ["supporter_badge"],
   },
 ] as const;
 

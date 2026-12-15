@@ -103,7 +103,7 @@ export default function AdminDashboard({
             </h3>
             <p className="mt-1 text-xs text-red-600">
               Reset XP, tiers, streaks, and all achievements for every user
-              (including yourself). AI credits are not touched. This cannot be undone.
+              (including yourself). Credit balances are not touched. This cannot be undone.
             </p>
             <ResetGamificationButton />
           </div>

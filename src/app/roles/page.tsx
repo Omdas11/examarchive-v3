@@ -16,7 +16,7 @@ const ROLES = [
     level: "Level 0",
     color: "#64748b",
     how: "Default for every new account.",
-    can: "Browse, download, use AI tools.",
+    can: "Browse and download papers, syllabi and notes — free for everyone.",
   },
   {
     name: "Contributor",
@@ -56,9 +56,9 @@ const ROLES = [
 ];
 
 const XP_RULES = [
-  { action: "Verify AI content as correct", xp: "+10 XP, +1 credit" },
-  { action: "Report an error in AI content", xp: "+10 XP" },
-  { action: "Correction accepted by moderator", xp: "+25 XP, +5 credits" },
+  { action: "Verify content as correct", xp: "+10 XP" },
+  { action: "Report an error in content", xp: "+10 XP" },
+  { action: "Correction accepted by moderator", xp: "+25 XP" },
   { action: "Reaching a 7-day streak", xp: "+100 XP" },
   { action: "Reaching a 30-day streak", xp: "+500 XP" },
 ];

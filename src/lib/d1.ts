@@ -477,7 +477,7 @@ const PAGE_NAMES: Record<string, string> = {
   "/syllabus": "Syllabus",
   "/doubts": "Doubts",
   "/profile": "Your profile",
-  "/ai-content": "AI Notes",
+  "/notes": "Notes",
   "/maintenance-cost": "Maintenance costs",
   "/notices": "Notices",
   "/fellowships": "Fellowships",

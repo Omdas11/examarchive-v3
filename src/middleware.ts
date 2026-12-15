@@ -18,9 +18,9 @@ const PROTECTED_PATHS = [
   // NOTE: /paper/[id] detail pages are intentionally public (SEO + sharing).
   // The PDF itself stays gated: /api/files/papers requires a session or a
   // signed token. (The hCaptcha gate was removed 2026-11-14.)
-  // NOTE: /ai-content is intentionally NOT protected here — guests can see
-  // the page with a login-required banner; only the /api/ai routes below
-  // stay gated, so guests can never generate.
+  // NOTE: /ai-content redirects to /notes below (AI Notes removed
+  // 2026-12-15); the remaining /api/ai routes (chat, archived download)
+  // stay gated.
   // NOTE: /store is intentionally NOT protected here — while the store is
   // closed anyone can see it. When the store reopens, the page
   // itself redirects logged-out users to /login.
@@ -106,6 +106,41 @@ export async function middleware(request: NextRequest) {
     );
   }
 
+  // AI Notes removed 2026-12-15: old page links land on the free notes
+  // library (true HTTP 308 from middleware, before any rendering).
+  if (pathname === "/ai-content" || pathname.startsWith("/ai-content/")) {
+    const url = request.nextUrl.clone();
+    url.pathname = "/notes";
+    url.search = "";
+    return NextResponse.redirect(url, 308);
+  }
+
+  // AI Notes generation APIs are gone for everyone (supporters and
+  // admins included): 410 before the auth gate below, so guests and
+  // signed-in users alike get 410, never a generation. The route files
+  // are matching 410 stubs. Archived PDFs stay downloadable by their
+  // owner via /api/ai/download; DB rows and files are untouched.
+  const REMOVED_AI_PATHS = [
+    "/api/ai/generate",
+    "/api/ai/remake",
+    "/api/ai/generate-pdf",
+    "/api/ai/papers",
+    "/api/ai/request-access",
+    "/api/ai/status",
+    "/api/ai/notify-completion",
+    "/api/ai/webhook-completion",
+  ];
+  if (REMOVED_AI_PATHS.some((p) => pathname === p || pathname.startsWith(p + "/"))) {
+    return NextResponse.json(
+      {
+        error:
+          "This feature has been removed. Papers, syllabi and notes are free in the archive.",
+        code: "FEATURE_REMOVED",
+      },
+      { status: 410 },
+    );
+  }
+
   // Legacy syllabus paper URLs moved to /syllabus/paper/<department>/<CODE>.
   // Redirected HERE, not in the page: a redirect thrown from the page
   // renders after the shell streams, so Next.js downgrades it to a
@@ -150,18 +185,6 @@ export async function middleware(request: NextRequest) {
       return NextResponse.redirect(url, 308);
     }
     // Unknown ID: fall through; the page renders a 404.
-  }
-
-  // Allow Appwrite webhook calls to proceed; route performs its own secret validation.
-  if (pathname.startsWith("/api/ai/notify-completion")) {
-    return NextResponse.next();
-  }
-
-  // The AI status endpoint is public: it only reports whether AI generation is
-  // configured (a boolean) and reveals no secrets, so the "not configured"
-  // notice can be shown without a session and its state is easy to verify.
-  if (pathname === "/api/ai/status") {
-    return NextResponse.next();
   }
 
   // Check if the user has an active session cookie.

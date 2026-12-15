@@ -40,11 +40,11 @@ const steps = [
   { icon: STEP_ICONS[0], title: "Curate", desc: "The ExamArchive team curates and adds past question papers and notes." },
   { icon: STEP_ICONS[1], title: "Review", desc: "The team reviews and verifies each paper before it is added." },
   { icon: STEP_ICONS[2], title: "Publish", desc: "Approved papers are published to the archive." },
-  { icon: STEP_ICONS[3], title: "Discover & Earn", desc: "Approved activity earns XP, cosmetic unlocks, and credits." },
+  { icon: STEP_ICONS[3], title: "Discover & Earn", desc: "Approved activity earns XP and cosmetic unlocks." },
 ];
 
 const contributions = [
-  "Verify content — mark AI-generated notes, papers and syllabi as correct, or report errors, to earn XP and credits.",
+  "Verify content — check papers and syllabi against the originals, or report errors, to earn XP.",
   "Report incorrect or duplicate papers.",
   "Suggest papers or syllabi the team should add next.",
   "Share the platform with fellow students.",
@@ -171,9 +171,9 @@ const COMMUNITY_ROLES = [
 
 /** XP award amounts per event. */
 const XP_EVENTS = [
-  { event: "Verify AI content as correct", xp: "+10 XP, +1 credit" },
-  { event: "Report an error in AI content", xp: "+10 XP" },
-  { event: "Correction accepted by moderator", xp: "+25 XP, +5 credits" },
+  { event: "Verify content as correct", xp: "+10 XP" },
+  { event: "Report an error in content", xp: "+10 XP" },
+  { event: "Correction accepted by moderator", xp: "+25 XP" },
   { event: "7-day streak reached",        xp: "+100 bonus" },
   { event: "30-day streak reached",       xp: "+500 bonus" },
 ];
@@ -187,18 +187,8 @@ const COSMETIC_UNLOCKS = [
 const ROLE_ASSIGNMENT_RULES = [
   "Student is the default role for new accounts.",
   "Promotion follows the canonical ladder: Student → Contributor → Specialist → Subject Administrator → Moderator.",
-  "Auto-promotion comes from verifying AI content: Contributor at 10 verifications + 100 XP (account 3+ days old), Specialist at 50 verifications + 800 XP.",
+  "Auto-promotion comes from verifying content: Contributor at 10 verifications + 100 XP (account 3+ days old), Specialist at 50 verifications + 800 XP.",
   "Community designations (Supporter, Mentor, Archivist, Ambassador) are assigned from activity patterns and quality signals.",
-];
-
-const CREDIT_REWARD_EVENTS = [
-  { event: "Verify AI content as correct", reward: "1 credit per check (up to 10/day)" },
-  { event: "Correction accepted by moderator", reward: "+5 credits" },
-];
-
-const CREDIT_POLICY = [
-  { event: "AI PDF Generation", rule: "AI-generated PDFs cost credits per generation." },
-  { event: "Experimental Feature", rule: "AI features are experimental and may vary in cost or availability." },
 ];
 
 /** Platform stats, hardcoded — verified live 2026-12-12, slot-based syllabus count. No DB reads for stats; the page costs at most 1 auth read (logged-in users only) via getServerUser(). */
@@ -240,7 +230,7 @@ export default async function AboutPage() {
           papers from various universities, programmes, and streams.
         </p>
         <p>
-            We are documenting progression with activity-based XP and a credit system for experimental features.
+            Papers, syllabi and notes are free for everyone; progression is documented with activity-based XP.
         </p>
       </div>
 
@@ -476,41 +466,6 @@ export default async function AboutPage() {
           A role ring always wins over a streak ring. Students have no role ring,
           so their ring shows their streak.
         </p>
-      </div>
-
-      <h2 className="mt-10 text-xl font-semibold">Credits System</h2>
-      <p className="mt-2 text-sm" style={{ color: "var(--color-text-muted)" }}>
-        Credits are used for experimental AI features like generating PDFs.
-        The platform remains free for browsing and standard downloads.
-      </p>
-
-      <h3 className="mt-6 text-base font-semibold">How to Get Credits</h3>
-      <p className="mt-1 text-xs" style={{ color: "var(--color-text-muted)" }}>
-        Credit top-ups are not available right now — the store is closed (Coming Soon).
-        Credits can only be earned by verifying content.
-      </p>
-      <div className="mt-3 grid gap-2 sm:grid-cols-2">
-        {CREDIT_REWARD_EVENTS.map((e) => (
-          <div key={e.event} className="card flex items-center justify-between gap-3 px-4 py-3">
-            <p className="text-sm">{e.event}</p>
-            <span
-              className="shrink-0 rounded-full px-2.5 py-0.5 text-xs font-bold"
-              style={{ background: "var(--color-accent-soft)", color: "var(--color-primary)" }}
-            >
-              {e.reward}
-            </span>
-          </div>
-        ))}
-      </div>
-
-      <h3 className="mt-6 text-base font-semibold">Credit Policy</h3>
-      <div className="mt-3 grid gap-2 sm:grid-cols-2">
-        {CREDIT_POLICY.map((item) => (
-          <div key={item.event} className="card flex flex-col gap-1 px-4 py-3">
-            <p className="text-sm font-semibold">{item.event}</p>
-            <p className="text-xs" style={{ color: "var(--color-text-muted)" }}>{item.rule}</p>
-          </div>
-        ))}
       </div>
 
       {/* How to Contribute */}

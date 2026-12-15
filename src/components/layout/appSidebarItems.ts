@@ -96,11 +96,6 @@ export const APP_SIDEBAR_ITEMS: AppSidebarItem[] = [
     href: "https://syllabus.examarchive.dev",
   },
   {
-    label: "AI Notes",
-    icon: "auto_awesome",
-    href: "/ai-content",
-  },
-  {
     label: "Study Resources",
     icon: "school",
     href: "/study-resources",
@@ -164,12 +159,6 @@ export const APP_SIDEBAR_ITEMS: AppSidebarItem[] = [
     label: "Manage Users",
     icon: "group",
     href: "/admin/users",
-    roles: ["moderator", "founder"],
-  },
-  {
-    label: "AI Notes Access",
-    icon: "key",
-    href: "/admin/ai-access",
     roles: ["moderator", "founder"],
   },
   {

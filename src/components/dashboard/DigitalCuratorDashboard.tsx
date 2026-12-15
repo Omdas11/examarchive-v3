@@ -23,7 +23,6 @@ interface DashboardStats {
   tier_label: string;
   next_tier_xp: number | null;
   next_tier_label: string | null;
-  ai_credits: number;
   verifications_count: number;
   papers_total: number;
   syllabi_total: number;
@@ -103,7 +102,6 @@ export default function DigitalCuratorDashboard({
   const tierLabel = stats?.tier_label ?? 'Bronze';
   const nextTierXp = stats?.next_tier_xp ?? null;
   const nextTierLabel = stats?.next_tier_label ?? null;
-  const credits = stats?.ai_credits ?? 0;
   const verifications = stats?.verifications_count ?? 0;
   const papersTotal = stats?.papers_total ?? 0;
   const syllabiTotal = stats?.syllabi_total ?? 0;
@@ -164,10 +162,10 @@ export default function DigitalCuratorDashboard({
         : `${tierLabel} · top tier reached`,
     },
     {
-      label: 'AI Credits',
-      value: loading ? '–' : credits.toLocaleString(),
-      icon: 'token',
-      trend: '10 credits = 1 AI notes set',
+      label: 'Notes Library',
+      value: 'Free',
+      icon: 'notes',
+      trend: 'Published notes for everyone',
     },
     {
       label: 'Papers in Archive',
@@ -210,7 +208,7 @@ export default function DigitalCuratorDashboard({
           <p className="text-on-surface-variant">
             {loading
               ? 'Loading your stats…'
-              : `${tierLabel} tier · ${credits} AI credits · ${papersTotal} papers in the archive.`}
+              : `${tierLabel} tier · ${papersTotal} papers in the archive, free for everyone.`}
           </p>
         </section>
 

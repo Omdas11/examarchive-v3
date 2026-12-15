@@ -42,6 +42,6 @@ export const FUND_MILESTONES: FundingMilestone[] = [
   { amountPaise: 20000, unlock: "Supporter badge on your profile + supporters wall", icon: "badge" },
   { amountPaise: 40000, unlock: "Bulk download — a whole subject as one zip", icon: "download" },
   { amountPaise: 80000, unlock: "Quiz sprint game from the question bank", icon: "quiz" },
-  { amountPaise: 150000, unlock: "Free AI Notes weekend for everyone", icon: "sparkles" },
+  { amountPaise: 150000, unlock: "More published notes in the free library", icon: "sparkles" },
   { amountPaise: 200000, unlock: "Supporters vote the next feature", icon: "vote" },
 ];

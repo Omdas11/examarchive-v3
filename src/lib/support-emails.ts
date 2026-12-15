@@ -118,7 +118,7 @@ export async function sendSubscriptionConfirmationEmail(args: {
       `<p style="margin:0 0 8px;">— Supporter badge on your profile</p>` +
       `<p style="margin:0 0 8px;">— Ask the team directly, reply within a day</p>` +
       `<p style="margin:0 0 16px;">— Your paper requests jump the queue</p>` +
-      `<p style="margin:0 0 16px;">100 AI credits a month and 2 free AI Notes PDFs a day are coming soon. You can cancel anytime.</p>` +
+      `<p style="margin:0 0 16px;">Papers, syllabi and notes stay free for everyone — your support is voluntary and keeps them that way. You can cancel anytime.</p>` +
       `<p style="margin:0 0 24px;">Thank you for keeping ExamArchive alive.</p>` +
       gradientButton(`${SITE_URL}/profile`, "View your profile"),
   );
@@ -130,7 +130,7 @@ export async function sendSubscriptionConfirmationEmail(args: {
     `— Supporter badge on your profile\n` +
     `— Ask the team directly, reply within a day\n` +
     `— Your paper requests jump the queue\n\n` +
-    `100 AI credits a month and 2 free AI Notes PDFs a day are coming soon. You can cancel anytime.\n\n` +
+    `Papers, syllabi and notes stay free for everyone — your support is voluntary and keeps them that way. You can cancel anytime.\n\n` +
     `Thank you for keeping ExamArchive alive.\n`;
   await sendEmailViaResend({
     to: args.email,
