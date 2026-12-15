@@ -13,17 +13,9 @@ import { getProgramme } from "@/lib/programme";
 import { buildPaperJsonLd, serializeJsonLd } from "@/lib/json-ld";
 import { findByPaperCode, type SyllabusRegistryEntry, type SyllabusUnit } from "@/data/syllabus-registry";
 import {
-  getReconstructedPaperForPaper,
-  stripFrontmatter,
-  parseQuestionStats,
-  type ReconstructedPaper,
-} from "@/lib/reconstructed-papers";
-import QuestionCards from "./QuestionCards";
-import {
   getRelatedQuestionsForPaper,
   type RelatedQuestion,
 } from "@/lib/related-questions";
-import { chunkQuestionMarkdown } from "@/lib/reconstructed-markdown";
 import { syllabusDeptSlugForPaperCode } from "@/lib/syllabus-departments";
 import { PAPER_TYPE_COLORS } from "@/components/PaperCard";
 import MainLayout from "@/components/layout/MainLayout";
@@ -35,13 +27,6 @@ const OG_IMAGE_URL = `${SITE_URL}/branding/logo.png`;
 
 interface PaperPageProps {
   params: Promise<{ id: string }>;
-  searchParams?: Promise<{ questions?: string }>;
-}
-
-/** Crawlable question-chunk number from ?questions=N (1-based). */
-function parseQuestionsChunk(raw: string | undefined): number {
-  const n = raw ? parseInt(raw, 10) : NaN;
-  return Number.isNaN(n) || n < 1 ? 1 : n;
 }
 
 /** One paper by id — cached 24h: the page fetched it fresh twice per visit
@@ -57,9 +42,8 @@ const getPaperById = getPaperD1;
  * Cloudflare migration (Phase 6): reads from D1 via `src/lib/d1.ts`. */
 const getRelatedPapers = getRelatedPapersD1;
 
-export async function generateMetadata({ params, searchParams }: PaperPageProps): Promise<Metadata> {
+export async function generateMetadata({ params }: PaperPageProps): Promise<Metadata> {
   const { id } = await params;
-  const chunk = parseQuestionsChunk((await searchParams)?.questions);
   try {
     // A <CODE>-<YEAR> slug (e.g. BOTDSC101T-2025) is not a D1 id; resolve it
     // so the slug URL carries the paper's real title instead of "Paper Not
@@ -72,12 +56,10 @@ export async function generateMetadata({ params, searchParams }: PaperPageProps)
     const progLabel = prog === "FYUGP" ? "FYUG" : prog === "CBCS" ? "CBCS" : "";
     const code = paper.course_code?.trim();
     const baseTitle = `${paper.title}${code ? ` (${code})` : ""} - Assam University ${paper.year} ${progLabel}`.trim();
-    // Question chunks (?questions=2…) are real crawlable pages holding
-    // the later questions' text, so they canonicalise to themselves —
-    // pointing them at chunk 1 would hide that text from the index.
-    const title = chunk > 1 ? `${baseTitle} - Questions page ${chunk}` : baseTitle;
-    const canonical =
-      chunk > 1 ? `/paper/${paper.id}?questions=${chunk}` : `/paper/${paper.id}`;
+    // ?questions=N is ignored (own-question section removed 15 Dec 2026);
+    // canonical is always the plain UUID paper page.
+    const title = baseTitle;
+    const canonical = `/paper/${paper.id}`;
     const desc = `Download ${paper.title} ${paper.course_code ?? ""} Assam University question paper ${paper.year}${progLabel ? ` (${progLabel})` : ""}. Free PDF from Haflong Government College archive.`;
     return {
       title,
@@ -109,63 +91,7 @@ export async function generateMetadata({ params, searchParams }: PaperPageProps)
   }
 }
 
-/** Render a duration in minutes as "3 hours" / "2 hours" / "45 minutes". */
-function formatDurationMinutes(minutes: number): string {
-  if (minutes % 60 === 0) {
-    const hours = minutes / 60;
-    return `${hours} hour${hours === 1 ? "" : "s"}`;
-  }
-  return `${minutes} minutes`;
-}
-
-/**
- * Short overview for the Questions section, composed ONLY from the D1
- * paper row + the reconstructed row + counts derived from the md.
- * A clause is omitted when its field is null — never invented.
- */
-function buildQuestionsOverview(args: {
-  year: number | undefined;
-  subject: string;
-  courseCode: string | undefined;
-  semRoman: string | null | undefined;
-  totalMarks: number | null;
-  durationLabel: string | null;
-  totalQuestions: number;
-  unitCount: number;
-}): string {
-  const {
-    year,
-    subject,
-    courseCode,
-    semRoman,
-    totalMarks,
-    durationLabel,
-    totalQuestions,
-    unitCount,
-  } = args;
-  const sentences: string[] = [];
-  sentences.push(
-    `This is the${year ? ` ${year}` : ""} question paper for ${subject}` +
-      `${courseCode ? ` (${courseCode})` : ""}` +
-      `${semRoman ? `, semester ${semRoman}` : ""}.`,
-  );
-  const carries: string[] = [];
-  if (totalMarks != null) carries.push(`carries ${totalMarks} marks`);
-  if (durationLabel) carries.push(`runs for ${durationLabel}`);
-  if (carries.length > 0) sentences.push(`It ${carries.join(" and ")}.`);
-  if (totalQuestions > 0) {
-    sentences.push(
-      `The paper has ${totalQuestions} question${totalQuestions === 1 ? "" : "s"}` +
-        `${unitCount > 0 ? ` across ${unitCount} unit${unitCount === 1 ? "" : "s"}` : ""}.`,
-    );
-  }
-  sentences.push(
-    "Attempt it under timed conditions, then check each answer against your notes to find the gaps before the exam.",
-  );
-  return sentences.join(" ");
-}
-
-export default async function PaperPage({ params, searchParams }: PaperPageProps) {
+export default async function PaperPage({ params }: PaperPageProps) {
   const user = await getServerUser();
   const userName = user ? (user.name || user.username || "Scholar") : "";
   const userInitials = userName ? userName.slice(0, 2).toUpperCase() : "";
@@ -218,21 +144,13 @@ export default async function PaperPage({ params, searchParams }: PaperPageProps
   // Live totals are read fresh: the paper itself comes from a 24h cache,
   // so the cached view_count would hide today's views until tomorrow.
   const courseCode = paper.course_code;
-  // Related Questions ship on the first questions chunk only — repeating
-  // them on ?questions=N pages would duplicate content and payload.
-  const rawChunk = parseQuestionsChunk((await searchParams)?.questions);
-  const [liveCounts, relatedPapers, reconstructed, relatedQuestions] =
+  const [liveCounts, relatedPapers, relatedQuestions] =
     await Promise.all([
       getPaperCountsD1(paper.id),
       courseCode
         ? getRelatedPapers(courseCode, paper.id).catch(() => [] as Paper[])
         : Promise.resolve([] as Paper[]),
-      courseCode && paper.year != null
-        ? getReconstructedPaperForPaper(courseCode, paper.year, paper.file_id, paper.title).catch(
-            () => null as ReconstructedPaper | null,
-          )
-        : Promise.resolve(null as ReconstructedPaper | null),
-      courseCode && rawChunk === 1
+      courseCode
         ? getRelatedQuestionsForPaper(
             paper.id,
             courseCode,
@@ -264,46 +182,6 @@ export default async function PaperPage({ params, searchParams }: PaperPageProps
   const syllabusEntry: SyllabusRegistryEntry | undefined = courseCode
     ? findByPaperCode(courseCode)
     : undefined;
-
-  // Questions-section data, all derived from the two rows + the md.
-  const strippedQuestionsMd = reconstructed
-    ? stripFrontmatter(reconstructed.md_content)
-    : null;
-  // Crawlable question chunking: only ~10 questions ship per page
-  // (?questions=N, real anchor links below), so the initial payload
-  // and client KaTeX render drop, while every chunk's text stays
-  // reachable and indexable. Stats/overview still use the full md.
-  const questionChunks = strippedQuestionsMd
-    ? chunkQuestionMarkdown(strippedQuestionsMd)
-    : [];
-  const questionsChunk = Math.min(
-    parseQuestionsChunk((await searchParams)?.questions),
-    Math.max(1, questionChunks.length),
-  );
-  const chunkMd = questionChunks[questionsChunk - 1] ?? strippedQuestionsMd;
-  const questionStats = strippedQuestionsMd
-    ? parseQuestionStats(strippedQuestionsMd)
-    : null;
-  // Papers value wins when present; reconstructed only fills nulls.
-  // (Known imperfection: ENGAEC251 2025 has papers.duration 120 vs the
-  // reconstructed "3 hours" — papers-wins, so that page shows 2 hours.)
-  const totalMarks = paper.marks ?? reconstructed?.full_marks ?? null;
-  const durationLabel =
-    paper.duration != null
-      ? formatDurationMinutes(paper.duration)
-      : (reconstructed?.time ?? null);
-  const questionsOverview = reconstructed
-    ? buildQuestionsOverview({
-        year: paper.year,
-        subject: reconstructed.subject,
-        courseCode,
-        semRoman,
-        totalMarks,
-        durationLabel,
-        totalQuestions: questionStats?.totalQuestions ?? reconstructed.question_count,
-        unitCount: questionStats?.units.length ?? 0,
-      })
-    : null;
 
   return (
     <MainLayout
@@ -429,95 +307,6 @@ export default async function PaperPage({ params, searchParams }: PaperPageProps
           </CaptchaDownloadButton>
         </div>
       </div>
-
-      {/* ── Questions: verified question text (Phase 1) ── */}
-      {reconstructed && strippedQuestionsMd && (
-        <div className="bg-surface p-4 sm:p-8 rounded-[var(--radius-sm)] shadow-lift border border-outline-variant/10">
-          <div className="flex flex-wrap items-center gap-3 mb-4">
-            <span className="w-1.5 h-6 rounded-full bg-primary" />
-            <h2 className="text-xl font-extrabold tracking-tight">Questions</h2>
-            <div className="ml-auto flex flex-wrap gap-2">
-              {totalMarks != null && (
-                <span
-                  className="inline-block rounded-full px-4 py-1.5 text-[11px] font-bold uppercase tracking-wider shadow-sm border border-primary/10"
-                  style={{ background: "var(--brand-emerald-soft)", color: "var(--brand-emerald-dark)" }}
-                >
-                  {totalMarks} marks
-                </span>
-              )}
-              {durationLabel && (
-                <span
-                  className="inline-block rounded-full px-4 py-1.5 text-[11px] font-bold uppercase tracking-wider shadow-sm border border-primary/10"
-                  style={{ background: "var(--brand-emerald-soft)", color: "var(--brand-emerald-dark)" }}
-                >
-                  {durationLabel}
-                </span>
-              )}
-            </div>
-          </div>
-          {questionsOverview && (
-            <p className="text-sm leading-relaxed" style={{ color: "var(--color-text-muted)" }}>
-              {questionsOverview}
-            </p>
-          )}
-          <div className="mt-6">
-            <QuestionCards markdown={chunkMd} />
-          </div>
-          {questionChunks.length > 1 && (
-            <nav
-              aria-label="Question pages"
-              className="mt-8 flex flex-wrap items-center justify-center gap-2"
-            >
-              {questionsChunk > 1 && (
-                <Link
-                  href={
-                    questionsChunk === 2
-                      ? `/paper/${id}`
-                      : `/paper/${id}?questions=${questionsChunk - 1}`
-                  }
-                  className="rounded-full px-5 py-2 text-xs font-bold border bg-surface text-on-surface-variant border-outline-variant/10 hover:border-primary/30"
-                >
-                  ← Previous questions
-                </Link>
-              )}
-              <span className="text-xs font-bold" style={{ color: "var(--color-text-muted)" }}>
-                Questions page {questionsChunk} of {questionChunks.length}
-              </span>
-              {questionsChunk < questionChunks.length && (
-                <Link
-                  href={`/paper/${id}?questions=${questionsChunk + 1}`}
-                  className="rounded-full px-5 py-2 text-xs font-bold border bg-surface text-on-surface-variant border-outline-variant/10 hover:border-primary/30"
-                >
-                  More questions →
-                </Link>
-              )}
-            </nav>
-          )}
-          {questionStats && questionStats.units.length > 0 && (
-            <div className="mt-8">
-              <h3 className="text-sm font-extrabold uppercase tracking-widest mb-3">Unit-wise breakdown</h3>
-              <div className="flex flex-wrap gap-2">
-                {questionStats.units.map((u) => (
-                  <span
-                    key={u.name}
-                    className="inline-block rounded-full bg-surface-container-low border border-outline-variant/10 px-4 py-1.5 text-[11px] font-bold uppercase tracking-wider"
-                  >
-                    {u.name} — {u.questionCount} question{u.questionCount === 1 ? "" : "s"}
-                  </span>
-                ))}
-              </div>
-            </div>
-          )}
-          {questionStats && questionStats.marks.length > 0 && (
-            <div className="mt-6">
-              <h3 className="text-sm font-extrabold uppercase tracking-widest mb-3">Marks distribution</h3>
-              <p className="text-sm font-bold">
-                {questionStats.marks.map((m) => `${m.marks}-mark: ${m.count}`).join(" · ")}
-              </p>
-            </div>
-          )}
-        </div>
-      )}
 
       {/* ── Related Questions: other years of this code first, then
           same subject/semester papers. Server-rendered plain text
