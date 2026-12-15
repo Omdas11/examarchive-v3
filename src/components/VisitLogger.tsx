@@ -23,8 +23,22 @@ export default function VisitLogger() {
   useEffect(() => {
     if (!pathname || lastLogged.current === pathname) return;
     lastLogged.current = pathname;
+    // Share-link arrivals: keep a validated ?ref=share-<random8> token in
+    // the logged path so shared-paper clicks can be counted in aggregate
+    // from visit_logs (path LIKE '%?ref=share-%'). The token identifies
+    // the share link, never a person; every other query param is dropped,
+    // exactly as before.
+    let loggedPath = pathname;
     try {
-      const payload = new Blob([JSON.stringify({ path: pathname })], {
+      const ref = new URLSearchParams(window.location.search).get("ref");
+      if (ref && /^share-[a-z0-9]{8}$/.test(ref)) {
+        loggedPath = `${pathname}?ref=${ref}`;
+      }
+    } catch {
+      // Malformed URL: log the plain pathname.
+    }
+    try {
+      const payload = new Blob([JSON.stringify({ path: loggedPath })], {
         type: "application/json",
       });
       navigator.sendBeacon("/api/log-visit", payload);

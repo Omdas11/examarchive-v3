@@ -106,9 +106,19 @@ function isCacheableResponse(response) {
   return true;
 }
 
-/** Bare GET request for the same URL — the cache key (URL only). */
+/**
+ * Bare GET request for the same URL — the cache key (URL only).
+ * The share-tracking `ref` param is stripped from the key: every share
+ * link carries a unique ?ref=share-<random8>, and keying on it would
+ * fragment the guest cache into one entry per share and force a fresh
+ * (CPU-expensive) render for every shared-link click. The page HTML is
+ * identical with or without ref; the arrival is still counted by the
+ * client visit-log beacon, which reads ref from the real URL.
+ */
 function cacheKeyRequest(request) {
-  return new Request(request.url, { method: "GET" });
+  const url = new URL(request.url);
+  url.searchParams.delete("ref");
+  return new Request(url.toString(), { method: "GET" });
 }
 
 /**

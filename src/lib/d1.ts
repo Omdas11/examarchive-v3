@@ -527,7 +527,11 @@ export async function getRecentVisitActivityD1(
       )
       .bind(userId, Math.max(limit * 4, 40))
       .all<{ path: string; created_at: number }>();
-    const rows = (results ?? []).filter((r) => r.path);
+    // Logged paths may carry a share-tracking ?ref=share-<id> suffix;
+    // strip the query so paper resolution and dedupe see the plain path.
+    const rows = (results ?? [])
+      .filter((r) => r.path)
+      .map((r) => ({ ...r, path: r.path.split("?")[0] }));
 
     // Resolve paper paths (/paper/<uuid> or /paper/<CODE>-<YEAR>) in one query.
     const paperIds: string[] = [];

@@ -28,7 +28,7 @@ export default async function PrivacyPage() {
     <section className="mx-auto px-4 py-10" style={{ maxWidth: "var(--max-w)" }}>
       <h1 className="text-2xl font-bold">Privacy Policy</h1>
       <p className="mt-1 text-sm" style={{ color: "var(--color-text-muted)" }}>
-        Last updated: November 2026
+        Last updated: December 2026
       </p>
 
       <div className="mt-6 space-y-6 text-sm leading-relaxed" style={{ color: "var(--color-text-muted)" }}>
@@ -62,7 +62,9 @@ export default async function PrivacyPage() {
             </li>
             <li>
               <strong>Usage data:</strong> Pages visited, search queries, paper views and downloads
-              (aggregated and anonymised).
+              (aggregated and anonymised). When a paper is shared from the site, the shared link
+              carries a random share code so we can count, in aggregate, how often shared papers
+              are opened; the code identifies the link, not the person who shared or opened it.
             </li>
             <li>
               <strong>Technical data:</strong> IP address, browser type, and device information

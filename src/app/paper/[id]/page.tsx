@@ -20,6 +20,7 @@ import { syllabusDeptSlugForPaperCode } from "@/lib/syllabus-departments";
 import { PAPER_TYPE_COLORS } from "@/components/PaperCard";
 import MainLayout from "@/components/layout/MainLayout";
 import CaptchaDownloadButton from "@/components/CaptchaDownloadButton";
+import PaperShareButtons from "@/components/PaperShareButtons";
 import { APP_SIDEBAR_ITEMS } from "@/components/layout/appSidebarItems";
 
 const SITE_URL = "https://examarchive.dev";
@@ -297,14 +298,22 @@ export default async function PaperPage({ params }: PaperPageProps) {
             </p>
           )}
 
-          <CaptchaDownloadButton
-            fileId={paper.file_id}
-            fileUrl={paper.file_url}
-            className="btn-primary mt-10 py-5 rounded-[var(--radius-sm)] shadow-lg hover:shadow-floating transition-all active:scale-95 flex items-center justify-center gap-3 text-base font-black"
-          >
-            <span className="material-symbols-outlined font-black">picture_as_pdf</span>
-            Download Paper PDF
-          </CaptchaDownloadButton>
+          <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-stretch">
+            <CaptchaDownloadButton
+              fileId={paper.file_id}
+              fileUrl={paper.file_url}
+              className="btn-primary py-5 rounded-[var(--radius-sm)] shadow-lg hover:shadow-floating transition-all active:scale-95 flex flex-1 items-center justify-center gap-3 text-base font-black"
+            >
+              <span className="material-symbols-outlined font-black">picture_as_pdf</span>
+              Download Paper PDF
+            </CaptchaDownloadButton>
+            <PaperShareButtons
+              paperId={paper.id}
+              title={paper.title}
+              courseCode={paper.course_code}
+              year={paper.year}
+            />
+          </div>
         </div>
       </div>
 
