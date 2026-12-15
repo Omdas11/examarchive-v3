@@ -54,7 +54,7 @@ export default async function PrivacyPage() {
               display name, and username.
             </li>
             <li>
-              <strong>Profile data:</strong> Avatar image, role, XP, streak, and upload history.
+              <strong>Profile data:</strong> Avatar image, role, XP, streak, upload history, and your saved paper collections. Collections are private to your account and are never shown to other users.
             </li>
             <li>
               <strong>Uploaded content:</strong> Exam papers and syllabi you submit, along with
