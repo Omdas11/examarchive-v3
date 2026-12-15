@@ -182,12 +182,22 @@ export const getReconstructedPaperForPaper = unstable_cache(
     if (!Number.isFinite(year)) return null;
     if (bare && BLOCKED_RECONSTRUCTED.has(`${bare}|${year}`)) return null;
     const db = await getD1();
+    // SQL prefilter (2026-12-15, Error 1102 fix): this used to pull
+    // every reconstructed row of the year (180 rows for 2025) and
+    // regex-normalise each in JS on every uncached paper-page load.
+    // The LIKE prefix on the de-hyphenated code is a superset of the
+    // JS candidate test below (exact / bare+year / suffix twins all
+    // start with the bare code), and the file_id arm keeps junk-code
+    // rows reachable; the JS ranking/twin rules are unchanged.
     const light = await db
       .prepare(
         `SELECT r.paper_code, r.title, r.original_pdf_url
-         FROM reconstructed_papers r WHERE r.year = ?`,
+         FROM reconstructed_papers r
+         WHERE r.year = ?
+           AND (REPLACE(REPLACE(UPPER(r.paper_code), '-', ''), ' ', '') LIKE ? || '%'
+                OR (? != '' AND r.original_pdf_url LIKE '%/' || ?))`,
       )
-      .bind(year)
+      .bind(year, bare, fileId ?? "", fileId ?? "")
       .all<{ paper_code: string; title: string; original_pdf_url: string | null }>();
     const yearStr = String(year);
     const titleNorm = (paperTitle ?? "").trim().toLowerCase();

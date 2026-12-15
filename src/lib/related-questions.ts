@@ -1,4 +1,4 @@
-import { unstable_cache } from "next/cache";
+import { getCloudflareContext } from "@opennextjs/cloudflare";
 import { getD1, getRelatedPapersD1 } from "@/lib/d1";
 import {
   getReconstructedPaperForPaper,
@@ -14,14 +14,20 @@ import { parseReconstructedMarkdown } from "@/lib/reconstructed-markdown";
  * labelled year + unit + marks and linking to its source paper page.
  *
  * Data source: D1 `reconstructed_papers.md_content` parsed server-side.
- * Measured 2026-12-15: 397 rows, md avg 3.5 KB / max 10 KB, so parsing
- * a handful of papers is sub-millisecond regex work — no seeded
- * questions table needed. The whole result is cached 24h per paper
- * (unstable_cache, same pattern as getPaperD1), and guest HTML is
- * edge-cached by middleware, so there is no per-request bank scan:
- * on a cache miss we read the same-code papers, their reconstructed
- * rows (each itself 24h-cached), and only if that yields < 10 do we
- * read up to 24 same-subject/semester reconstructed rows.
+ * Measured 2026-12-15: 397 rows, md avg 3.5 KB / max 10 KB — no seeded
+ * questions table needed.
+ *
+ * Caching (fixed 2026-12-15 after Error 1102 on a signed-in load):
+ * the result is cached in KV per paper for 7 days, shared across
+ * isolates. The first version used unstable_cache, which is
+ * per-isolate only on this OpenNext setup (no incremental-cache
+ * backend configured), so signed-in loads — which bypass the guest
+ * HTML edge cache in worker.js — re-ran the full D1 + parse path on
+ * nearly every request and intermittently tripped the free-tier CPU
+ * limit. On a KV miss we read the same-code papers, their
+ * reconstructed rows, and only if that yields < 10 do we read up to
+ * 12 same-subject/semester reconstructed rows. Invalidate by bumping
+ * the key version below (or deleting the key) after data changes.
  */
 
 export interface RelatedQuestion {
@@ -155,8 +161,7 @@ function paperTypeOf(code: string): string | null {
   return PAPER_TYPES.find((t) => bare.includes(t)) ?? null;
 }
 
-export const getRelatedQuestionsForPaper = unstable_cache(
-  async (
+async function computeRelatedQuestions(
     paperId: string,
     courseCode: string,
     year: number,
@@ -164,7 +169,7 @@ export const getRelatedQuestionsForPaper = unstable_cache(
     semester: string,
     fileId: string,
     title: string,
-  ): Promise<RelatedQuestion[]> => {
+  ): Promise<RelatedQuestion[]> {
     const bare = bareCode(courseCode);
     if (!bare || bare.length < 5) return [];
 
@@ -255,7 +260,7 @@ export const getRelatedQuestionsForPaper = unstable_cache(
         `SELECT paper_code, year, paper_type, md_content
          FROM reconstructed_papers
          WHERE upper(subject) = ? AND semester = ?
-         ORDER BY year DESC LIMIT 24`,
+         ORDER BY year DESC LIMIT 12`,
       )
       .bind(subject, semDigit)
       .all<{ paper_code: string; year: number; paper_type: string | null; md_content: string }>();
@@ -273,7 +278,7 @@ export const getRelatedQuestionsForPaper = unstable_cache(
           ownType && (r.paper_type === ownType || paperTypeOf(r.bare) === ownType) ? 0 : 1;
         return typeScore(a) - typeScore(b) || Number(b.year) - Number(a.year);
       })
-      .slice(0, 8);
+      .slice(0, 6);
     if (candidates.length === 0) return related;
 
     // Resolve each candidate to its public paper page (UUID). A
@@ -308,7 +313,48 @@ export const getRelatedQuestionsForPaper = unstable_cache(
     }
     collect(fallbackSources, related);
     return related;
-  },
-  ["related-questions-v1"],
-  { revalidate: 86400 },
-);
+}
+
+/** KV-cached entry point: repeat loads (signed-in included) do zero
+ *  D1 reads and zero parsing. Fail-open: any KV error computes fresh. */
+export async function getRelatedQuestionsForPaper(
+  paperId: string,
+  courseCode: string,
+  year: number,
+  department: string,
+  semester: string,
+  fileId: string,
+  title: string,
+): Promise<RelatedQuestion[]> {
+  const key = `related-q-v2:${paperId}`;
+  let kv: KVNamespace | undefined;
+  try {
+    const { env } = await getCloudflareContext({ async: true });
+    kv = (env as { CACHE?: KVNamespace }).CACHE;
+    if (kv) {
+      const cached = await kv.get(key, "json");
+      if (Array.isArray(cached)) return cached as RelatedQuestion[];
+    }
+  } catch {
+    kv = undefined;
+  }
+  const related = await computeRelatedQuestions(
+    paperId,
+    courseCode,
+    year,
+    department,
+    semester,
+    fileId,
+    title,
+  );
+  if (kv) {
+    try {
+      await kv.put(key, JSON.stringify(related), {
+        expirationTtl: 7 * 86400,
+      });
+    } catch {
+      // Cache write failure must never break the page.
+    }
+  }
+  return related;
+}
