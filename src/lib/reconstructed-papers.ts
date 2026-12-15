@@ -133,6 +133,13 @@ const BLOCKED_RECONSTRUCTED = new Set([
   "CHMDSM301T|2025",
 ]);
 
+/** True when (bare code, year) is on the never-render blocklist above.
+ *  Exported for related-questions fallback, which queries
+ *  reconstructed_papers directly instead of via the join below. */
+export function isBlockedReconstructed(bareCode: string, year: number): boolean {
+  return BLOCKED_RECONSTRUCTED.has(`${bareCode}|${year}`);
+}
+
 /** De-hyphenate + uppercase a papers.course_code for matching. The
  *  papers table stores codes bare (e.g. ENGAEC151T); stripping
  *  hyphens/spaces makes the helper robust to hyphenated legacy codes. */

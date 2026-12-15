@@ -19,6 +19,10 @@ import {
   type ReconstructedPaper,
 } from "@/lib/reconstructed-papers";
 import QuestionCards from "./QuestionCards";
+import {
+  getRelatedQuestionsForPaper,
+  type RelatedQuestion,
+} from "@/lib/related-questions";
 import { chunkQuestionMarkdown } from "@/lib/reconstructed-markdown";
 import { syllabusDeptSlugForPaperCode } from "@/lib/syllabus-departments";
 import { PAPER_TYPE_COLORS } from "@/components/PaperCard";
@@ -214,17 +218,32 @@ export default async function PaperPage({ params, searchParams }: PaperPageProps
   // Live totals are read fresh: the paper itself comes from a 24h cache,
   // so the cached view_count would hide today's views until tomorrow.
   const courseCode = paper.course_code;
-  const [liveCounts, relatedPapers, reconstructed] = await Promise.all([
-    getPaperCountsD1(paper.id),
-    courseCode
-      ? getRelatedPapers(courseCode, paper.id).catch(() => [] as Paper[])
-      : Promise.resolve([] as Paper[]),
-    courseCode && paper.year != null
-      ? getReconstructedPaperForPaper(courseCode, paper.year, paper.file_id, paper.title).catch(
-          () => null as ReconstructedPaper | null,
-        )
-      : Promise.resolve(null as ReconstructedPaper | null),
-  ]);
+  // Related Questions ship on the first questions chunk only — repeating
+  // them on ?questions=N pages would duplicate content and payload.
+  const rawChunk = parseQuestionsChunk((await searchParams)?.questions);
+  const [liveCounts, relatedPapers, reconstructed, relatedQuestions] =
+    await Promise.all([
+      getPaperCountsD1(paper.id),
+      courseCode
+        ? getRelatedPapers(courseCode, paper.id).catch(() => [] as Paper[])
+        : Promise.resolve([] as Paper[]),
+      courseCode && paper.year != null
+        ? getReconstructedPaperForPaper(courseCode, paper.year, paper.file_id, paper.title).catch(
+            () => null as ReconstructedPaper | null,
+          )
+        : Promise.resolve(null as ReconstructedPaper | null),
+      courseCode && rawChunk === 1
+        ? getRelatedQuestionsForPaper(
+            paper.id,
+            courseCode,
+            paper.year,
+            paper.department ?? "",
+            paper.semester ?? "",
+            paper.file_id ?? "",
+            paper.title,
+          ).catch(() => [] as RelatedQuestion[])
+        : Promise.resolve([] as RelatedQuestion[]),
+    ]);
   const viewCount = liveCounts.view_count;
   const downloadCount = liveCounts.download_count;
 
@@ -497,6 +516,64 @@ export default async function PaperPage({ params, searchParams }: PaperPageProps
               </p>
             </div>
           )}
+        </div>
+      )}
+
+      {/* ── Related Questions: other years of this code first, then
+          same subject/semester papers. Server-rendered plain text
+          (SEO, no client JS); hidden entirely when none exist. ── */}
+      {relatedQuestions.length > 0 && (
+        <div className="bg-surface p-4 sm:p-8 rounded-[var(--radius-sm)] shadow-lift border border-outline-variant/10">
+          <div className="flex flex-wrap items-center gap-3 mb-2">
+            <span className="w-1.5 h-6 rounded-full bg-primary" />
+            <h2 className="text-xl font-extrabold tracking-tight">Related Questions</h2>
+          </div>
+          <p className="text-sm leading-relaxed mb-6" style={{ color: "var(--color-text-muted)" }}>
+            Practice questions from other years and related papers
+            {courseCode ? ` for ${courseCode}` : ""}. Tap a year to open
+            that paper.
+          </p>
+          <div className="grid gap-3 sm:grid-cols-2">
+            {relatedQuestions.map((q, i) => (
+              <article
+                key={`${q.sourcePaperId}-${i}`}
+                className="min-w-0 rounded-[var(--radius-sm)] border border-outline-variant/10 bg-surface-container-low p-4"
+              >
+                <div className="flex flex-wrap gap-1.5 mb-3">
+                  <span
+                    className="inline-block rounded-full px-3 py-1 text-[10px] font-bold uppercase tracking-wider border border-primary/10"
+                    style={{ background: "var(--brand-emerald-soft)", color: "var(--brand-emerald-dark)" }}
+                  >
+                    {q.year}
+                  </span>
+                  {!q.sameCode && (
+                    <span className="inline-block rounded-full px-3 py-1 text-[10px] font-bold uppercase tracking-wider bg-surface border border-outline-variant/10">
+                      {q.sourceCode}
+                    </span>
+                  )}
+                  {q.unit && (
+                    <span className="inline-block rounded-full px-3 py-1 text-[10px] font-bold uppercase tracking-wider bg-surface border border-outline-variant/10">
+                      {q.unit}
+                    </span>
+                  )}
+                  {q.marks && (
+                    <span className="inline-block rounded-full px-3 py-1 text-[10px] font-bold uppercase tracking-wider bg-surface border border-outline-variant/10">
+                      {q.marks} mark{q.marks === "1" ? "" : "s"}
+                    </span>
+                  )}
+                </div>
+                <p className="text-sm leading-relaxed break-words">{q.text}</p>
+                <Link
+                  href={`/paper/${q.sourcePaperId}`}
+                  prefetch={false}
+                  className="mt-3 inline-block text-xs font-bold hover:underline"
+                  style={{ color: "var(--color-primary)" }}
+                >
+                  View {q.year} paper →
+                </Link>
+              </article>
+            ))}
+          </div>
         </div>
       )}
 
