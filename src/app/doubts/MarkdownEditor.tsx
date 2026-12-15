@@ -2,6 +2,9 @@
 
 import { useEffect, useRef, useState } from "react";
 import { markdownToHtmlWithKatex } from "@/lib/client-markdown";
+// KaTeX styles ship with the maths renderers only, not in the root
+// layout — see the note in src/app/layout.tsx.
+import "katex/dist/katex.min.css";
 import {
   applyBlockPrefix,
   applyCodeBlock,

@@ -55,7 +55,7 @@ export default async function LoginPage({ searchParams }: Props) {
           {/* Header */}
           <div className="mb-6 text-center">
             <Image
-              src="/branding/logo.png"
+              src="/branding/logo-128.png"
               alt="ExamArchive logo"
               width={64}
               height={64}

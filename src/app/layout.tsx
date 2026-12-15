@@ -1,22 +1,17 @@
 import type { Metadata } from "next";
-import { Suspense } from "react";
 import { Plus_Jakarta_Sans, Noto_Sans_Bengali } from "next/font/google";
 import "./globals.css";
-// KaTeX styles for `$...$` maths rendered by react-markdown (AI Notes and
-// the MD verification preview). Without this the maths renders with no
-// fonts or spacing. The CSS is bundled once here, not per page.
-import "katex/dist/katex.min.css";
+// KaTeX CSS is deliberately NOT imported here: it is 24 KB that every
+// page used to download and parse, while only the maths renderers need
+// it (ReconstructedPaperView, MarkdownNotesRenderer, doubts thread /
+// editor). Each of those imports "katex/dist/katex.min.css" itself, so
+// it ships only with their (already lazy) chunks.
 import { getServerUser } from "@/lib/auth-cf";
 import DebugPanel from "@/components/DebugPanel";
 import { ToastProvider } from "@/components/ToastContext";
-import CourseSetupWrapper from "@/components/CourseSetupWrapper";
-import LeaderboardConsentWrapper from "@/components/LeaderboardConsentWrapper";
-import GoogleAnalytics from "@/components/GoogleAnalytics";
-import CookieConsent from "@/components/CookieConsent";
 import SupporterMarquee from "@/components/SupporterMarquee";
-import SimpleAnalytics from "@/components/SimpleAnalytics";
 import MaterialSymbolsLoader from "@/components/MaterialSymbolsLoader";
-import VisitLogger from "@/components/VisitLogger";
+import DeferredLayoutExtras from "@/components/DeferredLayoutExtras";
 
 const SITE_URL = "https://examarchive.dev";
 const OG_IMAGE_URL = `${SITE_URL}/og-image.png`;
@@ -32,17 +27,26 @@ const SERVICE_WORKER_SCRIPT =
 const plusJakartaSans = Plus_Jakarta_Sans({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700", "800"],
-  style: ["normal", "italic"],
+  // No italic face: next/font preloads every configured style, so the
+  // italic file (29.5 KB) was preloaded on every page for the handful of
+  // italic usages site-wide. Those now render with synthesized oblique.
+  style: ["normal"],
   display: "swap",
   variable: "--font-jakarta",
 });
 
 // Bengali/Assamese content (syllabus units, paper titles) falls back to
 // device fonts without this — tofu on devices with no Bengali face.
+// preload: false — the Bengali subset alone is 108 KB and was being
+// preloaded on every page (190 KB of font preloads in total), competing
+// with first paint on slow mobile connections. With display: swap it
+// still loads on demand when Bengali glyphs actually render. The latin
+// subset is dropped: Plus Jakarta Sans already covers latin.
 const notoSansBengali = Noto_Sans_Bengali({
-  subsets: ["bengali", "latin"],
+  subsets: ["bengali"],
   weight: ["400", "500", "600", "700"],
   display: "swap",
+  preload: false,
   variable: "--font-bengali",
 });
 
@@ -151,6 +155,12 @@ export default async function RootLayout({
         <meta name="theme-color" content="#047857" />
         <link rel="manifest" href="/manifest.json" />
         <link rel="apple-touch-icon" href="/branding/logo.png" />
+        {/* Warm up the third-party origins used after hydration
+            (Material Symbols font, AdSense) so their DNS/TLS setup does
+            not sit on the critical path when those requests fire. */}
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link rel="dns-prefetch" href="https://pagead2.googlesyndication.com" />
         {/* Material Symbols Outlined – used by Stitch/Indigo dashboard components.
             Loaded after hydration by MaterialSymbolsLoader so the Google
             Fonts CSS is not render-blocking on first paint. The <noscript>
@@ -193,20 +203,17 @@ export default async function RootLayout({
         <div className="flex min-h-screen flex-col">
           <ToastProvider>
             {children}
-            <CourseSetupWrapper isLoggedIn={!!user} />
-            <LeaderboardConsentWrapper />
             {process.env.NODE_ENV !== "production" &&
               process.env.NEXT_PUBLIC_ENABLE_DEBUG_PANEL === "true" && (
                 <DebugPanel />
               )}
           </ToastProvider>
         </div>
-        <SimpleAnalytics />
-        <GoogleAnalytics />
-        <CookieConsent />
-        <Suspense fallback={null}>
-          <VisitLogger />
-        </Suspense>
+        {/* Non-critical client extras (cookie banner, analytics,
+            visit logger, course-setup and leaderboard-consent prompts)
+            are code-split out of first load; see DeferredLayoutExtras.
+            None of them render anything on first paint. */}
+        <DeferredLayoutExtras isLoggedIn={!!user} />
       </body>
     </html>
   );

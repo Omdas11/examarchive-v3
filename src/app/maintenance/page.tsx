@@ -22,7 +22,7 @@ export default function MaintenancePage() {
     <main className="flex min-h-screen flex-col items-center justify-center px-4 py-12">
       <div className="w-full max-w-md text-center">
         <Image
-          src="/branding/logo.png"
+          src="/branding/logo-128.png"
           alt="ExamArchive"
           width={96}
           height={96}

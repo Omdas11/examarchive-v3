@@ -5,6 +5,9 @@ import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import remarkMath from "remark-math";
 import rehypeKatex from "rehype-katex";
+// KaTeX styles ship with this (lazy-loaded) renderer only, not in the
+// root layout — see the note in src/app/layout.tsx.
+import "katex/dist/katex.min.css";
 import {
   parseReconstructedMarkdown,
   groupQuestionCards,
