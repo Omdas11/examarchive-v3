@@ -99,6 +99,11 @@ export default function Footer() {
                   alt={logo.title}
                   width={32}
                   height={32}
+                  // Footer logos are below the fold on every page; without
+                  // lazy/low priority React preloads all 8 in the head,
+                  // competing with first paint.
+                  loading="lazy"
+                  fetchPriority="low"
                   style={{ objectFit: "contain", maxHeight: 32 }}
                 />
               );
