@@ -146,35 +146,79 @@ const RECONSTRUCTED_COLUMNS = `r.paper_code, r.title, r.subject, r.year, r.semes
 
 /**
  * The reconstructed (verified question text) row for one `papers` row,
- * or null when the paper has no verified text. Exact join (verified
- * live D1: 343 papers rows join to exactly one reconstructed row, 327
- * to zero, 0 to more than one): a reconstructed row matches iff
- * `r.year = p.year AND (r.paper_code = p.course_code OR r.paper_code =
- * p.course_code || '-' || p.year)`. Both twins of a duplicate papers
- * row get the same text. `paper_questions` is EMPTY — never used.
- * Cached 24h like getPaperD1. Returns null, never an error, on no match
- * — a missing-text page renders exactly as before. */
+ * or null when the paper has no verified text. Cached 24h like
+ * getPaperD1. Returns null, never an error, on no match — a
+ * missing-text page renders exactly as before.
+ *
+ * Join (fixed 2026-12-15, was exact-only and missed 37 rows):
+ * reconstructed paper_codes are not normalised like papers.course_code
+ * — hyphenated (COMDSC-151T-2024), suffixed twins (ENGAEC251-2025-arts,
+ * EESVAC151T-2024-A/-S, VAC101T-2023-A/-C), and one junk papers code
+ * (BNG1D for BNGIDC-2023). Candidates are same-year rows whose
+ * de-hyphenated code equals the bare course code, bare+year, or starts
+ * with either (suffix twins), plus rows whose original_pdf_url points
+ * at this paper's file_id. Ranking is twin-aware: a file_id match wins
+ * (Arts vs Science), then exact code, then title; a suffix-variant
+ * candidate whose PDF link points at a DIFFERENT file is the other
+ * twin and is excluded, so Science text never shows on the Arts page.
+ * Combined-paper second halves with no papers row (BNGDSM252-2025,
+ * BNGDSM302T-2025, BOTDSM302T-2025, ZOODSM302T-2025) stay unjoined —
+ * no page exists to show them on. `paper_questions` is EMPTY. */
 export const getReconstructedPaperForPaper = unstable_cache(
   async (
     courseCode: string,
     year: number,
+    fileId?: string | null,
+    paperTitle?: string | null,
   ): Promise<ReconstructedPaper | null> => {
     const bare = normalizePaperCode(courseCode);
-    if (!bare || !Number.isFinite(year)) return null;
-    if (BLOCKED_RECONSTRUCTED.has(`${bare}|${year}`)) return null;
+    if (!Number.isFinite(year)) return null;
+    if (bare && BLOCKED_RECONSTRUCTED.has(`${bare}|${year}`)) return null;
     const db = await getD1();
+    const light = await db
+      .prepare(
+        `SELECT r.paper_code, r.title, r.original_pdf_url
+         FROM reconstructed_papers r WHERE r.year = ?`,
+      )
+      .bind(year)
+      .all<{ paper_code: string; title: string; original_pdf_url: string | null }>();
+    const yearStr = String(year);
+    const titleNorm = (paperTitle ?? "").trim().toLowerCase();
+    let best: { code: string; score: number; len: number } | null = null;
+    for (const r of light.results ?? []) {
+      const norm = normalizePaperCode(r.paper_code);
+      const noYear = norm.replace(yearStr, "");
+      const exact = !!bare && (norm === bare || norm === bare + yearStr);
+      const codeCandidate =
+        bare.length >= 5 &&
+        (exact || norm.startsWith(bare + yearStr) || noYear.startsWith(bare));
+      const urlFile = (r.original_pdf_url ?? "").split("/").pop() ?? "";
+      const fileMatch = !!fileId && urlFile === fileId;
+      if (!codeCandidate && !fileMatch) continue;
+      const titleMatch =
+        !!titleNorm && r.title.trim().toLowerCase() === titleNorm;
+      // Suffix twin for the other variant: its PDF is a different file.
+      if (!exact && fileId && urlFile && !fileMatch) continue;
+      // File-only match (junk/combined codes) needs the title to agree,
+      // so a combined PDF's second half never replaces the first.
+      if (!codeCandidate && !titleMatch) continue;
+      const score = (fileMatch ? 4 : 0) + (exact ? 2 : 0) + (titleMatch ? 1 : 0);
+      if (!best || score > best.score || (score === best.score && norm.length < best.len)) {
+        best = { code: r.paper_code, score, len: norm.length };
+      }
+    }
+    if (!best) return null;
     const row = await db
       .prepare(
         `SELECT ${RECONSTRUCTED_COLUMNS}
          FROM reconstructed_papers r
-         WHERE r.year = ? AND (r.paper_code = ? OR r.paper_code = ?)
-         LIMIT 1`,
+         WHERE r.paper_code = ? LIMIT 1`,
       )
-      .bind(year, bare, `${bare}-${year}`)
+      .bind(best.code)
       .first<ReconstructedRow>();
     return row ? toReconstructedPaper(row) : null;
   },
-  ["reconstructed-for-paper-d1"],
+  ["reconstructed-for-paper-d1-v2"],
   { revalidate: 86400 },
 );
 

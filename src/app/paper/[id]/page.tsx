@@ -220,7 +220,7 @@ export default async function PaperPage({ params, searchParams }: PaperPageProps
       ? getRelatedPapers(courseCode, paper.id).catch(() => [] as Paper[])
       : Promise.resolve([] as Paper[]),
     courseCode && paper.year != null
-      ? getReconstructedPaperForPaper(courseCode, paper.year).catch(
+      ? getReconstructedPaperForPaper(courseCode, paper.year, paper.file_id, paper.title).catch(
           () => null as ReconstructedPaper | null,
         )
       : Promise.resolve(null as ReconstructedPaper | null),
