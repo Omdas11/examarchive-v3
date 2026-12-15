@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 
 interface PaperShareButtonsProps {
   paperId: string;
@@ -42,6 +43,8 @@ export default function PaperShareButtons({
   const [collections, setCollections] = useState<Collection[]>([]);
   const [newName, setNewName] = useState("");
   const [busy, setBusy] = useState(false);
+  const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState("");
   const [error, setError] = useState("");
   const timerRef = useRef<number | null>(null);
 
@@ -50,6 +53,8 @@ export default function PaperShareButtons({
   const savedAnywhere = collections.some((c) => c.saved);
 
   const loadCollections = useCallback(async () => {
+    setLoading(true);
+    setLoadError("");
     try {
       const res = await fetch(
         `/api/profile/collections?paperId=${encodeURIComponent(paperId)}`,
@@ -65,10 +70,27 @@ export default function PaperShareButtons({
       setGuest(false);
       setCollections(Array.isArray(data.collections) ? data.collections : []);
     } catch {
-      // Save state is an enhancement; share/download must keep working.
-      setGuest((g) => g ?? true);
+      // A load failure is not the same as being a guest: keep the two
+      // states separate so signed-in users see a retry, not a sign-in ask.
+      setLoadError("Could not load your collections. Check your connection and try again.");
+    } finally {
+      setLoading(false);
     }
   }, [paperId]);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    document.addEventListener("keydown", onKey);
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [open]);
 
   useEffect(() => {
     void loadCollections();
@@ -188,9 +210,9 @@ export default function PaperShareButtons({
   const label = "text-[11px] font-black uppercase tracking-wider";
 
   return (
-    <div className="relative">
-      <div className="flex items-start gap-4">
-        <div className="flex flex-col items-center gap-1.5">
+    <div className="w-full sm:w-auto">
+      <div className="flex w-full items-start justify-between sm:w-auto sm:justify-start sm:gap-4">
+        <div className="flex w-16 flex-col items-center gap-1.5 text-center sm:w-auto">
           <button
             type="button"
             onClick={onWhatsApp}
@@ -206,7 +228,7 @@ export default function PaperShareButtons({
           <span className={label} style={{ color: "#128c4a" }}>WhatsApp</span>
         </div>
 
-        <div className="flex flex-col items-center gap-1.5">
+        <div className="flex w-16 flex-col items-center gap-1.5 text-center sm:w-auto">
           <button
             type="button"
             onClick={onShare}
@@ -237,7 +259,7 @@ export default function PaperShareButtons({
           </span>
         </div>
 
-        <div className="flex flex-col items-center gap-1.5">
+        <div className="flex w-16 flex-col items-center gap-1.5 text-center sm:w-auto">
           <button
             type="button"
             onClick={() => {
@@ -264,100 +286,127 @@ export default function PaperShareButtons({
         </div>
       </div>
 
-      {open && (
-        <div
-          role="dialog"
-          aria-label="Save to collection"
-          className="absolute left-0 top-full z-30 mt-3 w-[min(320px,calc(100vw-2rem))] rounded-[var(--radius-sm)] border border-outline-variant/20 bg-surface p-4 shadow-lift"
-        >
-          <div className="mb-3 flex items-center justify-between">
-            <h3 className="text-sm font-black">Save to collection</h3>
+      {open &&
+        createPortal(
+          <div className="fixed inset-0 z-[90] flex items-end justify-center sm:items-center sm:p-4">
             <button
               type="button"
-              onClick={() => setOpen(false)}
               aria-label="Close save picker"
-              className="flex h-9 w-9 items-center justify-center rounded-full text-lg font-black"
+              onClick={() => setOpen(false)}
+              className="absolute inset-0 h-full w-full cursor-default bg-black/50"
+            />
+            <div
+              role="dialog"
+              aria-modal="true"
+              aria-label="Save to collection"
+              className="relative max-h-[85dvh] w-full max-w-[420px] overflow-y-auto rounded-t-2xl bg-surface p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] shadow-lift sm:rounded-[var(--radius-sm)] sm:pb-5"
             >
-              ×
-            </button>
-          </div>
-          {guest ? (
-            <div>
-              <p className="mb-3 text-sm" style={{ color: "var(--color-text-muted)" }}>
-                Sign in with Google to save papers into your private collections.
-              </p>
-              <a
-                href={`/login?redirect=${encodeURIComponent(`/paper/${paperId}`)}`}
-                className="btn-primary flex min-h-[48px] items-center justify-center rounded-[var(--radius-sm)] px-4 text-sm font-black"
-              >
-                Sign in to save
-              </a>
-            </div>
-          ) : (
-            <div>
-              {collections.length === 0 ? (
-                <p className="mb-3 text-sm" style={{ color: "var(--color-text-muted)" }}>
-                  No collections yet. Create your first one below.
-                </p>
-              ) : (
-                <ul className="mb-3 max-h-56 space-y-2 overflow-y-auto">
-                  {collections.map((collection) => (
-                    <li key={collection.id}>
-                      <button
-                        type="button"
-                        disabled={busy}
-                        onClick={() => void toggle(collection)}
-                        aria-pressed={collection.saved}
-                        className="flex min-h-[48px] w-full items-center justify-between gap-3 rounded-[var(--radius-sm)] border border-outline-variant/20 px-3 text-left text-sm font-bold disabled:opacity-50"
-                      >
-                        <span className="min-w-0">
-                          <span className="block truncate">{collection.name}</span>
-                          <span className="block text-xs font-medium" style={{ color: "var(--color-text-muted)" }}>
-                            {collection.count} paper{collection.count === 1 ? "" : "s"}
-                          </span>
-                        </span>
-                        <span
-                          aria-hidden="true"
-                          className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border-2"
-                          style={{
-                            borderColor: "var(--color-primary)",
-                            background: collection.saved ? "var(--color-primary)" : "transparent",
-                            color: "#fff",
-                          }}
-                        >
-                          {collection.saved ? "✓" : ""}
-                        </span>
-                      </button>
-                    </li>
-                  ))}
-                </ul>
-              )}
-              <div className="flex gap-2">
-                <input
-                  value={newName}
-                  onChange={(e) => setNewName(e.target.value)}
-                  onKeyDown={(e) => {
-                    if (e.key === "Enter") void createCollection();
-                  }}
-                  maxLength={60}
-                  placeholder="New collection"
-                  aria-label="New collection name"
-                  className="min-h-[48px] min-w-0 flex-1 rounded-[var(--radius-sm)] border border-outline-variant/30 bg-transparent px-3 text-sm"
-                />
+              <div className="mx-auto mb-3 h-1.5 w-12 rounded-full bg-black/15 sm:hidden" aria-hidden="true" />
+              <div className="mb-3 flex items-center justify-between">
+                <h3 className="text-base font-black">Save to collection</h3>
                 <button
                   type="button"
-                  disabled={busy || !newName.trim()}
-                  onClick={() => void createCollection()}
-                  className="btn-primary min-h-[48px] shrink-0 rounded-[var(--radius-sm)] px-4 text-sm font-black disabled:opacity-50"
+                  onClick={() => setOpen(false)}
+                  aria-label="Close save picker"
+                  className="flex h-10 w-10 items-center justify-center rounded-full text-xl font-black"
                 >
-                  Create
+                  ×
                 </button>
               </div>
-              {error && <p className="mt-2 text-sm text-red-600">{error}</p>}
+              {loading && guest === null ? (
+                <p className="py-6 text-center text-sm" style={{ color: "var(--color-text-muted)" }}>
+                  Loading your collections...
+                </p>
+              ) : loadError && guest !== true ? (
+                <div>
+                  <p className="mb-3 text-sm text-red-600">{loadError}</p>
+                  <button
+                    type="button"
+                    onClick={() => void loadCollections()}
+                    className="btn-primary flex min-h-[48px] w-full items-center justify-center rounded-[var(--radius-sm)] px-4 text-sm font-black"
+                  >
+                    Try again
+                  </button>
+                </div>
+              ) : guest ? (
+                <div>
+                  <p className="mb-3 text-sm" style={{ color: "var(--color-text-muted)" }}>
+                    Sign in with Google to save papers into your private collections.
+                  </p>
+                  <a
+                    href={`/login?redirect=${encodeURIComponent(`/paper/${paperId}`)}`}
+                    className="btn-primary flex min-h-[48px] items-center justify-center rounded-[var(--radius-sm)] px-4 text-sm font-black"
+                  >
+                    Sign in to save
+                  </a>
+                </div>
+              ) : (
+                <div>
+                  {collections.length === 0 ? (
+                    <p className="mb-3 text-sm" style={{ color: "var(--color-text-muted)" }}>
+                      No collections yet. Create your first one below.
+                    </p>
+                  ) : (
+                    <ul className="mb-3 max-h-64 space-y-2 overflow-y-auto">
+                      {collections.map((collection) => (
+                        <li key={collection.id}>
+                          <button
+                            type="button"
+                            disabled={busy}
+                            onClick={() => void toggle(collection)}
+                            aria-pressed={collection.saved}
+                            className="flex min-h-[52px] w-full items-center justify-between gap-3 rounded-[var(--radius-sm)] border border-outline-variant/20 px-3 text-left text-sm font-bold disabled:opacity-50"
+                          >
+                            <span className="min-w-0">
+                              <span className="block truncate">{collection.name}</span>
+                              <span className="block text-xs font-medium" style={{ color: "var(--color-text-muted)" }}>
+                                {collection.count} paper{collection.count === 1 ? "" : "s"}
+                              </span>
+                            </span>
+                            <span
+                              aria-hidden="true"
+                              className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border-2"
+                              style={{
+                                borderColor: "var(--color-primary)",
+                                background: collection.saved ? "var(--color-primary)" : "transparent",
+                                color: "#fff",
+                              }}
+                            >
+                              {collection.saved ? "✓" : ""}
+                            </span>
+                          </button>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                  <div className="flex gap-2">
+                    <input
+                      value={newName}
+                      onChange={(e) => setNewName(e.target.value)}
+                      onKeyDown={(e) => {
+                        if (e.key === "Enter") void createCollection();
+                      }}
+                      maxLength={60}
+                      placeholder="New collection"
+                      aria-label="New collection name"
+                      className="min-h-[48px] min-w-0 flex-1 rounded-[var(--radius-sm)] border border-outline-variant/30 bg-transparent px-3 text-sm"
+                    />
+                    <button
+                      type="button"
+                      disabled={busy || !newName.trim()}
+                      onClick={() => void createCollection()}
+                      className="btn-primary min-h-[48px] shrink-0 rounded-[var(--radius-sm)] px-4 text-sm font-black disabled:opacity-50"
+                    >
+                      Create
+                    </button>
+                  </div>
+                  {error && <p className="mt-2 text-sm text-red-600">{error}</p>}
+                </div>
+              )}
             </div>
-          )}
-        </div>
-      )}
+          </div>,
+          document.body,
+        )}
     </div>
   );
 }
