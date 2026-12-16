@@ -13,14 +13,13 @@
  *   returns the same `UserProfile` shape, so callers need no changes.
  *   It never throws: any failure (no cookie, bad session, D1 down) is a
  *   guest (null), exactly like the Appwrite version's fail-closed behaviour.
- * - Rate limiting for the auth endpoints lives here too (KV-backed,
+ * - Rate limiting for the auth endpoints lives here too (D1-backed,
  *   fail-open): the Cloudflare WAF /api/* rule (10 req/10s per IP) is the
  *   first line of defence; this adds a per-action 10-attempts/10-minutes
  *   cap on the Google start/callback routes.
  */
 import { cache } from "react";
 import { cookies } from "next/headers";
-import { getCloudflareContext } from "@opennextjs/cloudflare";
 import { getD1 } from "./d1";
 import { isValidCustomRole, normalizeRole, xpTier } from "./roles";
 import { DEFAULT_CREDITS } from "./economy";
@@ -259,11 +258,14 @@ export async function getSessionToken(): Promise<string | null> {
 // ── Rate limiting (auth endpoints) ────────────────────────────────────────
 
 /**
- * KV-backed per-IP attempt cap. Returns true when the attempt is allowed.
- * Fail-open: any KV error (or missing binding) allows the request — auth
- * must never break because the limiter is down. The WAF /api/* rule
- * (10 req/10s per IP) is the hard limit; this adds a slower cap so a
- * single IP cannot hammer the Google start/callback routes all day.
+ * D1-backed per-IP attempt cap (migration 0031; was KV until
+ * 2026-12-16 — every attempt burned a KV write against the 1k/day
+ * free quota). Returns true when the attempt is allowed.
+ * Fail-open: any D1 error allows the request — auth must never break
+ * because the limiter is down. The WAF /api/* rule (10 req/10s per
+ * IP) is the hard limit; this adds a slower cap so a single IP
+ * cannot hammer the Google start/callback routes all day.
+ * Key is SHA-256(action + ip); no raw IP is stored.
  */
 export async function checkAuthRateLimit(
   ip: string,
@@ -272,15 +274,27 @@ export async function checkAuthRateLimit(
   windowSeconds = 600,
 ): Promise<boolean> {
   try {
-    const { env } = await getCloudflareContext({ async: true });
-    const kv = (env as { CACHE?: KVNamespace }).CACHE;
-    if (!kv) return true;
-    const key = `ratelimit:auth:${action}:${ip}`;
-    const raw = await kv.get(key);
-    const count = raw ? parseInt(raw, 10) || 0 : 0;
-    if (count >= limit) return false;
-    await kv.put(key, String(count + 1), { expirationTtl: windowSeconds });
-    return true;
+    const db = await getD1();
+    const digest = await crypto.subtle.digest(
+      "SHA-256",
+      new TextEncoder().encode(`auth:${action}:${ip}`),
+    );
+    const key = [...new Uint8Array(digest)]
+      .map((b) => b.toString(16).padStart(2, "0"))
+      .join("");
+    const now = Math.floor(Date.now() / 1000);
+    const row = await db
+      .prepare(
+        `INSERT INTO auth_rate_limit (key, window_start, count)
+         VALUES (?, ?, 1)
+         ON CONFLICT(key) DO UPDATE SET
+           count = CASE WHEN window_start + ? <= ? THEN 1 ELSE count + 1 END,
+           window_start = CASE WHEN window_start + ? <= ? THEN ? ELSE window_start END
+         RETURNING count`,
+      )
+      .bind(key, now, windowSeconds, now, windowSeconds, now, now)
+      .first<{ count: number }>();
+    return (row?.count ?? 1) <= limit;
   } catch {
     return true;
   }

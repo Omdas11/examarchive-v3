@@ -13,7 +13,7 @@ export const DOMAIN_RENEWAL_DATE = "27 Jan 2027";
 export const MIN_SUPPORT_RUPEES = 50;
 export const MAX_SUPPORT_RUPEES = 10000;
 export const SUPPORT_STATS_KV_KEY = "support-stats-v1";
-export const SUPPORT_STATS_KV_TTL_SECONDS = 300;
+export const SUPPORT_STATS_KV_TTL_SECONDS = 3600; // 1h: KV writes are quota'd (1k/day free); payment verify deletes the key for instant updates
 
 export function formatRupees(paise: number): string {
   return `₹${(paise / 100).toLocaleString("en-IN", {

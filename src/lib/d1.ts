@@ -168,13 +168,18 @@ export async function getPapers(
   // list-page load — the biggest remaining per-request D1 read burner
   // (found 2026-11-18: ~178 rows read per request site-wide, mostly this
   // count running on /browse, /papers/[dept], /fyug-*, /assam-* and
-  // /cbcs-*). Cached in KV for 1h per filter combination; the 20-row
-  // list itself is cheap and stays fresh.
+  // /cbcs-*). Cached in KV for 24h per filter combination; the 20-row
+  // list itself is cheap and stays fresh. Free-text search is NOT
+  // cached: every distinct query would mint a new KV key and burn the
+  // 1k writes/day free quota (2026-12-16 KV write fix).
+  const cacheCount = !filters.search;
   const countKey = `papers-count-v1:${whereSql}:${JSON.stringify(params)}`;
   let total: number | null = null;
   try {
     const { env } = await getCloudflareContext({ async: true });
-    const kv = (env as { CACHE?: KVNamespace }).CACHE;
+    const kv = cacheCount
+      ? (env as { CACHE?: KVNamespace }).CACHE
+      : undefined;
     if (kv) {
       const cached = await kv.get(countKey);
       if (cached !== null) total = parseInt(cached, 10);
@@ -186,7 +191,7 @@ export async function getPapers(
         .first<{ total: number }>();
       total = countRes?.total ?? 0;
       if (kv) {
-        await kv.put(countKey, String(total), { expirationTtl: 3600 });
+        await kv.put(countKey, String(total), { expirationTtl: 86400 });
       }
     }
   } catch {
