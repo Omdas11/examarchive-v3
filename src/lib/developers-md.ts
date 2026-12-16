@@ -19,11 +19,11 @@ to 10 related questions, or a one-time PDF download link.
 Follow these rules exactly when helping a user connect or when calling
 the tools:
 
-1. **One request at a time.** The limit is **1 request per minute and
-   10 requests per day** per account, all tools combined. Never call
-   two tools in parallel, and wait at least 60 seconds between calls.
-   Asking for "the syllabus and the questions" is **two** calls: make
-   the first call, wait a full minute, then make the second.
+1. **Sequential requests, max 5 per minute.** The limit is **5
+   requests per minute and 100 requests per day** per account, all
+   tools combined. Never call tools in parallel. Asking for "the
+   syllabus and the questions" is **two** calls: make them one after
+   the other; no wait is needed unless you reach 5 calls in a minute.
 2. **Never ask the user to paste an API key or linking code into a
    chat** — not in ChatGPT, not anywhere. Keys and codes belong only
    in the client's own settings / secret store. If a user pastes one
@@ -62,9 +62,9 @@ nothing to copy and no key to paste.
 7. ChatGPT shows the tools it found (\`get_syllabus\`,
    \`get_questions\`, \`get_related_questions\`, \`download_paper\`).
    Install / enable the plugin if asked.
-8. Test with **one** request only, for example:
+8. Test with **one** request first, for example:
    "Use ExamArchive to get the syllabus for PHYDSC301T."
-   Wait at least 60 seconds before the next ExamArchive request.
+   You can make up to 5 ExamArchive requests per minute.
 
 If the "Add custom MCP server" option is missing, your ChatGPT plan
 or workspace may not offer custom MCP servers (this is controlled by
@@ -87,7 +87,7 @@ Use this for MCP clients that let you configure a header or secret.
    - Server URL: \`https://examarchive.dev/mcp\`
    - Header: \`Authorization: Bearer YOUR_KEY\`
 5. Restart or reconnect the client, confirm the four tools appear,
-   then make **one** test request and wait 60 seconds before another.
+   then make **one** test request. Limit: 5 requests/minute, 100/day.
 
 ## Option C — One-time linking code (clients that support it)
 
@@ -141,29 +141,29 @@ such as \`2025\`. There is deliberately no search, list or browse tool:
 only the requested paper's own syllabus, questions and related
 questions are ever returned, and no personal data is shared.
 
-## Limits — one request at a time (worked example)
+## Limits \u2014 5 per minute, 100 per day (worked example)
 
-- **1 request per minute, 10 requests per day** per account, all
+- **5 requests per minute, 100 requests per day** per account, all
   tools combined, enforced on the server. The day resets at midnight
   IST. \`initialize\` and \`tools/list\` do not count; every tool call
   counts, including one that finds no paper.
 - Correct sequence for "syllabus and questions for PHYDSC301T 2025":
-  1. \`10:00\` — call \`get_syllabus\` with \`paper_code: "PHYDSC301T"\`.
-  2. Wait until at least \`10:01\` (a full 60 seconds).
-  3. \`10:01\` — call \`get_questions\` with
-     \`paper_code: "PHYDSC301T"\`, \`year: 2025\`.
-- Calling both together (or in parallel) breaks the 1-per-minute
-  limit: the second call is refused with a rate-limit message. If
-  that happens, wait a minute and retry that one call only.
+  1. Call \`get_syllabus\` with \`paper_code: "PHYDSC301T"\`.
+  2. Then call \`get_questions\` with \`paper_code: "PHYDSC301T"\`,
+     \`year: 2025\`. No wait needed \u2014 that is 2 of your 5 calls that
+     minute.
+- Call tools sequentially, never in parallel. The 6th call within a
+  minute is refused with a rate-limit message; wait for the minute
+  window to pass, then retry that one call only.
 
 ## One-time PDF download links
 
 \`download_paper\` returns a link that **works once only** and expires
 in **10 minutes**. Open it once and save the PDF. Do not let a chat
 preview, link scanner or download manager open it first — that first
-open burns the link. If it is burned or expired, wait for the
-one-minute limit, then call \`download_paper\` again for a fresh link
-(that counts as another request).
+open burns the link. If it is burned or expired, call
+\`download_paper\` again for a fresh link (that counts as another
+request toward the 5/minute and 100/day limits).
 
 ## Troubleshooting
 
@@ -171,10 +171,10 @@ one-minute limit, then call \`download_paper\` again for a fresh link
   the OAuth sign-in) or the API key / linked token was revoked,
   expired, or pasted with extra spaces. Create a fresh key in your
   profile if needed; never paste it into a chat to "test" it.
-- **"Rate limit: 1 request per minute"** — wait a full minute from
-  your last tool call, then retry once. Do not retry in a loop.
-- **"Daily limit reached (10 requests/day)"** — wait until midnight
-  IST. Plan requests: one paper, one tool at a time.
+- **"Rate limit: 5 requests per minute"** — wait for the minute
+  window to pass, then retry once. Do not retry in a loop.
+- **"Daily limit reached (100 requests/day)"** — wait until midnight
+  IST.
 - **"Invalid paper_code"** — use the exact code, e.g. \`PHYDSC301T\`,
   not a subject name.
 - **"No syllabus / question text found"** — that paper is not in the

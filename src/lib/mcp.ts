@@ -7,7 +7,7 @@ import { isBlockedReconstructed, stripFrontmatter } from "@/lib/reconstructed-pa
  * Restricted MCP connector (Om, 2026-12-16). Hard rules:
  * - Only the requested paper's syllabus / questions / related MD.
  *   No search, no browse, no bulk listing, no other tables.
- * - 1 request/minute and 10 requests/day per account (IST day),
+ * - 5 requests/minute and 100 requests/day per account (IST day),
  *   all tools combined, server-enforced in D1.
  * - Auth required for every tool. OAuth 2.1 access tokens (ChatGPT)
  *   or profile API keys (other clients); both stored hashed only.
@@ -46,7 +46,13 @@ export async function authenticateMcp(request: Request): Promise<string | null> 
   return tok?.user_id ?? null;
 }
 
-/** Atomic 1 RPM + 10 RPD check-and-increment. Returns error or null. */
+export const MCP_RPM_LIMIT = 5;
+export const MCP_RPD_LIMIT = 100;
+/** Per-IP abuse cap: shared-NAT friendly, ~5 full accounts per network. */
+export const MCP_IP_RPM_LIMIT = 25;
+export const MCP_IP_RPD_LIMIT = 500;
+
+/** Atomic 5 RPM + 100 RPD check-and-increment. Returns error or null. */
 export async function consumeMcpQuota(
   userId: string,
   ip: string,
@@ -54,33 +60,42 @@ export async function consumeMcpQuota(
   const db = await getD1();
   const now = Date.now();
   const day = istDay(now);
-  // Per-IP abuse cap first (shared NAT friendly): 10/min, 100/day.
+  const cutoff = now - 60000;
+  // Per-IP abuse cap first (shared NAT friendly): 25/min, 500/day.
   const ipHash = await hashToken(`ip:${ip}`);
   const ipRes = await db
     .prepare(
-      `INSERT INTO mcp_ip_usage (ip_hash, day_ist, count, last_at) VALUES (?, ?, 1, ?)
-       ON CONFLICT(ip_hash, day_ist) DO UPDATE SET count = count + 1, last_at = excluded.last_at
-       WHERE count < 100 AND last_at <= ?`,
+      `INSERT INTO mcp_ip_usage (ip_hash, day_ist, count, last_at, minute_start, minute_count)
+       VALUES (?, ?, 1, ?, ?, 1)
+       ON CONFLICT(ip_hash, day_ist) DO UPDATE SET
+         count = count + 1, last_at = excluded.last_at,
+         minute_start = CASE WHEN minute_start <= ? THEN excluded.minute_start ELSE minute_start END,
+         minute_count = CASE WHEN minute_start <= ? THEN 1 ELSE minute_count + 1 END
+       WHERE count < ${MCP_IP_RPD_LIMIT} AND (minute_start <= ? OR minute_count < ${MCP_IP_RPM_LIMIT})`,
     )
-    .bind(ipHash, day, now, now - 6000)
+    .bind(ipHash, day, now, now, cutoff, cutoff, cutoff)
     .run();
   if (!ipRes.meta.changes) return "Rate limit exceeded. Try again later.";
   const res = await db
     .prepare(
-      `INSERT INTO mcp_usage (user_id, day_ist, count, last_at) VALUES (?, ?, 1, ?)
-       ON CONFLICT(user_id, day_ist) DO UPDATE SET count = count + 1, last_at = excluded.last_at
-       WHERE count < 10 AND last_at <= ?`,
+      `INSERT INTO mcp_usage (user_id, day_ist, count, last_at, minute_start, minute_count)
+       VALUES (?, ?, 1, ?, ?, 1)
+       ON CONFLICT(user_id, day_ist) DO UPDATE SET
+         count = count + 1, last_at = excluded.last_at,
+         minute_start = CASE WHEN minute_start <= ? THEN excluded.minute_start ELSE minute_start END,
+         minute_count = CASE WHEN minute_start <= ? THEN 1 ELSE minute_count + 1 END
+       WHERE count < ${MCP_RPD_LIMIT} AND (minute_start <= ? OR minute_count < ${MCP_RPM_LIMIT})`,
     )
-    .bind(userId, day, now, now - 60000)
+    .bind(userId, day, now, now, cutoff, cutoff, cutoff)
     .run();
   if (!res.meta.changes) {
     const row = await db
       .prepare("SELECT count FROM mcp_usage WHERE user_id = ? AND day_ist = ?")
       .bind(userId, day)
       .first<{ count: number }>();
-    return row && row.count >= 10
-      ? "Daily limit reached (10 requests/day). Resets at midnight IST."
-      : "Rate limit: 1 request per minute. Please wait and retry.";
+    return row && row.count >= MCP_RPD_LIMIT
+      ? `Daily limit reached (${MCP_RPD_LIMIT} requests/day). Resets at midnight IST.`
+      : `Rate limit: ${MCP_RPM_LIMIT} requests per minute. Please wait and retry.`;
   }
   return null;
 }

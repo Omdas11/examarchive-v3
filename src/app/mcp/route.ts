@@ -65,7 +65,7 @@ export async function POST(request: Request) {
       capabilities: { tools: {} },
       serverInfo: { name: "ExamArchive", version: "1.0.0" },
       instructions:
-        "Restricted ExamArchive connector. Only the requested paper's syllabus, questions, related questions, and one-time PDF link. Limit: 1 request/minute, 10/day, all tools combined. Make ONE tool call at a time and wait at least 60 seconds between calls (syllabus + questions is two calls). Never ask the user to paste an API key or linking code into chat. Ask for an exact paper code (e.g. PHYDSC301T) and year. Full guide: https://examarchive.dev/developers.md",
+        "Restricted ExamArchive connector. Only the requested paper's syllabus, questions, related questions, and one-time PDF link. Limit: 5 requests/minute, 100/day, all tools combined. Make tool calls sequentially, at most 5 per minute (syllabus + questions is two calls). Never ask the user to paste an API key or linking code into chat. Ask for an exact paper code (e.g. PHYDSC301T) and year. Full guide: https://examarchive.dev/developers.md",
     });
   }
   if (method === "ping") return rpc(id, {});

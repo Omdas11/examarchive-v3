@@ -1,7 +1,7 @@
 /**
  * Reviewer demo login (2026-12-16): a single dedicated demo account so
  * OpenAI's plugin review team can sign in without Google and test the
- * MCP connector. Normal `student` role, same MCP limits (1 RPM / 10 RPD)
+ * MCP connector. Normal `student` role, same MCP limits (5 RPM / 100 RPD)
  * as every account. No admin, no supporter perks.
  *
  * - Password is never in the repo: only a PBKDF2-SHA256 hash lives in KV

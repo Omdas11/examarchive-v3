@@ -46,7 +46,7 @@ function CopyButton({ value, label }: { value: string; label: string }) {
 /**
  * AI connector (MCP) card: ChatGPT OAuth note, API keys (shown once,
  * 90-day expiry, revocable) and one-time linking codes for clients
- * that can store a token. Limits: 1 request/minute, 10/day.
+ * that can store a token. Limits: 5 requests/minute, 100/day.
  */
 export default function ProfileMcpKeys() {
   const [keys, setKeys] = useState<KeyRow[]>([]);
@@ -160,7 +160,7 @@ export default function ProfileMcpKeys() {
             border: "1px solid rgba(211,39,62,0.2)",
           }}
         >
-          1/min · 10/day
+          5/min · 100/day
         </span>
       </div>
 
@@ -196,8 +196,8 @@ export default function ProfileMcpKeys() {
       <p className="mt-1 text-sm" style={{ color: "var(--color-text-muted)" }}>
         For other MCP clients that accept an{" "}
         <code>Authorization: Bearer</code> header in their settings.
-        Keys expire in 90 days; maximum 3 active. Limit: 1
-        request/minute, 10 requests/day across all tools.
+        Keys expire in 90 days; maximum 3 active. Limit: 5
+        requests/minute, 100 requests/day across all tools.
       </p>
 
       {freshKey && (

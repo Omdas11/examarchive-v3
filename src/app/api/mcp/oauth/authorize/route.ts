@@ -149,7 +149,7 @@ function consentHtml(opts: {
   </div>
   <p class="scope-title">It can fetch</p>
   <ul>${scopeRows}</ul>
-  <div class="limits">${ICONS.shield}<span><strong>Limit: 1 request/minute, 10 requests/day.</strong><br>No personal data is shared.</span></div>
+  <div class="limits">${ICONS.shield}<span><strong>Limit: 5 requests/minute, 100 requests/day.</strong><br>No personal data is shared.</span></div>
   <form method="POST">
     ${opts.hidden}
     <div class="actions">

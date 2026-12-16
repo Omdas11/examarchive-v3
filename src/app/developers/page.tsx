@@ -6,7 +6,7 @@ import { DEVELOPERS_MD } from "@/lib/developers-md";
 export const metadata: Metadata = {
   title: "AI Connector (MCP) — ExamArchive",
   description:
-    "Connect ChatGPT or another AI assistant to ExamArchive: fetch a requested paper's syllabus, questions, related questions, and a one-time PDF link. Restricted, 1 request/minute, 10/day.",
+    "Connect ChatGPT or another AI assistant to ExamArchive: fetch a requested paper's syllabus, questions, related questions, and a one-time PDF link. Restricted, 5 requests/minute, 100/day.",
 };
 
 /**
