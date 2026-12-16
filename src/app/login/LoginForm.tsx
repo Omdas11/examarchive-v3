@@ -61,6 +61,20 @@ export default function LoginForm({ errorText, redirectUrl }: LoginFormProps) {
         Google. You can browse, search, and download papers without
         signing in.
       </p>
+
+      <p className="text-center text-xs">
+        <Link
+          href={
+            redirectUrl
+              ? `/reviewer-login?redirect=${encodeURIComponent(redirectUrl)}`
+              : "/reviewer-login"
+          }
+          className="underline hover:opacity-80 transition-opacity"
+          style={{ color: "var(--color-text-muted)" }}
+        >
+          Plugin reviewer demo sign-in
+        </Link>
+      </p>
     </div>
   );
 }

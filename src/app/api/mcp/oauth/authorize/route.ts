@@ -171,8 +171,10 @@ export async function GET(request: Request) {
   const user = await getServerUser();
   if (!user) {
     const back = `${url.pathname}?${url.searchParams.toString()}`;
+    // Login page (Google button + reviewer demo link), preserving the
+    // authorize URL so consent resumes after sign-in either way.
     return NextResponse.redirect(
-      new URL(`/api/auth/google?redirect=${encodeURIComponent(back)}`, url.origin),
+      new URL(`/login?redirect=${encodeURIComponent(back)}`, url.origin),
       303,
     );
   }
