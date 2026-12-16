@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { getCloudflareContext } from "@opennextjs/cloudflare";
+import { readThroughCache } from "@/lib/kv-cache";
 import { getD1 } from "@/lib/d1";
 import { getServerUser } from "@/lib/auth-cf";
 import { xpTier, tierLabel } from "@/lib/roles";
@@ -39,29 +39,7 @@ const PAGE_SIZE = 50;
  * or "Anonymous" when no username is set. Emails are never shown.
  */
 async function fetchLeaderboard(): Promise<LeaderboardRow[]> {
-  try {
-    const { env } = await getCloudflareContext({ async: true });
-    const kv = (env as { CACHE?: KVNamespace }).CACHE;
-    if (kv) {
-      const cached = await kv.get(KV_KEY, "json");
-      if (cached) return cached as LeaderboardRow[];
-    }
-    const db = await getD1();
-    const { results } = await db
-      .prepare(
-        "SELECT id, username, name, role, xp, created_at, leaderboard_name_visible FROM users " +
-          "ORDER BY xp DESC, created_at ASC LIMIT ?",
-      )
-      .bind(PAGE_SIZE)
-      .all<LeaderboardRow>();
-    const rows = results ?? [];
-    if (kv) {
-      await kv.put(KV_KEY, JSON.stringify(rows), {
-        expirationTtl: KV_TTL_SECONDS,
-      });
-    }
-    return rows;
-  } catch {
+  return readThroughCache(KV_KEY, KV_TTL_SECONDS, async () => {
     const db = await getD1();
     const { results } = await db
       .prepare(
@@ -71,7 +49,7 @@ async function fetchLeaderboard(): Promise<LeaderboardRow[]> {
       .bind(PAGE_SIZE)
       .all<LeaderboardRow>();
     return results ?? [];
-  }
+  });
 }
 
 function displayName(row: LeaderboardRow): string {

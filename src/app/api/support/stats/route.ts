@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { getCloudflareContext } from "@opennextjs/cloudflare";
+import { readThroughCache } from "@/lib/kv-cache";
 import { getD1 } from "@/lib/d1";
 import {
   DOMAIN_COST_PAISE,
@@ -12,33 +12,30 @@ import {
  * { raisedPaise, goalPaise, donors, percent }
  * KV-cached 5 min (shared across isolates); falls back to plain D1.
  */
+async function fetchSupportStats() {
+  const db = await getD1();
+  const row = await db
+    .prepare(
+      "SELECT COALESCE(SUM(amount_paise), 0) AS raised, COUNT(*) AS donors FROM donations WHERE status = 'paid'",
+    )
+    .first<{ raised: number; donors: number }>();
+  const raisedPaise = Number(row?.raised ?? 0);
+  const donors = Number(row?.donors ?? 0);
+  return {
+    raisedPaise,
+    goalPaise: DOMAIN_COST_PAISE,
+    donors,
+    percent: Math.min(100, Math.round((raisedPaise / DOMAIN_COST_PAISE) * 100)),
+  };
+}
+
 export async function GET() {
   try {
-    const { env } = await getCloudflareContext({ async: true });
-    const kv = (env as { CACHE?: KVNamespace }).CACHE;
-    if (kv) {
-      const cached = await kv.get(SUPPORT_STATS_KV_KEY, "json");
-      if (cached) return NextResponse.json(cached);
-    }
-    const db = await getD1();
-    const row = await db
-      .prepare(
-        "SELECT COALESCE(SUM(amount_paise), 0) AS raised, COUNT(*) AS donors FROM donations WHERE status = 'paid'",
-      )
-      .first<{ raised: number; donors: number }>();
-    const raisedPaise = Number(row?.raised ?? 0);
-    const donors = Number(row?.donors ?? 0);
-    const stats = {
-      raisedPaise,
-      goalPaise: DOMAIN_COST_PAISE,
-      donors,
-      percent: Math.min(100, Math.round((raisedPaise / DOMAIN_COST_PAISE) * 100)),
-    };
-    if (kv) {
-      await kv.put(SUPPORT_STATS_KV_KEY, JSON.stringify(stats), {
-        expirationTtl: SUPPORT_STATS_KV_TTL_SECONDS,
-      });
-    }
+    const stats = await readThroughCache(
+      SUPPORT_STATS_KV_KEY,
+      SUPPORT_STATS_KV_TTL_SECONDS,
+      fetchSupportStats,
+    );
     return NextResponse.json(stats);
   } catch {
     return NextResponse.json({

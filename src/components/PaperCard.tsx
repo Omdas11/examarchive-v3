@@ -295,6 +295,7 @@ export default function PaperCard({ paper }: PaperCardProps) {
       </div>
 
       <Link
+        prefetch={false}
         href={`/paper/${paper.id}`}
         className="absolute inset-0 z-10 rounded-[var(--radius-sm)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/20"
         aria-label={`View ${paper.title}`}

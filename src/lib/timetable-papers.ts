@@ -1,4 +1,4 @@
-import { getCloudflareContext } from "@opennextjs/cloudflare";
+import { readThroughCache } from "@/lib/kv-cache";
 import { getD1 } from "@/lib/d1";
 
 export interface TimetablePaperRow {
@@ -24,23 +24,7 @@ export async function getApprovedPapersForTimetable(): Promise<
 > {
   const KV_KEY = "timetable-papers-v1";
   const KV_TTL_SECONDS = 21600; // 6 hours
-  try {
-    const { env } = await getCloudflareContext({ async: true });
-    const kv = (env as { CACHE?: KVNamespace }).CACHE;
-    if (kv) {
-      const cached = await kv.get(KV_KEY, "json");
-      if (cached) return cached as TimetablePaperRow[];
-    }
-    const rows = await fetchApprovedPapers();
-    if (kv) {
-      await kv.put(KV_KEY, JSON.stringify(rows), {
-        expirationTtl: KV_TTL_SECONDS,
-      });
-    }
-    return rows;
-  } catch {
-    return fetchApprovedPapers();
-  }
+  return readThroughCache(KV_KEY, KV_TTL_SECONDS, fetchApprovedPapers);
 }
 
 async function fetchApprovedPapers(): Promise<TimetablePaperRow[]> {

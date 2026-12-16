@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { getCloudflareContext } from "@opennextjs/cloudflare";
+import { readThroughCache } from "@/lib/kv-cache";
 import { getD1 } from "@/lib/d1";
 import { totalSyllabusSlotCount } from "@/lib/syllabus-table";
 import { getServerUser } from "@/lib/auth-cf";
@@ -36,23 +36,7 @@ interface StatCard {
 async function fetchPlatformStats() {
   const KV_KEY = "platform-stats-v1";
   const KV_TTL_SECONDS = 3600;
-  try {
-    const { env } = await getCloudflareContext({ async: true });
-    const kv = (env as { CACHE?: KVNamespace }).CACHE;
-    if (kv) {
-      const cached = await kv.get(KV_KEY, "json");
-      if (cached) return cached as Awaited<ReturnType<typeof fetchPlatformStatsUncached>>;
-    }
-    const stats = await fetchPlatformStatsUncached();
-    if (kv) {
-      await kv.put(KV_KEY, JSON.stringify(stats), {
-        expirationTtl: KV_TTL_SECONDS,
-      });
-    }
-    return stats;
-  } catch {
-    return fetchPlatformStatsUncached();
-  }
+  return readThroughCache(KV_KEY, KV_TTL_SECONDS, fetchPlatformStatsUncached);
 }
 
 async function fetchPlatformStatsUncached() {

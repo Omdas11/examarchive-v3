@@ -97,7 +97,10 @@ export const metadata: Metadata = {
     description: SITE_DESCRIPTION,
     images: [OG_IMAGE_URL],
   },
-  // Icons via file convention: src/app/icon.png, apple-icon.png, favicon.ico
+  icons: {
+    icon: { url: "/icon.png", sizes: "128x128", type: "image/png" },
+    apple: { url: "/apple-icon.png", sizes: "180x180", type: "image/png" },
+  },
   robots: {
     index: true,
     follow: true,
@@ -154,7 +157,6 @@ export default async function RootLayout({
         <meta name="mobile-web-app-capable" content="yes" />
         <meta name="theme-color" content="#047857" />
         <link rel="manifest" href="/manifest.json" />
-        <link rel="apple-touch-icon" href="/branding/logo.png" />
         {/* Warm up the third-party origins used after hydration
             (Material Symbols font, AdSense) so their DNS/TLS setup does
             not sit on the critical path when those requests fire. */}

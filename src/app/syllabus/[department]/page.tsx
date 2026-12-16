@@ -291,6 +291,7 @@ export default async function SyllabusDepartmentPage({
                       return (
                       <Link
                         key={p.code}
+                        prefetch={false}
                         href={`/syllabus/paper/${department}/${p.code}`}
                         className="group flex flex-col gap-2 rounded-[var(--radius-sm)] border border-outline-variant/30 bg-surface p-4 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md"
                         style={{ textDecoration: "none", color: "inherit" }}

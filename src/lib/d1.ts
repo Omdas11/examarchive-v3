@@ -21,6 +21,8 @@
  * and during static generation (via wrangler's platform proxy).
  */
 import { getCloudflareContext } from "@opennextjs/cloudflare";
+import { readThroughCache } from "@/lib/kv-cache";
+import { cache } from "react";
 import { unstable_cache } from "next/cache";
 import { toPaper, type Paper } from "@/types";
 import { totalSyllabusSlotCount } from "@/lib/syllabus-table";
@@ -174,48 +176,28 @@ export async function getPapers(
   // 1k writes/day free quota (2026-12-16 KV write fix).
   const cacheCount = !filters.search;
   const countKey = `papers-count-v1:${whereSql}:${JSON.stringify(params)}`;
-  let total: number | null = null;
-  try {
-    const { env } = await getCloudflareContext({ async: true });
-    const kv = cacheCount
-      ? (env as { CACHE?: KVNamespace }).CACHE
-      : undefined;
-    if (kv) {
-      const cached = await kv.get(countKey);
-      if (cached !== null) total = parseInt(cached, 10);
-    }
-    if (total === null) {
-      const countRes = await db
-        .prepare(`SELECT COUNT(*) AS total FROM papers ${whereSql}`)
-        .bind(...params)
-        .first<{ total: number }>();
-      total = countRes?.total ?? 0;
-      if (kv) {
-        await kv.put(countKey, String(total), { expirationTtl: 86400 });
-      }
-    }
-  } catch {
-    total = null;
-  }
+  const loadCount = async () => {
+    const row = await db
+      .prepare(`SELECT COUNT(*) AS total FROM papers ${whereSql}`)
+      .bind(...params)
+      .first<{ total: number }>();
+    return row?.total ?? 0;
+  };
 
-  const [listRes, countRes] = await Promise.all([
+  const [listRes, total] = await Promise.all([
     db
       .prepare(
         `SELECT ${columns} FROM papers ${whereSql} ORDER BY created_at DESC LIMIT ? OFFSET ?`,
       )
       .bind(...params, limit, offset)
       .all<PaperRow>(),
-    total !== null
-      ? Promise.resolve({ total })
-      : db
-          .prepare(`SELECT COUNT(*) AS total FROM papers ${whereSql}`)
-          .bind(...params)
-          .first<{ total: number }>(),
+    // JSON numbers have the same decimal representation as the existing String(total).
+    cacheCount ? readThroughCache(countKey, 86400, loadCount) : loadCount(),
   ]);
 
   return {
     papers: (listRes.results ?? []).map(toPaperFromRow),
-    total: countRes?.total ?? 0,
+    total,
   };
 }
 
@@ -232,28 +214,7 @@ export async function getPapers(
 export async function getAllApprovedPapersD1(): Promise<Paper[]> {
   const KV_KEY = "all-approved-papers-v1";
   const KV_TTL_SECONDS = 86400;
-  try {
-    const { env } = await getCloudflareContext({ async: true });
-    const kv = (env as { CACHE?: KVNamespace }).CACHE;
-    if (kv) {
-      const cached = await kv.get(KV_KEY, "json");
-      if (cached) return cached as Paper[];
-    }
-    const db = await getD1();
-    const columns = PAPER_COLUMNS.join(", ");
-    const res = await db
-      .prepare(
-        `SELECT ${columns} FROM papers WHERE approved = 1 ORDER BY created_at DESC LIMIT 1000`,
-      )
-      .all<PaperRow>();
-    const papers = (res.results ?? []).map(toPaperFromRow);
-    if (kv) {
-      await kv.put(KV_KEY, JSON.stringify(papers), {
-        expirationTtl: KV_TTL_SECONDS,
-      });
-    }
-    return papers;
-  } catch {
+  return readThroughCache(KV_KEY, KV_TTL_SECONDS, async () => {
     const db = await getD1();
     const columns = PAPER_COLUMNS.join(", ");
     const res = await db
@@ -262,7 +223,7 @@ export async function getAllApprovedPapersD1(): Promise<Paper[]> {
       )
       .all<PaperRow>();
     return (res.results ?? []).map(toPaperFromRow);
-  }
+  });
 }
 
 // ── Single paper ─────────────────────────────────────────────────────────
@@ -320,7 +281,7 @@ export const getPaperByCodeYearD1 = unstable_cache(
 );
 
 /** Papers sharing a course code (multi-year view), cached 24h per code. */
-export const getRelatedPapersD1 = unstable_cache(
+const loadRelatedPapers = unstable_cache(
   async (courseCode: string, excludeId: string): Promise<Paper[]> => {
     const db = await getD1();
     const columns = PAPER_COLUMNS.join(", ");
@@ -335,6 +296,9 @@ export const getRelatedPapersD1 = unstable_cache(
   ["related-papers-d1"],
   { revalidate: 86400 },
 );
+
+// The page and Related Questions share this lookup during a server render.
+export const getRelatedPapersD1 = cache(loadRelatedPapers);
 
 /** Live view/download totals for one paper, read fresh (not from cache). */
 export async function getPaperCountsD1(
@@ -765,23 +729,7 @@ export interface HomepageStats {
 export async function getHomepageStatsD1(): Promise<HomepageStats> {
   const KV_KEY = "homepage-stats-v1";
   const KV_TTL_SECONDS = 3600;
-  try {
-    const { env } = await getCloudflareContext({ async: true });
-    const kv = (env as { CACHE?: KVNamespace }).CACHE;
-    if (kv) {
-      const cached = await kv.get(KV_KEY, "json");
-      if (cached) return cached as HomepageStats;
-    }
-    const stats = await fetchHomepageStatsD1();
-    if (kv) {
-      await kv.put(KV_KEY, JSON.stringify(stats), {
-        expirationTtl: KV_TTL_SECONDS,
-      });
-    }
-    return stats;
-  } catch {
-    return fetchHomepageStatsD1();
-  }
+  return readThroughCache(KV_KEY, KV_TTL_SECONDS, fetchHomepageStatsD1);
 }
 
 async function fetchHomepageStatsD1(): Promise<HomepageStats> {

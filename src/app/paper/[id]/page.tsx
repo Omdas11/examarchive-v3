@@ -1,3 +1,4 @@
+import { cache } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getServerUser } from "@/lib/auth-cf";
@@ -30,18 +31,11 @@ interface PaperPageProps {
   params: Promise<{ id: string }>;
 }
 
-/** One paper by id — cached 24h: the page fetched it fresh twice per visit
- * (once for metadata, once for content), so every bot crawl of the 615
- * paper pages burned 2 reads per page. Now at most one read per paper
- * per day. Same 1-day staleness trade-off as the papers list cache.
- * Cloudflare migration (Phase 6): reads from D1 via `src/lib/d1.ts`.
- * The id may be a D1 id or a legacy Appwrite id (old links keep working). */
-const getPaperById = getPaperD1;
-
-/** Papers sharing a course code (multi-year view) — cached 24h per code:
- * the live query read up to 20 documents on every paper-page visit.
- * Cloudflare migration (Phase 6): reads from D1 via `src/lib/d1.ts`. */
-const getRelatedPapers = getRelatedPapersD1;
+// Share ID/legacy-ID and slug resolution within one server render.
+const resolvePaper = cache(async (id: string) => {
+  const paper = await getPaperD1(id);
+  return paper ?? getPaperByCodeYearD1(id);
+});
 
 export async function generateMetadata({ params }: PaperPageProps): Promise<Metadata> {
   const { id } = await params;
@@ -50,8 +44,7 @@ export async function generateMetadata({ params }: PaperPageProps): Promise<Meta
     // so the slug URL carries the paper's real title instead of "Paper Not
     // Found". The slug URL renders the paper directly; the canonical below
     // points at the UUID URL so search engines consolidate there.
-    let paper = await getPaperById(id);
-    if (!paper) paper = await getPaperByCodeYearD1(id);
+    const paper = await resolvePaper(id);
     if (!paper) return { title: "Paper Not Found" };
     const prog = getProgramme(paper);
     const progLabel = prog === "FYUGP" ? "FYUG" : prog === "CBCS" ? "CBCS" : "";
@@ -97,13 +90,7 @@ export default async function PaperPage({ params }: PaperPageProps) {
   const userName = user ? (user.name || user.username || "Scholar") : "";
   const userInitials = userName ? userName.slice(0, 2).toUpperCase() : "";
   const { id } = await params;
-  let paper = await getPaperById(id);
-  // Human-readable <CODE>-<YEAR> slugs (e.g. /paper/BOTDSC101T-2025) are not
-  // D1 ids, so resolve them and render the paper directly at the slug URL
-  // (canonical points at the UUID URL). Do NOT use permanentRedirect here:
-  // in this OpenNext build it returns a 200 with the redirect only in the
-  // RSC flight payload, so non-JS clients get an empty shell, not the paper.
-  if (!paper) paper = await getPaperByCodeYearD1(id);
+  const paper = await resolvePaper(id);
 
   if (!paper) {
     return (
@@ -149,7 +136,7 @@ export default async function PaperPage({ params }: PaperPageProps) {
     await Promise.all([
       getPaperCountsD1(paper.id),
       courseCode
-        ? getRelatedPapers(courseCode, paper.id).catch(() => [] as Paper[])
+        ? getRelatedPapersD1(courseCode, paper.id).catch(() => [] as Paper[])
         : Promise.resolve([] as Paper[]),
       courseCode
         ? getRelatedQuestionsForPaper(
@@ -417,6 +404,7 @@ export default async function PaperPage({ params }: PaperPageProps) {
                   <span className="text-[10px] font-bold uppercase tracking-wider opacity-40">Previous Year</span>
                 </div>
                 <Link
+                  prefetch={false}
                   href={`/paper/${rp.id}`}
                   className="bg-surface text-on-surface border border-outline-variant/20 px-5 py-2 rounded-full text-xs font-bold hover:bg-surface-container-low transition-all"
                 >

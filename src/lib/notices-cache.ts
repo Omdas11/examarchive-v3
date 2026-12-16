@@ -1,4 +1,4 @@
-import { getCloudflareContext } from "@opennextjs/cloudflare";
+import { readThroughCache } from "@/lib/kv-cache";
 import { getD1 } from "@/lib/d1";
 
 export interface NoticeRow {
@@ -25,23 +25,7 @@ export interface NoticeRow {
 export async function getNotices(): Promise<NoticeRow[]> {
   const KV_KEY = "notices-v1";
   const KV_TTL_SECONDS = 3600; // 1 hour
-  try {
-    const { env } = await getCloudflareContext({ async: true });
-    const kv = (env as { CACHE?: KVNamespace }).CACHE;
-    if (kv) {
-      const cached = await kv.get(KV_KEY, "json");
-      if (cached) return cached as NoticeRow[];
-    }
-    const rows = await fetchNotices();
-    if (kv) {
-      await kv.put(KV_KEY, JSON.stringify(rows), {
-        expirationTtl: KV_TTL_SECONDS,
-      });
-    }
-    return rows;
-  } catch {
-    return fetchNotices();
-  }
+  return readThroughCache(KV_KEY, KV_TTL_SECONDS, fetchNotices);
 }
 
 async function fetchNotices(): Promise<NoticeRow[]> {

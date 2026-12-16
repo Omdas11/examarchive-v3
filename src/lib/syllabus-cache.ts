@@ -1,4 +1,4 @@
-import { getCloudflareContext } from "@opennextjs/cloudflare";
+import { readThroughCache } from "@/lib/kv-cache";
 import { getD1 } from "@/lib/d1";
 import {
   toSyllabusTableRow,
@@ -27,23 +27,7 @@ export { SYLLABUS_DISABLED } from "./site-flags";
 export async function getAllSyllabusRows(): Promise<SyllabusTableRow[]> {
   const KV_KEY = "syllabus-table-all-v1";
   const KV_TTL_SECONDS = 604800;
-  try {
-    const { env } = await getCloudflareContext({ async: true });
-    const kv = (env as { CACHE?: KVNamespace }).CACHE;
-    if (kv) {
-      const cached = await kv.get(KV_KEY, "json");
-      if (cached) return cached as SyllabusTableRow[];
-    }
-    const rows = await fetchAllSyllabusRows();
-    if (kv) {
-      await kv.put(KV_KEY, JSON.stringify(rows), {
-        expirationTtl: KV_TTL_SECONDS,
-      });
-    }
-    return rows;
-  } catch {
-    return fetchAllSyllabusRows();
-  }
+  return readThroughCache(KV_KEY, KV_TTL_SECONDS, fetchAllSyllabusRows);
 }
 
 async function fetchAllSyllabusRows(): Promise<SyllabusTableRow[]> {
