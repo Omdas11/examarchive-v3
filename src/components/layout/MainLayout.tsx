@@ -181,7 +181,7 @@ export default function MainLayout({
       <main
         id="content"
         className={cn(
-          'flex-1 flex flex-col overflow-hidden bg-surface text-on-surface',
+          'flex-1 min-w-0 flex flex-col overflow-hidden bg-surface text-on-surface',
           showRightColumn && 'lg:pr-[var(--current-right-padding)]',
           !hideSidebar && (
             isCollapsed
@@ -205,8 +205,8 @@ export default function MainLayout({
         )}
 
         {/* Page Content */}
-        <div className="flex-1 overflow-auto flex flex-col bg-surface">
-          <div className="flex-1">{children}</div>
+        <div className="flex-1 min-w-0 overflow-auto flex flex-col bg-surface">
+          <div className="flex-1 min-w-0 w-full">{children}</div>
           {/* Footer on every new-layout page */}
           <div className="no-print">
             <Footer />

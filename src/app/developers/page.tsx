@@ -15,14 +15,14 @@ export const metadata: Metadata = {
  */
 export default function DevelopersPage() {
   return (
-    <main className="mx-auto max-w-3xl px-4 py-10">
+    <main className="mx-auto w-full min-w-0 max-w-3xl px-4 py-10">
       <p className="mb-4 text-sm" style={{ color: "var(--color-text-muted)" }}>
         Giving this guide to an AI assistant? Send it the raw Markdown:{" "}
         <a className="font-bold underline" href="/developers.md">
           examarchive.dev/developers.md
         </a>
       </p>
-      <div className="card card-sm p-4 sm:p-6">
+      <div className="card card-sm min-w-0 max-w-full p-4 [overflow-wrap:anywhere] sm:p-6">
         <ReactMarkdown
           remarkPlugins={[remarkGfm]}
           skipHtml
@@ -36,22 +36,26 @@ export default function DevelopersPage() {
             h3: ({ children }) => (
               <h3 className="mt-6 text-base font-bold">{children}</h3>
             ),
-            p: ({ children }) => <p className="mt-3 leading-relaxed">{children}</p>,
+            p: ({ children }) => (
+              <p className="mt-3 leading-relaxed [overflow-wrap:anywhere]">{children}</p>
+            ),
             ul: ({ children }) => (
               <ul className="mt-2 list-disc space-y-1 pl-6">{children}</ul>
             ),
             ol: ({ children }) => (
               <ol className="mt-2 list-decimal space-y-1 pl-6">{children}</ol>
             ),
-            li: ({ children }) => <li className="leading-relaxed">{children}</li>,
+            li: ({ children }) => (
+              <li className="min-w-0 leading-relaxed [overflow-wrap:anywhere]">{children}</li>
+            ),
             a: ({ href, children }) => (
-              <a className="underline" href={href}>
+              <a className="underline [overflow-wrap:anywhere]" href={href}>
                 {children}
               </a>
             ),
             code: ({ children, className }) =>
               className ? (
-                <code className="block overflow-x-auto whitespace-pre rounded-[var(--radius-sm)] bg-black/5 p-3 text-xs dark:bg-white/10">
+                <code className="block max-w-full overflow-x-auto whitespace-pre rounded-[var(--radius-sm)] bg-black/5 p-3 text-xs dark:bg-white/10">
                   {children}
                 </code>
               ) : (
@@ -59,9 +63,11 @@ export default function DevelopersPage() {
                   {children}
                 </code>
               ),
-            pre: ({ children }) => <pre className="mt-3">{children}</pre>,
+            pre: ({ children }) => (
+              <pre className="mt-3 max-w-full overflow-x-auto">{children}</pre>
+            ),
             table: ({ children }) => (
-              <div className="mt-3 overflow-x-auto">
+              <div className="mt-3 max-w-full overflow-x-auto">
                 <table className="w-full text-left text-sm">{children}</table>
               </div>
             ),
