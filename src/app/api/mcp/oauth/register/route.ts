@@ -37,7 +37,10 @@ export async function POST(request: Request) {
   return NextResponse.json(
     {
       client_id: clientId,
+      client_id_issued_at: Math.floor(Date.now() / 1000),
+      ...(name ? { client_name: name } : {}),
       redirect_uris: uris,
+      scope: "mcp",
       grant_types: ["authorization_code", "refresh_token"],
       response_types: ["code"],
       token_endpoint_auth_method: "none",

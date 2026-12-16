@@ -3,7 +3,11 @@ import { getD1 } from "@/lib/d1";
 import { hashToken, randomToken } from "@/lib/auth-cf";
 export const dynamic = "force-dynamic";
 
-const err = (e: string) => NextResponse.json({ error: e }, { status: 400 });
+const err = (e: string, description?: string) =>
+  NextResponse.json(
+    { error: e, ...(description ? { error_description: description } : {}) },
+    { status: 400, headers: { "Cache-Control": "no-store" } },
+  );
 
 async function issue(userId: string, clientId: string) {
   const db = await getD1();
@@ -22,13 +26,16 @@ async function issue(userId: string, clientId: string) {
       )
       .bind(await hashToken(refresh), userId, clientId, now, now + 30 * 86400000),
   ]);
-  return NextResponse.json({
-    access_token: access,
-    token_type: "Bearer",
-    expires_in: 3600,
-    refresh_token: refresh,
-    scope: "mcp",
-  });
+  return NextResponse.json(
+    {
+      access_token: access,
+      token_type: "Bearer",
+      expires_in: 3600,
+      refresh_token: refresh,
+      scope: "mcp",
+    },
+    { headers: { "Cache-Control": "no-store" } },
+  );
 }
 
 async function pkceOk(verifier: string, challenge: string): Promise<boolean> {
@@ -43,10 +50,40 @@ async function pkceOk(verifier: string, challenge: string): Promise<boolean> {
 }
 
 export async function POST(request: Request) {
-  const form = await request.formData().catch(() => null);
-  if (!form) return err("invalid_request");
+  // OAuth token requests are form-encoded; accept JSON too so a
+  // client that sends it does not fail the whole connector setup.
+  const fields = new Map<string, string>();
+  const ctype = request.headers.get("content-type") ?? "";
+  if (ctype.includes("application/json")) {
+    const body = (await request.json().catch(() => null)) as Record<
+      string,
+      unknown
+    > | null;
+    if (!body) return err("invalid_request");
+    for (const [k, v] of Object.entries(body))
+      if (typeof v === "string") fields.set(k, v);
+  } else {
+    const form = await request.formData().catch(() => null);
+    if (!form) return err("invalid_request");
+    for (const [k, v] of form.entries())
+      if (typeof v === "string") fields.set(k, v);
+  }
+  const form = { get: (k: string) => fields.get(k) ?? null };
   const grant = String(form.get("grant_type") ?? "");
-  const clientId = String(form.get("client_id") ?? "");
+  let clientId = String(form.get("client_id") ?? "");
+  if (!clientId) {
+    // Public clients may still send HTTP Basic with client_id as user.
+    const basic = /^Basic\s+(.+)$/i.exec(
+      request.headers.get("authorization") ?? "",
+    );
+    if (basic) {
+      try {
+        clientId = decodeURIComponent(atob(basic[1]).split(":")[0] ?? "");
+      } catch {
+        /* ignore malformed Basic auth */
+      }
+    }
+  }
   const db = await getD1();
   const now = Date.now();
 
