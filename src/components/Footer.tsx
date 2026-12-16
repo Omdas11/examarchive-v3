@@ -74,6 +74,7 @@ export default function Footer() {
             <Link prefetch={false} href="/contact" className="hover:text-primary transition-colors text-sm font-medium">Contact Us</Link>
             <Link prefetch={false} href="/terms" className="hover:text-primary transition-colors text-sm font-medium">Terms &amp; Conditions</Link>
             <Link prefetch={false} href="/developers" className="hover:text-primary transition-colors text-sm font-medium">AI Connector (MCP)</Link>
+            <a href="/developers.md" className="hover:text-primary transition-colors text-sm font-medium">MCP Guide (Markdown for AI)</a>
             <Link prefetch={false} href="/privacy" className="hover:text-primary transition-colors text-sm font-medium">Privacy Policy</Link>
             <Link prefetch={false} href="/disclaimer" className="hover:text-primary transition-colors text-sm font-medium">Disclaimer</Link>
             <button
