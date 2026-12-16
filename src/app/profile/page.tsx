@@ -15,6 +15,7 @@ import MainLayout from "@/components/layout/MainLayout";
 import { APP_SIDEBAR_ITEMS } from "@/components/layout/appSidebarItems";
 import ProfileRightSidebar from "./ProfileRightSidebar";
 import ProfileCollections from "./ProfileCollections";
+import ProfileMcpKeys from "./ProfileMcpKeys";
 import { normalizeRole, roleLabel, tierLabel, xpTier, XP_TIERS } from "@/lib/roles";
 import Link from "next/link";
 
@@ -495,6 +496,7 @@ export default async function ProfilePage({
       </div>
 
       <ProfileCollections />
+      <ProfileMcpKeys />
 
       {/* ── Recently viewed ── */}
       <div className="card p-4 sm:p-6">
