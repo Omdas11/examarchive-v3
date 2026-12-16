@@ -70,8 +70,7 @@ export async function auditLink(
     .catch(() => {});
 }
 
-/** Atomic cap: 5 redeem attempts per hashed IP per 10 minutes. */
-export async function consumeLinkAttempt(ipHash: string): Promise<boolean> {
+async function consumeRateRow(key: string, limit: number): Promise<boolean> {
   const db = await getD1();
   const now = Date.now();
   const windowStart = now - 10 * 60000;
@@ -83,11 +82,22 @@ export async function consumeLinkAttempt(ipHash: string): Promise<boolean> {
          count = CASE WHEN window_start <= ? THEN 1 ELSE count + 1 END,
          window_start = CASE WHEN window_start <= ? THEN excluded.window_start ELSE window_start END,
          last_at = excluded.last_at
-       WHERE window_start <= ? OR count < 5`,
+       WHERE window_start <= ? OR count < ?`,
     )
-    .bind(ipHash, now, now, windowStart, windowStart, windowStart)
+    .bind(key, now, now, windowStart, windowStart, windowStart, limit)
     .run();
   return Boolean(res.meta.changes);
+}
+
+/**
+ * Atomic caps: 5 redeem attempts per hashed IP per 10 minutes, plus
+ * a global 10/10min backstop so rotating IPs cannot brute-force
+ * codes (linking is low-volume; OAuth/API keys are unaffected).
+ */
+export async function consumeLinkAttempt(ipHash: string): Promise<boolean> {
+  const globalKey = await hashToken("mcp-link-global");
+  if (!(await consumeRateRow(globalKey, 10))) return false;
+  return consumeRateRow(ipHash, 5);
 }
 
 export async function activeKeyCount(userId: string): Promise<number> {

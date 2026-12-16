@@ -114,7 +114,8 @@ returned token in their own credential store. For those clients:
    \`Authorization: Bearer <access_token>\` to
    \`https://examarchive.dev/mcp\`. The token lasts 90 days and appears
    in your profile as "Linked client", where you can revoke it.
-4. Wrong codes are capped (5 attempts per 10 minutes per network),
+4. Wrong codes are capped (5 attempts per 10 minutes per network,
+   plus an overall cap so rotating networks cannot brute-force),
    a used or expired code never works again, and every create /
    redeem / rejection is audit-logged without storing the code itself.
 
