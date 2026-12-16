@@ -231,6 +231,12 @@ export const MCP_TOOLS = [
     name: "get_syllabus",
     description:
       "Get the syllabus units for one exact paper code (e.g. PHYDSC301T). Restricted: only that paper's syllabus.",
+    annotations: {
+      readOnlyHint: true,
+      destructiveHint: false,
+      idempotentHint: true,
+      openWorldHint: false,
+    },
     inputSchema: {
       type: "object",
       properties: { paper_code: { type: "string" } },
@@ -242,6 +248,12 @@ export const MCP_TOOLS = [
     name: "get_questions",
     description:
       "Get the question text (markdown) for one exact paper code and year. Restricted: only that paper.",
+    annotations: {
+      readOnlyHint: true,
+      destructiveHint: false,
+      idempotentHint: true,
+      openWorldHint: false,
+    },
     inputSchema: {
       type: "object",
       properties: {
@@ -256,6 +268,12 @@ export const MCP_TOOLS = [
     name: "get_related_questions",
     description:
       "Get up to 10 related questions for one exact paper code and year.",
+    annotations: {
+      readOnlyHint: true,
+      destructiveHint: false,
+      idempotentHint: true,
+      openWorldHint: false,
+    },
     inputSchema: {
       type: "object",
       properties: {
@@ -270,6 +288,12 @@ export const MCP_TOOLS = [
     name: "download_paper",
     description:
       "Get a one-time PDF download link for one exact paper code and year. Link expires in 10 minutes and works once only.",
+    annotations: {
+      readOnlyHint: false,
+      destructiveHint: false,
+      idempotentHint: false,
+      openWorldHint: false,
+    },
     inputSchema: {
       type: "object",
       properties: {
