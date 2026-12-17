@@ -1,5 +1,5 @@
 /**
- * ExamArchive Service Worker (v2, 2026-12-12)
+ * ExamArchive Service Worker (v3, 2026-12-17)
  *
  * v1 cached every HTML page forever in "examarchive-v1" with no
  * invalidation, and its fetch handler could resolve to undefined —
@@ -18,12 +18,11 @@
  * - API/auth routes are untouched (network only).
  */
 
-const CACHE_NAME = "examarchive-static-v2";
+const CACHE_NAME = "examarchive-static-v3";
 
 // Static assets only — no HTML pages.
 const PRECACHE_ASSETS = [
-  "/branding/logo.png",
-  "/og-image.png",
+  "/branding/logo-128.png",
   "/manifest.json",
 ];
 

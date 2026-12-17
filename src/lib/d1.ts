@@ -287,7 +287,7 @@ const loadRelatedPapers = unstable_cache(
     const columns = PAPER_COLUMNS.join(", ");
     const res = await db
       .prepare(
-        `SELECT ${columns} FROM papers WHERE approved = 1 AND course_code = ? AND id != ? ORDER BY created_at DESC LIMIT 20`,
+        `SELECT ${columns} FROM papers INDEXED BY idx_papers_course_code WHERE approved = 1 AND course_code = ? AND id != ? ORDER BY created_at DESC LIMIT 20`,
       )
       .bind(courseCode, excludeId)
       .all<PaperRow>();
