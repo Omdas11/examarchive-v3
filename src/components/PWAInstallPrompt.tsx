@@ -114,7 +114,7 @@ export default function PWAInstallPrompt() {
       aria-label="Install ExamArchive app"
       className="fixed bottom-20 left-1/2 z-40 w-[calc(100%-2rem)] max-w-sm -translate-x-1/2 rounded-2xl p-4 shadow-xl lg:bottom-6"
       style={{
-        background: "var(--color-card)",
+        background: "var(--color-surface)",
         border: "1px solid var(--color-border)",
       }}
     >
@@ -141,7 +141,8 @@ export default function PWAInstallPrompt() {
             style={{ color: "var(--color-text-muted)" }}
           >
             Add to your home screen and get a gift: +50 XP and the App
-            Pioneer badge (first 100 numbered). Works offline too.
+            Pioneer badge (first 100 numbered). Opens full-screen like an
+            app.
           </p>
 
           <div className="mt-3 flex gap-2">
