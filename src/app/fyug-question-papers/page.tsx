@@ -116,7 +116,7 @@ export default async function FyugQuestionPapersPage() {
       <h2 className="mt-8 text-2xl font-semibold">Browse FYUG Papers by Department</h2>
       <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4">
         {["physics", "chemistry", "bengali", "english", "botany", "zoology", "mathematics", "economics", "political-science", "philosophy", "history", "commerce", "assamese"].map((dept) => (
-          <Link
+          <Link prefetch={false}
             key={dept}
             href={`/papers/${dept}`}
             className="rounded-lg border p-3 text-center capitalize hover:bg-gray-50"
@@ -158,15 +158,15 @@ export default async function FyugQuestionPapersPage() {
 
       <p className="mt-8 text-gray-700">
         Also see:{" "}
-        <Link href="/cbcs-question-papers" className="text-blue-600 underline">
+        <Link prefetch={false} href="/cbcs-question-papers" className="text-blue-600 underline">
           CBCS question papers
         </Link>{" "}
         ·{" "}
-        <Link href="/assam-university-question-papers" className="text-blue-600 underline">
+        <Link prefetch={false} href="/assam-university-question-papers" className="text-blue-600 underline">
           All Assam University question papers
         </Link>{" "}
         ·{" "}
-        <Link href="/browse" className="text-blue-600 underline">
+        <Link prefetch={false} href="/browse" className="text-blue-600 underline">
           Browse all papers
         </Link>
       </p>

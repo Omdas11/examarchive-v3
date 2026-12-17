@@ -48,7 +48,7 @@ export default async function NotesPage() {
 
         <div className="mt-8 grid gap-4 sm:grid-cols-2">
           {NOTES_PAPERS.map((paper) => (
-            <Link
+            <Link prefetch={false}
               key={paper.slug}
               href={`/notes/${paper.slug}`}
               className="rounded-3xl border border-outline-variant/10 bg-surface p-6 hover:shadow-lg transition-shadow"

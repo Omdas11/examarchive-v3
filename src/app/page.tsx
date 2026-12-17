@@ -219,10 +219,10 @@ export default async function HomePage() {
             </p>
 
             <div className="mt-12 flex flex-wrap justify-center gap-4">
-              <Link href="/browse" className="btn-primary text-base px-10 py-4 rounded-[var(--radius-sm)] shadow-lg hover:shadow-floating transition-all active:scale-95">
+              <Link prefetch={false} href="/browse" className="btn-primary text-base px-10 py-4 rounded-[var(--radius-sm)] shadow-lg hover:shadow-floating transition-all active:scale-95">
                 Search papers
               </Link>
-              <Link href="/submit-paper" className="text-base px-10 py-4 rounded-[var(--radius-sm)] border border-outline-variant/20 bg-surface font-semibold shadow-lift hover:shadow-floating transition-all active:scale-95">
+              <Link prefetch={false} href="/submit-paper" className="text-base px-10 py-4 rounded-[var(--radius-sm)] border border-outline-variant/20 bg-surface font-semibold shadow-lift hover:shadow-floating transition-all active:scale-95">
                 Submit a paper
               </Link>
             </div>
@@ -290,7 +290,7 @@ export default async function HomePage() {
                 <span className="w-2 h-8 rounded-full bg-secondary" />
                 <h2 className="text-xl font-extrabold tracking-tight">Recently Added</h2>
               </div>
-              <Link
+              <Link prefetch={false}
                 href="/browse"
                 className="text-xs font-bold uppercase tracking-widest py-2 px-4 rounded-full bg-secondary-container text-secondary hover:bg-secondary hover:text-on-secondary transition-all"
               >
@@ -312,15 +312,15 @@ export default async function HomePage() {
             <h2 className="text-xl font-extrabold tracking-tight">Browse by Programme</h2>
           </div>
           <div className="grid gap-4 sm:grid-cols-3">
-            <Link href="/fyug-question-papers" className="rounded-[var(--radius-sm)] border p-6 hover:bg-gray-50 transition-all">
+            <Link prefetch={false} href="/fyug-question-papers" className="rounded-[var(--radius-sm)] border p-6 hover:bg-gray-50 transition-all">
               <h3 className="font-bold text-lg">FYUG Question Papers</h3>
               <p className="text-sm text-gray-600 mt-1">NEP 2020 Four-Year Undergraduate Programme papers</p>
             </Link>
-            <Link href="/cbcs-question-papers" className="rounded-[var(--radius-sm)] border p-6 hover:bg-gray-50 transition-all">
+            <Link prefetch={false} href="/cbcs-question-papers" className="rounded-[var(--radius-sm)] border p-6 hover:bg-gray-50 transition-all">
               <h3 className="font-bold text-lg">CBCS Question Papers</h3>
               <p className="text-sm text-gray-600 mt-1">Choice Based Credit System previous year papers</p>
             </Link>
-            <Link href="/assam-university-question-papers" className="rounded-[var(--radius-sm)] border p-6 hover:bg-gray-50 transition-all">
+            <Link prefetch={false} href="/assam-university-question-papers" className="rounded-[var(--radius-sm)] border p-6 hover:bg-gray-50 transition-all">
               <h3 className="font-bold text-lg">Assam University Papers</h3>
               <p className="text-sm text-gray-600 mt-1">All programmes & departments in one place</p>
             </Link>
@@ -369,7 +369,7 @@ export default async function HomePage() {
                 papers we don&apos;t have yet, let us know and we&apos;ll add them.
               </p>
             </div>
-            <Link href="/contact" className="btn-primary text-base px-10 py-4 rounded-[var(--radius-sm)] shadow-lg hover:shadow-floating transition-all active:scale-95 shrink-0 whitespace-nowrap">
+            <Link prefetch={false} href="/contact" className="btn-primary text-base px-10 py-4 rounded-[var(--radius-sm)] shadow-lg hover:shadow-floating transition-all active:scale-95 shrink-0 whitespace-nowrap">
               Contact Us
             </Link>
           </div>

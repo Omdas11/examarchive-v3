@@ -38,7 +38,7 @@ export default async function GuidesPage() {
       </p>
       <div className="mt-8 grid gap-4 sm:grid-cols-2">
         {ALL.map((g) => (
-          <Link
+          <Link prefetch={false}
             key={g.slug}
             href={`/guides/${g.slug}`}
             className="rounded-3xl border border-outline-variant/10 bg-surface p-6 hover:shadow-lg transition-shadow"

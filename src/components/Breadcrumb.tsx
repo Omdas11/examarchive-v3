@@ -20,7 +20,7 @@ export default function Breadcrumb({ items }: BreadcrumbProps) {
         <span key={i} className="inline-flex items-center gap-1.5">
           {i > 0 && <span className="separator" aria-hidden="true">›</span>}
           {item.href ? (
-            <Link href={item.href}>{item.label}</Link>
+            <Link prefetch={false} href={item.href}>{item.label}</Link>
           ) : (
             <span style={{ color: "var(--color-text)" }}>{item.label}</span>
           )}
