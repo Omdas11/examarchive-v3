@@ -112,7 +112,7 @@ export default function PWAInstallPrompt() {
     <div
       role="dialog"
       aria-label="Install ExamArchive app"
-      className="fixed bottom-4 left-1/2 z-50 w-[calc(100%-2rem)] max-w-sm -translate-x-1/2 rounded-2xl p-4 shadow-xl sm:bottom-6"
+      className="fixed bottom-20 left-1/2 z-40 w-[calc(100%-2rem)] max-w-sm -translate-x-1/2 rounded-2xl p-4 shadow-xl lg:bottom-6"
       style={{
         background: "var(--color-card)",
         border: "1px solid var(--color-border)",
