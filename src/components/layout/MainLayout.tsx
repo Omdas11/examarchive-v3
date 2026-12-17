@@ -8,6 +8,7 @@ import Header, { type HeaderProps } from './Header';
 import Footer from '@/components/Footer';
 import RightSidebar, { type SidebarProfileResponse } from './RightSidebar';
 import DailyRewardToast from '@/components/DailyRewardToast';
+import PwaRewardClaim from '@/components/PwaRewardClaim';
 import { cn } from '@/lib/utils';
 import { roleLabel, xpTier } from '@/lib/roles';
 import { PROFILE_REFRESH_EVENT } from '@/lib/profile-events';
@@ -307,6 +308,9 @@ export default function MainLayout({
 
       {/* Daily login reward toast (shows only when XP was awarded on this load) */}
       <DailyRewardToast reward={dailyReward} onClose={() => setDailyReward(null)} />
+      {/* PWA install gift: claims +50 XP / App Pioneer badge on first
+          launch from the home-screen icon while logged in. */}
+      <PwaRewardClaim />
     </div>
   );
 }

@@ -142,6 +142,32 @@ export default async function ProfilePage({
     // ignore – not found or env missing
   }
 
+  // PWA install gift badge (App Pioneer, numbered for the first 100).
+  // Separate lookup so a missing column never breaks the profile page.
+  let pwaRewardClaimedAt: number | null = null;
+  let pwaPioneerNumber: number | null = null;
+  try {
+    const pwaRow = await db
+      .prepare(
+        "SELECT pwa_reward_claimed_at, pwa_pioneer_number FROM users WHERE id = ? LIMIT 1",
+      )
+      .bind(user.id)
+      .first<{
+        pwa_reward_claimed_at: number | null;
+        pwa_pioneer_number: number | null;
+      }>();
+    pwaRewardClaimedAt =
+      pwaRow?.pwa_reward_claimed_at != null
+        ? Number(pwaRow.pwa_reward_claimed_at)
+        : null;
+    pwaPioneerNumber =
+      pwaRow?.pwa_pioneer_number != null
+        ? Number(pwaRow.pwa_pioneer_number)
+        : null;
+  } catch {
+    // ignore – badge simply does not show
+  }
+
   // Own view count for the "At a glance" stats (downloads are shown in the
   // Downloads list below, not as a stat, so only views are counted here).
   let viewedCount = 0;
@@ -219,6 +245,16 @@ export default async function ProfilePage({
   // Upload-based badges were dropped: uploads are team-only now, so regular
   // users could never earn them. Streak and XP badges remain.
   const earnedAchievements: EarnedAchievement[] = [
+    // PWA install gift: numbered for the first 100 claimants.
+    pwaRewardClaimedAt != null
+      ? {
+          icon: "medal",
+          label:
+            pwaPioneerNumber != null
+              ? `App Pioneer #${pwaPioneerNumber}`
+              : "App Pioneer",
+        }
+      : null,
     streakDays >= 7     ? { icon: "fire",      label: "7-Day Streak" }    : null,
     streakDays >= 30    ? { icon: "lightning", label: "30-Day Streak" }   : null,
     // Top Contributor proxy: Platinum tier (800+ XP)

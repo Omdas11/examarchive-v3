@@ -140,7 +140,8 @@ export default function PWAInstallPrompt() {
             className="mt-0.5 text-xs leading-relaxed"
             style={{ color: "var(--color-text-muted)" }}
           >
-            Add to your home screen for quick access — works offline too.
+            Add to your home screen and get a gift: +50 XP and the App
+            Pioneer badge (first 100 numbered). Works offline too.
           </p>
 
           <div className="mt-3 flex gap-2">

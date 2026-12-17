@@ -70,6 +70,11 @@ export default async function PrivacyPage() {
               <strong>Technical data:</strong> IP address, browser type, and device information
               collected automatically via server logs and analytics services.
             </li>
+            <li>
+              <strong>App install gift:</strong> If you install ExamArchive as an app and claim
+              the install gift, we record who claimed it and when, so we can award the XP and
+              App Pioneer badge once per account and count how many people installed the app.
+            </li>
           </ul>
         </div>
 

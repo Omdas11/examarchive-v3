@@ -285,6 +285,34 @@ export async function GET() {
     // ignore — prompt shows
   }
 
+  // PWA install gift: claimed timestamp + App Pioneer number (null when
+  // unclaimed, or claimed after the first 100 numbered badges ran out).
+  // Separate lookup so a missing column never breaks the profile response.
+  let pwa_reward_claimed_at: number | null = null;
+  let pwa_pioneer_number: number | null = null;
+  try {
+    const db = await getD1();
+    const pwaRow = await db
+      .prepare(
+        "SELECT pwa_reward_claimed_at, pwa_pioneer_number FROM users WHERE id = ? LIMIT 1",
+      )
+      .bind(user.id)
+      .first<{
+        pwa_reward_claimed_at: number | null;
+        pwa_pioneer_number: number | null;
+      }>();
+    pwa_reward_claimed_at =
+      pwaRow?.pwa_reward_claimed_at != null
+        ? Number(pwaRow.pwa_reward_claimed_at)
+        : null;
+    pwa_pioneer_number =
+      pwaRow?.pwa_pioneer_number != null
+        ? Number(pwaRow.pwa_pioneer_number)
+        : null;
+  } catch {
+    // ignore — badge simply does not show
+  }
+
   const approval_pct = total_uploads > 0 ? Math.round((approved_upload_count / total_uploads) * 100) : 0;
 
   // Verifications submitted (verify-to-earn ledger).
@@ -376,6 +404,8 @@ export async function GET() {
     last_activity: user.last_activity,
     created_at: user.created_at,
     daily_reward: dailyReward,
+    pwa_reward_claimed_at,
+    pwa_pioneer_number,
     whatsapp_channel_joined,
     leaderboard_name_visible,
     approved_upload_count,

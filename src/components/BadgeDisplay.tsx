@@ -53,6 +53,8 @@ export function buildBadges({
   upload_count = 0,
   total_uploads = 0,
   approval_pct,
+  pwa_reward_claimed_at = null,
+  pwa_pioneer_number = null,
 }: {
   role: UserRole;
   secondary_role?: CustomRole;
@@ -66,6 +68,10 @@ export function buildBadges({
   total_uploads?: number;
   /** Pre-computed approval percentage (0-100); derived from upload_count/total when omitted */
   approval_pct?: number;
+  /** Epoch ms when the PWA install gift was claimed; null = not claimed */
+  pwa_reward_claimed_at?: number | null;
+  /** App Pioneer number (first 100 claimants); null = unnumbered/unclaimed */
+  pwa_pioneer_number?: number | null;
 }): BadgeData[] {
   const effectiveTotal = total_uploads > 0 ? total_uploads : upload_count;
   const effectiveApprovalPct =
@@ -76,6 +82,24 @@ export function buildBadges({
         : 0;
 
   const badges: BadgeData[] = [
+    // ── PWA install gift (2026-12-17) ──
+    {
+      slug: "app_pioneer",
+      label:
+        pwa_pioneer_number != null
+          ? `App Pioneer #${pwa_pioneer_number}`
+          : "App Pioneer",
+      description:
+        pwa_pioneer_number != null
+          ? `Installed the ExamArchive app - App Pioneer #${pwa_pioneer_number} of the first 100.`
+          : "Installed the ExamArchive app on the home screen.",
+      type: "activity",
+      earned: pwa_reward_claimed_at != null,
+      icon: "medal",
+      accentColor: "#047857",
+      bgColor: "rgba(4,120,87,0.12)",
+    },
+
     // ── Activity-earned badges (v2 ACHIEVEMENTS.md order) ──
 
     {
