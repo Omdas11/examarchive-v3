@@ -99,18 +99,13 @@ export default async function PrivacyPage() {
             your cookie choice (accepted or rejected).
           </p>
           <p className="mt-2">
-            <strong>Essential cookies</strong> (sign-in session) are always needed for the site to
-            work. <strong>Optional cookies</strong> are used only if you click Accept in the cookie
-            banner: Google Analytics cookies, which help us understand which papers students use,
-            and, once advertising is enabled and you accept cookies, Google AdSense cookies, which Google and its partners
-            use to show and measure ads, including personalised ads where allowed. If you click
-            Reject, Google Analytics does not load and no personalised ads show, and the site still works
-            fully. The AdSense site-connection script itself is in the page head so Google can verify the site;
-            that script alone shows no ads. You can change your choice at any time from the Cookie Settings link in the
-            footer.
+            <strong>Essential cookies</strong> keep you signed in. With your permission,
+            Google Analytics uses optional cookies to measure which resources students visit.
+            You can reject analytics and still use the archive. To change your choice,
+            open Cookie Settings in the footer.
           </p>
           <p className="mt-2">
-            Third-party vendors, including Google, use cookies to serve ads based on your prior
+            If we enable advertising, third-party vendors including Google may use cookies to serve ads based on your prior
             visits to this and other websites. Google&apos;s use of advertising cookies enables it
             and its partners to serve ads based on your visit to this site and other sites on the
             internet. You can opt out of personalised advertising by visiting{" "}
@@ -142,10 +137,9 @@ export default async function PrivacyPage() {
               views and site usage. Google Analytics cookies are set by Google.
             </li>
             <li>
-              <strong>Google AdSense</strong> — its site-connection script is in the page head so
-              Google can verify the site; it shows no ads on its own. Ads are served, and advertising
-              cookies may be set, only once advertising is approved and enabled and you have accepted
-              cookies. See section 4 for how to opt out of personalised advertising.
+              <strong>Google AdSense</strong> uses a publisher ID in a static meta tag and
+              an ads.txt record for site verification. These do not load advertising scripts
+              or set advertising cookies. Accepting analytics does not enable advertising.
             </li>
           </ul>
           <p className="mt-2">

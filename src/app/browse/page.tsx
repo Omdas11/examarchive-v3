@@ -141,7 +141,7 @@ export default async function BrowsePage({ searchParams }: BrowsePageProps) {
           <div className="absolute top-0 right-0 w-32 h-32 bg-primary opacity-5 rounded-full -mr-10 -mt-10 blur-2xl" />
           <h1 className="text-2xl font-black text-on-surface tracking-tight">Browse Archive</h1>
           <p className="mt-1.5 max-w-2xl text-sm font-medium text-on-surface-variant/80">
-            Search and filter our verified collection of past exam papers. Sign in to view the full PDF archive.
+            Search past papers by course, semester or year. View and download PDFs for free without signing in. A security check may appear.
           </p>
         </div>
 

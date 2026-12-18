@@ -50,8 +50,8 @@ function pluralCount(count: number, singular: string, plural: string): string {
 const HOW_IT_WORKS = [
   {
     step: "1",
-    title: "Upload",
-    desc: "Students upload past exam papers or syllabi directly from the site. No account required for browsing.",
+    title: "Submit a paper",
+    desc: "Share a missing paper through our submission form. Google requires sign-in for file uploads.",
     colorClass: "bg-primary shadow-lg shadow-primary/20",
   },
   {
@@ -63,7 +63,7 @@ const HOW_IT_WORKS = [
   {
     step: "3",
     title: "Student Access",
-    desc: "Verified papers go live instantly. Students can browse metadata freely and view PDFs after signing in.",
+    desc: "View and download past papers for free without an account. You may be asked to complete a quick security check.",
     colorClass: "bg-secondary shadow-lg shadow-secondary/20",
   },
 ];

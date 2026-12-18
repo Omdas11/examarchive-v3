@@ -28,7 +28,7 @@ export default async function DisclaimerPage() {
     <section className="mx-auto px-4 py-10" style={{ maxWidth: "var(--max-w)" }}>
       <h1 className="text-2xl font-bold">Disclaimer</h1>
       <p className="mt-1 text-sm" style={{ color: "var(--color-text-muted)" }}>
-        Last updated: November 2026
+        Last updated: December 2026
       </p>
 
       <div className="mt-6 space-y-6 text-sm leading-relaxed" style={{ color: "var(--color-text-muted)" }}>
@@ -41,8 +41,8 @@ export default async function DisclaimerPage() {
             students. Where the source of a paper is known, it is credited on the paper page.
           </p>
           <p className="mt-2">
-            185 papers in the archive have no recorded source. We are working to identify
-            their sources, and they will be credited once known.
+            Some papers have no recorded source. If you can identify one, please{" "}
+            <Link href="/copyright" prefetch={false} className="underline">send a correction</Link> with the paper link.
           </p>
         </div>
 

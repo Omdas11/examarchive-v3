@@ -74,6 +74,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${SITE_URL}/notes/phydsc402t`, changeFrequency: "weekly", priority: 0.7 },
     { url: `${SITE_URL}/notes/phydsc403t`, changeFrequency: "weekly", priority: 0.7 },
     { url: `${SITE_URL}/notes/chm-dsm-401`, changeFrequency: "weekly", priority: 0.7 },
+    { url: `${SITE_URL}/copyright`, changeFrequency: "yearly", priority: 0.3 },
+    { url: `${SITE_URL}/disclaimer`, changeFrequency: "yearly", priority: 0.3 },
     { url: `${SITE_URL}/terms`, changeFrequency: "yearly", priority: 0.3 },
     { url: `${SITE_URL}/privacy`, changeFrequency: "yearly", priority: 0.3 },
     { url: `${SITE_URL}/fyug-question-papers`, changeFrequency: "daily", priority: 0.9 },

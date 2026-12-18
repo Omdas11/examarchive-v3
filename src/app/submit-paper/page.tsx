@@ -41,8 +41,10 @@ export default async function SubmitPaperPage() {
         <p className="mt-2 text-sm leading-relaxed" style={{ color: "var(--color-text-muted)" }}>
           Have a question paper we are missing? Fill in the paper details and upload the PDF —
           one paper per submission. Our team reviews every submission before it is added to the
-          archive. Google asks you to sign in to a Google account to upload a file; that is
-          Google&apos;s requirement, not ours.
+          archive. Only submit material you have the right to share. Include the original
+          source and any permission details, and remove personal identifiers such as roll numbers.
+          Google requires sign-in for uploads. Viewing and downloading past papers is free
+          without an account.
         </p>
 
         <div className="mt-8 rounded-3xl border border-outline-variant/10 bg-surface p-6 shadow-lift">

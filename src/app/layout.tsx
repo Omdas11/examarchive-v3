@@ -157,12 +157,8 @@ export default async function RootLayout({
         <meta name="mobile-web-app-capable" content="yes" />
         <meta name="theme-color" content="#047857" />
         <link rel="manifest" href="/manifest.json" />
-        {/* Warm up the third-party origins used after hydration
-            (Material Symbols font, AdSense) so their DNS/TLS setup does
-            not sit on the critical path when those requests fire. */}
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link rel="dns-prefetch" href="https://pagead2.googlesyndication.com" />
         {/* Material Symbols Outlined – used by Stitch/Indigo dashboard components.
             Loaded after hydration by MaterialSymbolsLoader so the Google
             Fonts CSS is not render-blocking on first paint. The <noscript>
@@ -177,20 +173,9 @@ export default async function RootLayout({
         </noscript>
         <script>{THEME_INIT_SCRIPT}</script>
         <script>{SERVICE_WORKER_SCRIPT}</script>
-        {/* AdSense site-connection script, exactly as Google gives it.
-            Always emitted, so Google can detect and verify the site for
-            AdSense approval. It is in the HTML head on every page so Google
-            can detect it without needing a cookie choice first. The script
-            alone shows no ads and creates no ad units: ads only appear after
-            AdSense approval, and personalised ads only after the visitor
-            accepts cookies. Google Analytics, by contrast, stays fully gated
-            by the cookie banner. */}
-        <script
-          async
-          fetchPriority="low"
-          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2814629639937169"
-          crossOrigin="anonymous"
-        />
+        {/* Ownership verification only. A global adsbygoogle loader could
+            enable Auto ads on utility, download and account pages. */}
+        <meta name="google-adsense-account" content="ca-pub-2814629639937169" />
         <script type="application/ld+json">
           {JSON.stringify(jsonLd).replace(/</g, "\\u003c")}
         </script>

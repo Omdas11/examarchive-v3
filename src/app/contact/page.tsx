@@ -78,6 +78,7 @@ export default async function ContactPage() {
         ))}
       </div>
       <p className="mt-8 text-sm" style={{ color: "var(--color-text-muted)" }}>
+        See our <Link href="/copyright" prefetch={false} className="font-bold underline">correction and removal instructions</Link>.
         You can also reach us from the{" "}
         <Link href="/support" className="font-bold underline" style={{ color: "var(--color-primary)" }}>
           support page

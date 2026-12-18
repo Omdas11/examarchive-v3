@@ -13,12 +13,8 @@ import {
  * Cookie banner with Accept / Reject.
  *
  * - No choice yet: banner shows, and Google Analytics does not load.
- * - Accept: Google Analytics loads, and, once AdSense is approved,
- *   personalised ads may show.
- * - Reject: Google Analytics stays off, and no personalised ads.
- * The AdSense site-connection script itself is in the page head on
- * every page so Google can verify the site; the script alone shows
- * no ads and creates no ad units.
+ * - Accept enables analytics only. AdSense verification uses a static meta tag.
+ * - Reject keeps Google Analytics off.
  * - Choice is stored in localStorage and can be changed any time from
  *   the "Cookie Settings" link in the footer.
  * Essential cookies (sign-in session, theme) are not gated: the site
@@ -61,8 +57,8 @@ export default function CookieConsent() {
       <p className="mt-2 text-sm leading-relaxed text-on-surface-variant">
         ExamArchive uses essential cookies to keep you signed in. With your
         permission, we also use Google Analytics to understand which papers
-        students use, and Google AdSense to show ads. You can reject and the
-        site still works fully. See our{" "}
+        students use. Rejecting analytics leaves all study features available.
+        See our{" "}
         <a href="/privacy" className="font-bold underline">
           Privacy Policy
         </a>
