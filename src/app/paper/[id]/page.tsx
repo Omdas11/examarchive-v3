@@ -13,10 +13,9 @@ import { toRoman } from "@/lib/utils";
 import { getProgramme } from "@/lib/programme";
 import { buildPaperJsonLd, serializeJsonLd } from "@/lib/json-ld";
 import { findByPaperCode, type SyllabusRegistryEntry, type SyllabusUnit } from "@/data/syllabus-registry";
-import {
-  getRelatedQuestionsForPaper,
-  type RelatedQuestion,
-} from "@/lib/related-questions";
+import { getPaperStudyData } from "@/lib/related-questions";
+import { readingList, sourceLink } from "@/lib/paper-study";
+import PaperPractice from "./PaperPractice";
 import { syllabusDeptSlugForPaperCode } from "@/lib/syllabus-departments";
 import { PAPER_TYPE_COLORS } from "@/components/PaperCard";
 import MainLayout from "@/components/layout/MainLayout";
@@ -132,24 +131,22 @@ export default async function PaperPage({ params }: PaperPageProps) {
   // Live totals are read fresh: the paper itself comes from a 24h cache,
   // so the cached view_count would hide today's views until tomorrow.
   const courseCode = paper.course_code;
-  const [liveCounts, relatedPapers, relatedQuestions] =
+  const [liveCounts, relatedPapers, study] =
     await Promise.all([
       getPaperCountsD1(paper.id),
       courseCode
         ? getRelatedPapersD1(courseCode, paper.id).catch(() => [] as Paper[])
         : Promise.resolve([] as Paper[]),
       courseCode
-        ? getRelatedQuestionsForPaper(
-            paper.id,
-            courseCode,
-            paper.year,
-            paper.department ?? "",
-            paper.semester ?? "",
-            paper.file_id ?? "",
-            paper.title,
-          ).catch(() => [] as RelatedQuestion[])
-        : Promise.resolve([] as RelatedQuestion[]),
+        ? getPaperStudyData(paper.id, courseCode, paper.year, paper.file_id ?? "", paper.title)
+            .catch(() => null)
+        : null,
     ]);
+  // A withdrawn edition may still be in the seven-day study cache.
+  const currentIds = new Set(relatedPapers.map(p => p.id));
+  const relatedQuestions = study?.related.filter(q => currentIds.has(q.sourcePaperId)) ?? [];
+  const comparisons = study?.comparisons.filter(c => currentIds.has(c.id)) ?? [];
+  const source = sourceLink(paper.source_url);
   const viewCount = liveCounts.view_count;
   const downloadCount = liveCounts.download_count;
 
@@ -170,6 +167,7 @@ export default async function PaperPage({ params }: PaperPageProps) {
   const syllabusEntry: SyllabusRegistryEntry | undefined = courseCode
     ? findByPaperCode(courseCode)
     : undefined;
+  const books = readingList(syllabusEntry?.reference_books);
 
   return (
     <MainLayout
@@ -269,21 +267,18 @@ export default async function PaperPage({ params }: PaperPageProps) {
             </div>
           )}
 
-          {/* ── Source attribution: where this paper was originally published ── */}
-          {paper.source_name && paper.source_url && (
-            <p className="mt-6 text-[11px] font-bold uppercase tracking-widest opacity-60">
-              Source:{" "}
-              <a
-                href={encodeURI(paper.source_url)}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="underline"
-                style={{ color: "var(--color-primary)" }}
-              >
-                {paper.source_name}
-              </a>
-            </p>
-          )}
+          <div className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm">
+            <span className="break-words min-w-0">
+              Source: {source ? (
+                <a href={source} target="_blank" rel="noopener noreferrer" className="text-primary underline">
+                  {paper.source_name?.trim() || new URL(source).hostname}
+                </a>
+              ) : paper.source_name?.trim() || "Not recorded"}
+            </span>
+            <Link href="/copyright" prefetch={false} className="text-primary underline">
+              Correct a source or request removal
+            </Link>
+          </div>
 
           <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-stretch">
             <CaptchaDownloadButton
@@ -304,9 +299,8 @@ export default async function PaperPage({ params }: PaperPageProps) {
         </div>
       </div>
 
-      {/* ── Related Questions: other years of this code first, then
-          same subject/semester papers. Server-rendered plain text
-          (SEO, no client JS); hidden entirely when none exist. ── */}
+      <PaperPractice paper={paper} stats={study?.stats ?? null} comparisons={comparisons} />
+
       {relatedQuestions.length > 0 && (
         <div className="bg-surface p-4 sm:p-8 rounded-[var(--radius-sm)] shadow-lift border border-outline-variant/10">
           <div className="flex flex-wrap items-center gap-3 mb-2">
@@ -314,9 +308,7 @@ export default async function PaperPage({ params }: PaperPageProps) {
             <h2 className="text-xl font-extrabold tracking-tight">Related Questions</h2>
           </div>
           <p className="text-sm leading-relaxed mb-6" style={{ color: "var(--color-text-muted)" }}>
-            Practice questions from other years and related papers
-            {courseCode ? ` for ${courseCode}` : ""}. Tap a year to open
-            that paper.
+            Practise with other editions of {courseCode}. Open the linked paper to check the wording and context.
           </p>
           <div className="grid gap-3 sm:grid-cols-2">
             {relatedQuestions.map((q, i) => (
@@ -331,11 +323,6 @@ export default async function PaperPage({ params }: PaperPageProps) {
                   >
                     {q.year}
                   </span>
-                  {!q.sameCode && (
-                    <span className="inline-block rounded-full px-3 py-1 text-[10px] font-bold uppercase tracking-wider bg-surface border border-outline-variant/10">
-                      {q.sourceCode}
-                    </span>
-                  )}
                   {q.unit && (
                     <span className="inline-block rounded-full px-3 py-1 text-[10px] font-bold uppercase tracking-wider bg-surface border border-outline-variant/10">
                       {q.unit}
@@ -401,7 +388,7 @@ export default async function PaperPage({ params }: PaperPageProps) {
                   <span className="text-sm font-bold text-on-surface">
                     {rp.year} Edition
                   </span>
-                  <span className="text-[10px] font-bold uppercase tracking-wider opacity-40">Previous Year</span>
+                  <span className="text-[10px] font-bold uppercase tracking-wider opacity-40">Other edition</span>
                 </div>
                 <Link
                   prefetch={false}
@@ -504,33 +491,21 @@ export default async function PaperPage({ params }: PaperPageProps) {
         </div>
       </div>
 
-      {/* ── Notes & Resources ── */}
-      <div className="bg-surface p-8 rounded-3xl shadow-lift border border-outline-variant/10">
-        <div className="flex items-center gap-3 mb-6">
-          <span className="w-1.5 h-6 rounded-full bg-tertiary" />
+      {books.length > 0 && (
+        <section className="bg-surface p-6 sm:p-8 rounded-3xl shadow-lift border border-outline-variant/10">
           <h2 className="text-xl font-extrabold tracking-tight">Recommended Reading</h2>
-        </div>
-        {Array.isArray(syllabusEntry?.reference_books) && syllabusEntry.reference_books.length > 0 ? (
-          <div className="grid gap-4 sm:grid-cols-2">
-            {syllabusEntry.reference_books.map((book, i) => (
-              <div key={i} className="flex gap-4 p-4 rounded-2xl bg-surface-container-low border border-outline-variant/5">
-                <span className="shrink-0 text-lg font-black opacity-10 italic">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <span className="text-sm font-medium text-on-surface/80 leading-relaxed">{book}</span>
-              </div>
+          <p className="mt-2 text-sm text-on-surface-variant">
+            Selected references from the syllabus. Check the original for editions and the complete list.
+          </p>
+          <ul className="mt-5 grid gap-4 sm:grid-cols-2">
+            {books.map(book => (
+              <li key={book} className="min-w-0 break-words p-4 rounded-2xl bg-surface-container-low text-sm leading-relaxed">
+                {book}
+              </li>
             ))}
-          </div>
-        ) : (
-          <div className="rounded-2xl p-6 bg-surface-container-low border border-outline-variant/10">
-            <p className="text-sm font-medium opacity-60">
-              {syllabusEntry
-                ? "No reference books listed for this module."
-                : "Library references will be automatically linked once syllabus indexing is complete."}
-            </p>
-          </div>
-        )}
-      </div>
+          </ul>
+        </section>
+      )}
     </section>
     </MainLayout>
   );
