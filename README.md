@@ -32,7 +32,7 @@ Free past-exam-papers and syllabi archive for Haflong Government College (Assam 
 - **Uploads are team-only** (moderator+). Regular users see a team-handled notice.
 - **Avatar uploads removed.** Google sign-ins use the Google profile photo; everyone else gets initials.
 - **Ads:** AdSense ownership verification uses a static `google-adsense-account` meta tag and `public/ads.txt`. No global ad loader. Analytics consent does not enable ads.
-- **AdSense not approved yet** (3 rejections, latest 2026-11-17). Check the current account status and verification method before resubmitting. See [review checklist](docs/adsense-review.md). Domain `examarchive.dev` renewal (₹2,201.37/yr) is due 2027-01-27 and unpaid; ₹79 raised so far.
+- **AdSense not approved yet** (latest rejection 2026-12-04). Check the current account status and verification method before resubmitting. See [review checklist](docs/adsense-review.md). Domain `examarchive.dev` renewal (₹2,201.37/yr) is due 2027-01-27 and unpaid; ₹79 raised so far.
 - **Read budget:** D1 reads are budgeted — put a read estimate before any deploy and do no bulk, migration, export, or non-essential data work against production without the owner's explicit ask.
 
 ## Tech
