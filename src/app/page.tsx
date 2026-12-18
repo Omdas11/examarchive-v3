@@ -8,6 +8,7 @@ import AnimatedCounter from "@/components/AnimatedCounter";
 import RotatingExamWord from "@/components/RotatingExamWord";
 import MainLayout from "@/components/layout/MainLayout";
 import { APP_SIDEBAR_ITEMS } from "@/components/layout/appSidebarItems";
+import { ALL_GUIDES } from "@/lib/guides";
 import { getHomepageStatsD1 } from "@/lib/d1";
 
 export const metadata: Metadata = {
@@ -215,12 +216,15 @@ export default async function HomePage() {
             <p className="mx-auto mt-8 max-w-2xl text-lg sm:text-xl font-medium" style={{ color: "var(--color-text-muted)" }}>
               Starting with <span className="text-primary font-bold">Haflong Government College</span>
               {" "}(Assam University) — free verified question papers, syllabi &amp; study resources for
-              FYUGP students across all 13 departments. Contributed by students, optimized by AI.
+              FYUGP students across all 13 departments. Try a worked example before you start a timed paper.
             </p>
 
             <div className="mt-12 flex flex-wrap justify-center gap-4">
               <Link prefetch={false} href="/browse" className="btn-primary text-base px-10 py-4 rounded-[var(--radius-sm)] shadow-lg hover:shadow-floating transition-all active:scale-95">
                 Search papers
+              </Link>
+              <Link prefetch={false} href="/guides" className="rounded-[var(--radius-sm)] bg-primary-container px-8 py-4 text-base font-bold text-on-primary-container hover:underline">
+                Study guides
               </Link>
               <Link prefetch={false} href="/submit-paper" className="text-base px-10 py-4 rounded-[var(--radius-sm)] border border-outline-variant/20 bg-surface font-semibold shadow-lift hover:shadow-floating transition-all active:scale-95">
                 Submit a paper
@@ -280,6 +284,25 @@ export default async function HomePage() {
             <p className="text-on-surface-variant font-medium text-sm">Find papers, syllabi, and notes by subject or code</p>
           </div>
           <HomeSearch />
+        </section>
+
+        <section className="py-8" aria-labelledby="home-guides">
+          <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
+            <h2 id="home-guides" className="text-xl font-extrabold tracking-tight">Study guides</h2>
+            <Link prefetch={false} href="/guides" className="text-sm font-bold text-primary underline">
+              All {ALL_GUIDES.length} guides →
+            </Link>
+          </div>
+          <div className="grid gap-4 md:grid-cols-3">
+            {ALL_GUIDES.filter(g => ["General", "Commerce", "Physics"].includes(g.department)).map(g => (
+              <Link key={g.slug} prefetch={false} href={`/guides/${g.slug}`}
+                className="rounded-2xl border border-outline-variant/20 bg-surface p-5 shadow-lift transition-shadow hover:shadow-lg">
+                <span className="text-xs font-bold uppercase tracking-widest text-primary">{g.department}</span>
+                <h3 className="mt-2 text-base font-bold leading-snug">{g.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-on-surface-variant">{g.excerpt}</p>
+              </Link>
+            ))}
+          </div>
         </section>
 
         {/* ── Recently Added Papers ── */}

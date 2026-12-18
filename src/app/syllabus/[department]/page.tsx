@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { guideForDepartment } from "@/lib/guides";
 import { notFound } from "next/navigation";
 import { getD1, getSyllabusStatsD1 } from "@/lib/d1";
 import {
@@ -76,6 +77,7 @@ export default async function SyllabusDepartmentPage({
   if (!info) notFound();
 
   const user = await getServerUser();
+  const guide = guideForDepartment(info.name);
   const userName = user ? user.name || user.username || "Scholar" : "";
   const userInitials = userName ? userName.slice(0, 2).toUpperCase() : "";
 
@@ -227,6 +229,15 @@ export default async function SyllabusDepartmentPage({
             >
               {info.name} Question Papers
             </Link>
+            {guide && (
+              <Link
+                prefetch={false}
+                href={`/guides/${guide.slug}`}
+                className="inline-flex items-center rounded-2xl border border-outline-variant/40 px-4 py-2 text-sm font-semibold text-on-surface"
+              >
+                {info.name} study guide
+              </Link>
+            )}
             <Link
               href="/syllabus"
               className="inline-flex items-center gap-2 rounded-2xl border border-outline-variant/40 px-4 py-2 text-sm font-semibold text-on-surface"

@@ -1,4 +1,4 @@
-import { getCloudflareContext } from "@opennextjs/cloudflare";
+import { readThroughCache } from "@/lib/kv-cache";
 import { getRelatedPapersD1 } from "@/lib/d1";
 import {
   getReconstructedPaperForPaper,
@@ -202,22 +202,9 @@ export async function getPaperStudyData(
   const code = normalizePaperCode(courseCode);
   if (code.length < 5 || !Number.isInteger(year)) return { stats: null, comparisons: [], related: [] };
   const key = `paper-study-v1:${paperId}:${code}:${year}:${fileId}`;
-  let kv: KVNamespace | undefined;
-  try {
-    const { env } = await getCloudflareContext({ async: true });
-    kv = (env as { CACHE?: KVNamespace }).CACHE;
-    const cached = await kv?.get<PaperStudyData>(key, "json");
-    if (cached && Array.isArray(cached.related) && Array.isArray(cached.comparisons)) return cached;
-  } catch {
-    kv = undefined;
-  }
-  const data = await computeStudyData(paperId, courseCode, year, fileId, title);
-  try {
-    await kv?.put(key, JSON.stringify(data), { expirationTtl: 7 * 86400 });
-  } catch {
-    // A cache write failure must never break a paper page.
-  }
-  return data;
+  return readThroughCache(key, 7 * 86400, () =>
+    computeStudyData(paperId, courseCode, year, fileId, title),
+  );
 }
 
 /** Preserve the existing interface for consumers outside the paper page. */

@@ -16,7 +16,8 @@ import { findByPaperCode, type SyllabusRegistryEntry, type SyllabusUnit } from "
 import { getPaperStudyData } from "@/lib/related-questions";
 import { readingList, sourceLink } from "@/lib/paper-study";
 import PaperPractice from "./PaperPractice";
-import { syllabusDeptSlugForPaperCode } from "@/lib/syllabus-departments";
+import { guideForDepartment } from "@/lib/guides";
+import { syllabusDeptForSubjectValue, syllabusDeptSlugForPaperCode } from "@/lib/syllabus-departments";
 import { PAPER_TYPE_COLORS } from "@/components/PaperCard";
 import MainLayout from "@/components/layout/MainLayout";
 import CaptchaDownloadButton from "@/components/CaptchaDownloadButton";
@@ -168,6 +169,8 @@ export default async function PaperPage({ params }: PaperPageProps) {
     ? findByPaperCode(courseCode)
     : undefined;
   const books = readingList(syllabusEntry?.reference_books);
+  const department = syllabusDeptForSubjectValue(paper.department ?? "");
+  const guide = guideForDepartment(department?.name ?? syllabusEntry?.subject ?? paper.department ?? "");
 
   return (
     <MainLayout
@@ -300,6 +303,16 @@ export default async function PaperPage({ params }: PaperPageProps) {
       </div>
 
       <PaperPractice paper={paper} stats={study?.stats ?? null} comparisons={comparisons} />
+
+      {guide && (
+        <aside className="rounded-2xl border border-primary/20 bg-surface p-5">
+          <p className="text-xs font-bold uppercase tracking-wider text-primary">{guide.department} study guide</p>
+          <Link href={`/guides/${guide.slug}`} prefetch={false} className="mt-2 inline-block font-bold underline">
+            {guide.title} →
+          </Link>
+          <p className="mt-1 text-sm text-on-surface-variant">{guide.excerpt}</p>
+        </aside>
+      )}
 
       {relatedQuestions.length > 0 && (
         <div className="bg-surface p-4 sm:p-8 rounded-[var(--radius-sm)] shadow-lift border border-outline-variant/10">

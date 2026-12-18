@@ -3,16 +3,14 @@ import { getServerUser } from "@/lib/auth-cf";
 import MainLayout from "@/components/layout/MainLayout";
 import { APP_SIDEBAR_ITEMS } from "@/components/layout/appSidebarItems";
 import Link from "next/link";
-import { GUIDES, MORE_GUIDES } from "@/lib/guides";
+import { ALL_GUIDES } from "@/lib/guides";
 
 export const metadata: Metadata = {
   title: "Study Guides",
   description:
-    "Original study guides for Assam University FYUG students: how to use previous year papers, and subject-wise preparation for Physics, Chemistry, Mathematics, English, History, Political Science, Economics, and Bengali.",
+    "Practise Assam University past papers with worked examples, revision methods and subject guides for all 13 HGC departments and environmental studies.",
   alternates: { canonical: "/guides" },
 };
-
-const ALL = [...GUIDES, ...MORE_GUIDES];
 
 export default async function GuidesPage() {
   const user = await getServerUser();
@@ -32,12 +30,11 @@ export default async function GuidesPage() {
     <section className="mx-auto px-4 py-10" style={{ maxWidth: "var(--max-w)" }}>
       <h1 className="text-2xl font-bold">Study Guides</h1>
       <p className="mt-2 text-sm leading-relaxed" style={{ color: "var(--color-text-muted)" }}>
-        Original guides written for ExamArchive students. They do not replace your syllabus or
-        textbooks. Use them with the previous year papers in the archive: read a guide, then
-        attempt a paper on that subject, then come back and fix what the paper exposed.
+        Choose a subject, work through an example, then try the same method on a past paper.
+        Check your current syllabus before planning revision.
       </p>
       <div className="mt-8 grid gap-4 sm:grid-cols-2">
-        {ALL.map((g) => (
+        {ALL_GUIDES.map((g) => (
           <Link prefetch={false}
             key={g.slug}
             href={`/guides/${g.slug}`}

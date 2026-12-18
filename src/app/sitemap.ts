@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { ALL_GUIDES } from "@/lib/guides";
 import { getAllApprovedPapers } from "@/lib/papers-cache";
 import { getAllSyllabusRows } from "@/lib/syllabus-cache";
 import {
@@ -69,6 +70,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${SITE_URL}/support`, changeFrequency: "monthly", priority: 0.4 },
     { url: `${SITE_URL}/contact`, changeFrequency: "yearly", priority: 0.4 },
     { url: `${SITE_URL}/guides`, changeFrequency: "weekly", priority: 0.8 },
+    ...ALL_GUIDES.map(guide => ({
+      url: `${SITE_URL}/guides/${guide.slug}`,
+      changeFrequency: "monthly" as const,
+      priority: 0.8,
+    })),
     { url: `${SITE_URL}/notes`, changeFrequency: "weekly", priority: 0.8 },
     { url: `${SITE_URL}/notes/phydsc401t`, changeFrequency: "weekly", priority: 0.7 },
     { url: `${SITE_URL}/notes/phydsc402t`, changeFrequency: "weekly", priority: 0.7 },
@@ -135,9 +141,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   try {
     const papers = await getAllApprovedPapers();
     for (const paper of papers) {
+      const created = Date.parse(paper.created_at);
       paperRoutes.push({
         url: `${SITE_URL}/paper/${paper.id}`,
-        lastModified: paper.created_at ? new Date(paper.created_at) : new Date(),
+        ...(Number.isFinite(created) ? { lastModified: new Date(created) } : {}),
         changeFrequency: "monthly" as const,
         priority: 0.7,
       });

@@ -56,6 +56,11 @@ export const APP_SIDEBAR_ITEMS: AppSidebarItem[] = [
     href: "/browse",
   },
   {
+    label: "Study Guides",
+    icon: "auto_stories",
+    href: "/guides",
+  },
+  {
     label: "Exam Timetable",
     icon: "calendar_month",
     href: "/exam-timetable",
