@@ -145,16 +145,16 @@ export default function Header({
             className="md:hidden p-2 rounded-full hover:bg-surface-container-low transition-colors flex-shrink-0"
             aria-label="Open navigation menu"
           >
-            <span className="material-symbols-outlined text-on-surface-variant">menu</span>
+            <span aria-hidden="true" className="material-symbols-outlined text-on-surface-variant">menu</span>
           </button>
         )}
         {breadcrumbs && breadcrumbs.length > 0 ? (
-          <nav className="flex items-center gap-2 text-sm ml-2 min-w-0 overflow-x-auto whitespace-nowrap no-scrollbar pr-4">
+          <nav aria-label="Breadcrumb" className="flex items-center gap-1 text-sm min-w-0 overflow-hidden whitespace-nowrap sm:gap-2 sm:ml-2">
             {breadcrumbs.map((crumb, idx) => (
               <React.Fragment key={idx}>
                 {idx > 0 && (
-                  <span className="text-on-surface-variant/40 shrink-0">
-                    <span className="material-symbols-outlined text-base">
+                  <span className={idx === breadcrumbs.length - 1 ? "shrink-0" : "hidden sm:block shrink-0"}>
+                    <span aria-hidden="true" className="material-symbols-outlined text-base">
                       chevron_right
                     </span>
                   </span>
@@ -162,12 +162,12 @@ export default function Header({
                 {crumb.href ? (
                   <Link prefetch={false}
                     href={crumb.href}
-                    className="text-on-surface-variant hover:text-on-surface transition-colors font-medium shrink-0"
+                    className={cn("text-on-surface-variant hover:text-on-surface transition-colors font-medium shrink-0", idx !== breadcrumbs.length - 2 && "hidden sm:inline")}
                   >
                     {crumb.label}
                   </Link>
                 ) : (
-                  <span className="text-on-surface font-bold shrink-0">{crumb.label}</span>
+                  <span aria-current="page" className="min-w-0 truncate text-on-surface font-bold">{crumb.label}</span>
                 )}
               </React.Fragment>
             ))}
@@ -207,7 +207,7 @@ export default function Header({
                 aria-hidden="true"
                 className="absolute right-4 top-1/2 -translate-y-1/2 text-primary pointer-events-none"
               >
-                <span className="material-symbols-outlined text-xl font-bold">search</span>
+                <span aria-hidden="true" className="material-symbols-outlined text-xl font-bold">search</span>
               </span>
             </div>
           </div>
@@ -224,7 +224,7 @@ export default function Header({
           aria-label={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
           title={isDark ? 'Light theme' : 'Dark theme'}
         >
-          <span className="material-symbols-outlined text-on-surface-variant">
+          <span aria-hidden="true" className="material-symbols-outlined text-on-surface-variant">
             {isDark ? 'light_mode' : 'dark_mode'}
           </span>
         </button>
@@ -288,13 +288,14 @@ export default function Header({
         ) : (
           <Link prefetch={false}
             href="/login"
+            aria-label="Sign In"
             className={cn(
               'flex items-center gap-2 px-6 py-2.5 rounded-[var(--radius-sm)]',
               'gradient-primary text-on-primary',
               'font-bold text-sm transition-all hover:shadow-floating active:scale-95'
             )}
           >
-            <span className="material-symbols-outlined text-sm font-bold">login</span>
+            <span aria-hidden="true" className="material-symbols-outlined text-sm font-bold">login</span>
             <span className="hidden sm:inline">Sign In</span>
           </Link>
         )}

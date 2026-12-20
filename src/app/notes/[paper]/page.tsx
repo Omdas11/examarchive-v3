@@ -51,7 +51,7 @@ export default async function NotesPaperPage({
       title={`${paper.code} Notes`}
       breadcrumbs={[
         { label: "Home", href: "/" },
-        { label: "7th Semester Notes", href: "/notes" },
+        { label: "7th Semester Notes", href: "/notes#semester-7" },
         { label: `${paper.code} — ${paper.name}` },
       ]}
       showSearch={false}
@@ -156,7 +156,8 @@ export default async function NotesPaperPage({
               )}
 
               <div className="mt-5 flex flex-wrap gap-3">
-                <Link
+                <a
+                  aria-label={`Read PDF for ${unit.label} — ${unit.title}`}
                   href={unit.pdf}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -166,9 +167,10 @@ export default async function NotesPaperPage({
                     open_in_new
                   </span>
                   Read PDF
-                </Link>
+                </a>
                 <a
                   href={unit.pdf}
+                  aria-label={`Download ${unit.label} — ${unit.title}`}
                   download
                   className="inline-flex items-center gap-2 rounded-full border px-5 py-2.5 text-sm font-bold transition-all hover:shadow-floating active:scale-95"
                   style={{ borderColor: "var(--color-primary)", color: "var(--color-primary)" }}
@@ -185,7 +187,7 @@ export default async function NotesPaperPage({
 
         <p className="mt-8 text-sm">
           <Link
-            href="/notes"
+            href="/notes#semester-7"
             className="font-bold underline"
             style={{ color: "var(--color-primary)" }}
           >

@@ -1,9 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { createHash } from "node:crypto";
-import { InputFile } from "node-appwrite/file";
-import { adminDatabases, adminStorage, COLLECTION, DATABASE_ID, Query, ID, SYLLABUS_BUCKET_ID } from "@/lib/appwrite";
+import { getD1 } from "@/lib/d1";
 import { verifyTurnstileDownloadToken } from "@/lib/turnstile";
-import { getServerUser } from "@/lib/auth";
+import { getServerUser } from "@/lib/auth-cf";
 import {
   buildPaperMarkdown,
   dedupeSyllabusRowsByUnit,
@@ -16,9 +14,7 @@ import {
   type SyllabusTablePaperSummary,
   type SyllabusTableRow,
 } from "@/lib/syllabus-table";
-import { generatePDF, markdownToHTML } from "@/lib/pdf-generator";
 import { findByPaperCode } from "@/data/syllabus-registry";
-import { recordSyllabusDownload } from "@/lib/counts";
 import { syllabusDeptSlugForPaperCode } from "@/lib/syllabus-departments";
 // Cached reads: a guest/bot hit used to scan the whole Syllabus_Table
 // (2,585 rows) plus all approved papers (636) — ~3,221 reads per hit.
@@ -54,29 +50,43 @@ function safeFilenameToken(input: string, fallback: string): string {
   return token || fallback;
 }
 
-async function getDailyPdfCount(userId: string, todayStr: string): Promise<number> {
-  const db = adminDatabases();
-  try {
-    const res = await db.listDocuments(DATABASE_ID, COLLECTION.pdf_usage, [
-      Query.equal("user_id", userId),
-      Query.equal("date", todayStr),
-    ]);
-    return res.total;
-  } catch {
-    return 0;
+// Record a download and enforce the daily limit in a single D1 statement.
+// The existing user_activity index covers user_id + action.
+async function exportSyllabus(request: NextRequest, user: { id: string; role: string },
+  code: string, title: string, href: string, markdown: string, maxPages: number, filename: string) {
+  const db = await getD1();
+  const now = Date.now();
+  const start = Math.floor(now / 86400000) * 86400000;
+  const headers = {
+    "Cache-Control": "private, no-store",
+    "Content-Disposition": `attachment; filename="${filename}.pdf"`,
+  };
+  // The web app builds the PDF locally so non-Latin scripts use device
+  // fonts and Workers don't have to launch a Chromium process.
+  const client = request.headers.get("accept") === "application/vnd.examarchive.syllabus+json";
+  const response = client
+    ? NextResponse.json({ markdown, maxPages }, { headers })
+    : new NextResponse(await (await import("@/lib/syllabus-pdf")).syllabusBlob({ markdown, maxPages }),
+        { headers: { ...headers, "Content-Type": "application/pdf" } });
+  const result = await db.prepare(`
+    INSERT INTO user_activity (id, user_id, action, scope, title, href, paper_ref, created_at)
+    SELECT ?, ?, 'download', 'syllabus', ?, ?, ?, ?
+    WHERE ? = 1 OR (SELECT COUNT(*) FROM user_activity
+      WHERE user_id = ? AND action = 'download' AND scope = 'syllabus' AND created_at >= ?) < ?
+  `).bind(crypto.randomUUID(), user.id, title, href, code, now,
+    Number(isAdminPlus(user.role)), user.id, start, SYLLABUS_PDF_DAILY_LIMIT).run();
+  if (!result.meta.changes) {
+    return NextResponse.json({ error: "Daily syllabus PDF limit reached. Please try again tomorrow.",
+      code: "PDF_DAILY_LIMIT_REACHED", limit: SYLLABUS_PDF_DAILY_LIMIT, remaining: 0 }, { status: 429 });
   }
-}
-
-async function recordPdfGeneration(userId: string, todayStr: string): Promise<void> {
-  const db = adminDatabases();
-  try {
-    await db.createDocument(DATABASE_ID, COLLECTION.pdf_usage, ID.unique(), {
-      user_id: userId,
-      date: todayStr,
-    });
-  } catch (error) {
-    console.error("[syllabus-table] Failed to record PDF usage:", error);
+  if (maxPages === MAX_PAGES_SINGLE_PAPER) {
+    try {
+      await db.prepare(`INSERT INTO syllabus_stats (id, paper_code, download_count, created_at)
+        VALUES (?, ?, 1, ?) ON CONFLICT(paper_code) DO UPDATE SET
+        download_count = download_count + 1, updated_at = excluded.created_at`).bind(code, code, now).run();
+    } catch (error) { console.error("[syllabus] Failed to update totals", error); }
   }
+  return response;
 }
 
 export async function GET(request: NextRequest) {
@@ -117,35 +127,15 @@ export async function GET(request: NextRequest) {
       const ctoken = (searchParams.get("ctoken") || "").trim();
       const normalizedCode = normalizePaperCode(paperCode);
       const deptScope = subjectCode ? `dept-${subjectCode}` : "";
-      const hasValidTurnstile =
-        (normalizedCode &&
-          verifyTurnstileDownloadToken({ fileId: normalizedCode, token: ctoken })) ||
-        (deptScope &&
-          verifyTurnstileDownloadToken({ fileId: deptScope, token: ctoken }));
+      const scope = normalizedCode || deptScope;
+      const hasValidTurnstile = scope && verifyTurnstileDownloadToken({ fileId: scope, token: ctoken });
       if (!hasValidTurnstile) {
         return NextResponse.json(
           { error: "Complete the human check to download this PDF." },
-          { status: 401 },
+          { status: 403 },
         );
       }
     }
-    const todayStr = new Date().toISOString().slice(0, 10);
-    let usedBefore = 0;
-    if (isPdfMode && !isAdminPlus(user.role)) {
-      usedBefore = await getDailyPdfCount(user.id, todayStr);
-      if (usedBefore >= SYLLABUS_PDF_DAILY_LIMIT) {
-        return NextResponse.json(
-          {
-            error: "Daily syllabus PDF limit reached. Please try again tomorrow.",
-            code: "PDF_DAILY_LIMIT_REACHED",
-            limit: SYLLABUS_PDF_DAILY_LIMIT,
-            remaining: 0,
-          },
-          { status: 429 },
-        );
-      }
-    }
-
     const normalizedPaperCode = normalizePaperCode(paperCode);
     // Cached rows (7d) instead of a full-table scan: the same filters the
     // old listDocuments queries applied, done in memory. A hit costs zero
@@ -187,7 +177,7 @@ export async function GET(request: NextRequest) {
       const markdown = buildPaperMarkdown({
         paperCode: normalizedPaperCode,
         paperName,
-        rows: paperRows,
+        rows: paperRows.length ? paperRows : rawPaperRows,
         university: firstRaw?.university,
         course: firstRaw?.course,
         stream: firstRaw?.stream,
@@ -196,73 +186,10 @@ export async function GET(request: NextRequest) {
 
       if (mode === "pdf") {
         const downloadToken = safeFilenameToken(normalizedPaperCode, "SYLLABUS");
-        const pdfHeaders = {
-          "Content-Type": "application/pdf",
-          "Content-Disposition": `attachment; filename="${downloadToken}_syllabus.pdf"`,
-        };
-        // Count the download (syllabus totals + the user's own history).
-        // The Turnstile gate above already kept bots out, so this is a
-        // real download. Awaited but never fails the download.
-        const deptSlug = syllabusDeptSlugForPaperCode(normalizedPaperCode);
-        const countDownload = () =>
-          recordSyllabusDownload(normalizedPaperCode, {
-            userId: user.id,
-            title: `${normalizedPaperCode} — ${paperName}`,
-            href: deptSlug
-              ? `/syllabus/paper/${deptSlug}/${normalizedPaperCode}`
-              : `/syllabus`,
-          });
-
-        // ── Bucket cache: serve a previously generated PDF when the syllabus
-        // content hasn't changed, instead of hitting Gotenberg every time. ──
-        const contentHash = createHash("sha256").update(markdown).digest("hex").slice(0, 16);
-        const cacheFileId = `syllabus-pdf-${downloadToken.toLowerCase()}-${contentHash}`;
-        let cachedBuffer: Buffer | null = null;
-        try {
-          const cached = await adminStorage().getFileDownload(SYLLABUS_BUCKET_ID, cacheFileId);
-          cachedBuffer = Buffer.from(cached);
-        } catch {
-          // Cache miss — generate below.
-        }
-        if (cachedBuffer) {
-          await countDownload();
-          return new NextResponse(cachedBuffer as unknown as BodyInit, {
-            status: 200,
-            headers: { ...pdfHeaders, "Content-Length": cachedBuffer.length.toString() },
-          });
-        }
-
-        const html = markdownToHTML(markdown);
-        const { buffer } = await generatePDF({
-          html,
-          maxPages: MAX_PAGES_SINGLE_PAPER,
-          title: `${normalizedPaperCode} Syllabus`,
-          meta: { topic: `${normalizedPaperCode} Syllabus` },
-        });
-        if (!isAdminPlus(user.role)) {
-          await recordPdfGeneration(user.id, todayStr);
-        }
-
-        // Store the fresh PDF for future downloads (best-effort; the download
-        // itself must succeed even if caching fails).
-        try {
-          await adminStorage().createFile(
-            SYLLABUS_BUCKET_ID,
-            cacheFileId,
-            InputFile.fromBuffer(Buffer.from(buffer), `${downloadToken}_syllabus.pdf`),
-          );
-        } catch {
-          // Cache write failure is non-fatal.
-        }
-
-        await countDownload();
-        return new NextResponse(buffer as unknown as BodyInit, {
-          status: 200,
-          headers: {
-            ...pdfHeaders,
-            "Content-Length": buffer.length.toString(),
-          },
-        });
+        const dept = syllabusDeptSlugForPaperCode(normalizedPaperCode);
+        return await exportSyllabus(request, user, normalizedPaperCode, `${normalizedPaperCode} — ${paperName}`,
+          dept ? `/syllabus/paper/${dept}/${normalizedPaperCode}` : "/syllabus", markdown,
+          MAX_PAGES_SINGLE_PAPER, `${downloadToken}_syllabus`);
       }
 
       return NextResponse.json({
@@ -313,7 +240,7 @@ export async function GET(request: NextRequest) {
         const md = buildPaperMarkdown({
           paperCode: code,
           paperName,
-          rows: paperRows,
+          rows: paperRows.length ? paperRows : rawPaperRows,
           university: firstRaw?.university,
           course: firstRaw?.course,
           stream: firstRaw?.stream,
@@ -329,25 +256,9 @@ export async function GET(request: NextRequest) {
         "",
         mergedSections.join("\n\n---\n\n"),
       ].join("\n");
-      const html = markdownToHTML(mergedMarkdown);
-      const { buffer } = await generatePDF({
-        html,
-        maxPages: MAX_PAGES_DEPARTMENTAL,
-        title: `${heading} Departmental Syllabus`,
-        meta: { topic: `${heading} Departmental Syllabus` },
-      });
-      if (!isAdminPlus(user.role)) {
-        await recordPdfGeneration(user.id, todayStr);
-      }
-      const downloadToken = safeFilenameToken(heading, "DEPARTMENT");
-      return new NextResponse(buffer as unknown as BodyInit, {
-        status: 200,
-        headers: {
-          "Content-Type": "application/pdf",
-          "Content-Disposition": `attachment; filename="${downloadToken}_departmental_syllabus.pdf"`,
-          "Content-Length": buffer.length.toString(),
-        },
-      });
+      return await exportSyllabus(request, user, subjectCode, `${heading} Departmental Syllabus`,
+        "/syllabus", mergedMarkdown, MAX_PAGES_DEPARTMENTAL,
+        `${safeFilenameToken(heading, "DEPARTMENT")}_departmental_syllabus`);
     }
 
     const grouped = new Map<string, SyllabusTableRow[]>();
@@ -453,7 +364,8 @@ export async function GET(request: NextRequest) {
 
     return NextResponse.json({ papers, subjects: subjectStats });
   } catch (err: unknown) {
-    const message = err instanceof Error ? err.message : String(err);
+    console.error("[syllabus] Export failed", err);
+    const message = "Could not load the syllabus. Please try again.";
     return NextResponse.json({ error: message }, { status: 500 });
   }
 }

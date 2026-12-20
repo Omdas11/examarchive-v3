@@ -182,7 +182,7 @@ export default function Sidebar({
           )}
           aria-label={isCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
         >
-          <span className="material-symbols-outlined text-on-surface-variant font-bold">
+          <span aria-hidden="true" className="material-symbols-outlined text-on-surface-variant font-bold">
             {isCollapsed ? 'chevron_right' : 'chevron_left'}
           </span>
         </button>
@@ -216,13 +216,14 @@ export default function Sidebar({
                   : 'text-on-surface-variant hover:bg-surface-container-low hover:text-primary font-medium'
               )}
               title={isCollapsed ? item.label : undefined}
+              aria-current={pathname === item.href ? "page" : undefined}
               aria-label={isCollapsed ? item.label : undefined}
               onMouseEnter={showTooltip(item)}
               onMouseLeave={hideTooltip}
               onFocus={showTooltip(item)}
               onBlur={hideTooltip}
             >
-              <span className="material-symbols-outlined flex-shrink-0 text-xl font-medium">
+              <span aria-hidden="true" className="material-symbols-outlined flex-shrink-0 text-xl font-medium">
                 {item.icon}
               </span>
 
@@ -256,7 +257,7 @@ export default function Sidebar({
               title={isCollapsed ? 'Logout' : undefined}
               aria-label="Logout"
             >
-              <span className="material-symbols-outlined text-lg">logout</span>
+              <span aria-hidden="true" className="material-symbols-outlined text-lg">logout</span>
               {!isCollapsed && <span>LOGOUT</span>}
             </button>
           </form>

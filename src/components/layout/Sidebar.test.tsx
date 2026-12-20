@@ -70,3 +70,8 @@ describe("Sidebar collapsed-rail tooltip", () => {
     expect(document.body.querySelector('[role="tooltip"]')).toBeNull();
   });
 });
+
+it("announces the current page without reading its icon name", () => {
+  render(<Sidebar items={ITEMS} isCollapsed={false} isLoggedIn userRole="founder" />);
+  expect(screen.getByRole("link", { name: "Browse" })).toHaveAttribute("aria-current", "page");
+});
