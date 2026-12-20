@@ -3,12 +3,13 @@ import MainLayout from "@/components/layout/MainLayout";
 import { APP_SIDEBAR_ITEMS } from "@/components/layout/appSidebarItems";
 import Link from "next/link";
 import { NOTES_PAPERS, totalPages, totalNotesPages } from "@/lib/notes";
+import { SEM2_PAPERS, SEM2_DEPARTMENTS, sem2UnitsCovered } from "@/lib/notes-sem2";
 import { getServerUser } from "@/lib/auth-cf";
 
 export const metadata: Metadata = {
-  title: "7th Semester Notes",
+  title: "Notes - Semester 2 Library and 7th Semester Notes",
   description:
-    "Free written notes for the 7th semester (FYUGP, Assam University, Haflong Government College): all 20 units across PHYDSC401T, PHYDSC402T, PHYDSC403T and CHM-DSM-401, with top high-mark topics and Assam University questions.",
+    "Free notes for FYUGP Assam University students: Semester 2 Notes Library with unit-wise linked notes from IGNOU, NPTEL, SWAYAM and university sources, plus written 7th semester notes for PHYDSC401T, PHYDSC402T, PHYDSC403T and CHM-DSM-401.",
   alternates: { canonical: "/notes" },
 };
 
@@ -101,6 +102,51 @@ export default async function NotesPage() {
             </Link>
           ))}
         </div>
+
+        <h2 className="mt-14 text-2xl font-bold">Semester 2 Notes Library</h2>
+        <p className="mt-2 text-sm leading-relaxed" style={{ color: "var(--color-text-muted)" }}>
+          Linked study notes for Semester 2 papers, unit by unit, from IGNOU, NPTEL, SWAYAM
+          and university sources. These notes belong to the source institutions and authors;
+          ExamArchive links to the original source with credit and does not host them.
+          Units without verified notes are marked honestly.
+        </p>
+        {SEM2_DEPARTMENTS.map((dept) => (
+          <div key={dept} className="mt-8">
+            <h3 className="text-base font-bold">{dept}</h3>
+            <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              {SEM2_PAPERS.filter((p) => p.department === dept).map((paper) => (
+                <Link
+                  prefetch={false}
+                  key={paper.code}
+                  href={`/notes/sem2/${paper.code}`}
+                  className="block min-w-0 rounded-xl border border-outline-variant/10 bg-surface p-4 hover:shadow-lg transition-shadow"
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <p
+                      className="text-[11px] font-black uppercase tracking-widest"
+                      style={{ color: "var(--color-primary)" }}
+                    >
+                      {paper.code}
+                    </p>
+                    <span
+                      className="shrink-0 rounded-full px-2 py-0.5 text-[11px] font-bold"
+                      style={{
+                        background: "var(--brand-emerald-soft)",
+                        color: "var(--brand-emerald-dark)",
+                      }}
+                    >
+                      {paper.type}
+                    </span>
+                  </div>
+                  <p className="mt-1 text-sm font-bold leading-snug break-words">{paper.title}</p>
+                  <p className="mt-2 text-xs" style={{ color: "var(--color-text-muted)" }}>
+                    {sem2UnitsCovered(paper)}/5 units - {paper.resources.length} resources
+                  </p>
+                </Link>
+              ))}
+            </div>
+          </div>
+        ))}
       </section>
     </MainLayout>
   );
