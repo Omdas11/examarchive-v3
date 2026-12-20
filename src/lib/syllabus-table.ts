@@ -205,7 +205,7 @@ export function totalSyllabusSlotCount(
   }
   let total = 0;
   for (const [subject, codes] of bySubject.entries()) {
-    total += subject.includes("ECOLOGY")
+    total += subject.includes("ECOLOGY") || subject.includes("VALUE ADDED")
       ? new Set(codes.map(normalizePaperCode)).size
       : countSyllabusSlots(codes);
   }

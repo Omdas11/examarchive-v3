@@ -39121,6 +39121,263 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     ],
   },
 
+  // ── VAC (Value Added Courses), Semester 1 ─────────────────────────
+  // Sources labelled per paper in syllabus_table.source_reference;
+  // MD status draft pending human verification (2026-12-20).
+  {
+    paper_code: "UNIVAC101T",
+    paper_name: "Understanding India",
+    semester: 1,
+    subject: "Value Added Courses",
+    credits: 3,
+    programme: "FYUGP",
+    university: "Assam University",
+    category: "VAC",
+    full_marks: 100,
+    units: [
+      {
+        unit: 1,
+        name: "Geographical Features, Ethics and Values in India",
+        topics: [
+          "1.1 Physical features of India -- Mountain, Plateau, Rivers, Soils, Climate and Island.",
+          "1.2 Indian Concept of Values, Basic Values- Upanishad and Bhakti.",
+          "1.3 Need for Indian Value System"
+        ]
+      },
+      {
+        unit: 2,
+        name: "Background of Indian Culture",
+        topics: [
+          "2.1 Cultural, Linguistic, Ethnic and Religious Unity and Diversity in Indian Culture and Tradition 2.2 Harappan Civilisation: a.",
+          "Town Planning, b.",
+          "Social Life, c.",
+          "Economic Life 2.3 Vedic Period: a.",
+          "Social Life, b.",
+          "Religious Life"
+        ]
+      },
+      {
+        unit: 3,
+        name: "Religion, Education and Science in Ancient India",
+        topics: [
+          "3.1 Principles of Hinduism, Buddhism and Jainism 3.2 Taxila and Nalanda 3.3 Aryabhatta, Sushruta and Charaka"
+        ]
+      },
+      {
+        unit: 4,
+        name: "Nationalistic Ideas",
+        topics: [
+          "4.1 Bipin Chandra Paul 4.2 Swami Vivekananda 4.3 Mahatma Gandhi 4.4 Maulana Abul Kalam Azad 4.5 Ullaskar Dutta 4.6 Subhas Chandra Bose"
+        ]
+      },
+      {
+        unit: 5,
+        name: "Indian Constitution and Economy",
+        topics: [
+          "5.1 Basic Principles of Indian Constitution: Preamble, Salient features, Fundamental rights, Fundamental duties 5.2 Indian Economy: Kautilya's Economic Ideas, Features of Indian Economy in Pre and Post Globalisation period"
+        ]
+      }
+    ],
+    learning_outcomes: "Indian Culture with its historical perspective; Basic Principles of the Indian Constitution; Nationalistic Ideas of India; Features of Indian Economy",
+    reference_books: [
+      "M.G. Chitakra: Education and Human Values, A.P.H. Publishing Corporation, New Delhi, 2003",
+      "Chakraborty, S.K.: Values and ethics for Organizations: Theory and Practice, Oxford University Press, New Delhi, 1999",
+      "Satchidananda, M.K.: Ethics, Education, Indian Unity and Culture, Ajantha Publications, Delhi, 1991",
+      "Das, M.S. & Gupta, V.K.: Social Values among Young adults, M.D. Publications, New Delhi, 1995",
+      "Bandiste, D.D.: Humanist Values: A Source Book, Delhi, 1999",
+      "Ruhela, S.P.: Human Values and education, Sterling Publications, New Delhi, 1986",
+      "Kaul, G.N.: Values and Education in Independent Indian, Associated Publishers, Mumbai, 1975",
+      "NCERT, Education in Values, New Delhi, 1992",
+      "Swami Budhananda (1983) How to Build Character A Primer: Ramakrishna Mission, New Delhi",
+      "A Cultural Heritage of India (4 Vols.), Bharatiya Vidya Bhavan, Bombay (Selected Chapters only)",
+      "Austin, G., The Constitution of India: Cornerstone of a Nation, OUP, 1999",
+      "Basu, D.D., Introduction to the Constitution of India, Lexisnexis, Haryana, 2015",
+      "The Arthashastra by Chanakya (Kautilya), New Modern Edition translated by Jeff Mcneill",
+      "Dutt & Sundaram, Indian Economy, S. Chand Publisher, New Delhi"
+    ]
+  },
+  {
+    paper_code: "NSSVAC101T",
+    paper_name: "Introduction to National Service Scheme",
+    semester: 1,
+    subject: "Value Added Courses",
+    credits: 3,
+    programme: "FYUGP",
+    university: "Assam University",
+    category: "VAC",
+    full_marks: 100,
+    units: [
+      {
+        unit: 1,
+        name: "Introduction and Basic concepts of NSS",
+        topics: [
+          "History, Philosophy, aims & objectives of NSS, Emblem, flag, motto, song, badge etc.",
+          "Organizational structure, roles and responsibilities of various NSS functionaries"
+        ]
+      },
+      {
+        unit: 2,
+        name: "NSS programmes and Activities",
+        topics: [
+          "Concept of regular activities, special camping, Day camps;",
+          "Basic of adoption of Village/slums, methodology of conducting survey;",
+          "Financial pattern of the scheme;",
+          "Other youth programme/schemes of GOI;",
+          "Coordination with different agencies;",
+          "Maintenance of the Diary"
+        ]
+      },
+      {
+        unit: 3,
+        name: "Understanding Youth",
+        topics: [
+          "Definition, profile of youth, categories of youth;",
+          "Issues, challenges and opportunities for youth;",
+          "Youth as an agent of social change"
+        ]
+      },
+      {
+        unit: 4,
+        name: "Community Mobilisation",
+        topics: [
+          "Mapping of community stakeholders;",
+          "Designing the message in the context of the problem and the culture of the community;",
+          "Identifying methods of mobilisation;",
+          "Youth-adult partnership"
+        ]
+      },
+      {
+        unit: 5,
+        name: "Volunteerism and Shramdan",
+        topics: [
+          "Indian Tradition of volunteerism;",
+          "Needs & importance of volunteerism;",
+          "Motivation and Constraints of Volunteerism;",
+          "Shramdan as a part of volunteerism"
+        ]
+      }
+    ],
+    learning_outcomes: "Learners will have the knowledge about NSS and its role in the fields of community engagement to address the community problems.",
+    reference_books: [
+      "NSS Manual",
+      "National Youth Policy Document",
+      "National Service Scheme - A Youth Volunteers Programme For Under Graduate Students As Per UGC Guidelines by J D S Panwar, A K Jain & B K Rathi (Astral)",
+      "Communication Skills by N Rao & R P Das (HPH)",
+      "Light on Yoga by B K Iyenger (Thorsons)"
+    ]
+  },
+  {
+    paper_code: "NCCVAC101T",
+    paper_name: "Introduction to NCC",
+    semester: 1,
+    subject: "Value Added Courses",
+    credits: 3,
+    programme: "FYUGP",
+    university: "Assam University",
+    category: "VAC",
+    full_marks: 100,
+    units: [
+      {
+        unit: 1,
+        name: "NCC General",
+        topics: [
+          "Aims, Objectives and Organisation of NCC, Incentives, and Duties of NCC Cadets."
+        ]
+      },
+      {
+        unit: 2,
+        name: "National Integration and Awareness",
+        topics: [
+          "National Integration: Importance and Necessity, Factors affecting National Integration, Unity in Diversity, Threats to National Security."
+        ]
+      },
+      {
+        unit: 3,
+        name: "Personality Development",
+        topics: [
+          "Factors, Self-awareness, Empathy, Critical and Creative thinking, Decision Making and Problem Solving."
+        ]
+      },
+      {
+        unit: 4,
+        name: "Social Service and Community Development",
+        topics: [
+          "Basics of Social Service, Rural Development Programmes, NGOs, Contribution of Youths."
+        ]
+      },
+      {
+        unit: 5,
+        name: "War Heroes and their Extraordinary Tales of Bravery",
+        topics: [
+          "Captain Vikram Batra, Major Somnath Sharma, Rifleman Jaswant Singh Rawat, Havildar Abdul Hamid, Brig.",
+          "Kuldip Singh Chandpuri."
+        ]
+      }
+    ]
+  },
+  {
+    paper_code: "HWYVAC101T",
+    paper_name: "Health and Wellness, Yoga and Sports",
+    semester: 1,
+    subject: "Value Added Courses",
+    credits: 3,
+    programme: "FYUGP",
+    university: "Assam University",
+    category: "VAC",
+    full_marks: 100,
+    units: [
+      {
+        unit: 1,
+        name: "Introduction to Physical Education and Sports",
+        topics: [
+          "Meaning, definition, and scope of Physical Education.",
+          "Aim, Objectives and Importance of Physical Education in modern society.",
+          "Relation of sports and Physical Education with Education, Health, and Fitness.",
+          "Concept of sports, Types of Sports, Values through Sports."
+        ]
+      },
+      {
+        unit: 2,
+        name: "Introduction to Health & Wellness",
+        topics: [
+          "Meaning, Definition, and Importance of Health and wellness.",
+          "Factors influencing Health and Wellness.",
+          "Personal Hygiene, Hygiene of various body parts.",
+          "Basic concept of Communicable Disease and non-Communicable Disease."
+        ]
+      },
+      {
+        unit: 3,
+        name: "Introduction to Yoga",
+        topics: [
+          "Concept of yoga, meaning definition.",
+          "Types of Yoga and The Astanga Yoga.",
+          "Importance of yoga in Healthy and Stress-free living.",
+          "Pranayama - Meaning, types and their benefits."
+        ]
+      },
+      {
+        unit: 4,
+        name: "Physical Fitness & Lifestyle",
+        topics: [
+          "Meaning and definition of Physical Fitness.",
+          "Importance and component of Physical fitness.",
+          "Meaning and importance of Healthy lifestyle.",
+          "Preventing Health threats through lifestyle changes."
+        ]
+      },
+      {
+        unit: 5,
+        name: "Health and Sports Nutrition",
+        topics: [
+          "Concept of Nutrition and Sports Nutrition.",
+          "Balanced diet and its importance in Healthy living.",
+          "Nutritive and non-Nutritive component of diet.",
+          "Deficiency Health problems related to Vitamins and Minerals."
+        ]
+      }
+    ]
+  },
 ];
 
 // ── Helper functions ──────────────────────────────────────────────────────────

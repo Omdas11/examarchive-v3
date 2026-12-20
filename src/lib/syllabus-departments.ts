@@ -135,12 +135,28 @@ export const SYLLABUS_DEPARTMENTS: Record<string, SyllabusDeptInfo> = {
       "Ecology and Environmental Science — IDC and VAC papers.",
     keywords: ["Assam University EES syllabus", "Ecology and Environmental Science FYUG syllabus", "EES syllabus PDF"],
   },
+  // VAC is a subject choice, not a department: the four Semester 1
+  // options (Understanding India, NSS, NCC, Health & Wellness/Yoga/
+  // Sports) share this one shelf so their syllabus pages resolve.
+  vac: {
+    slug: "vac",
+    name: "Value Added Courses",
+    subjectCode: "VAC",
+    blurb:
+      "Semester 1 VAC options — Understanding India, NSS, NCC, Health and Wellness, Yoga and Sports.",
+    keywords: ["Assam University VAC syllabus", "Value Added Course FYUG syllabus", "UNIVAC101T syllabus", "NSSVAC101T syllabus"],
+  },
 };
 
 export const SYLLABUS_DEPARTMENT_SLUGS = Object.keys(SYLLABUS_DEPARTMENTS);
 
 /** Department slug for a paper code (e.g. PHYDSC401T -> "physics"). */
 export function syllabusDeptSlugForPaperCode(paperCode: string): string | undefined {
+  const code = paperCode.trim().toUpperCase();
+  // VAC options carry their own prefixes (UNIVAC101T, NSSVAC101T,
+  // NCCVAC101T, HWYVAC101T) but share the VAC shelf; EESVAC151 stays
+  // with EES, whose prefix lookup below already resolves it.
+  if (/^[A-Z]{3}VAC\d/.test(code) && !code.startsWith("EES")) return "vac";
   const subjectCode = extractSubjectCode(paperCode);
   return Object.values(SYLLABUS_DEPARTMENTS).find(
     (d) => d.subjectCode === subjectCode,

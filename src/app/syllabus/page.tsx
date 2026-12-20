@@ -69,7 +69,7 @@ export default async function SyllabusPage() {
       if (!bySubject.has(dept.slug)) bySubject.set(dept.slug, { codes: [], slotUnits: new Map() });
       const entry = bySubject.get(dept.slug)!;
       entry.codes.push(code);
-      const unitKey = dept.slug === "ees" ? code : syllabusSlotKey(code);
+      const unitKey = dept.slug === "ees" || dept.slug === "vac" ? code : syllabusSlotKey(code);
       const unit = Number(row.unit_number ?? 0);
       if (unitKey && unit > 0) {
         if (!entry.slotUnits.has(unitKey)) entry.slotUnits.set(unitKey, new Set());
@@ -79,7 +79,7 @@ export default async function SyllabusPage() {
     for (const [subject, entry] of bySubject.entries()) {
       let units = 0;
       for (const unitSet of entry.slotUnits.values()) units += unitSet.size;
-      const papers = subject === "ees"
+      const papers = subject === "ees" || subject === "vac"
         ? new Set(entry.codes).size
         : countSyllabusSlots(entry.codes);
       counts.set(subject, { papers, units });
@@ -115,7 +115,7 @@ export default async function SyllabusPage() {
             official departmental syllabus PDF.
           </p>
           <p className="mt-2 text-sm text-on-surface-variant">
-            13 departments · {totalPapers} papers · Assam University · FYUGP
+            13 departments + EES + VAC · {totalPapers} papers · Assam University · FYUGP
           </p>
         </div>
 
@@ -135,7 +135,7 @@ export default async function SyllabusPage() {
                 <p className="text-sm leading-relaxed text-on-surface-variant">{info.blurb}</p>
                 <p className="mt-auto pt-2">
                   <span className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-bold text-white shadow-sm transition-all group-hover:opacity-90" style={{ background: "var(--color-primary)" }}>
-                    {c ? `${formatSyllabusPaperCount(c.papers, slug !== "ees")} · ${c.units} units` : "View syllabus"} →
+                    {c ? `${formatSyllabusPaperCount(c.papers, slug !== "ees" && slug !== "vac")} · ${c.units} units` : "View syllabus"} →
                   </span>
                 </p>
               </Link>

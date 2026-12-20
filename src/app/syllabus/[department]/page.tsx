@@ -145,7 +145,7 @@ export default async function SyllabusDepartmentPage({
   // Slot-based header count: variants fill one of the 40 FYUG slots
   // (EES counted as-is). Units likewise count once per held slot
   // (max across variant codes), unit-0 rows already excluded upstream.
-  const isEes = info.slug === "ees";
+  const isEes = info.slug === "ees" || info.slug === "vac"; // count-as-is shelves
   const heldPapers = isEes ? papers.length : countSyllabusSlots(papers.map((p) => p.code));
   const slotUnits = new Map<string, number>();
   for (const p of papers) {
