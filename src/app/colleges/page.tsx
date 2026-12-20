@@ -43,7 +43,12 @@ export default async function CollegesPage() {
           Every college affiliated to Assam University, Silchar — across
           Cachar, Karimganj, Hailakandi, Dima Hasao, Karbi Anglong and West
           Karbi Anglong. One university, one exam system, one set of question
-          papers — and we are bringing them all here.
+          papers — and we are bringing them all here. Looking for the
+          university&apos;s own campus schools instead? See{" "}
+          <a href="/schools-and-departments" className="font-semibold underline">
+            Schools and Departments, Assam University (Silchar Campus)
+          </a>
+          .
         </p>
 
         <div className="mt-5 flex flex-wrap gap-2">

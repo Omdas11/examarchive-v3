@@ -88,6 +88,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${SITE_URL}/assam-university-question-papers`, changeFrequency: "daily", priority: 0.9 },
     { url: `${SITE_URL}/cbcs-question-papers`, changeFrequency: "daily", priority: 0.85 },
     { url: `${SITE_URL}/colleges`, changeFrequency: "monthly", priority: 0.8 },
+    { url: `${SITE_URL}/schools-and-departments`, changeFrequency: "monthly", priority: 0.8 },
     { url: `${SITE_URL}/exam-timetable`, changeFrequency: "weekly", priority: 0.8 },
     { url: `${SITE_URL}/notices`, changeFrequency: "daily", priority: 0.8 },
     { url: `${SITE_URL}/fellowships`, changeFrequency: "weekly", priority: 0.8 },
