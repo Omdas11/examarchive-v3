@@ -136,6 +136,11 @@ export const APP_SIDEBAR_ITEMS: AppSidebarItem[] = [
     icon: "domain",
     href: "/colleges",
   },
+  {
+    label: "Schools and Departments",
+    icon: "account_balance",
+    href: "/schools-and-departments",
+  },
   // ── Account ───────────────────────────────────────────
   {
     label: "My Profile",
