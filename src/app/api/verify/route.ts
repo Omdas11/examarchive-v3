@@ -194,8 +194,11 @@ export async function POST(req: NextRequest) {
       });
     }
 
-    // Daily sums from today's rows (UTC day). Over 100 rows today means
-    // farming territory — treat the caps as reached.
+    // Daily sums from today's rows (UTC day). The date filter is load-
+    // bearing: without it `total` counts the user's lifetime rows, so
+    // anyone past 100 verifications ever would hit the daily caps
+    // permanently. Over 100 rows today means farming territory — treat
+    // the caps as reached.
     const todayStart = new Date();
     todayStart.setUTCHours(0, 0, 0, 0);
     const todayRows = await db.listDocuments(
@@ -203,6 +206,7 @@ export async function POST(req: NextRequest) {
       COLLECTION.content_verifications,
       [
         Query.equal("user_id", user.id),
+        Query.greaterThanEqual("$createdAt", todayStart.toISOString()),
         Query.limit(100),
         Query.orderDesc("$createdAt"),
       ],

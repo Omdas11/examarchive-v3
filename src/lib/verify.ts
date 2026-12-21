@@ -70,7 +70,11 @@ export function verifyAwards(args: {
   xpToday: number;
   creditsToday: number;
 }): { xp: number; credits: number } {
-  const xp = clampAward(VERIFY_FLAG_XP, args.xpToday, VERIFY_DAILY_XP_CAP);
+  const xp = clampAward(
+    args.verdict === "flagged" ? VERIFY_FLAG_XP : VERIFY_CORRECT_XP,
+    args.xpToday,
+    VERIFY_DAILY_XP_CAP,
+  );
   if (args.verdict === "flagged") {
     return { xp, credits: 0 };
   }
