@@ -2,6 +2,8 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 
+import { StudyDialog } from "./StudyDialog";
+
 declare global {
   interface Window {
     turnstile?: {
@@ -101,12 +103,20 @@ export default function CaptchaDownloadButton({
 
   const siteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || "";
 
+  const active = useRef<AbortController | null>(null);
+  useEffect(() => () => {
+    active.current?.abort();
+    active.current = null;
+  }, []);
   const closeChallenge = useCallback(() => {
+    active.current?.abort();
+    active.current = null;
+    setBusy(false);
     setShowChallenge(false);
     setError(null);
     if (widgetIdRef.current && window.turnstile) {
       try {
-        window.turnstile.reset(widgetIdRef.current);
+        window.turnstile.remove(widgetIdRef.current);
       } catch {
         /* ignore */
       }
@@ -126,7 +136,9 @@ export default function CaptchaDownloadButton({
       // a slow or stuck request left the modal sitting on "Success!" with
       // no error and no way to retry. Abort after 20s so a hung request
       // surfaces a clear error and the widget resets for another try.
+      active.current?.abort();
       const controller = new AbortController();
+      active.current = controller;
       const timeoutId = window.setTimeout(() => controller.abort(), 20000);
       try {
         const res = await fetch("/api/turnstile-download", {
@@ -150,6 +162,7 @@ export default function CaptchaDownloadButton({
         } catch {
           data = {};
         }
+        if (active.current !== controller) return;
         if (!res.ok || !data.url) {
           throw new Error(data.error || "Verification failed. Please try again.");
         }
@@ -176,6 +189,7 @@ export default function CaptchaDownloadButton({
         a.click();
         a.remove();
       } catch (e) {
+        if (active.current !== controller) return;
         const message =
           e instanceof DOMException && e.name === "AbortError"
             ? "Verification timed out. Please try again."
@@ -192,7 +206,10 @@ export default function CaptchaDownloadButton({
         }
       } finally {
         window.clearTimeout(timeoutId);
-        setBusy(false);
+        if (active.current === controller) {
+          active.current = null;
+          setBusy(false);
+        }
       }
     },
     [fileId, mode, closeChallenge],
@@ -218,7 +235,8 @@ export default function CaptchaDownloadButton({
           return;
         widgetIdRef.current = window.turnstile.render(widgetHostRef.current, {
           sitekey: siteKey,
-          theme: "light",
+          theme: document.documentElement.dataset.theme === "dark" ? "dark" : "light",
+          size: window.innerWidth < 360 ? "compact" : "normal",
           // Call through the ref so the widget always invokes the latest
           // handler, even if it was re-created after the widget rendered.
           callback: (token: string) => {
@@ -240,6 +258,8 @@ export default function CaptchaDownloadButton({
       });
     return () => {
       cancelled = true;
+      if (widgetIdRef.current) window.turnstile?.remove(widgetIdRef.current);
+      widgetIdRef.current = null;
     };
   }, [showChallenge, siteKey]);
 
@@ -288,23 +308,8 @@ export default function CaptchaDownloadButton({
         {children}
       </button>
       {showChallenge && (
-        <div
-          className="fixed inset-0 z-[100] flex items-center justify-center bg-black/60 p-4"
-          onClick={closeChallenge}
-          role="dialog"
-          aria-modal="true"
-          aria-label={
-            mode === "view"
-              ? "Verify you are human to view"
-              : "Verify you are human to download"
-          }
-        >
-          <div
-            className="w-full max-w-sm rounded-3xl bg-white p-6 shadow-2xl dark:bg-neutral-900"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <h3 className="text-lg font-extrabold tracking-tight">One quick check</h3>
-            <p className="mt-1 text-sm text-neutral-500">
+        <StudyDialog title={mode === "view" ? "Open PDF" : "Download PDF"} onClose={closeChallenge}>
+            <p role="status" className="text-sm leading-6">
               {busy
                 ? "Verifying…"
                 : mode === "view"
@@ -314,16 +319,15 @@ export default function CaptchaDownloadButton({
             <div className="mt-4 flex justify-center">
               <div ref={widgetHostRef} />
             </div>
-            {error && <p className="mt-3 text-sm font-semibold text-red-600">{error}</p>}
+            {error && <p role="alert" className="mt-3 text-sm font-semibold">{error}</p>}
             <button
               type="button"
               onClick={closeChallenge}
-              className="mt-4 w-full rounded-full border border-neutral-300 py-2 text-sm font-bold text-neutral-600 hover:bg-neutral-100 dark:border-neutral-700 dark:text-neutral-300"
+              className="mt-4 min-h-11 w-full rounded-full border border-current/30 py-2 text-sm font-bold hover:bg-surface-container"
             >
               Cancel
             </button>
-          </div>
-        </div>
+        </StudyDialog>
       )}
     </>
   );

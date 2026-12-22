@@ -2,6 +2,8 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 
+import { StudyDialog } from "./StudyDialog";
+
 declare global {
   interface Window {
     turnstile?: {
@@ -42,12 +44,13 @@ function loadTurnstileScript(): Promise<void> {
     s.async = true;
     s.defer = true;
     s.onload = () => resolve();
-    s.onerror = () => reject(new Error("Turnstile script failed to load"));
+    s.onerror = () => { s.remove(); reject(new Error("Turnstile script failed to load")); };
     document.head.appendChild(s);
   });
 }
 
 interface CaptchaSyllabusDownloadButtonProps {
+  onRead?: () => void;
   paperCode?: string;
   subjectCode?: string;
   className?: string;
@@ -73,12 +76,14 @@ interface CaptchaSyllabusDownloadButtonProps {
  */
 export default function CaptchaSyllabusDownloadButton({
   paperCode,
+  onRead,
   subjectCode,
   className,
   isLoggedIn,
   children,
 }: CaptchaSyllabusDownloadButtonProps) {
   const [showChallenge, setShowChallenge] = useState(false);
+  const [retry, setRetry] = useState(0);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   // True when the download needs a login (no session, or the session
@@ -89,13 +94,21 @@ export default function CaptchaSyllabusDownloadButton({
 
   const siteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || "";
 
+  const active = useRef<AbortController | null>(null);
+  useEffect(() => () => {
+    active.current?.abort();
+    active.current = null;
+  }, []);
   const closeChallenge = useCallback(() => {
+    active.current?.abort();
+    active.current = null;
+    setBusy(false);
     setShowChallenge(false);
     setError(null);
     setLoginRequired(false);
     if (widgetIdRef.current && window.turnstile) {
       try {
-        window.turnstile.reset(widgetIdRef.current);
+        window.turnstile.remove(widgetIdRef.current);
       } catch {
         /* ignore */
       }
@@ -113,10 +126,12 @@ export default function CaptchaSyllabusDownloadButton({
       setError(null);
       // Same fix as the paper download button (10 Dec): the
       // verification POST must never hang forever — under CPU
-      // pressure a stuck request left the modal on "Verifying…"
+      // pressure a stuck request left the modal on "Preparing your PDF…"
       // with no error and no retry. Abort after 20s; the abort
       // covers the PDF fetch too.
+      active.current?.abort();
       const controller = new AbortController();
+      active.current = controller;
       const timeoutId = window.setTimeout(() => controller.abort(), 20000);
       try {
         const res = await fetch("/api/turnstile-syllabus", {
@@ -134,6 +149,7 @@ export default function CaptchaSyllabusDownloadButton({
         } catch {
           data = {};
         }
+        if (active.current !== controller) return;
         if (!res.ok || !data.url) {
           throw new Error(data.error || "Verification failed. Please try again.");
         }
@@ -142,17 +158,30 @@ export default function CaptchaSyllabusDownloadButton({
         // a login prompt here. A blind anchor click would instead land
         // the browser on a raw 401 JSON page. On success, download the
         // bytes we already fetched instead of requesting the PDF twice.
-        const pdfRes = await fetch(data.url, { signal: controller.signal });
+        const pdfRes = await fetch(data.url, {
+          signal: controller.signal,
+          headers: { Accept: "application/vnd.examarchive.syllabus+json" },
+        });
+        if (active.current !== controller) return;
         if (pdfRes.status === 401) {
           setLoginRequired(true);
-          setError("Please log in to download the syllabus PDF.");
+          setError(null);
           setShowChallenge(true);
           return;
         }
+        if (pdfRes.status === 429) throw new Error("Daily PDF limit reached. Try again tomorrow.");
+        if (pdfRes.status === 403) throw new Error("Verification expired. Please try again.");
         if (!pdfRes.ok) {
           throw new Error("Download failed. Please try again.");
         }
-        const blob = await pdfRes.blob();
+        const type = pdfRes.headers.get("content-type") || "";
+        if (!type.includes("application/pdf") && !type.includes("application/json")) {
+          throw new Error("The syllabus could not be loaded. Please try again.");
+        }
+        const blob = type.includes("application/pdf")
+          ? await pdfRes.blob()
+          : await (await import("@/lib/syllabus-pdf")).syllabusBlob(await pdfRes.json());
+        if (active.current !== controller) return;
         const disposition = pdfRes.headers.get("content-disposition") || "";
         const nameMatch = disposition.match(/filename="([^"]+)"/);
         const filename =
@@ -167,8 +196,8 @@ export default function CaptchaSyllabusDownloadButton({
         closeChallenge();
         window.setTimeout(() => URL.revokeObjectURL(blobUrl), 5000);
       } catch (e) {
-        // Modal stays open on failure so the error is visible and
-        // the reset widget lets the user retry immediately.
+        if (active.current !== controller) return;
+        // Keep the message visible until the user retries or closes.
         setShowChallenge(true);
         setError(
           e instanceof DOMException && e.name === "AbortError"
@@ -177,16 +206,13 @@ export default function CaptchaSyllabusDownloadButton({
               ? e.message
               : "Something went wrong. Please try again.",
         );
-        if (widgetIdRef.current && window.turnstile) {
-          try {
-            window.turnstile.reset(widgetIdRef.current);
-          } catch {
-            /* ignore */
-          }
-        }
+
       } finally {
         window.clearTimeout(timeoutId);
-        setBusy(false);
+        if (active.current === controller) {
+          active.current = null;
+          setBusy(false);
+        }
       }
     },
     [paperCode, subjectCode, closeChallenge],
@@ -194,6 +220,10 @@ export default function CaptchaSyllabusDownloadButton({
 
   useEffect(() => {
     if (!showChallenge || loginRequired || !widgetHostRef.current) return;
+    if (!siteKey || (!paperCode && !subjectCode)) {
+      setError("PDF downloads are unavailable right now. You can still open the syllabus.");
+      return;
+    }
     let cancelled = false;
     loadTurnstileScript()
       .then(() => {
@@ -206,10 +236,10 @@ export default function CaptchaSyllabusDownloadButton({
           return;
         widgetIdRef.current = window.turnstile.render(widgetHostRef.current, {
           sitekey: siteKey,
-          theme: "light",
-          callback: (token: string) => handleVerified(token),
+          theme: document.documentElement.dataset.theme === "dark" ? "dark" : "light",
+          size: window.innerWidth < 360 ? "compact" : "normal",
+          callback: (token: string) => { if (!cancelled) void handleVerified(token); },
           "expired-callback": () => {
-            widgetIdRef.current = null;
             setError("Check expired — please try again.");
           },
           "error-callback": () =>
@@ -224,26 +254,10 @@ export default function CaptchaSyllabusDownloadButton({
       });
     return () => {
       cancelled = true;
+      if (widgetIdRef.current) window.turnstile?.remove(widgetIdRef.current);
+      widgetIdRef.current = null;
     };
-  }, [showChallenge, siteKey, handleVerified, loginRequired]);
-
-  if (!paperCode && !subjectCode) {
-    // Misconfigured: fall back to prompting sign-in rather than a dead button.
-    return (
-      <a href="/login" className={className}>
-        {children}
-      </a>
-    );
-  }
-
-  if (!siteKey) {
-    // Misconfigured: fall back to prompting sign-in rather than a dead button.
-    return (
-      <a href="/login" className={className}>
-        {children}
-      </a>
-    );
-  }
+  }, [showChallenge, siteKey, handleVerified, loginRequired, paperCode, subjectCode, retry]);
 
   return (
     <>
@@ -257,7 +271,7 @@ export default function CaptchaSyllabusDownloadButton({
           // invisible to JS, so a cookie check always fails.
           if (isLoggedIn === false) {
             setLoginRequired(true);
-            setError("Please log in to download the syllabus PDF.");
+            setError(null);
             setShowChallenge(true);
             return;
           }
@@ -269,48 +283,70 @@ export default function CaptchaSyllabusDownloadButton({
         {children}
       </button>
       {showChallenge && (
-        <div
-          className="fixed inset-0 z-[100] flex items-center justify-center bg-black/60 p-4"
-          onClick={closeChallenge}
-          role="dialog"
-          aria-modal="true"
-          aria-label="Verify you are human to download"
-        >
-          <div
-            className="w-full max-w-sm rounded-3xl bg-white p-6 shadow-2xl dark:bg-neutral-900"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <h3 className="text-lg font-extrabold tracking-tight">One quick check</h3>
-            <p className="mt-1 text-sm text-neutral-500">
+        <StudyDialog title={loginRequired ? "Sign in to download" : "Download syllabus"} onClose={closeChallenge}>
+            <p role="status" className="text-sm leading-6">
               {loginRequired
-                ? "Syllabus PDF downloads need a login."
+                ? "You can read the syllabus for free. Sign in to save a PDF."
                 : busy
-                  ? "Verifying…"
-                  : "Running a quick human check — your PDF will download right after."}
+                  ? "Preparing your PDF…"
+                  : "Complete the check to save your PDF."}
             </p>
             {loginRequired ? (
               <a
-                href="/login"
-                className="mt-4 block w-full rounded-full bg-primary py-2 text-center text-sm font-bold text-white"
+                href={`/login?redirect=${encodeURIComponent(window.location.pathname)}`}
+                className="mt-4 block w-full rounded-full bg-primary py-3 text-center text-sm font-bold text-on-primary"
               >
-                Log in to download
+                Sign in
               </a>
             ) : (
               <div className="mt-4 flex justify-center">
                 <div ref={widgetHostRef} />
               </div>
             )}
-            {error && <p className="mt-3 text-sm font-semibold text-red-600">{error}</p>}
+            {error && <p role="alert" className="mt-3 text-sm font-semibold">{error}</p>}
+            {(loginRequired || error) && onRead && (
+              <button type="button" className="mt-3 min-h-11 w-full rounded-full border border-current/30 font-bold"
+                onClick={() => { closeChallenge(); onRead(); }}>Open syllabus</button>
+            )}
+            {error && siteKey && (
+              <button type="button" className="mt-3 min-h-11 w-full rounded-full bg-primary text-on-primary"
+                onClick={() => {
+                  setError(null);
+                  setRetry(value => value + 1);
+                }}>Try again</button>
+            )}
             <button
               type="button"
               onClick={closeChallenge}
-              className="mt-4 w-full rounded-full border border-neutral-300 py-2 text-sm font-bold text-neutral-600 hover:bg-neutral-100 dark:border-neutral-700 dark:text-neutral-300"
+              className="mt-4 min-h-11 w-full rounded-full border border-current/30 py-2 text-sm font-bold hover:bg-surface-container"
             >
               Cancel
             </button>
-          </div>
-        </div>
+        </StudyDialog>
       )}
+    </>
+  );
+}
+
+export function SyllabusReader({ title, children, code, isLoggedIn }: { title: string; children: React.ReactNode; code: string; isLoggedIn: boolean }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <button type="button" aria-haspopup="dialog" onClick={() => setOpen(true)}
+        className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-2xl bg-primary px-4 py-2.5 text-sm font-bold text-on-primary sm:w-auto">
+        <span className="material-symbols-outlined text-lg" aria-hidden="true">menu_book</span>
+        Open syllabus
+      </button>
+      <CaptchaSyllabusDownloadButton
+        paperCode={code}
+        onRead={() => setOpen(true)}
+        isLoggedIn={isLoggedIn}
+        className="inline-flex w-full items-center justify-center gap-2 rounded-2xl border border-current/30 min-h-11 px-4 py-2.5 text-sm font-semibold text-on-surface sm:w-auto"
+      >
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline points="7 10 12 15 17 10" /><line x1="12" y1="15" x2="12" y2="3" /></svg>
+        Download PDF
+      </CaptchaSyllabusDownloadButton>
+      {open && <StudyDialog wide title={title} onClose={() => setOpen(false)}>{children}</StudyDialog>}
     </>
   );
 }
