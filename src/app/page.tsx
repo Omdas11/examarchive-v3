@@ -101,10 +101,11 @@ export default async function HomePage() {
           </h1>
           <p className="mb-5 text-sm text-on-surface-variant">Haflong Government College · Assam University</p>
           <HomeSearch />
-          <nav aria-label="Study resources" className="mt-4 flex flex-wrap justify-center gap-x-5 text-sm font-bold text-primary">
+          <nav aria-label="Study resources" className="mt-4 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm font-bold text-primary">
             <Link href="/browse" prefetch={false} className="py-3 hover:underline">Browse papers</Link>
             <Link href="/syllabus" prefetch={false} className="py-3 hover:underline">Syllabi</Link>
             <Link href="/notes" prefetch={false} className="py-3 hover:underline">Study notes</Link>
+            <Link href="/guides" prefetch={false} className="btn-primary min-h-11 rounded-xl px-5 py-2 text-sm font-bold">Study guides</Link>
           </nav>
           <p className="mt-2 text-sm text-on-surface-variant">Past papers are free to download without signing in.</p>
         </section>
@@ -155,7 +156,7 @@ export default async function HomePage() {
         <section className="py-8" aria-labelledby="home-guides">
           <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
             <h2 id="home-guides" className="text-xl font-extrabold tracking-tight">Study guides</h2>
-            <Link prefetch={false} href="/guides" className="text-sm font-bold text-primary underline">
+            <Link prefetch={false} href="/guides" className="btn-primary min-h-11 rounded-xl px-5 py-2 text-sm font-bold">
               All {ALL_GUIDES.length} guides →
             </Link>
           </div>
