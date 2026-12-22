@@ -96,8 +96,13 @@ export default async function HomePage() {
 
         <section className="relative z-10 mx-auto max-w-3xl py-6 text-center sm:py-10">
           <p className="text-sm font-bold tracking-wide text-primary">ExamArchive</p>
-          <h1 className="my-3 text-3xl font-extrabold leading-tight tracking-tight sm:text-5xl">
-            Find past papers, syllabi and notes
+          <h1
+            className="my-3 text-[clamp(1.75rem,9vw,2.25rem)] font-extrabold tracking-tight sm:text-5xl lg:text-6xl mx-auto max-w-4xl leading-[1.1]"
+          >
+            Academic Intelligence —{" "}
+            <span className="ea-text-gradient-green">Past Papers &amp; Syllabi</span>
+            {" "}for{" "}
+            <span className="ea-text-gradient-blue">HGC Students.</span>
           </h1>
           <p className="mb-5 text-sm text-on-surface-variant">Haflong Government College · Assam University</p>
           <HomeSearch />
