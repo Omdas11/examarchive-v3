@@ -2,9 +2,7 @@
 
 import { useState, useMemo, useCallback, useEffect, useRef, type FormEvent } from "react";
 import PaperCard from "@/components/PaperCard";
-import CustomSelect from "@/components/CustomSelect";
-import Breadcrumb from "@/components/Breadcrumb";
-import { SkeletonGrid } from "@/components/SkeletonCard";
+import RelatedStudyLinks from "./RelatedStudyLinks";
 import type { Paper } from "@/types";
 import {
   COURSE_PREFS_UPDATED_EVENT,
@@ -14,7 +12,10 @@ import {
 } from "@/data/course-selection-data";
 import { IconCheck } from "@/components/Icons";
 
+import { semesterLabel } from "@/lib/programme";
+
 interface BrowseClientProps {
+  initialUniversity?: string | null;
   /** First server-rendered slice only (24 papers) — further slices are
       fetched from /api/browse. Never the full archive. */
   initialPapers: Paper[];
@@ -183,7 +184,7 @@ function RequestPaperForm({
           >
             <option value="">Select semester</option>
             {semesters.map((s) => (
-              <option key={s} value={s}>Sem {s}</option>
+              <option key={s} value={s}>{semesterLabel(s)}</option>
             ))}
           </select>
         </div>
@@ -236,7 +237,7 @@ function RequestPaperForm({
       >
         {status === "sending" ? "Sending request…" : "Request this paper"}
       </button>
-      <p className="mt-2 text-center text-xs font-medium opacity-50">
+      <p className="mt-2 text-center text-xs font-medium text-on-surface-variant">
         Your email is only used to send you this paper. We never share it.
       </p>
     </form>
@@ -255,6 +256,7 @@ export default function BrowseClient({
   availableUniversities,
   availableSemesters,
   defaultUniversity = null,
+  initialUniversity = defaultUniversity,
   isAdmin,
   isLoggedIn = false,
   initialSearch = "",
@@ -274,11 +276,10 @@ export default function BrowseClient({
   );
   const [activeYear, setActiveYear] = useState<number | null>(initialYear);
   const [activeSemester, setActiveSemester] = useState<string | null>(initialSemester);
-  const [activeUniversity, setActiveUniversity] = useState<string | null>(defaultUniversity);
+  const [activeUniversity, setActiveUniversity] = useState<string | null>(initialUniversity);
   const [sortKey, setSortKey] = useState<SortKey>(initialSort);
   const [hiddenIds, setHiddenIds] = useState<Set<string>>(new Set());
   const [deleting, setDeleting] = useState<string | null>(null);
-  const [showSkeleton, setShowSkeleton] = useState(false);
   const [coursePrefs, setCoursePrefs] = useState<CoursePreferences | null>(null);
   const [myCoursesActive, setMyCoursesActive] = useState(false);
   const [page, setPage] = useState(initialPage);
@@ -286,12 +287,9 @@ export default function BrowseClient({
   const [total, setTotal] = useState(initialTotal);
   const [loadingResults, setLoadingResults] = useState(false);
 
-  // Simulate initial skeleton loading — no mountedRef guard so this works
-  // correctly under React Strict Mode's double-invoke of effects.
-  useEffect(() => {
-    const timer = setTimeout(() => setShowSkeleton(false), 400);
-    return () => clearTimeout(timer);
-  }, []);
+  const [failed, setFailed] = useState(false);
+  const [retry, setRetry] = useState(0);
+  const [filtersOpen, setFiltersOpen] = useState(false);
 
   // Load course preferences from localStorage and keep in sync with changes
   useEffect(() => {
@@ -317,14 +315,13 @@ export default function BrowseClient({
 
   // Reset to the first page whenever the result set changes (but not on
   // mount, so a ?page=3 deep link keeps its server-rendered page).
-  const firstFilterRun = useRef(true);
+  const filterKey = JSON.stringify([debouncedSearch, activeProgramme, activePaperType, activeStream,
+    activeYear, activeSemester, activeUniversity, sortKey, myCoursesActive]);
+  const previousFilters = useRef(filterKey);
   useEffect(() => {
-    if (firstFilterRun.current) {
-      firstFilterRun.current = false;
-      return;
-    }
-    setPage(1);
-  }, [debouncedSearch, activeProgramme, activePaperType, activeStream, activeYear, activeSemester, activeUniversity, sortKey, myCoursesActive]);
+    if (previousFilters.current !== filterKey) setPage(1);
+    previousFilters.current = filterKey;
+  }, [filterKey]);
 
   // Sync filter state to URL — makes each filter combo a shareable sub-page
   // e.g. /browse?department=bengali&year=2024&semester=4&programme=FYUGP
@@ -338,10 +335,11 @@ export default function BrowseClient({
     if (activePaperType) params.set("type", activePaperType);
     if (sortKey !== "newest") params.set("sort", sortKey);
     if (page > 1) params.set("page", String(page));
+    if (activeUniversity && activeUniversity !== defaultUniversity) params.set("university", activeUniversity);
     const qs = params.toString();
     const newUrl = qs ? `/browse?${qs}` : "/browse";
     window.history.replaceState(null, "", newUrl);
-  }, [debouncedSearch, activeStream, activeYear, activeSemester, activeProgramme, activePaperType, sortKey, page]);
+  }, [debouncedSearch, activeStream, activeYear, activeSemester, activeProgramme, activePaperType, sortKey, page, activeUniversity, defaultUniversity]);
 
   // Server-side pagination: fetch the current 24-paper slice from
   // /api/browse whenever filters/search/sort/page change. The first
@@ -376,7 +374,14 @@ export default function BrowseClient({
       initialQueryRef.current = qs;
       return;
     }
-    if (qs === initialQueryRef.current) return;
+    setFailed(false);
+    if (qs === initialQueryRef.current) {
+      // Restore the server snapshot after clearing filters, including on deep links.
+      setPapers(initialPapers);
+      setTotal(initialTotal);
+      setLoadingResults(false);
+      return;
+    }
     const controller = new AbortController();
     setLoadingResults(true);
     fetch(`/api/browse${qs ? `?${qs}` : ""}`, { signal: controller.signal })
@@ -389,12 +394,14 @@ export default function BrowseClient({
         };
       })
       .then((data) => {
+        if (controller.signal.aborted) return;
         setPapers(data.papers);
         setTotal(data.total);
         if (data.page !== page) setPage(data.page);
       })
       .catch((err) => {
-        if ((err as Error).name !== "AbortError") {
+        if (!controller.signal.aborted && (err as Error).name !== "AbortError") {
+          setFailed(true);
           console.error("[browse] slice fetch failed:", err);
         }
       })
@@ -402,7 +409,7 @@ export default function BrowseClient({
         if (!controller.signal.aborted) setLoadingResults(false);
       });
     return () => controller.abort();
-  }, [debouncedSearch, activeProgramme, activePaperType, activeStream, activeYear, activeSemester, activeUniversity, sortKey, myCoursesActive, coursePrefs, page]);
+  }, [debouncedSearch, activeProgramme, activePaperType, activeStream, activeYear, activeSemester, activeUniversity, sortKey, myCoursesActive, coursePrefs, page, initialPapers, initialTotal, retry]);
 
   const visibleTotal = Math.max(0, total - hiddenIds.size);
   const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
@@ -448,7 +455,6 @@ export default function BrowseClient({
 
   const streams = availableStreams.length > 0 ? availableStreams : [];
   const years = availableYears.length > 0 ? availableYears : [];
-  const universities = availableUniversities.length > 0 ? availableUniversities : [];
   const semesters = availableSemesters.length > 0 ? availableSemesters : [];
 
   /** Any search or filter active — controls the "Clear filters" button. */
@@ -474,25 +480,12 @@ export default function BrowseClient({
     setMyCoursesActive(false);
   }, [defaultUniversity]);
 
-  // Build breadcrumb items based on active filters
-  const breadcrumbItems = [
-    { label: "Home", href: "/" },
-    { label: "Browse", href: "/browse" },
-    ...(activeUniversity ? [{ label: activeUniversity }] : []),
-    ...(activeProgramme !== "ALL" ? [{ label: activeProgramme }] : []),
-    ...(activePaperType ? [{ label: activePaperType }] : []),
-    ...(activeStream ? [{ label: activeStream }] : []),
-    ...(activeSemester ? [{ label: `Sem ${activeSemester}` }] : []),
-    ...(activeYear ? [{ label: String(activeYear) }] : []),
-  ];
-
+  const selected = [activeProgramme === "ALL" ? null : activeProgramme, activePaperType,
+    activeStream, activeYear, semesterLabel(activeSemester)].filter(Boolean);
   return (
     <>
-      {/* Breadcrumb navigation */}
-      <Breadcrumb items={breadcrumbItems} />
-
       {/* Search input — debounced live search */}
-      <div className="mt-4 flex flex-col gap-4 sm:flex-row">
+      <div className="flex flex-col gap-2 sm:flex-row">
         <div className="relative flex-1 group">
           <label htmlFor="browse-search" className="sr-only">
             Search papers
@@ -506,7 +499,7 @@ export default function BrowseClient({
           <input
             id="browse-search"
             type="search"
-            placeholder="Search by title, code, or name"
+            placeholder="Code or subject"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             className="w-full bg-surface-container-low border border-outline-variant/10 rounded-[var(--radius-sm)] py-3.5 pl-12 pr-12 text-base font-medium outline-none placeholder:text-on-surface-variant focus:ring-2 focus:ring-primary/20 focus:bg-surface transition-all shadow-sm"
@@ -523,15 +516,22 @@ export default function BrowseClient({
             </button>
           )}
         </div>
-        <CustomSelect
-          name="sort"
-          options={SORT_OPTIONS}
-          placeholder="Sort by"
-          value={sortKey}
-          onChange={(v) => setSortKey(v as SortKey)}
-          className="sm:w-52"
-        />
+        <div className="flex items-center gap-2">
+          {!myCoursesActive && (
+            <button type="button" className="min-h-11 rounded-xl border px-4 font-semibold md:hidden"
+              aria-expanded={filtersOpen} aria-controls="paper-filters" onClick={() => setFiltersOpen(!filtersOpen)}>
+              Filters{selected.length ? ` (${selected.length})` : ""}
+            </button>
+          )}
+          <select aria-label="Sort papers by" className="input-field min-h-11 min-w-0 flex-1"
+            value={sortKey} onChange={e => setSortKey(e.target.value as SortKey)}>
+            {SORT_OPTIONS.map(o => <option key={o.value} value={o.value}>{o.label}</option>)}
+          </select>
+        </div>
       </div>
+      {!myCoursesActive && !filtersOpen && selected.length > 0 && (
+        <p className="mt-2 text-sm md:hidden">{selected.join(" · ")}</p>
+      )}
 
       {/* My Courses banner — shown when course prefs are set */}
       {coursePrefs && (
@@ -561,11 +561,12 @@ export default function BrowseClient({
           </div>
           <button
             type="button"
+            aria-pressed={myCoursesActive}
             onClick={() => setMyCoursesActive((v) => !v)}
             className="shrink-0 rounded-full px-6 py-2 text-xs font-bold uppercase tracking-widest transition-all shadow-sm active:scale-95"
             style={{
               background: myCoursesActive ? "var(--color-primary)" : "var(--color-surface)",
-              color: myCoursesActive ? "#fff" : "var(--color-primary)",
+              color: myCoursesActive ? "var(--color-on-primary)" : "var(--color-primary)",
               border: "1px solid var(--color-primary)",
             }}
           >
@@ -576,27 +577,27 @@ export default function BrowseClient({
 
       {/* Filter chips — hidden when "My Courses" filter is active */}
       {!myCoursesActive && (
-        <div className="mt-6 space-y-4">
-          {/* College label — hardcoded to Haflong Government College */}
-          <div className="flex gap-2 items-center min-h-10">
-            <span className="shrink-0 text-xs uppercase tracking-[0.15em] font-black text-on-surface-variant/80 mr-2">College</span>
-            <div className="flex gap-2 overflow-x-auto flex-nowrap no-scrollbar py-0.5 pr-4">
-              <span className="shrink-0 rounded-full px-5 py-2 text-xs font-bold border bg-primary text-white border-primary shadow-lg shadow-primary/20">
-                Haflong Government College
-              </span>
-            </div>
-          </div>
-
+        <div id="paper-filters" className={`mt-4 space-y-2 md:block ${filtersOpen ? "block" : "hidden"}`}>
+          {availableUniversities.length > 1 ? (
+            <label className="flex flex-wrap items-center gap-2 text-sm">College
+              <select className="input-field min-w-0 max-w-full" value={activeUniversity ?? ""}
+                onChange={event => setActiveUniversity(event.target.value || null)}>
+                {!defaultUniversity && <option value="">All colleges</option>}
+                {availableUniversities.map(u => <option key={u} value={u}>{u}</option>)}
+              </select>
+            </label>
+          ) : activeUniversity && <p className="text-sm">{activeUniversity}</p>}
           {/* Programme filter */}
           <div className="flex gap-2 items-center min-h-10">
-            <span className="shrink-0 text-xs uppercase tracking-[0.15em] font-black text-on-surface-variant/80 mr-2">Programme</span>
+            <span className="shrink-0 text-xs uppercase tracking-[0.15em] font-black text-on-surface-variant mr-2">Programme</span>
             <div className="flex gap-2 overflow-x-auto flex-nowrap no-scrollbar py-0.5 pr-4">
             {PROGRAMMES.map((p) => (
               <button
                 key={p}
                 type="button"
+                aria-pressed={activeProgramme === p}
                 onClick={() => { setActiveProgramme(p); setActivePaperType(null); }}
-                className={`filter-chip rounded-full px-5 py-2 text-xs font-bold border transition-all ${activeProgramme === p ? "bg-primary text-white border-primary shadow-lg shadow-primary/20" : "bg-surface text-on-surface-variant border-outline-variant/10 hover:border-primary/30"}`}
+                className={`filter-chip rounded-full px-5 py-2 text-xs font-bold border transition-all ${activeProgramme === p ? "bg-primary text-on-primary border-primary shadow-lg shadow-primary/20" : "bg-surface text-on-surface-variant border-outline-variant/10 hover:border-primary/30"}`}
               >
                 {p}
               </button>
@@ -607,7 +608,7 @@ export default function BrowseClient({
           {/* Paper type filter chips */}
           {availablePaperTypes.length > 0 && (
             <div className="flex gap-2 items-center min-h-10">
-              <span className="shrink-0 text-xs uppercase tracking-[0.15em] font-black text-on-surface-variant/80 mr-2">Category</span>
+              <span className="shrink-0 text-xs uppercase tracking-[0.15em] font-black text-on-surface-variant mr-2">Category</span>
               <div className="flex gap-2 overflow-x-auto flex-nowrap no-scrollbar py-0.5 pr-4">
               {availablePaperTypes.map((pt) => {
                 const isActive = activePaperType === pt;
@@ -615,8 +616,9 @@ export default function BrowseClient({
                   <button
                     key={pt}
                     type="button"
+                    aria-pressed={isActive}
                     onClick={() => setActivePaperType(isActive ? null : pt)}
-                    className={`filter-chip rounded-full px-5 py-2 text-xs font-bold border transition-all ${isActive ? "bg-secondary text-white border-secondary shadow-lg shadow-secondary/20" : "bg-surface text-on-surface-variant border-outline-variant/10 hover:border-secondary/30"}`}
+                    className={`filter-chip rounded-full px-5 py-2 text-xs font-bold border transition-all ${isActive ? "bg-primary text-on-primary border-primary shadow-lg shadow-secondary/20" : "bg-surface text-on-surface-variant border-outline-variant/10 hover:border-secondary/30"}`}
                   >
                     {pt}
                   </button>
@@ -629,14 +631,15 @@ export default function BrowseClient({
           {/* Stream filter */}
           {streams.length > 0 && (
             <div className="flex gap-2 items-center min-h-10">
-              <span className="shrink-0 text-xs uppercase tracking-[0.15em] font-black text-on-surface-variant/80 mr-2">Department</span>
+              <span className="shrink-0 text-xs uppercase tracking-[0.15em] font-black text-on-surface-variant mr-2">Department</span>
               <div className="flex gap-2 overflow-x-auto flex-nowrap no-scrollbar py-0.5 pr-4">
               {streams.map((s) => (
                 <button
                   key={s}
                   type="button"
+                  aria-pressed={activeStream === s}
                   onClick={() => setActiveStream(activeStream === s ? null : s)}
-                  className={`filter-chip rounded-full px-5 py-2 text-xs font-bold border transition-all ${activeStream === s ? "bg-primary text-white border-primary shadow-lg shadow-primary/20" : "bg-surface text-on-surface-variant border-outline-variant/10 hover:border-primary/30"}`}
+                  className={`filter-chip rounded-full px-5 py-2 text-xs font-bold border transition-all ${activeStream === s ? "bg-primary text-on-primary border-primary shadow-lg shadow-primary/20" : "bg-surface text-on-surface-variant border-outline-variant/10 hover:border-primary/30"}`}
                 >
                   {s}
                 </button>
@@ -648,14 +651,15 @@ export default function BrowseClient({
           {/* Year filter */}
           {years.length > 0 && (
             <div className="flex gap-2 items-center min-h-10">
-              <span className="shrink-0 text-xs uppercase tracking-[0.15em] font-black text-on-surface-variant/80 mr-2">Year</span>
+              <span className="shrink-0 text-xs uppercase tracking-[0.15em] font-black text-on-surface-variant mr-2">Year</span>
               <div className="flex gap-2 overflow-x-auto flex-nowrap no-scrollbar py-0.5 pr-4">
               {years.map((y) => (
                 <button
                   key={y}
                   type="button"
+                  aria-pressed={activeYear === y}
                   onClick={() => setActiveYear(activeYear === y ? null : y)}
-                  className={`filter-chip rounded-full px-5 py-2 text-xs font-bold border transition-all ${activeYear === y ? "bg-primary text-white border-primary shadow-lg shadow-primary/20" : "bg-surface text-on-surface-variant border-outline-variant/10 hover:border-primary/30"}`}
+                  className={`filter-chip rounded-full px-5 py-2 text-xs font-bold border transition-all ${activeYear === y ? "bg-primary text-on-primary border-primary shadow-lg shadow-primary/20" : "bg-surface text-on-surface-variant border-outline-variant/10 hover:border-primary/30"}`}
                 >
                   {y}
                 </button>
@@ -667,16 +671,17 @@ export default function BrowseClient({
           {/* Semester filter — completes the University > Department > Semester > Paper-code drilldown */}
           {semesters.length > 0 && (
             <div className="flex gap-2 items-center min-h-10">
-              <span className="shrink-0 text-xs uppercase tracking-[0.15em] font-black text-on-surface-variant/80 mr-2">Semester</span>
+              <span className="shrink-0 text-xs uppercase tracking-[0.15em] font-black text-on-surface-variant mr-2">Semester</span>
               <div className="flex gap-2 overflow-x-auto flex-nowrap no-scrollbar py-0.5 pr-4">
               {semesters.map((s) => (
                 <button
                   key={s}
                   type="button"
+                  aria-pressed={activeSemester === s}
                   onClick={() => setActiveSemester(activeSemester === s ? null : s)}
-                  className={`filter-chip rounded-full px-5 py-2 text-xs font-bold border transition-all ${activeSemester === s ? "bg-primary text-white border-primary shadow-lg shadow-primary/20" : "bg-surface text-on-surface-variant border-outline-variant/10 hover:border-primary/30"}`}
+                  className={`filter-chip rounded-full px-5 py-2 text-xs font-bold border transition-all ${activeSemester === s ? "bg-primary text-on-primary border-primary shadow-lg shadow-primary/20" : "bg-surface text-on-surface-variant border-outline-variant/10 hover:border-primary/30"}`}
                 >
-                  Sem {s}
+                  {semesterLabel(s)}
                 </button>
               ))}
               </div>
@@ -685,11 +690,17 @@ export default function BrowseClient({
         </div>
       )}
 
+      {filtersOpen && !myCoursesActive && (
+        <button className="btn-primary mt-3 w-full md:hidden" onClick={() => setFiltersOpen(false)}>
+          {loadingResults || failed ? "Close filters" : `Show ${total} papers`}
+        </button>
+      )}
+      <RelatedStudyLinks query={debouncedSearch.trim()} />
       {/* Live result count + clear-filters button — sits right above the list
           so a student sees the filters worked without scrolling. */}
       <div className="mt-6 flex items-center justify-between gap-3">
-        <p className="text-sm font-bold text-on-surface">
-          {loadingResults
+        <p role="status" className="text-sm font-bold text-on-surface">
+          {failed ? "Results unavailable" : loadingResults
             ? "Loading papers…"
             : visibleTotal === 0
               ? "Showing 0 papers"
@@ -707,9 +718,9 @@ export default function BrowseClient({
         )}
       </div>
 
-      {/* Papers grid with skeleton loading */}
-      {showSkeleton ? (
-        <SkeletonGrid count={6} />
+      <h2 className="sr-only">Paper results</h2>
+      {failed ? (
+        <p role="alert">We couldn’t update the list. <button className="underline" onClick={() => setRetry(n => n + 1)}>Try again</button></p>
       ) : paged.length > 0 ? (
         <div className={`mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 ${loadingResults ? "opacity-50 pointer-events-none" : ""}`}>
           {paged.map((p) => (
@@ -739,14 +750,15 @@ export default function BrowseClient({
             <div className="w-16 h-16 rounded-full bg-surface mx-auto flex items-center justify-center text-on-surface-variant/20 mb-4 shadow-inner">
               <span className="material-symbols-outlined font-black text-3xl">sentiment_dissatisfied</span>
             </div>
-            <h3 className="text-lg font-extrabold tracking-tight">No Resources Found</h3>
+            <h3 className="text-lg font-extrabold tracking-tight">No past papers match these filters</h3>
             <p className="mt-2 text-sm font-medium text-on-surface-variant opacity-70">
-              Nothing matches these filters. Request the paper below and we will email you a copy when it is added.
+              Request this paper and we’ll email you when it’s added.
             </p>
           </div>
           <RequestPaperForm
+            key={debouncedSearch}
             streams={streams}
-            semesters={semesters}
+            semesters={["1st", "2nd", "3rd", "4th", "5th", "6th", "7th", "8th"]}
             years={years}
             initialCode={
               /\d/.test(debouncedSearch) ||
@@ -762,7 +774,7 @@ export default function BrowseClient({
       )}
 
       {/* Pagination controls */}
-      {!showSkeleton && totalPages > 1 && (
+      {!failed && totalPages > 1 && (
         <nav aria-label="Browse pages" className="mt-10 flex items-center justify-center gap-2 flex-wrap">
           <button
             type="button"
@@ -781,7 +793,7 @@ export default function BrowseClient({
                 type="button"
                 onClick={() => setPage(n)}
                 aria-current={n === safePage ? "page" : undefined}
-                className={`rounded-full w-9 h-9 text-xs font-bold border transition-all ${n === safePage ? "bg-primary text-white border-primary shadow-lg shadow-primary/20" : "bg-surface text-on-surface-variant border-outline-variant/10 hover:border-primary/30"}`}
+                className={`rounded-full w-9 h-9 text-xs font-bold border transition-all ${n === safePage ? "bg-primary text-on-primary border-primary shadow-lg shadow-primary/20" : "bg-surface text-on-surface-variant border-outline-variant/10 hover:border-primary/30"}`}
               >
                 {n}
               </button>

@@ -141,7 +141,7 @@ export async function POST(request: NextRequest) {
     let path = "";
     try {
       const body = (await request.json()) as { path?: unknown };
-      if (typeof body.path === "string") path = body.path;
+      if (typeof body.path === "string") path = body.path.split(/[?#]/, 1)[0];
     } catch {
       // Empty / non-JSON beacon body: still log with an empty path.
     }
@@ -150,7 +150,11 @@ export async function POST(request: NextRequest) {
     const headers = request.headers;
     const { ip, country, city } = resolveClient(headers);
     const userAgent = headers.get("user-agent") || "";
-    const referrer = headers.get("referer") || "";
+    let referrer = "";
+    try {
+      const url = new URL(headers.get("referer") || "");
+      referrer = url.origin;
+    } catch { /* Missing or invalid referrer. */ }
 
     // Logged-in identity: auth-cf's getServerUser only validates the
     // session cookie and reads the user row (no streak/promotion side

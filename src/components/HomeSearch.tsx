@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 
 interface SearchSuggestion {
-  type: "paper" | "syllabus" | "browse";
+  type: "paper" | "syllabus" | "notes" | "browse";
   label: string;
   sublabel?: string;
   href: string;
@@ -29,7 +29,7 @@ export default function HomeSearch() {
     return () => document.removeEventListener("mousedown", handleClick);
   }, []);
 
-  // Fetch live suggestions from Appwrite via API
+  // Fetch live suggestions from the shared catalogue
   useEffect(() => {
     const trimmed = query.trim();
     if (!trimmed) {
@@ -43,6 +43,7 @@ export default function HomeSearch() {
           signal: controller.signal,
         });
         const data = (await res.json()) as { suggestions?: SearchSuggestion[] };
+        if (controller.signal.aborted) return;
         if (res.ok && Array.isArray(data.suggestions)) {
           setSuggestions(data.suggestions);
         } else {
@@ -89,6 +90,7 @@ export default function HomeSearch() {
   }
 
   function handleChange(e: React.ChangeEvent<HTMLInputElement>) {
+    setSuggestions([]);
     setQuery(e.target.value);
     setOpen(e.target.value.trim().length > 0);
   }
@@ -101,25 +103,24 @@ export default function HomeSearch() {
 
   return (
     <div className="space-y-3">
-      <div ref={wrapperRef} className="relative">
+      <div ref={wrapperRef} className="relative text-left" onKeyDown={handleKeyDown} onBlur={e => { if (!e.currentTarget.contains(e.relatedTarget)) setOpen(false); }}>
         <form
-          onSubmit={handleSearch}
-          className="bg-surface flex flex-col gap-3 p-2 pl-6 sm:flex-row sm:items-center rounded-full shadow-floating border border-outline-variant/10 group focus-within:ring-2 focus-within:ring-primary/20 transition-all duration-300"
+          action="/browse" method="get" role="search" onSubmit={handleSearch}
+          className="bg-surface flex items-center gap-2 p-2 pl-4 rounded-2xl shadow-floating border border-outline-variant/10 group focus-within:ring-2 focus-within:ring-primary/20 transition-all duration-300"
         >
           <input
             type="search"
-            placeholder="Search exam papers, notes, subject codes…"
-            className="flex-1 bg-transparent border-none outline-none text-on-surface placeholder-on-surface-variant/60 text-base py-3"
+            name="q" placeholder="Code or subject"
+            className="min-w-0 flex-1 bg-transparent border-none outline-none text-on-surface placeholder-on-surface-variant text-base py-3"
             value={query}
             onChange={handleChange}
-            onKeyDown={handleKeyDown}
             onFocus={() => query.trim() && setOpen(true)}
             autoComplete="off"
-            aria-label="Search exam papers and notes"
+            aria-label="Search papers, syllabi and notes"
           />
           <button
             type="submit"
-            className="btn-primary text-sm font-bold whitespace-nowrap px-8 py-3 rounded-[var(--radius-sm)] shadow-sm hover:shadow-md transition-all active:scale-95"
+            className="btn-primary text-sm font-bold whitespace-nowrap px-4 py-3 rounded-[var(--radius-sm)] shadow-sm hover:shadow-md transition-all active:scale-95"
           >
             Search
           </button>
@@ -129,7 +130,7 @@ export default function HomeSearch() {
         {open && suggestions.length > 0 && (
           <ul
             aria-label="Search suggestions"
-            className="absolute left-0 right-0 z-50 mt-3 rounded-3xl shadow-xl overflow-hidden list-none m-0 p-2 animate-fade-in"
+            className="absolute left-0 right-0 z-50 mt-3 rounded-3xl shadow-xl max-h-[45dvh] overflow-y-auto list-none m-0 p-2 animate-fade-in"
             style={{
               background: "var(--color-surface)",
               border: "1px solid var(--color-border)",
@@ -138,7 +139,7 @@ export default function HomeSearch() {
             {suggestions.map((s, i) => (
               <li key={i}>
                 <Link
-                  href={s.href}
+                  href={s.href} prefetch={false}
                   onClick={() => { setOpen(false); setQuery(""); }}
                   className="flex items-center gap-4 px-5 py-3.5 text-sm transition-all rounded-2xl hover:bg-surface-container-low hover:translate-x-1"
                 >
@@ -149,7 +150,7 @@ export default function HomeSearch() {
                         <path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" strokeLinecap="round" strokeLinejoin="round"/>
                       </svg>
                     )}
-                    {s.type === "syllabus" && (
+                    {(s.type === "syllabus" || s.type === "notes") && (
                       <svg width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24" aria-hidden="true">
                         <path d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" strokeLinecap="round" strokeLinejoin="round"/>
                       </svg>
@@ -163,7 +164,7 @@ export default function HomeSearch() {
                   <span className="min-w-0 flex-1">
                     <span className="font-bold text-on-surface truncate block">{s.label}</span>
                     {s.sublabel && (
-                      <span className="text-[11px] font-medium uppercase tracking-wider truncate block opacity-60">
+                      <span className="text-[11px] font-medium uppercase tracking-wider truncate block text-on-surface-variant">
                         {s.sublabel}
                       </span>
                     )}

@@ -57,8 +57,7 @@ export default function LoginForm({ errorText, redirectUrl }: LoginFormProps) {
       )}
 
       <p className="text-center text-xs" style={{ color: "var(--color-text-muted)" }}>
-        Email sign-in is coming back after exams — for now, sign in with
-        Google. You can browse, search, and download papers without
+        Sign in with Google to save papers. You can browse, search, and download papers without
         signing in.
       </p>
 

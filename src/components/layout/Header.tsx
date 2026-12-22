@@ -224,9 +224,10 @@ export default function Header({
           aria-label={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
           title={isDark ? 'Light theme' : 'Dark theme'}
         >
-          <span aria-hidden="true" className="material-symbols-outlined text-on-surface-variant">
-            {isDark ? 'light_mode' : 'dark_mode'}
-          </span>
+          <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+            {isDark ? <><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></> :
+              <path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/>}
+          </svg>
         </button>
 
         {!STORE_COMING_SOON && creditBalance !== null && (
@@ -295,7 +296,7 @@ export default function Header({
               'font-bold text-sm transition-all hover:shadow-floating active:scale-95'
             )}
           >
-            <span aria-hidden="true" className="material-symbols-outlined text-sm font-bold">login</span>
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M14 3h6v18h-6M3 12h12m-5-5 5 5-5 5"/></svg>
             <span className="hidden sm:inline">Sign In</span>
           </Link>
         )}

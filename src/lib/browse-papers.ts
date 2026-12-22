@@ -49,7 +49,7 @@ export interface BrowsePageResult {
 /** Search that ignores hyphens, spaces, dots and case, so "COMDSC" also
     finds "COM-DSC" and "com dsc 152" finds "COMDSC-152T". */
 export function normalizeBrowseSearch(s: string): string {
-  return s.toLowerCase().replace(/[^a-z0-9]/g, "");
+  return s.normalize("NFC").toLowerCase().replace(/[^\p{L}\p{M}\p{N}]/gu, "");
 }
 
 export function filterBrowsePapers(
@@ -79,7 +79,8 @@ export function filterBrowsePapers(
         (p) =>
           normalizeBrowseSearch(p.title ?? "").includes(q) ||
           normalizeBrowseSearch(p.course_code ?? "").includes(q) ||
-          normalizeBrowseSearch(p.course_name ?? "").includes(q),
+          normalizeBrowseSearch(p.course_name ?? "").includes(q) ||
+          normalizeBrowseSearch(p.department ?? "").includes(q),
       );
     }
   }
@@ -92,11 +93,7 @@ export function filterBrowsePapers(
   }
   if (!myCourses && f.department) {
     const dept = f.department.toUpperCase();
-    list = list.filter(
-      (p) =>
-        (p.department ?? "").toUpperCase().includes(dept) ||
-        (p.course_name ?? "").toUpperCase().includes(dept),
-    );
+    list = list.filter((p) => (p.department ?? "").trim().toUpperCase() === dept.trim());
   }
   if (!myCourses && f.year) {
     list = list.filter((p) => p.year === f.year);

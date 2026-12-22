@@ -158,10 +158,10 @@ export default function RightSidebar({
         )}
 
         <Link prefetch={false}
-          href="/profile"
+          href={isLoggedIn ? "/profile" : "/login"}
           className="mt-4 inline-flex w-full items-center justify-center rounded-lg bg-surface-container px-3 py-2 text-sm text-on-surface transition-colors hover:bg-surface-container-high"
         >
-          Open Profile
+          {isLoggedIn ? "Open profile" : "Sign in"}
         </Link>
       </div>
 

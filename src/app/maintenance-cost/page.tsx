@@ -546,9 +546,9 @@ export default async function MaintenanceCostPage() {
             </span>
             <span className="text-sm leading-snug" style={{ color: "var(--color-text-muted)" }}>
               <span className="block font-bold" style={{ color: "var(--color-text)" }}>
-                100% goes to the domain
+                Domain renewal after processing fees
               </span>
-              No fees taken by ExamArchive. Razorpay charges its small payment fee.
+              Razorpay deducts a processing fee. ExamArchive puts the remaining amount towards domain renewal.
             </span>
           </div>
         </div>

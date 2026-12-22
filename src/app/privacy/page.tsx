@@ -61,8 +61,11 @@ export default async function PrivacyPage() {
               associated metadata (course, year, institution).
             </li>
             <li>
-              <strong>Usage data:</strong> Pages visited, search queries, paper views and downloads
-              (aggregated and anonymised). When a paper is shared from the site, the shared link
+              <strong>Usage data:</strong> We record visited page paths and times in our own logs.
+              For signed-in visits we can link this activity to your account ID and role
+              to show recent activity and help moderators manage the archive. We record signed-in
+              PDF responses for your activity history. These logs are separate from optional Google Analytics.
+              When a paper is shared from the site, the shared link
               carries a random share code so we can count, in aggregate, how often shared papers
               are opened; the code identifies the link, not the person who shared or opened it.
             </li>
@@ -85,7 +88,7 @@ export default async function PrivacyPage() {
             <li>Provide and maintain the ExamArchive service.</li>
             <li>Process and moderate uploaded exam papers and syllabi.</li>
             <li>Manage your account, role, XP, and streak.</li>
-            <li>Send service-related emails (magic-link sign-in, upload approval notifications).</li>
+            <li>Send service emails about your requests and submissions.</li>
             <li>Improve the platform through aggregated usage analytics.</li>
             <li>Prevent abuse, fraud, and violations of our Terms &amp; Conditions.</li>
           </ul>
@@ -179,7 +182,7 @@ export default async function PrivacyPage() {
           <p className="mt-2">
             We implement appropriate technical and organisational measures to protect your data.
             Session tokens are stored in secure, HTTP-only cookies. Passwords are never stored —
-            authentication is handled via magic-link email or Google OAuth.
+            students sign in with Google.
           </p>
         </div>
 

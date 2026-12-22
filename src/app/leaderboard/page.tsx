@@ -109,8 +109,7 @@ export default async function LeaderboardPage() {
       <section className="mx-auto px-4 py-10" style={{ maxWidth: "var(--max-w)" }}>
         <h1 style={{ margin: "0 0 0.5rem" }}>XP Leaderboard</h1>
         <p className="mt-0 max-w-2xl text-sm leading-relaxed" style={{ color: "var(--color-text-muted)" }}>
-          Top contributors ranked by XP. Log in daily for +10 XP and verify
-          question papers for +25 XP per approval. The board refreshes every
+          Top contributors ranked by XP. See <a href="/roles" className="underline">how XP works</a> for verification and correction rewards. The board refreshes every
           hour.
         </p>
 

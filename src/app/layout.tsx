@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Plus_Jakarta_Sans, Noto_Sans_Bengali } from "next/font/google";
 import "./globals.css";
+import { MATERIAL_SYMBOLS_URL } from "@/lib/material-symbols";
 // KaTeX CSS is deliberately NOT imported here: it is 24 KB that every
 // page used to download and parse, while only the maths renderers need
 // it (ReconstructedPaperView, MarkdownNotesRenderer, doubts thread /
@@ -168,7 +169,7 @@ export default async function RootLayout({
           {/* eslint-disable-next-line @next/next/no-page-custom-font */}
           <link
             rel="stylesheet"
-            href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=swap"
+            href={MATERIAL_SYMBOLS_URL}
           />
         </noscript>
         <script>{THEME_INIT_SCRIPT}</script>

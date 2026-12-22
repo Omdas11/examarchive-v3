@@ -44,7 +44,7 @@ export default function Footer() {
             <Link prefetch={false} href="/browse" className="hover:text-primary transition-colors text-sm font-medium">Browse Archive</Link>
             <Link prefetch={false} href="/colleges" className="hover:text-primary transition-colors text-sm font-medium">Colleges under Assam University</Link>
             <Link prefetch={false} href="/contact" className="hover:text-primary transition-colors text-sm font-medium">Contact Us</Link>
-            <Link prefetch={false} href="/syllabus" className="hover:text-primary transition-colors text-sm font-medium">Syllabus Registry</Link>
+            <Link prefetch={false} href="/syllabus" className="hover:text-primary transition-colors text-sm font-medium">Syllabi</Link>
             <Link prefetch={false} href="/guides" className="hover:text-primary transition-colors text-sm font-medium">Study Guides</Link>
             <Link prefetch={false} href="/notes" className="hover:text-primary transition-colors text-sm font-medium">Study Notes</Link>
             <Link prefetch={false} href="/about" className="hover:text-primary transition-colors text-sm font-medium">About ExamArchive</Link>

@@ -74,7 +74,7 @@ export default async function CollegesPage() {
             schedule
           </span>
           <p className="m-0 text-sm leading-relaxed" style={{ color: "var(--color-text-muted)" }}>
-            <span className="font-bold" style={{ color: "var(--color-text)" }}>Covering soon.</span>{" "}
+            <span className="font-bold" style={{ color: "var(--color-text)" }}>Directory only.</span>{" "}
             Papers from Haflong Government College are already live. Papers
             from the other {COLLEGES.length - 1} colleges are being collected —
             starting with the subjects those colleges teach that Haflong
@@ -107,7 +107,7 @@ export default async function CollegesPage() {
                     className="shrink-0 rounded-full px-2.5 py-1 text-xs font-black"
                     style={{ color: "#92400e", background: "color-mix(in srgb, #f59e0b 16%, var(--color-surface))" }}
                   >
-                    Covering soon
+                    Directory only
                   </span>
                 )}
               </div>

@@ -89,3 +89,8 @@ export function getProgramme(p: {
 }): string | null {
   return classifyProgramme(p.course_code, p.year, p.semester);
 }
+
+export function semesterLabel(semester?: string | null): string {
+  const n = parseSemester(semester);
+  return n && n <= 8 ? `Semester ${n}` : semester || "";
+}

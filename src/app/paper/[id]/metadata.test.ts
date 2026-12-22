@@ -1,15 +1,18 @@
+jest.mock("@/lib/related-questions", () => ({ getPaperStudyData: jest.fn().mockResolvedValue(null) }));
+jest.mock("react", () => ({ ...jest.requireActual("react"), cache: (fn: unknown) => fn }));
 jest.mock("next/cache", () => ({
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   unstable_cache: (fn: any) => fn,
 }));
 
 jest.mock("@/lib/d1", () => ({
+  getPaperByCodeYearD1: jest.fn().mockResolvedValue(null),
   getPaperD1: jest.fn(),
   getRelatedPapersD1: jest.fn(),
   getPaperCountsD1: jest.fn(),
 }));
 
-jest.mock("@/lib/auth", () => ({
+jest.mock("@/lib/auth-cf", () => ({
   getServerUser: jest.fn(),
 }));
 jest.mock("@/components/layout/MainLayout", () => ({

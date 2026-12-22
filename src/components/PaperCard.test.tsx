@@ -65,7 +65,7 @@ describe("PaperCard", () => {
   });
 
   describe("category and semester rendering", () => {
-    it("renders paper_type, exam_type, and programme badges", () => {
+    it("renders paper_type, exam_type, and code-derived programme badges", () => {
       render(
         <PaperCard
           paper={{
@@ -78,17 +78,17 @@ describe("PaperCard", () => {
       );
       expect(screen.getByText("DSC")).toBeInTheDocument();
       expect(screen.getByText("EndSem")).toBeInTheDocument();
-      expect(screen.getByText("B.Tech")).toBeInTheDocument();
+      expect(screen.getByText("CBCS")).toBeInTheDocument();
     });
 
     it("renders roman numeral for semester correctly", () => {
       render(<PaperCard paper={{ ...basePaper, semester: "4" }} />);
-      expect(screen.getByText("Sem IV")).toBeInTheDocument();
+      expect(screen.getByText("Semester 4")).toBeInTheDocument();
     });
 
     it("renders fallback text for non-integer semesters", () => {
       render(<PaperCard paper={{ ...basePaper, semester: "Elective" }} />);
-      expect(screen.getByText("Sem Elective")).toBeInTheDocument();
+      expect(screen.getByText("Elective")).toBeInTheDocument();
     });
   });
 

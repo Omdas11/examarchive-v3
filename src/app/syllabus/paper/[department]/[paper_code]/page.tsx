@@ -409,13 +409,14 @@ export default async function SyllabusPaperPage({ params }: PageProps) {
 
         <div className="mt-6 grid gap-6 lg:grid-cols-3">
           <div className="space-y-4 lg:col-span-2">
-            <nav aria-label="Units" className="flex gap-1.5 overflow-x-auto pb-1">
+            <nav aria-label="Jump to unit" className="flex flex-wrap items-center gap-1.5 pb-1">
+              {rows.length > 0 && <span className="text-sm font-semibold">Jump to unit</span>}
               {rows.map((row) => (
                 <a
                   key={row.id}
                   href={`#unit-${row.unit_number}`}
                   aria-label={`Unit ${row.unit_number}`}
-                  className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-surface-container text-xs font-bold text-on-surface"
+                  className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-surface-container text-sm font-bold text-on-surface"
                 >
                   {row.unit_number}
                 </a>
@@ -594,7 +595,7 @@ export default async function SyllabusPaperPage({ params }: PageProps) {
               )}
             </div>
             <div className="rounded-2xl border border-outline-variant/40 bg-surface p-4">
-              <h3 className="text-sm font-semibold text-on-surface">About this paper</h3>
+              <h2 className="text-sm font-semibold text-on-surface">About this paper</h2>
               <dl className="mt-2 space-y-1.5 text-xs text-on-surface-variant">
                 {[
                   ["University", first.university],

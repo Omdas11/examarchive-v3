@@ -146,7 +146,7 @@ export default function MainLayout({
 
   return (
     <div
-      className="flex h-screen bg-surface"
+      className="flex h-[calc(100dvh-2.5rem)] bg-surface"
       style={{ 
         '--right-sidebar-width': RIGHT_SIDEBAR_WIDTH,
         '--current-right-padding': showRightColumn ? rightSidebarWidth : '0px'

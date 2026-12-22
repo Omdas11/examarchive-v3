@@ -213,11 +213,8 @@ export default async function ShopPage() {
             locked behind it.
           </p>
           <div className="mt-3 flex flex-wrap gap-2">
-            <Link href="/store" className="btn-primary px-5 py-2.5 text-sm font-semibold">
-              Become a Supporter — Rs 29/month
-            </Link>
             <Link href="/maintenance-cost" className="px-5 py-2.5 text-sm font-semibold underline">
-              Support ExamArchive
+              Give once from ₹50
             </Link>
             <Link href="/notes" className="px-5 py-2.5 text-sm font-semibold underline">
               Free Notes Library

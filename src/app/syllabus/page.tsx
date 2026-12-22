@@ -10,7 +10,7 @@ import { SYLLABUS_DISABLED } from "@/lib/site-flags";
 import SyllabusUnavailable from "@/components/SyllabusUnavailable";
 
 export const metadata: Metadata = {
-  title: "Syllabus Library by Department",
+  title: "Syllabi by department",
   description:
     "Browse Assam University FYUG syllabus by department — 13 departments from Haflong Government College, 500+ papers with unit-wise syllabus content and free PDF downloads.",
   keywords: [
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: "/syllabus" },
   openGraph: {
-    title: "Syllabus Library | ExamArchive",
+    title: "Syllabi | ExamArchive",
     description:
       "Assam University FYUG syllabus by department — 13 departments, 500+ papers, unit-wise content and free PDF downloads.",
     url: "https://examarchive.dev/syllabus",
@@ -92,7 +92,7 @@ export default async function SyllabusPage() {
 
   return (
     <MainLayout
-      title="Syllabus Library"
+      title="Syllabi"
       breadcrumbs={[{ label: "Home", href: "/" }, { label: "Syllabus" }]}
       showSearch={false}
       sidebarItems={APP_SIDEBAR_ITEMS}
@@ -104,18 +104,16 @@ export default async function SyllabusPage() {
       <section className="mx-auto w-full px-4 pb-16 pt-8" style={{ maxWidth: "var(--max-w)" }}>
         <div className="rounded-3xl border border-outline-variant/40 bg-surface p-6 shadow-sm">
           <p className="text-xs font-semibold uppercase tracking-[0.16em] text-primary">
-            Syllabus Library
+            Syllabi
           </p>
           <h1 className="mt-2 text-2xl font-black text-on-surface sm:text-3xl">
-            Haflong Government College Syllabus by Department
+            Syllabi by department
           </h1>
           <p className="mt-2 max-w-3xl text-sm leading-relaxed text-on-surface-variant">
-            FYUG syllabus from Haflong Government College, organised by department. Pick a
-            department to see its papers with unit-wise syllabus content, or download the
-            official departmental syllabus PDF.
+            Choose a department and semester to see courses, units and available PDFs for Haflong Government College.
           </p>
           <p className="mt-2 text-sm text-on-surface-variant">
-            13 departments + EES + VAC · {totalPapers} papers · Assam University · FYUGP
+            13 departments + EES + VAC · {totalPapers} syllabus entries · Assam University · FYUGP
           </p>
         </div>
 
@@ -134,8 +132,8 @@ export default async function SyllabusPage() {
                 <p className="text-lg font-bold text-on-surface">{info.name}</p>
                 <p className="text-sm leading-relaxed text-on-surface-variant">{info.blurb}</p>
                 <p className="mt-auto pt-2">
-                  <span className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-bold text-white shadow-sm transition-all group-hover:opacity-90" style={{ background: "var(--color-primary)" }}>
-                    {c ? `${formatSyllabusPaperCount(c.papers, slug !== "ees" && slug !== "vac")} · ${c.units} units` : "View syllabus"} →
+                  <span className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-bold text-on-primary shadow-sm transition-all group-hover:opacity-90" style={{ background: "var(--color-primary)" }}>
+                    {c ? `${formatSyllabusPaperCount(c.papers, slug !== "ees" && slug !== "vac").replace("papers", "course slots")} · ${c.units} units` : "View syllabus"} →
                   </span>
                 </p>
               </Link>

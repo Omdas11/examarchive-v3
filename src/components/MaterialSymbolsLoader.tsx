@@ -2,8 +2,7 @@
 
 import { useEffect } from "react";
 
-const MATERIAL_SYMBOLS_URL =
-  "https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=swap";
+import { MATERIAL_SYMBOLS_URL } from "@/lib/material-symbols";
 
 /**
  * Loads the Material Symbols stylesheet (used by Stitch/Indigo dashboard

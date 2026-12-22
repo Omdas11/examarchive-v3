@@ -3,12 +3,9 @@
 import { useState } from "react";
 import type { AdminUser, UserRole, CustomRole } from "@/types";
 
-/**
- * Roles available for assignment, in descending privilege order.
- * Founders can assign any role; moderator is the highest canonical non-founder role.
- */
+// D1 has no subject scope columns. Existing scoped roles may be retained,
+// but a new unscoped specialist or subject admin must never be granted.
 const ROLES: UserRole[] = [
-  "founder",
   "moderator",
   "subject_admin",
   "verification_admin",
@@ -36,22 +33,6 @@ const CUSTOM_ROLES: string[] = [
   "ambassador",
 ];
 
-const SUBJECT_OPTIONS = [
-  "Assamese",
-  "Bengali",
-  "English",
-  "Hindi",
-  "Economics",
-  "Education",
-  "History",
-  "Political Science",
-  "Philosophy",
-  "Mathematics",
-  "Physics",
-  "Chemistry",
-  "Zoology",
-];
-
 interface RoleEditModalProps {
   user: AdminUser;
   currentAdminId: string;
@@ -73,8 +54,7 @@ export default function RoleEditModal({
   const [tertiaryRole, setTertiaryRole] = useState<CustomRole | "none">(
     user.tertiary_role ?? "none",
   );
-  const [specialistSubject, setSpecialistSubject] = useState<string>(user.specialist_subject ?? "");
-  const [subjectAdminSubject, setSubjectAdminSubject] = useState<string>(user.subject_admin_subject ?? "");
+  const [reason, setReason] = useState("");
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -86,6 +66,8 @@ export default function RoleEditModal({
       return;
     }
 
+    if (!reason.trim()) { setError("Enter a reason for the change."); return; }
+    if (!window.confirm(`Save role and badge changes for ${user.username || user.id} as ${ROLE_LABELS[role]}?`)) return;
     setSaving(true);
     setError(null);
 
@@ -96,12 +78,12 @@ export default function RoleEditModal({
         body: JSON.stringify({
           userId: user.id,
           role,
-          // Keep primary_role in sync for backward compatibility
-          primary_role: role,
+          reason: reason.trim(),
+          expectedRole: user.role,
+          expectedSecondary: user.secondary_role,
+          expectedTertiary: user.tertiary_role,
           secondary_role: secondaryRole === "none" ? null : secondaryRole,
           tertiary_role: tertiaryRole === "none" ? null : tertiaryRole,
-          specialist_subject: specialistSubject || null,
-          subject_admin_subject: subjectAdminSubject || null,
         }),
       });
 
@@ -110,15 +92,8 @@ export default function RoleEditModal({
         throw new Error(data.error ?? "Update failed");
       }
 
-      onSaved({
-        ...user,
-        role,
-        primary_role: role,
-        secondary_role: secondaryRole === "none" ? null : secondaryRole,
-        tertiary_role: tertiaryRole === "none" ? null : tertiaryRole,
-        specialist_subject: specialistSubject || null,
-        subject_admin_subject: subjectAdminSubject || null,
-      });
+      const saved = await res.json() as { user: Pick<AdminUser, "role" | "secondary_role" | "tertiary_role"> };
+      onSaved({ ...user, ...saved.user, primary_role: saved.user.role });
     } catch (err) {
       setError(err instanceof Error ? err.message : "Update failed");
     } finally {
@@ -134,7 +109,7 @@ export default function RoleEditModal({
       }}
     >
       <div
-        className="w-full max-w-md rounded-lg p-6 shadow-xl mx-4"
+        className="max-h-[90dvh] overflow-auto w-full max-w-md rounded-lg p-6 shadow-xl mx-4"
         style={{
           background: "var(--color-surface)",
           border: "1px solid var(--color-border)",
@@ -185,12 +160,12 @@ export default function RoleEditModal({
           <div>
             <label className="block text-xs font-medium mb-1">Role</label>
             <select
-              className="input-field"
+              aria-label="Role" className="input-field"
               value={role}
               onChange={(e) => setRole(e.target.value as UserRole)}
               disabled={isSelf}
             >
-              {ROLES.map((r) => (
+              {ROLES.filter(r => r === user.role || !["specialist", "subject_admin"].includes(r)).map((r) => (
                 <option key={r} value={r}>
                   {ROLE_LABELS[r] ?? r}
                 </option>
@@ -208,7 +183,7 @@ export default function RoleEditModal({
               Community Badge (Secondary)
             </label>
             <select
-              className="input-field"
+              aria-label="Secondary badge" className="input-field"
               value={secondaryRole ?? "none"}
               onChange={(e) =>
                 setSecondaryRole(e.target.value as CustomRole | "none")
@@ -227,7 +202,7 @@ export default function RoleEditModal({
               Community Badge (Tertiary)
             </label>
             <select
-              className="input-field"
+              aria-label="Tertiary badge" className="input-field"
               value={tertiaryRole ?? "none"}
               onChange={(e) =>
                 setTertiaryRole(e.target.value as CustomRole | "none")
@@ -241,38 +216,11 @@ export default function RoleEditModal({
             </select>
           </div>
 
-          <div>
-            <label className="block text-xs font-medium mb-1">Specialist Subject</label>
-            <select
-              className="input-field"
-              value={specialistSubject}
-              onChange={(e) => setSpecialistSubject(e.target.value)}
-            >
-              <option value="">None</option>
-              {SUBJECT_OPTIONS.map((subject) => (
-                <option key={subject} value={subject}>
-                  {subject}
-                </option>
-              ))}
-            </select>
-          </div>
-
-          <div>
-            <label className="block text-xs font-medium mb-1">Subject Admin Subject</label>
-            <select
-              className="input-field"
-              value={subjectAdminSubject}
-              onChange={(e) => setSubjectAdminSubject(e.target.value)}
-            >
-              <option value="">None</option>
-              {SUBJECT_OPTIONS.map((subject) => (
-                <option key={subject} value={subject}>
-                  {subject}
-                </option>
-              ))}
-            </select>
-          </div>
-
+          <label className="block text-sm">
+            Reason for change
+            <input className="input-field" required maxLength={240} value={reason}
+              onChange={e => setReason(e.target.value)} />
+          </label>
         </div>
 
         <div className="mt-6 flex gap-2 justify-end">

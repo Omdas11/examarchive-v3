@@ -93,7 +93,7 @@ export default async function SupportPage() {
       <div className="card mt-8 p-6">
         <h2 className="text-lg font-semibold">Admin Application</h2>
         <p className="mt-2 text-sm" style={{ color: "var(--color-text-muted)" }}>
-          Interested in becoming an admin or moderator? Fill out the form below and we&apos;ll review your application.
+          Openings for moderators will be announced here.
         </p>
         <div className="mt-4 rounded-md p-8 text-center text-sm" style={{ background: "var(--color-accent-soft)", color: "var(--color-text-muted)" }}>
           Admin applications are currently closed.

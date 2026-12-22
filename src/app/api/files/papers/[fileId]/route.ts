@@ -1,12 +1,28 @@
 import { type NextRequest, NextResponse } from "next/server";
-import { getServerUser } from "@/lib/auth-cf";
+import { getCloudflareContext } from "@opennextjs/cloudflare";
+import { CF_SESSION_COOKIE, getServerUser } from "@/lib/auth-cf";
 import { isModerator } from "@/lib/roles";
 import { isValidSignedPdfDownloadToken } from "@/lib/pdf-download-link";
 import { verifyTurnstileDownloadToken } from "@/lib/turnstile";
-import { getPaperByFileId, getPapersBucket } from "@/lib/d1";
+import { getD1, type PaperFileRef, getPaperByFileId, getPapersBucket } from "@/lib/d1";
 import { isAllowedChatbot, isBot } from "@/lib/bot-check";
 
 export const dynamic = "force-dynamic";
+
+// Only a validated session identifies the reader. Do not attribute a PDF to
+// the issuer of a shared URL, record access tokens, or delay the response.
+async function recordResponse(paper: PaperFileRef, download: boolean) {
+  const user = await getServerUser();
+  if (!user) return;
+  const db = await getD1();
+  const now = Date.now();
+  const action = download ? "download" : "view";
+  const id = JSON.stringify([user.id, action, paper.paperId, Math.floor(now / 60000)]);
+  await db.prepare(`INSERT OR IGNORE INTO user_activity
+    (id,user_id,action,scope,title,href,paper_ref,created_at)
+    VALUES (?,?,?,'paper',?,?,?,?)`).bind(id, user.id, action, paper.paperName || paper.courseCode,
+      "/paper/" + encodeURIComponent(paper.paperId), paper.paperId, now).run();
+}
 
 /**
  * Friendly page for the allowed chatbots (Google, Gemini, Claude, ChatGPT)
@@ -180,12 +196,14 @@ export async function GET(
         ? `attachment; filename="${fileName}"; filename*=UTF-8''${encodedFileName}`
         : "inline",
     };
-    if (object.body) {
-      return new NextResponse(object.body, { headers });
+    const response = new NextResponse(object.body ?? await object.arrayBuffer(), { headers });
+    if (request.cookies.has(CF_SESSION_COOKIE) && !request.headers.has("range")) {
+      try {
+        const { ctx } = await getCloudflareContext({ async: true });
+        ctx.waitUntil(recordResponse(paper, shouldDownload).catch(() => undefined));
+      } catch { /* Activity history is optional. */ }
     }
-    // Fallback (should not happen for R2 objects): buffer and send.
-    const pdfBytes = await object.arrayBuffer();
-    return new NextResponse(pdfBytes, { headers });
+    return response;
   } catch (err: unknown) {
     console.error("[api/files/papers] Error fetching paper from R2:", err);
     return new NextResponse("Failed to fetch paper", { status: 500 });

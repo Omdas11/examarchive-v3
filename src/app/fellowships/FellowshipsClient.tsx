@@ -20,7 +20,7 @@ type Status = "open" | "closed" | "check";
 
 function getStatus(f: Fellowship, today: string): { status: Status; daysLeft: number | null } {
   if (!f.deadline) return { status: "check", daysLeft: null };
-  const daysLeft = Math.ceil(
+  const daysLeft = Math.floor(
     (new Date(`${f.deadline}T23:59:59+05:30`).getTime() - new Date(`${today}T00:00:00+05:30`).getTime()) /
       86400000,
   );
@@ -156,7 +156,7 @@ function GroupHeading({ children }: { children: string }) {
 
 export default function FellowshipsClient() {
   const [filter, setFilter] = useState<Filter>("all");
-  const today = useMemo(() => new Date().toISOString().slice(0, 10), []);
+  const today = useMemo(() => new Date(Date.now() + 19800000).toISOString().slice(0, 10), []);
   const openCount = useMemo(
     () => FELLOWSHIPS.filter((f) => getStatus(f, today).status === "open").length,
     [today],
@@ -204,7 +204,7 @@ export default function FellowshipsClient() {
           <span className="material-symbols-outlined text-base" aria-hidden="true">
             check_circle
           </span>
-          {openCount} open now
+          {openCount ? `${openCount} open now` : "No open calls listed today"}
         </span>
       </div>
 
@@ -233,9 +233,7 @@ export default function FellowshipsClient() {
             className="mt-3 rounded-lg border p-3 text-xs leading-relaxed"
             style={{ borderColor: "var(--color-border)", background: "var(--color-surface)" }}
           >
-            IITs run separate PhD calls per institute — most January 2027
-            rounds closed in Oct–Nov 2026. IIT Guwahati&apos;s open round
-            (till 6 Dec 2026) is for international students only.{" "}
+            Each IIT publishes its own PhD calls. Check the official site for the next application window and eligibility.{" "}
             <a
               href="https://www.iitg.ac.in/admission-fr"
               target="_blank"
@@ -258,7 +256,7 @@ export default function FellowshipsClient() {
         <>
           <GroupHeading>Scholarships</GroupHeading>
           <p className="mt-1 text-sm leading-relaxed" style={{ color: "var(--color-text-muted)" }}>
-            For undergraduate students — including two that are open right now.
+            Check application dates on each scholarship’s official site.
             Ishan Uday is only for students from the North East.
           </p>
           <div className="mt-3 flex flex-col gap-3">

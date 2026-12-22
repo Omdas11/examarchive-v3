@@ -213,14 +213,14 @@ export default async function SyllabusDepartmentPage({
       <section className="mx-auto w-full px-4 pb-16 pt-8" style={{ maxWidth: "var(--max-w)" }}>
         <div className="rounded-3xl border border-outline-variant/40 bg-surface p-6 shadow-sm">
           <p className="text-xs font-semibold uppercase tracking-[0.16em] text-primary">
-            Syllabus Library
+            Syllabi
           </p>
           <h1 className="mt-2 text-2xl font-black text-on-surface sm:text-3xl">
             Assam University {info.name} Syllabus
           </h1>
           <p className="mt-2 max-w-3xl text-sm leading-relaxed text-on-surface-variant">{info.blurb}</p>
           <p className="mt-2 text-sm text-on-surface-variant">
-            {formatSyllabusPaperCount(heldPapers, !isEes)} · {totalUnits} units · Haflong Government College · FYUGP
+            {formatSyllabusPaperCount(heldPapers, !isEes).replace("papers", "course slots")} · {totalUnits} units · Haflong Government College · FYUGP
           </p>
           <div className="mt-5 flex flex-wrap gap-2">
             <Link
@@ -272,7 +272,10 @@ export default async function SyllabusDepartmentPage({
         )}
 
         <section aria-label={`${info.name} syllabus papers`} className="mt-8">
-          <h2 className="text-xl font-bold text-on-surface">Papers by semester ({heldPapers})</h2>
+          <h2 className="text-xl font-bold text-on-surface">Courses by semester</h2>
+          {papers.length > heldPapers && (
+            <p className="mt-2 text-sm">Alternative courses are listed separately. They share a course slot in the total above.</p>
+          )}
           {papers.length > 0 ? (
             <>
               <nav aria-label="Semesters" className="mt-3 flex flex-wrap gap-2">
@@ -291,7 +294,7 @@ export default async function SyllabusDepartmentPage({
                   <h3 className="text-lg font-bold text-on-surface">
                     {sem === 0 ? "Other papers" : `Semester ${sem}`}{" "}
                     <span className="text-sm font-semibold text-on-surface-variant">
-                      ({bySemester.get(sem)!.length} papers)
+                      ({bySemester.get(sem)!.length} courses)
                     </span>
                   </h3>
                   <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
