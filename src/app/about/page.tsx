@@ -1,3 +1,4 @@
+import { getHomepageStatsD1 } from "@/lib/d1";
 import type { Metadata } from "next";
 import { getServerUser } from "@/lib/auth-cf";
 import MainLayout from "@/components/layout/MainLayout";
@@ -191,17 +192,14 @@ const ROLE_ASSIGNMENT_RULES = [
   "Community designations (Supporter, Mentor, Archivist, Ambassador) are assigned from activity patterns and quality signals.",
 ];
 
-/** Platform stats, hardcoded — verified live 2026-12-12, slot-based syllabus count. No DB reads for stats; the page costs at most 1 auth read (logged-in users only) via getServerUser(). */
-const STATS = { papers: 661, syllabi: 513, users: 3 };
-
 export default async function AboutPage() {
-  const user = await getServerUser();
+  const [user, totals] = await Promise.all([getServerUser(), getHomepageStatsD1()]);
   const userName = user ? (user.name || user.username || "Scholar") : "";
   const userInitials = userName ? userName.slice(0, 2).toUpperCase() : "";
   const stats = [
-    { label: "Published Papers", value: `${STATS.papers}+` },
-    { label: "Contributors", value: `${STATS.users}+` },
-    { label: "Syllabi Available", value: `${STATS.syllabi}+` },
+    { label: "Published Papers", value: totals.papersTotal },
+    { label: "Registered accounts", value: totals.usersTotal },
+    { label: "Syllabi Available", value: totals.syllabusTotal },
     { label: "Free & Open", value: "100%" },
   ];
 
@@ -223,14 +221,14 @@ export default async function AboutPage() {
         <p>
           ExamArchive is a community-driven platform that curates and organizes past exam question
           papers, syllabi, and academic resources for students. Papers are added by the
-          ExamArchive team — students no longer upload papers directly.
+          ExamArchive team after review. Students can submit a PDF through the submission form.
         </p>
         <p>
           Our goal is to make exam preparation easier by providing free and open access to question
           papers from various universities, programmes, and streams.
         </p>
         <p>
-            Papers, syllabi and notes are free for everyone; progression is documented with activity-based XP.
+            Read papers, syllabi and notes for free. Sign in to earn XP for reviewing content.
         </p>
       </div>
 

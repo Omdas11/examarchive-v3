@@ -1,60 +1,40 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { searchPapers, searchSyllabus } from "@/lib/d1";
-import { syllabusDeptSlugForPaperCode } from "@/lib/syllabus-departments";
+import { findNotes } from "@/lib/study-search";
+import { syllabusDeptSlugForPaperCode, syllabusDeptForSubjectValue } from "@/lib/syllabus-departments";
+import { SYLLABUS_DISABLED } from "@/lib/site-flags";
 
-/**
- * Search suggestions for the header search box.
- * Cloudflare migration (Phase 6): reads from D1 via `src/lib/d1.ts`
- * instead of Appwrite. Papers match on course code, paper name, or
- * department (indexed LIKE, capped at 5); syllabi come from the `syllabus`
- * table, which is empty in the current data, so that half normally
- * returns nothing — same as before the port.
- */
 export async function GET(request: NextRequest) {
-  const q = request.nextUrl.searchParams.get("q")?.trim();
-  if (!q) {
-    return NextResponse.json({ error: "Missing query" }, { status: 400 });
-  }
+  const q = request.nextUrl.searchParams.get("q")?.trim().slice(0, 120);
+  if (!q) return NextResponse.json({ error: "Missing query" }, { status: 400 });
+  const related = request.nextUrl.searchParams.get("related") === "1";
+  // Fail independently so static notes remain available during a D1 outage.
+  const [papers, syllabi] = await Promise.all([
+    related ? [] : searchPapers(q, 5).catch(() => []),
+    SYLLABUS_DISABLED ? [] : searchSyllabus(q, 4).catch(() => []),
+  ]);
 
-  try {
-    const [papers, syllabi] = await Promise.all([
-      searchPapers(q, 5),
-      searchSyllabus(q, 5),
-    ]);
-
-    const suggestions = [
-      ...papers.map((paper) => ({
-        type: "paper" as const,
-        label: paper.course_name ?? paper.title ?? "Paper",
-        sublabel: `${paper.course_code ?? "Paper code"}${paper.year ? ` · ${paper.year}` : ""}`,
-        href: `/paper/${paper.id}`,
-      })),
-      ...syllabi.map((doc) => ({
-        type: "syllabus" as const,
-        label: doc.subject ?? doc.course_code ?? "Syllabus",
-        sublabel: doc.course_code
-          ? `${doc.course_code}${doc.semester ? ` · Sem ${doc.semester}` : ""}`
-          : doc.university ?? "",
-        href: doc.course_code
-          ? (() => {
-              const slug = syllabusDeptSlugForPaperCode(doc.course_code as string);
-              return slug
-                ? `/syllabus/paper/${slug}/${encodeURIComponent(doc.course_code as string)}`
-                : `/syllabus/paper/${encodeURIComponent(doc.course_code as string)}`;
-            })()
-          : "/syllabus",
-      })),
-      {
-        type: "browse" as const,
-        label: `Search papers for "${q}"`,
-        sublabel: "Browse all papers",
-        href: `/browse?${new URLSearchParams({ search: q }).toString()}`,
-      },
-    ];
-
-    return NextResponse.json({ suggestions });
-  } catch (err: unknown) {
-    const message = err instanceof Error ? err.message : String(err);
-    return NextResponse.json({ error: message }, { status: 500 });
-  }
+  const suggestions = [
+    ...syllabi.map(doc => {
+      const code = doc.course_code;
+      const slug = syllabusDeptSlugForPaperCode(code) ?? syllabusDeptForSubjectValue(doc.subject)?.slug;
+      return {
+        type: "syllabus",
+        label: doc.paper_name || doc.subject || code,
+        sublabel: `Syllabus · ${code}`,
+        href: `/syllabus/paper/${slug ? slug + "/" : ""}${encodeURIComponent(code)}`,
+      };
+    }),
+    ...findNotes(q),
+    ...papers.map(p => ({
+      type: "paper", label: p.course_name || p.title || "Paper",
+      sublabel: [p.course_code, p.year].filter(Boolean).join(" · "),
+      href: `/paper/${p.id}`,
+    })),
+  ];
+  if (!related) suggestions.push({
+    type: "browse", label: `Search papers for “${q}”`, sublabel: "Browse all papers",
+    href: `/browse?${new URLSearchParams({q})}`,
+  });
+  return NextResponse.json({ suggestions });
 }

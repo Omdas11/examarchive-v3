@@ -51,7 +51,7 @@ export default async function NotesPaperPage({
       title={`${paper.code} Notes`}
       breadcrumbs={[
         { label: "Home", href: "/" },
-        { label: "7th Semester Notes", href: "/notes" },
+        { label: "7th Semester Notes", href: "/notes#semester-7" },
         { label: `${paper.code} — ${paper.name}` },
       ]}
       showSearch={false}
@@ -109,6 +109,32 @@ export default async function NotesPaperPage({
                 </span>
               </div>
 
+              <div className="mt-5 flex flex-wrap gap-3">
+                <a
+                  aria-label={`Read PDF for ${unit.label} — ${unit.title}`}
+                  href={unit.pdf}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-bold text-on-primary gradient-primary transition-all hover:shadow-floating active:scale-95"
+                >
+                  <span className="material-symbols-outlined text-base" aria-hidden="true">
+                    open_in_new
+                  </span>
+                  Read PDF
+                </a>
+                <a
+                  href={unit.pdf}
+                  aria-label={`Download ${unit.label} — ${unit.title}`}
+                  download
+                  className="inline-flex items-center gap-2 rounded-full border px-5 py-2.5 text-sm font-bold transition-all hover:shadow-floating active:scale-95"
+                  style={{ borderColor: "var(--color-primary)", color: "var(--color-primary)" }}
+                >
+                  <span className="material-symbols-outlined text-base" aria-hidden="true">
+                    download
+                  </span>
+                  Download
+                </a>
+              </div>
               <h3 className="mt-4 text-xs font-black uppercase tracking-widest text-on-surface-variant">
                 Top 2 high-mark topics
               </h3>
@@ -155,37 +181,13 @@ export default async function NotesPaperPage({
                 </>
               )}
 
-              <div className="mt-5 flex flex-wrap gap-3">
-                <Link
-                  href={unit.pdf}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-bold text-on-primary gradient-primary transition-all hover:shadow-floating active:scale-95"
-                >
-                  <span className="material-symbols-outlined text-base" aria-hidden="true">
-                    open_in_new
-                  </span>
-                  Read PDF
-                </Link>
-                <a
-                  href={unit.pdf}
-                  download
-                  className="inline-flex items-center gap-2 rounded-full border px-5 py-2.5 text-sm font-bold transition-all hover:shadow-floating active:scale-95"
-                  style={{ borderColor: "var(--color-primary)", color: "var(--color-primary)" }}
-                >
-                  <span className="material-symbols-outlined text-base" aria-hidden="true">
-                    download
-                  </span>
-                  Download
-                </a>
-              </div>
             </article>
           ))}
         </div>
 
         <p className="mt-8 text-sm">
           <Link
-            href="/notes"
+            href="/notes#semester-7"
             className="font-bold underline"
             style={{ color: "var(--color-primary)" }}
           >

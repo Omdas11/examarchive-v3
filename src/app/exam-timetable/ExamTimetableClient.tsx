@@ -153,7 +153,7 @@ export default function ExamTimetableClient({
           </div>
           {status === "have" ? (
             <span className="inline-flex items-center rounded-full bg-emerald-100 px-2 py-0.5 text-[11px] font-bold text-emerald-800">
-              Have paper
+              Past paper available
             </span>
           ) : status === "missing" ? (
             <span className="inline-flex items-center rounded-full bg-red-100 px-2 py-0.5 text-[11px] font-bold text-red-800">
@@ -233,7 +233,7 @@ export default function ExamTimetableClient({
                       </span>
                     ) : year === 2026 ? (
                       <span style={{ color: "var(--color-text-muted)" }}>
-                        after exam
+                        pending
                       </span>
                     ) : (
                       <span style={{ color: "var(--color-text-muted)" }}>
@@ -330,7 +330,7 @@ export default function ExamTimetableClient({
           </span>
           <span style={{ color: "var(--color-text-muted)" }}>
             {summary.missingByCode} missing by code · {summary.labelOnly}{" "}
-            label-only
+            without confirmed codes
           </span>
         </div>
         <div
@@ -384,7 +384,7 @@ export default function ExamTimetableClient({
                   borderColor: selected ? "#047857" : "var(--color-border)",
                   background: selected ? "#047857" : "#fff",
                   color: selected ? "#fff" : "inherit",
-                  opacity: past && !selected ? 0.6 : 1,
+                  fontStyle: past && !selected ? "italic" : "normal",
                 }}
               >
                 <span className="block font-bold">
@@ -427,7 +427,7 @@ export default function ExamTimetableClient({
                   color: filter === f ? "#fff" : "inherit",
                 }}
               >
-                {f === "all" ? "All" : f === "have" ? "Have paper" : "Missing"}
+                {f === "all" ? "All" : f === "have" ? "Past paper available" : "Missing"}
               </a>
             ))}
           </div>

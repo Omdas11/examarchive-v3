@@ -55,10 +55,7 @@ export default function CookieConsent() {
     >
       <p className="text-sm font-bold text-on-surface">We use cookies</p>
       <p className="mt-2 text-sm leading-relaxed text-on-surface-variant">
-        ExamArchive uses essential cookies to keep you signed in. With your
-        permission, we also use Google Analytics to understand which papers
-        students use. Rejecting analytics leaves all study features available.
-        See our{" "}
+        We use essential cookies for sign-in. May we use Google Analytics to improve the archive?{" "}
         <a href="/privacy" className="font-bold underline">
           Privacy Policy
         </a>
@@ -68,16 +65,16 @@ export default function CookieConsent() {
         <button
           type="button"
           onClick={() => choose("accepted")}
-          className="rounded-full bg-primary px-6 py-2.5 text-sm font-bold text-white"
+          className="rounded-full bg-primary px-3 py-2.5 text-sm font-bold text-on-primary"
         >
-          Accept all
+          Allow analytics
         </button>
         <button
           type="button"
           onClick={() => choose("rejected")}
-          className="rounded-full border border-outline-variant/30 px-6 py-2.5 text-sm font-bold"
+          className="rounded-full border border-outline-variant/30 px-3 py-2.5 text-sm font-bold"
         >
-          Reject
+          Reject analytics
         </button>
       </div>
     </div>

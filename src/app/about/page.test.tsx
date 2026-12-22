@@ -12,7 +12,7 @@ jest.mock("next/link", () => {
   };
 });
 
-jest.mock("@/lib/auth", () => ({
+jest.mock("@/lib/auth-cf", () => ({
   getServerUser: jest.fn().mockResolvedValue(null),
 }));
 
@@ -26,31 +26,17 @@ jest.mock("@/components/layout/MainLayout", () => {
   };
 });
 
-jest.mock("@/lib/appwrite", () => ({
-  adminDatabases: jest.fn().mockReturnValue({
-    listDocuments: jest.fn().mockResolvedValue({ total: 0 }),
+jest.mock("@/lib/d1", () => ({
+  getHomepageStatsD1: jest.fn().mockResolvedValue({
+    papersTotal: 712, syllabusTotal: 518, usersTotal: 126,
   }),
-  DATABASE_ID: "db",
-  COLLECTION: {
-    papers: "papers",
-    syllabus: "syllabus",
-    users: "users",
-  },
-  Query: {
-    equal: jest.fn(),
-    limit: jest.fn(),
-  },
 }));
 
-describe("About page progression content", () => {
-  it("shows credit system and policy sections", async () => {
-    const jsx = await AboutPage();
-    render(jsx);
-
-    expect(screen.getByText("Credits System")).toBeInTheDocument();
-    expect(screen.getByText("How to Get Credits")).toBeInTheDocument();
-    expect(screen.getByText("Credit Policy")).toBeInTheDocument();
-    expect(screen.getByText("AI PDF Generation")).toBeInTheDocument();
-    expect(screen.getByText("Cosmetics & Role Assignment")).toBeInTheDocument();
-  });
+it("uses shared archive counts and explains current progression", async () => {
+  render(await AboutPage());
+  expect(screen.getByText("712")).toBeInTheDocument();
+  expect(screen.getByText("518")).toBeInTheDocument();
+  expect(screen.getByText("Registered accounts").parentElement).toHaveTextContent("126");
+  expect(screen.getByText("XP & Progression")).toBeInTheDocument();
+  expect(screen.getByText("Community Roles")).toBeInTheDocument();
 });

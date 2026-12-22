@@ -2,9 +2,8 @@
 
 import Link from "next/link";
 import type { Paper } from "@/types";
-import { toRoman } from "@/lib/utils";
 import { makeAccentGradient } from "@/lib/gradients";
-import { getProgramme } from "@/lib/programme";
+import { getProgramme, semesterLabel } from "@/lib/programme";
 import CaptchaDownloadButton from "@/components/CaptchaDownloadButton";
 
 interface PaperCardProps {
@@ -66,8 +65,7 @@ function resolveDownloadUrl(paper: Paper): string {
 
 export default function PaperCard({ paper }: PaperCardProps) {
   const accent = subjectColor(paper.department);
-  const semNum = paper.semester ? parseInt(paper.semester, 10) : NaN;
-  const semRoman = !isNaN(semNum) && semNum >= 1 ? toRoman(semNum) : paper.semester;
+  const semester = semesterLabel(paper.semester);
   const typeColors = paper.paper_type ? PAPER_TYPE_COLORS[paper.paper_type] : undefined;
 
   const uploaderDisplay = paper.uploaded_by_username ? `@${paper.uploaded_by_username}` : null;
@@ -172,12 +170,12 @@ export default function PaperCard({ paper }: PaperCardProps) {
               {paper.department}
             </span>
           )}
-          {semRoman && (
+          {semester && (
             <span
               className="inline-flex items-center gap-1 rounded-full px-2.5 py-1"
               style={{ background: "var(--color-border)", color: "var(--color-text-muted)" }}
             >
-              Sem {semRoman}
+              {semester}
             </span>
           )}
           {paper.institute && (
@@ -275,7 +273,7 @@ export default function PaperCard({ paper }: PaperCardProps) {
               </CaptchaDownloadButton>
             )}
 
-            {/* Open PDF button — a real link to the paper page (the whole
+            {/* Paper details button — a real link to the paper page (the whole
                 card is also a link, but a visible affordance must be one). */}
             <a
               href={`/paper/${paper.id}`}
@@ -285,7 +283,7 @@ export default function PaperCard({ paper }: PaperCardProps) {
                 color: "var(--brand-emerald-dark)",
               }}
             >
-              Open PDF
+              Paper details
               <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <path d="M5 12h14M12 5l7 7-7 7" />
               </svg>

@@ -9,8 +9,7 @@ import {
   getPaperCountsD1,
 } from "@/lib/d1";
 import type { Paper } from "@/types";
-import { toRoman } from "@/lib/utils";
-import { getProgramme } from "@/lib/programme";
+import { getProgramme, semesterLabel } from "@/lib/programme";
 import { buildPaperJsonLd, serializeJsonLd } from "@/lib/json-ld";
 import { findByPaperCode, type SyllabusRegistryEntry, type SyllabusUnit } from "@/data/syllabus-registry";
 import { getPaperStudyData } from "@/lib/related-questions";
@@ -115,7 +114,7 @@ export default async function PaperPage({ params }: PaperPageProps) {
     );
   }
 
-  const semRoman = paper.semester ? toRoman(parseInt(paper.semester, 10)) : paper.semester;
+  const semester = semesterLabel(paper.semester);
   const paperJsonLd = buildPaperJsonLd(paper);
 
   // View counting is DISABLED on the Cloudflare branch: the migration
@@ -155,7 +154,7 @@ export default async function PaperPage({ params }: PaperPageProps) {
     paper.institute,
     getProgramme(paper),
     paper.department,
-    semRoman ? `Sem ${semRoman}` : null,
+    semester || null,
     paper.year && String(paper.year),
     paper.exam_type,
   ].filter(Boolean) as string[];
@@ -170,6 +169,10 @@ export default async function PaperPage({ params }: PaperPageProps) {
     : undefined;
   const books = readingList(syllabusEntry?.reference_books);
   const department = syllabusDeptForSubjectValue(paper.department ?? "");
+  const syllabusSlug = syllabusEntry && syllabusDeptSlugForPaperCode(syllabusEntry.paper_code);
+  const syllabusUrl = syllabusEntry
+    ? `/syllabus/paper/${syllabusSlug ? syllabusSlug + "/" : ""}${encodeURIComponent(syllabusEntry.paper_code)}`
+    : "/syllabus";
   const guide = guideForDepartment(department?.name ?? syllabusEntry?.subject ?? paper.department ?? "");
 
   return (
@@ -283,16 +286,33 @@ export default async function PaperPage({ params }: PaperPageProps) {
             </Link>
           </div>
 
-          <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-stretch">
+          <div className="mt-5 grid gap-3 sm:grid-cols-2">
+            <CaptchaDownloadButton fileId={paper.file_id} fileUrl={paper.file_url} mode="view"
+              title="View PDF in browser" className="btn-primary flex min-h-12 items-center justify-center">
+              View PDF
+            </CaptchaDownloadButton>
             <CaptchaDownloadButton
               fileId={paper.file_id}
               fileUrl={paper.file_url}
               className="btn-primary py-5 rounded-[var(--radius-sm)] shadow-lg hover:shadow-floating transition-all active:scale-95 flex flex-1 items-center justify-center gap-3 text-base font-black"
             >
               <span className="material-symbols-outlined font-black">picture_as_pdf</span>
-              Download Paper PDF
+              Download PDF
             </CaptchaDownloadButton>
+          </div>
+          {syllabusEntry && (
+              <Link
+                href={syllabusUrl}
+                className="btn py-2.5 rounded-[var(--radius-sm)] w-full text-sm font-black  border-2 border-primary/10 hover:bg-primary-fixed hover:text-primary transition-all flex items-center justify-center gap-2"
+                style={{ color: "var(--color-primary)" }}
+              >
+                Open syllabus
+                <span className="material-symbols-outlined font-black text-base">arrow_forward</span>
+              </Link>
+          )}
+          <div className="mt-4 flex justify-center">
             <PaperShareButtons
+              isLoggedIn={!!user}
               paperId={paper.id}
               title={paper.title}
               courseCode={paper.course_code}
@@ -477,16 +497,11 @@ export default async function PaperPage({ params }: PaperPageProps) {
 
               {/* Link to full syllabus detail */}
               <Link
-                href={(() => {
-                  const slug = syllabusDeptSlugForPaperCode(syllabusEntry.paper_code);
-                  return slug
-                    ? `/syllabus/paper/${slug}/${encodeURIComponent(syllabusEntry.paper_code)}`
-                    : `/syllabus/paper/${encodeURIComponent(syllabusEntry.paper_code)}`;
-                })()}
+                href={syllabusUrl}
                 className="btn py-3.5 rounded-[var(--radius-sm)] w-full text-sm font-black uppercase tracking-widest border-2 border-primary/10 hover:bg-primary-fixed hover:text-primary transition-all flex items-center justify-center gap-2"
                 style={{ color: "var(--color-primary)" }}
               >
-                Full Syllabus Registry
+                Open syllabus
                 <span className="material-symbols-outlined font-black text-base">arrow_forward</span>
               </Link>
             </div>

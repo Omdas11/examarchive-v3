@@ -203,7 +203,7 @@ export default async function DepartmentPage({ params }: { params: Promise<{ dep
     // re-reading the department from Appwrite on every visit.
     const allPapers = await getAllApprovedPapers();
     papers.push(
-      ...allPapers.filter((p) => p.department === info.name),
+      ...allPapers.filter((p) => p.department?.trim().toLowerCase() === info.name.toLowerCase()),
     );
     papers.sort((a, b) => b.year - a.year);
   } catch {

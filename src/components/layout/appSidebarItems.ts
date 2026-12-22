@@ -86,7 +86,7 @@ export const APP_SIDEBAR_ITEMS: AppSidebarItem[] = [
     href: "/submit-paper",
   },
   {
-    label: "Syllabus Library",
+    label: "Syllabi",
     icon: "menu_book",
     href: "/syllabus",
   },
@@ -96,7 +96,7 @@ export const APP_SIDEBAR_ITEMS: AppSidebarItem[] = [
     href: "/notes",
   },
   {
-    label: "Syllabus Vault",
+    label: "External syllabus archive",
     icon: "import_contacts",
     href: "https://syllabus.examarchive.dev",
   },
@@ -122,12 +122,12 @@ export const APP_SIDEBAR_ITEMS: AppSidebarItem[] = [
     href: "/about",
   },
   {
-    label: "Support",
+    label: "Get help",
     icon: "help",
     href: "/support",
   },
   {
-    label: "Maintenance Costs",
+    label: "Support ExamArchive",
     icon: "volunteer_activism",
     href: "/maintenance-cost",
   },

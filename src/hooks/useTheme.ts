@@ -12,13 +12,18 @@ export function useTheme() {
 
   useEffect(() => {
     if (typeof window === "undefined") return;
-    const saved = localStorage.getItem("theme");
+    let saved: string | null = null;
+    try {
+      saved = window.localStorage.getItem("theme");
+    } catch {
+      // Storage may be disabled. The page and OS preferences still work.
+    }
     if (saved === "dark" || saved === "light") {
       setIsDark(saved === "dark");
       document.documentElement.setAttribute("data-theme", saved);
     } else {
       const current = document.documentElement.getAttribute("data-theme");
-      const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+      const prefersDark = window.matchMedia?.("(prefers-color-scheme: dark)")?.matches ?? false;
       const dark = current === "dark" || (!current && prefersDark);
       setIsDark(dark);
       if (!current) document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
@@ -31,7 +36,11 @@ export function useTheme() {
       const next = !prev;
       const theme = next ? "dark" : "light";
       document.documentElement.setAttribute("data-theme", theme);
-      localStorage.setItem("theme", theme);
+      try {
+        window.localStorage.setItem("theme", theme);
+      } catch {
+        // Keep the selection for this page when persistence is blocked.
+      }
       return next;
     });
   }, []);

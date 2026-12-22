@@ -60,7 +60,10 @@ export default async function BrowsePage({ searchParams }: BrowsePageProps) {
     papers = await getAllApprovedPapers();
   } catch (err) {
     console.error("[browse] Failed to fetch approved papers:", err);
-    // collection may not exist yet or index is missing
+    return <main className="mx-auto max-w-lg p-8" role="alert">
+      <h1>Browse question papers</h1>
+      <p>We couldn’t load the papers. <a href="/browse" className="underline">Try again</a></p>
+    </main>;
   }
 
   // Compute distinct years, streams, paper types, universities, and semesters from the fetched papers
@@ -97,6 +100,8 @@ export default async function BrowsePage({ searchParams }: BrowsePageProps) {
   const defaultUniversity =
     availableUniversities.find((u) => u.toLowerCase().includes("haflong")) ?? null;
 
+  const university = availableUniversities.find(u => u === sp.university) ?? defaultUniversity;
+
   // Normalize semester URL param: "4" → "4th" to match stored values
   let normalizedSemester: string | null = null;
   if (semester) {
@@ -121,14 +126,14 @@ export default async function BrowsePage({ searchParams }: BrowsePageProps) {
     year: year ? parseInt(year, 10) : null,
     semester: normalizedSemester,
     programme: programme ?? "ALL",
-    university: sp.university ?? defaultUniversity,
+    university,
     coursePrefs: null,
   });
 
   return (
     <MainLayout
       title="Browse Papers"
-      breadcrumbs={[{ label: "Dashboard", href: "/dashboard" }, { label: "Browse" }]}
+      breadcrumbs={[{ label: "Home", href: "/" }, { label: "Browse" }]}
       showSearch={false}
       sidebarItems={APP_SIDEBAR_ITEMS}
       userRole={user?.role ?? "guest"}
@@ -136,17 +141,18 @@ export default async function BrowsePage({ searchParams }: BrowsePageProps) {
       userName={userName}
       userInitials={userInitials}
     >
-      <section className="mx-auto px-6 py-6" style={{ maxWidth: "var(--max-w)" }}>
-        <div className="rounded-[var(--radius-sm)] bg-surface px-6 py-5 shadow-lift border border-outline-variant/10 relative overflow-hidden">
+      <section className="mx-auto w-full px-3 py-4 sm:px-6" style={{ maxWidth: "var(--max-w)" }}>
+        <div className="rounded-[var(--radius-sm)] bg-surface px-4 py-3 shadow-lift border border-outline-variant/10 relative overflow-hidden">
           <div className="absolute top-0 right-0 w-32 h-32 bg-primary opacity-5 rounded-full -mr-10 -mt-10 blur-2xl" />
-          <h1 className="text-2xl font-black text-on-surface tracking-tight">Browse Archive</h1>
-          <p className="mt-1.5 max-w-2xl text-sm font-medium text-on-surface-variant/80">
-            Search past papers by course, semester or year. View and download PDFs for free without signing in. A security check may appear.
+          <h1 className="text-2xl font-black text-on-surface tracking-tight">Browse question papers</h1>
+          <p className="mt-1.5 max-w-2xl text-sm font-medium text-on-surface-variant">
+            Free PDFs, no sign-in required.
           </p>
         </div>
 
-        <div className="mt-6 rounded-[var(--radius-sm)] bg-surface p-6 shadow-ambient border border-outline-variant/5">
+        <div className="mt-3 rounded-[var(--radius-sm)] bg-surface p-3 sm:p-6 shadow-ambient border border-outline-variant/5">
           <BrowseClient
+            key={JSON.stringify(sp)}
             isLoggedIn={!!user}
             initialPapers={initial.papers}
             initialTotal={initial.total}
@@ -159,6 +165,7 @@ export default async function BrowsePage({ searchParams }: BrowsePageProps) {
             availableUniversities={availableUniversities}
             availableSemesters={availableSemesters}
             defaultUniversity={defaultUniversity}
+            initialUniversity={university}
             isAdmin={isAdmin}
             initialSearch={q ?? ""}
             initialDepartment={department ?? null}

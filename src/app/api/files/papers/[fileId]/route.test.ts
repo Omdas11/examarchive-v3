@@ -3,13 +3,18 @@
  */
 import { NextRequest } from "next/server";
 
+jest.mock("@opennextjs/cloudflare", () => ({ getCloudflareContext: jest.fn() }));
 const mockGetServerUser = jest.fn();
 const mockIsValidSignedPdfDownloadToken = jest.fn();
 const mockVerifyTurnstileDownloadToken = jest.fn();
 const mockGetPaperByFileId = jest.fn();
 const mockBucketGet = jest.fn();
+const mockWrite = jest.fn();
+const mockWait = jest.fn();
+import { getCloudflareContext } from "@opennextjs/cloudflare";
 
-jest.mock("@/lib/auth", () => ({
+jest.mock("@/lib/auth-cf", () => ({
+  CF_SESSION_COOKIE: "ea_cf_session",
   getServerUser: () => mockGetServerUser(),
 }));
 
@@ -22,6 +27,7 @@ jest.mock("@/lib/turnstile", () => ({
 }));
 
 jest.mock("@/lib/d1", () => ({
+  getD1: async () => ({ prepare: () => ({ bind: (...args: unknown[]) => ({ run: () => mockWrite(...args) }) }) }),
   getPaperByFileId: (...args: unknown[]) => mockGetPaperByFileId(...args),
   getPapersBucket: async () => ({ get: (...args: unknown[]) => mockBucketGet(...args) }),
 }));
@@ -39,6 +45,7 @@ describe("GET /api/files/papers/[fileId] (R2)", () => {
     mockVerifyTurnstileDownloadToken.mockReturnValue(true);
     mockGetServerUser.mockResolvedValue(null);
     mockGetPaperByFileId.mockResolvedValue({
+      paperId: "paper-one",
       fileId: FILE_ID,
       fileKey: FILE_KEY,
       paperName: "History General",
@@ -47,6 +54,27 @@ describe("GET /api/files/papers/[fileId] (R2)", () => {
     mockBucketGet.mockResolvedValue({
       arrayBuffer: async () => PDF_BYTES.buffer.slice(0) as ArrayBuffer,
     });
+  });
+
+  it("counts a successful signed-in delivery once per key and ignores range retries", async () => {
+    (getCloudflareContext as jest.Mock).mockResolvedValue({ ctx: { waitUntil: mockWait } });
+    mockGetServerUser.mockResolvedValue({ id: "reader", role: "student" });
+    const url = `http://localhost/api/files/papers/${FILE_ID}?download=1&ctoken=valid-token`;
+    const headers = { cookie: "ea_cf_session=sample" };
+    const params = Promise.resolve({ fileId: FILE_ID });
+    jest.spyOn(Date, "now").mockReturnValue(120000);
+    try {
+      for (const h of [headers, headers, { ...headers, range: "bytes=0-50" }, {}]) {
+        expect((await GET(new NextRequest(url, { headers: h }), { params })).status).toBe(200);
+      }
+      await Promise.all(mockWait.mock.calls.map(([task]) => task));
+      expect(mockWrite).toHaveBeenCalledTimes(2);
+      expect(mockWrite.mock.calls[0]).toEqual(mockWrite.mock.calls[1]);
+      expect(mockWrite.mock.calls[0].slice(1, 3)).toEqual(["reader", "download"]);
+      expect(JSON.stringify(mockWrite.mock.calls)).not.toContain("valid-token");
+    } finally {
+      jest.restoreAllMocks();
+    }
   });
 
   it("serves inline PDF from R2 for a guest with a valid Turnstile token (View)", async () => {
@@ -104,6 +132,7 @@ describe("GET /api/files/papers/[fileId] (R2)", () => {
 
   it("returns 404 when the paper has no file_key yet", async () => {
     mockGetPaperByFileId.mockResolvedValue({
+      paperId: "paper-one",
       fileId: FILE_ID,
       fileKey: null,
       paperName: "",

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
+import type { DirectoryUser } from "./directory";
 import type { AdminUser } from "@/types";
 import { semesterShort } from "@/data/course-selection-data";
 import { RoleBadge } from "@/components/RoleBadge";
@@ -9,7 +10,7 @@ import RoleEditModal from "@/components/RoleEditModal";
 import { IconStar, IconGear } from "@/components/Icons";
 
 interface UsersTableProps {
-  users: AdminUser[];
+  users: DirectoryUser[];
   currentAdminId: string;
   currentAdminRole: string;
 }
@@ -44,11 +45,13 @@ const ALL_COLUMNS = [
   { id: "role", label: "Role" },
   { id: "badges", label: "Community Badges" },
   { id: "uploads", label: "Uploads" },
-  { id: "verified", label: "Verified" },
+  { id: "verified", label: "Checks submitted" },
+  { id: "days", label: "Active days (30d)" },
+  { id: "pending", label: "Pending flags" },
   { id: "xp", label: "XP" },
   { id: "achievements", label: "Achievements" },
   { id: "streak", label: "Streak" },
-  { id: "seen", label: "Seen" },
+  { id: "seen", label: "Last active" },
   { id: "joined", label: "Joined" },
   { id: "semester", label: "Semester" },
   { id: "dsc", label: "DSC" },
@@ -85,6 +88,11 @@ function formatCoursePrefs(
 }
 
 /** Relative "last seen" label from an ISO timestamp ("5m ago", "3d ago"). */
+function indiaTime(value: number | string | null | undefined) {
+  if (!value) return "No recorded signal";
+  return new Date(value).toLocaleString("en-IN", { timeZone: "Asia/Kolkata" }) + " IST";
+}
+
 function formatLastSeen(iso: string | null | undefined): string {
   if (!iso) return "—";
   const seen = new Date(iso).getTime();
@@ -150,12 +158,15 @@ function avatarColor(name: string): string {
 
 export default function UsersTable({ users, currentAdminId, currentAdminRole }: UsersTableProps) {
   const [editingUser, setEditingUser] = useState<AdminUser | null>(null);
-  const [list, setList] = useState<AdminUser[]>(users);
+  const [list, setList] = useState(users);
 
   // Column visibility + email toggle, saved in localStorage so the admin's
-  // view survives reloads. Defaults: every column shown, email shown.
-  const [hiddenColumns, setHiddenColumns] = useState<Set<ColumnId>>(new Set());
-  const [showEmail, setShowEmail] = useState(true);
+  // view survives reloads. Keep the default view compact.
+  const [hiddenColumns, setHiddenColumns] = useState<Set<ColumnId>>(new Set([
+    "badges","uploads","verified","achievements","streak","joined","semester", ...COURSE_COLUMN_IDS,
+  ]));
+  const [showEmail, setShowEmail] = useState(false);
+  const [detail, setDetail] = useState<DirectoryUser | null>(null);
   const [menuOpen, setMenuOpen] = useState(false);
   const [prefsLoaded, setPrefsLoaded] = useState(false);
 
@@ -173,7 +184,7 @@ export default function UsersTable({ users, currentAdminId, currentAdminRole }: 
             ),
           );
         }
-        if (typeof saved.showEmail === "boolean") setShowEmail(saved.showEmail);
+
       }
     } catch {
       // Corrupt prefs are ignored; defaults apply.
@@ -186,7 +197,7 @@ export default function UsersTable({ users, currentAdminId, currentAdminRole }: 
     try {
       localStorage.setItem(
         TABLE_PREFS_KEY,
-        JSON.stringify({ hidden: [...hiddenColumns], showEmail }),
+        JSON.stringify({ hidden: [...hiddenColumns] }),
       );
     } catch {
       // Storage full/blocked — the view still works for this session.
@@ -245,8 +256,9 @@ export default function UsersTable({ users, currentAdminId, currentAdminRole }: 
   };
 
   function handleUpdated(updated: AdminUser) {
-    setList((prev) => prev.map((u) => (u.id === updated.id ? updated : u)));
+    setList((prev) => prev.map((u) => (u.id === updated.id ? { ...u, ...updated } : u)));
     setEditingUser(null);
+    window.location.reload();
   }
 
   if (list.length === 0) {
@@ -292,16 +304,12 @@ export default function UsersTable({ users, currentAdminId, currentAdminRole }: 
                 className="absolute right-0 z-20 mt-2 w-64 rounded-lg border p-3 shadow-lg"
                 style={{ borderColor: "var(--color-border)", background: "var(--color-surface)" }}
               >
-                <p className="mb-2 text-xs font-semibold">Show email addresses</p>
-                <label className="mb-2 flex cursor-pointer items-center gap-2 text-sm">
-                  <input
-                    type="checkbox"
-                    checked={showEmail}
-                    onChange={(e) => setShowEmail(e.target.checked)}
-                  />
-                  Email in User column
-                </label>
-                <hr className="my-2" style={{ borderColor: "var(--color-border)" }} />
+                {currentAdminRole === "founder" && (
+                  <label className="mb-3 flex gap-2 text-sm">
+                    <input type="checkbox" checked={showEmail} onChange={e => setShowEmail(e.target.checked)} />
+                    Show email addresses
+                  </label>
+                )}
                 <p className="mb-2 text-xs font-semibold">Visible columns</p>
                 <div className="max-h-64 overflow-y-auto pr-1">
                   {ALL_COLUMNS.map((col) => (
@@ -353,11 +361,13 @@ export default function UsersTable({ users, currentAdminId, currentAdminRole }: 
               {isVisible("role") && <th className="whitespace-nowrap text-left text-xs font-semibold">Role</th>}
               {isVisible("badges") && <th className="whitespace-nowrap text-left text-xs font-semibold">Community Badges</th>}
               {isVisible("uploads") && <th className="whitespace-nowrap text-right text-xs font-semibold">Uploads</th>}
-              {isVisible("verified") && <th className="whitespace-nowrap text-right text-xs font-semibold">Verified</th>}
+              {isVisible("verified") && <th className="whitespace-nowrap text-right text-xs font-semibold">Checks submitted</th>}
+              {isVisible("days") && <th className="whitespace-nowrap text-right text-xs">Days / 30</th>}
+              {isVisible("pending") && <th className="whitespace-nowrap text-right text-xs">Pending flags</th>}
               {isVisible("xp") && <th className="whitespace-nowrap text-right text-xs font-semibold">XP</th>}
               {isVisible("achievements") && <th className="whitespace-nowrap text-left text-xs font-semibold">Achievements</th>}
               {isVisible("streak") && <th className="whitespace-nowrap text-right text-xs font-semibold">Streak</th>}
-              {isVisible("seen") && <th className="whitespace-nowrap text-left text-xs font-semibold">Seen</th>}
+              {isVisible("seen") && <th className="whitespace-nowrap text-left text-xs font-semibold">Last active</th>}
               {isVisible("joined") && <th className="whitespace-nowrap text-left text-xs font-semibold">Joined</th>}
               {isVisible("semester") && <th className="whitespace-nowrap text-left text-xs font-semibold">Semester</th>}
               {COURSE_SLOT_LABELS.map((label, i) =>
@@ -378,7 +388,7 @@ export default function UsersTable({ users, currentAdminId, currentAdminRole }: 
               const xpTotal = resolveXpTotal(u);
               const milestones = xpMilestones(xpTotal);
               const courses = u.course_prefs ? formatCoursePrefs(u.course_prefs) : null;
-              const displayName = u.name || u.username || u.email;
+              const displayName = u.name || u.username || u.id;
 
               return (
                 <tr key={u.id}>
@@ -395,12 +405,10 @@ export default function UsersTable({ users, currentAdminId, currentAdminRole }: 
                         avatarBgColor={avatarColor(displayName)}
                       />
                       <div className="min-w-0">
-                        <p className="font-medium text-sm truncate max-w-[140px]">
-                          {u.name || <span style={{ color: "var(--color-text-muted)" }}>—</span>}
-                        </p>
-                        <p className="text-xs truncate max-w-[140px]" style={{ color: "var(--color-text-muted)" }}>
-                          {u.username ? `@${u.username}` : showEmail ? u.email : "—"}
-                        </p>
+                        <button className="block max-w-[150px] truncate text-left text-sm font-bold underline"
+                          onClick={() => setDetail(u)}>{displayName}</button>
+                        <p className="max-w-[150px] truncate text-xs">{u.course_prefs?.dsc || "No course"}{u.semester ? ` · S${u.semester}` : ""}</p>
+                        {showEmail && u.email && <p className="text-xs">{u.email}</p>}
                       </div>
                     </div>
                   </td>
@@ -442,6 +450,8 @@ export default function UsersTable({ users, currentAdminId, currentAdminRole }: 
                   )}
 
                   {/* XP */}
+                  {isVisible("days") && <td className="text-right">{u.activeDays}</td>}
+                  {isVisible("pending") && <td className="text-right">{u.pending}</td>}
                   {isVisible("xp") && (
                   <td className="whitespace-nowrap text-right font-medium text-sm">
                     {xpTotal.toLocaleString()}
@@ -573,7 +583,8 @@ export default function UsersTable({ users, currentAdminId, currentAdminRole }: 
                   {/* Actions */}
                   {isVisible("actions") && (
                   <td className="whitespace-nowrap text-center">
-                    {(currentAdminRole === "moderator" || currentAdminRole === "founder") && u.id !== currentAdminId && (
+                    <button type="button" className="btn text-xs" onClick={() => setDetail(u)}>Details</button>
+                    {currentAdminRole === "founder" && u.role !== "founder" && u.id !== currentAdminId && (
                       <button
                         onClick={() => setEditingUser(u)}
                         className="btn text-xs px-2 py-1"
@@ -593,6 +604,32 @@ export default function UsersTable({ users, currentAdminId, currentAdminRole }: 
         </table>
       </div>
 
+      {detail && (
+        <dialog aria-label="Account activity" className="fixed inset-0 m-auto max-h-[85dvh] w-[min(92vw,30rem)] overflow-auto rounded-2xl bg-surface p-5 text-on-surface backdrop:bg-black/50"
+          ref={el => { if (el && !el.open) el.showModal(); }} onClose={() => setDetail(null)}>
+          <form method="dialog" className="float-right"><button className="btn">Close</button></form>
+          <h2 className="text-lg font-bold">{detail.name || detail.username || "Account"}</h2>
+          <p className="break-all text-sm">{detail.username && `@${detail.username} · `}{detail.id}</p>
+          <dl className="mt-5 space-y-3 text-sm">
+            {[
+              ["Joined", formatJoined(detail.created_at)],
+              ["Last active", indiaTime(detail.last_seen_at)],
+              ["Latest retained session", indiaTime(detail.sessionAt)],
+              ["Active days · 7d / 30d", `${detail.weekDays} / ${detail.activeDays}`],
+              ["Distinct paper pages · 30d", detail.opened],
+              ["Distinct syllabus pages · 30d", detail.syllabi],
+              ["Distinct PDF downloads served · 30d", detail.deliveries],
+              ["Course choices", detail.course_prefs ? formatCoursePrefs(detail.course_prefs).full : "No synced preferences"],
+              ["D1 checks submitted", detail.verified_count],
+              ["Flags · pending / accepted / rejected", `${detail.pending} / ${detail.accepted} / ${detail.rejected}`],
+              ["Accepted corrections / resolved", detail.accepted + detail.rejected
+                ? `${detail.accepted} / ${detail.accepted + detail.rejected}` : "No resolved flags"],
+              ...(currentAdminRole === "founder" ? [["Last role update", detail.lastChange || "No change recorded"]] : []),
+            ].map(([key,val]) => <div key={key}><dt className="font-bold">{key}</dt><dd>{val}</dd></div>)}
+          </dl>
+          <p className="mt-3 text-xs">PDF counts track file responses, not confirmed saves. History before tracking began may be incomplete.</p>
+        </dialog>
+      )}
       {/* Role edit modal */}
       {editingUser && (
         <RoleEditModal

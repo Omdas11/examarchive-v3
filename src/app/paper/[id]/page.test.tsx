@@ -1,3 +1,5 @@
+jest.mock("@/lib/related-questions", () => ({ getPaperStudyData: jest.fn().mockResolvedValue(null) }));
+jest.mock("react", () => ({ ...jest.requireActual("react"), cache: (fn: unknown) => fn }));
 import { render, screen } from "@testing-library/react";
 import PaperPage from "./page";
 import React from "react";
@@ -7,11 +9,12 @@ jest.mock("next/cache", () => ({
   unstable_cache: (fn: any) => fn,
 }));
 
-jest.mock("@/lib/auth", () => ({
+jest.mock("@/lib/auth-cf", () => ({
   getServerUser: jest.fn().mockResolvedValue(null),
 }));
 
 jest.mock("@/lib/d1", () => ({
+  getPaperByCodeYearD1: jest.fn().mockResolvedValue(null),
   getPaperD1: jest.fn().mockResolvedValue({
     id: "p1",
     title: "Algorithms",

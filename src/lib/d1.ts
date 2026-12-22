@@ -212,14 +212,14 @@ export async function getPapers(
  * the lists within a day.
  */
 export async function getAllApprovedPapersD1(): Promise<Paper[]> {
-  const KV_KEY = "all-approved-papers-v1";
+  const KV_KEY = "all-approved-papers-v2";
   const KV_TTL_SECONDS = 86400;
   return readThroughCache(KV_KEY, KV_TTL_SECONDS, async () => {
     const db = await getD1();
     const columns = PAPER_COLUMNS.join(", ");
     const res = await db
       .prepare(
-        `SELECT ${columns} FROM papers WHERE approved = 1 ORDER BY created_at DESC LIMIT 1000`,
+        `SELECT ${columns} FROM papers WHERE approved = 1 ORDER BY created_at DESC, id`,
       )
       .all<PaperRow>();
     return (res.results ?? []).map(toPaperFromRow);
@@ -476,8 +476,7 @@ function titleCase(s: string): string {
  * page-view beacon; user_id is set only for signed-in visits), newest
  * first, deduped by path. Paper paths resolve to code + title via the
  * papers table. This replaces user_activity as the dashboard source:
- * that table's writers still point at Appwrite, so it holds only stale
- * rows. Own rows only — caller passes the session user's id.
+ * page visits and PDF responses are different signals. Own rows only — caller passes the session user's id.
  */
 export async function getRecentVisitActivityD1(
   userId: string,
@@ -598,6 +597,7 @@ export async function getPapersBucket(): Promise<R2Bucket> {
 
 /** Minimal paper reference for the file-serving route: D1 row + R2 key. */
 export interface PaperFileRef {
+  paperId: string;
   fileId: string;
   /** R2 object key (`papers/<filename>`), or null until the file is uploaded. */
   fileKey: string | null;
@@ -616,10 +616,11 @@ export async function getPaperByFileId(
   const db = await getD1();
   const row = await db
     .prepare(
-      "SELECT file_id, file_key, paper_name, course_code FROM papers WHERE file_id = ? LIMIT 1",
+      "SELECT id, file_id, file_key, paper_name, course_code FROM papers WHERE file_id = ? LIMIT 1",
     )
     .bind(fileId)
     .first<{
+      id: string;
       file_id: string;
       file_key: string | null;
       paper_name: string | null;
@@ -627,6 +628,7 @@ export async function getPaperByFileId(
     }>();
   if (!row) return null;
   return {
+    paperId: row.id,
     fileId: row.file_id,
     fileKey: row.file_key,
     paperName: row.paper_name ?? "",
@@ -652,7 +654,7 @@ export async function searchPapers(
   const like = `%${escapeLike(query)}%`;
   // Course codes are stored hyphenated ("COM-DSC-401T"); compare the compact
   // form so "COMDSC" matches too. Names/departments keep the plain LIKE.
-  const codeLike = `%${escapeLike(normalizeSearchTerm(query))}%`;
+  const codeLike = `%${escapeLike(normalizeSearchTerm(query) || query)}%`;
   const res = await db
     .prepare(
       `SELECT ${columns} FROM papers WHERE approved = 1 AND ` +
@@ -665,37 +667,36 @@ export async function searchPapers(
 }
 
 export interface SyllabusSuggestion {
-  id: string;
   subject: string;
-  course_code: string | null;
-  semester: string | null;
-  university: string | null;
+  course_code: string;
+  paper_name: string | null;
 }
 
-/**
- * Search the `syllabus` table (user-uploaded syllabi). The collection is
- * empty in the current Appwrite project, so this normally returns nothing —
- * kept for parity with the old /api/search behaviour.
- */
-export async function searchSyllabus(
-  q: string,
-  limit = 5,
-): Promise<SyllabusSuggestion[]> {
+/** Search published course rows, grouping the individual syllabus units. */
+export async function searchSyllabus(q: string, limit = 5): Promise<SyllabusSuggestion[]> {
   const query = q.trim();
   if (!query) return [];
-  const db = await getD1();
-  const like = `%${escapeLike(query)}%`;
-  const codeLike = `%${escapeLike(normalizeSearchTerm(query))}%`;
-  const res = await db
-    .prepare(
-      `SELECT id, subject, course_code, semester, university FROM syllabus ` +
-        `WHERE approval_status = 'approved' AND ` +
-        `(subject LIKE ? ESCAPE '\\' OR REPLACE(REPLACE(REPLACE(course_code, '-', ''), ' ', ''), '.', '') LIKE ? ESCAPE '\\') ` +
-        `ORDER BY created_at DESC LIMIT ?`,
-    )
-    .bind(like, codeLike, clampLimit(limit, 20))
-    .all<SyllabusSuggestion>();
-  return res.results ?? [];
+  // Keep the public index small and independent of search terms. A typed
+  // query should never scan every syllabus unit or create a per-query KV entry.
+  const index = await readThroughCache("syllabus-search-v1", 3600, async () => {
+    const db = await getD1();
+    const { results } = await db.prepare(
+      `SELECT MIN(paper_code) AS course_code, subject, MIN(paper_name) AS paper_name
+       FROM syllabus_table WHERE status = 'published' AND paper_code != ''
+       GROUP BY subject, lower(replace(replace(replace(paper_code, '-', ''), ' ', ''), '.', ''))
+       ORDER BY course_code`,
+    ).all<SyllabusSuggestion>();
+    return (results ?? []).map(row => ({
+      ...row, code: normalizeSearchTerm(row.course_code),
+      text: `${row.subject || ""} ${row.paper_name || ""}`.normalize("NFC").toLowerCase(),
+    }));
+  });
+  const code = normalizeSearchTerm(query);
+  const text = query.normalize("NFC").toLowerCase();
+  return index.filter(row => (code && row.code.includes(code)) || row.text.includes(text))
+    .sort((a, b) => Number(b.code === code) - Number(a.code === code))
+    .slice(0, clampLimit(limit, 20))
+    .map(({ course_code, subject, paper_name }) => ({ course_code, subject, paper_name }));
 }
 
 // ── Homepage stats ───────────────────────────────────────────────────────
@@ -727,7 +728,7 @@ export interface HomepageStats {
  * (5M/day limit). KV caching makes the scan run once per hour total.
  */
 export async function getHomepageStatsD1(): Promise<HomepageStats> {
-  const KV_KEY = "homepage-stats-v1";
+  const KV_KEY = "homepage-stats-v2";
   const KV_TTL_SECONDS = 3600;
   return readThroughCache(KV_KEY, KV_TTL_SECONDS, fetchHomepageStatsD1);
 }
@@ -744,7 +745,7 @@ async function fetchHomepageStatsD1(): Promise<HomepageStats> {
       // Slot-based syllabus total (40 FYUG slots/dept, variants fill one
       // slot, EES as-is) — computed from distinct subject+code pairs.
       db
-        .prepare("SELECT DISTINCT subject, paper_code FROM syllabus_table")
+        .prepare("SELECT DISTINCT subject, paper_code FROM syllabus_table WHERE status='published'")
         .all<{ subject: string; paper_code: string }>(),
       db
         .prepare(

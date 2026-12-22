@@ -18,7 +18,7 @@ const SCAN_STEPS = [
   "Tap the camera, hold your phone over the paper. The app finds the page edges by itself — tap to capture each page.",
   "When all pages are done, tap the page thumbnail, then tap Save PDF.",
   "To get the PDF on your phone: open the saved file, tap the three dots, then Copy to device.",
-  "Come back here and tap the button below to open the form and upload that PDF.",
+  "Come back here and tap the submission button above to open the form and upload that PDF.",
 ];
 
 export default async function SubmitPaperPage() {
@@ -39,25 +39,9 @@ export default async function SubmitPaperPage() {
       <section className="mx-auto px-4 py-10" style={{ maxWidth: "var(--max-w)" }}>
         <h1 className="text-2xl font-bold">Submit a Question Paper</h1>
         <p className="mt-2 text-sm leading-relaxed" style={{ color: "var(--color-text-muted)" }}>
-          Have a question paper we are missing? Fill in the paper details and upload the PDF —
-          one paper per submission. Our team reviews every submission before it is added to the
-          archive. Only submit material you have the right to share. Include the original
-          source and any permission details, and remove personal identifiers such as roll numbers.
-          Google requires sign-in for uploads. Viewing and downloading past papers is free
-          without an account.
+          Send one PDF per submission. Include the source and permission to share it.
+          Remove roll numbers and other personal details. Our team reviews each paper before publishing.
         </p>
-
-        <div className="mt-8 rounded-3xl border border-outline-variant/10 bg-surface p-6 shadow-lift">
-          <h2 className="text-lg font-bold">Only have the paper copy? Make a free PDF with Adobe Scan</h2>
-          <ol className="mt-3 list-decimal space-y-2 pl-5 text-sm leading-relaxed" style={{ color: "var(--color-text-muted)" }}>
-            {SCAN_STEPS.map((step) => (
-              <li key={step}>{step}</li>
-            ))}
-          </ol>
-          <p className="mt-3 text-sm leading-relaxed" style={{ color: "var(--color-text-muted)" }}>
-            Tip: scan in good light with the paper flat, and check every page is clear before saving.
-          </p>
-        </div>
 
         <div className="mt-8 rounded-3xl border border-outline-variant/10 bg-surface p-6 text-center shadow-lift">
           <h2 className="text-lg font-bold">Upload your paper</h2>
@@ -74,6 +58,19 @@ export default async function SubmitPaperPage() {
             Open the submission form
           </a>
         </div>
+
+        <div className="mt-8 rounded-3xl border border-outline-variant/10 bg-surface p-6 shadow-lift">
+          <h2 className="text-lg font-bold">Only have the paper copy? Make a free PDF with Adobe Scan</h2>
+          <ol className="mt-3 list-decimal space-y-2 pl-5 text-sm leading-relaxed" style={{ color: "var(--color-text-muted)" }}>
+            {SCAN_STEPS.map((step) => (
+              <li key={step}>{step}</li>
+            ))}
+          </ol>
+          <p className="mt-3 text-sm leading-relaxed" style={{ color: "var(--color-text-muted)" }}>
+            Tip: scan in good light with the paper flat, and check every page is clear before saving.
+          </p>
+        </div>
+
       </section>
     </MainLayout>
   );

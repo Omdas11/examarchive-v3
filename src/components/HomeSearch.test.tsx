@@ -13,12 +13,12 @@ jest.mock("next/navigation", () => ({
 describe("HomeSearch", () => {
   it("renders the search input", () => {
     render(<HomeSearch />);
-    expect(screen.getByPlaceholderText(/Search exam papers/i)).toBeInTheDocument();
+    expect(screen.getByRole("searchbox", { name: /Search papers, syllabi and notes/i })).toBeInTheDocument();
   });
 
   it("updates search query and performs search", async () => {
     render(<HomeSearch />);
-    const input = screen.getByPlaceholderText(/Search exam papers/i);
+    const input = screen.getByRole("searchbox", { name: /Search papers, syllabi and notes/i });
     
     fireEvent.change(input, { target: { value: "maths" } });
     expect(input).toHaveValue("maths");
@@ -30,16 +30,24 @@ describe("HomeSearch", () => {
     });
   });
 
-  it("shows suggestions when typing", async () => {
-    render(<HomeSearch />);
-    const input = screen.getByPlaceholderText(/Search exam papers/i);
-    
-    fireEvent.change(input, { target: { value: "cs" } });
-    
-    // Suggestions are shown after a short delay/debounce in real app, 
-    // but here we just check if the list appears if suggestions were found.
-    // Since suggestions are hardcoded in the component (for now or usually),
-    // let's check if the list appears.
-    // (In reality, suggestions might be fetched or filtered)
+  it("offers syllabus and notes links and closes on Escape", async () => {
+    const original = global.fetch;
+    global.fetch = jest.fn().mockResolvedValue({
+      ok: true, json: async () => ({ suggestions: [
+        {type: "syllabus", label: "Physics syllabus", href: "/syllabus/physics"},
+        {type: "notes", label: "Physics notes", href: "/notes/physics"},
+      ] }),
+    });
+    try {
+      render(<HomeSearch />);
+      const input = screen.getByRole("searchbox");
+      fireEvent.change(input, {target: { value: "PHYDSC401T" }});
+      expect(await screen.findByRole("link", { name: "Physics notes" })).toHaveAttribute("href", "/notes/physics");
+      expect(screen.getByRole("link", { name: "Physics syllabus" })).toBeInTheDocument();
+      fireEvent.keyDown(input, {key: "Escape"});
+      expect(screen.queryByRole("link")).not.toBeInTheDocument();
+    } finally {
+      global.fetch = original;
+    }
   });
 });

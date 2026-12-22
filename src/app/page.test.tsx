@@ -18,7 +18,7 @@ jest.mock("next/link", () => {
   };
 });
 
-jest.mock("@/lib/auth", () => ({
+jest.mock("@/lib/auth-cf", () => ({
   getServerUser: jest.fn().mockResolvedValue(null),
 }));
 
@@ -77,13 +77,13 @@ describe("homepage transparency row", () => {
     expect(transparency).toHaveClass("min-h-[1.5rem]");
   });
 
-  it("shows the D1 counts (papers, syllabi, students)", async () => {
+  it("shows the D1 counts (papers, syllabi, accounts)", async () => {
     const jsx = await HomePage();
     render(jsx);
 
     expect(screen.getByText(/636 papers/i)).toBeTruthy();
     expect(screen.getByText(/517 syllabi/i)).toBeTruthy();
-    expect(screen.getByText(/3 students/i)).toBeTruthy();
+    expect(screen.getByText(/3 registered accounts/i)).toBeTruthy();
   });
 });
 

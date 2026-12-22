@@ -126,7 +126,7 @@ export default function SettingsForm({ user }: SettingsFormProps) {
       <div className="card p-6">
         <h2 className="text-lg font-semibold">Theme Preference</h2>
         <p className="text-xs mt-1" style={{ color: "var(--color-text-muted)" }}>
-          Choose how ExamArchive looks to you.
+          Theme and reduced motion apply on this device.
         </p>
         <div className="mt-4 grid gap-3 sm:grid-cols-3">
           {(["light", "dark", "system"] as const).map((opt) => (
@@ -185,7 +185,7 @@ export default function SettingsForm({ user }: SettingsFormProps) {
       <div className="card p-6">
         <h2 className="text-lg font-semibold">Course Preferences</h2>
         <p className="text-xs mt-1" style={{ color: "var(--color-text-muted)" }}>
-          Your selected subjects used to personalise the Browse and Syllabus sections.
+          Your subjects personalise Browse and Syllabi. Sign in to sync course choices with your account.
         </p>
         {coursePrefs ? (
           <div className="mt-4 space-y-2 text-sm">

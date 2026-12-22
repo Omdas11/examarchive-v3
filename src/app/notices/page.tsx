@@ -143,13 +143,7 @@ export default async function NoticesPage({
                     {isAus ? "school" : "domain"}
                   </span>
                   <span className="min-w-0 flex-1">
-                    <span
-                      className="block text-sm font-semibold leading-snug"
-                      style={{ color: "var(--color-text)" }}
-                    >
-                      {notice.title}
-                    </span>
-                    <span className="mt-2 flex flex-wrap items-center gap-2">
+                    <span className="mb-2 flex flex-wrap items-center gap-2">
                       <span
                         className="inline-flex items-center rounded-full px-2 py-0.5 text-[11px] font-bold"
                         style={{
@@ -182,6 +176,13 @@ export default async function NoticesPage({
                         </span>
                       )}
                     </span>
+                    <span
+                      className="block text-sm font-semibold leading-snug"
+                      style={{ color: "var(--color-text)" }}
+                    >
+                      {notice.title}
+                    </span>
+                    <span className="mt-2 block text-xs font-semibold text-primary">Open official notice (PDF) ↗</span>
                   </span>
                   <span
                     className="material-symbols-outlined mt-0.5 shrink-0"

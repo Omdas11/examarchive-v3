@@ -59,6 +59,40 @@ export default function Sidebar({
   isMdVerifier = false,
 }: SidebarProps) {
   const pathname = usePathname();
+  const drawer = React.useRef<HTMLElement>(null);
+  const closeDrawer = React.useRef(onMobileClose);
+  useEffect(() => { closeDrawer.current = onMobileClose; }, [onMobileClose]);
+
+  useEffect(() => {
+    const panel = drawer.current;
+    if (!panel || !isMobileOpen) return;
+    const opener = document.activeElement;
+    const desktop = window.matchMedia("(min-width: 768px)");
+    const close = () => closeDrawer.current?.();
+    const handleKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") close();
+      if (event.key !== "Tab") return;
+      const buttons = Array.from(panel.querySelectorAll<HTMLElement>("a[href],button:not(:disabled)"))
+        .filter(el => el.getClientRects().length);
+      const first = buttons[0], last = buttons[buttons.length - 1];
+      if (!first) return;
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+    panel.querySelector<HTMLButtonElement>("[data-drawer-close]")?.focus();
+    document.addEventListener("keydown", handleKey);
+    desktop.addEventListener("change", close);
+    return () => {
+      document.removeEventListener("keydown", handleKey);
+      desktop.removeEventListener("change", close);
+      if (opener instanceof HTMLElement) opener.focus();
+    };
+  }, [isMobileOpen]);
   const [localCollapsed, setLocalCollapsed] = useState(false);
 
   // Use controlled collapsed state if provided, otherwise use local state
@@ -134,6 +168,10 @@ export default function Sidebar({
       )}
 
     <aside
+      ref={drawer}
+      role={isMobileOpen ? "dialog" : undefined}
+      aria-modal={isMobileOpen || undefined}
+      aria-label="Site navigation"
       className={cn(
         // Starts below the 40px Supporter marquee (top-10) and spans to
         // the viewport bottom, so the green bar runs full-width above it
@@ -148,9 +186,11 @@ export default function Sidebar({
         // Mobile: always full-width drawer (w-72), slide in/out
         'w-72',
         // Mobile transform: off-screen when closed, on-screen when open
-        isMobileOpen ? 'translate-x-0' : '-translate-x-full md:translate-x-0',
+        isMobileOpen ? 'translate-x-0' : 'invisible -translate-x-full md:visible md:translate-x-0',
       )}
     >
+      <button type="button" data-drawer-close className="min-h-11 self-end px-5 font-bold md:hidden"
+        onClick={onMobileClose}>Close menu</button>
       {/* Logo Section */}
       <div className="p-5 shrink-0">
         <div className="flex items-center gap-4 mb-6">
@@ -182,7 +222,7 @@ export default function Sidebar({
           )}
           aria-label={isCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
         >
-          <span className="material-symbols-outlined text-on-surface-variant font-bold">
+          <span aria-hidden="true" className="material-symbols-outlined text-on-surface-variant font-bold">
             {isCollapsed ? 'chevron_right' : 'chevron_left'}
           </span>
         </button>
@@ -216,13 +256,14 @@ export default function Sidebar({
                   : 'text-on-surface-variant hover:bg-surface-container-low hover:text-primary font-medium'
               )}
               title={isCollapsed ? item.label : undefined}
+              aria-current={pathname === item.href ? "page" : undefined}
               aria-label={isCollapsed ? item.label : undefined}
               onMouseEnter={showTooltip(item)}
               onMouseLeave={hideTooltip}
               onFocus={showTooltip(item)}
               onBlur={hideTooltip}
             >
-              <span className="material-symbols-outlined flex-shrink-0 text-xl font-medium">
+              <span aria-hidden="true" className="material-symbols-outlined flex-shrink-0 text-xl font-medium">
                 {item.icon}
               </span>
 
@@ -256,7 +297,7 @@ export default function Sidebar({
               title={isCollapsed ? 'Logout' : undefined}
               aria-label="Logout"
             >
-              <span className="material-symbols-outlined text-lg">logout</span>
+              <span aria-hidden="true" className="material-symbols-outlined text-lg">logout</span>
               {!isCollapsed && <span>LOGOUT</span>}
             </button>
           </form>

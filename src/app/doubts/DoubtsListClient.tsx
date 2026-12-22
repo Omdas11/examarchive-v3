@@ -136,7 +136,7 @@ export default function DoubtsListClient({
 
   function onAskClick() {
     if (!isLoggedIn) {
-      promptSignIn("Sign in to ask a doubt");
+      promptSignIn("Sign in to ask a question");
       return;
     }
     setShowSignIn(false);
@@ -383,7 +383,7 @@ export default function DoubtsListClient({
         <p className="text-xs" style={{ color: "var(--color-text-muted)" }}>
           {isLoggedIn
             ? "Signed-in students can ask and answer. One question per 10 minutes."
-            : "Sign in to ask a doubt or read a full thread."}
+            : "Sign in to ask a question or read the full discussion."}
         </p>
       </div>
 
