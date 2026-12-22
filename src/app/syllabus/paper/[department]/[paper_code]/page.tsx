@@ -1,3 +1,5 @@
+import { SyllabusReader } from "@/components/CaptchaSyllabusDownloadButton";
+import { splitIntoBullets } from "@/lib/syllabus-bullets";
 import type { Metadata } from "next";
 import { notFound, permanentRedirect } from "next/navigation";
 import Link from "next/link";
@@ -7,7 +9,6 @@ import type { Syllabus } from "@/types";
 import { toSyllabus } from "@/types";
 import MainLayout from "@/components/layout/MainLayout";
 import VerifyStrip from "@/components/VerifyStrip";
-import CaptchaSyllabusDownloadButton from "@/components/CaptchaSyllabusDownloadButton";
 import CaptchaDownloadButton from "@/components/CaptchaDownloadButton";
 import { APP_SIDEBAR_ITEMS } from "@/components/layout/appSidebarItems";
 import {
@@ -43,27 +44,6 @@ function isDisplayTag(tag: string): boolean {
   const t = tag.trim().toLowerCase();
   if (!t) return false;
   return !HIDDEN_TAG_PREFIXES.some((p) => t.startsWith(p)) && !t.includes(":");
-}
-
-/**
- * Splits a unit's prose content into bullet points on sentence boundaries.
- * Bengali sentences end with the danda । (U+0964) / double danda ॥ and
- * start with a Bengali letter, so both are terminators and lookahead
- * targets — otherwise Bengali content never splits and renders as one
- * wall of text while English gets bullets.
- * Falls back to a single bullet when no clean split is found.
- */
-function splitIntoBullets(content: string): string[] {
-  const text = content.replace(/\s+/g, " ").trim();
-  if (!text) return [];
-  // Split on ". " / "! " / "? " / "। " followed by a capital letter, digit
-  // or Bengali letter, keeping common abbreviations intact.
-  const parts = text
-    .split(/(?<=[.!?।॥])\s+(?=[A-Z0-9\u0980-\u09FF])/)
-    .map((s) => s.trim())
-    .filter((s) => s.length > 1);
-  if (parts.length <= 1) return [text];
-  return parts;
 }
 
 /** True when the text contains Bengali script — used for lang="bn". */
@@ -379,15 +359,20 @@ export default async function SyllabusPaperPage({ params }: PageProps) {
             </p>
           )}
 
-          <div className="mt-4">
-            <CaptchaSyllabusDownloadButton
-              paperCode={code}
-              isLoggedIn={!!user}
-              className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-primary px-4 py-2.5 text-sm font-semibold text-on-primary sm:w-auto"
-            >
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline points="7 10 12 15 17 10" /><line x1="12" y1="15" x2="12" y2="3" /></svg>
-              Download Syllabus PDF
-            </CaptchaSyllabusDownloadButton>
+          <div className="mt-4 flex flex-wrap gap-3">
+            <SyllabusReader title={paperName} code={code} isLoggedIn={!!user}>
+              <p className="mb-4 text-sm font-semibold">{code} · {first.university}</p>
+              {(rows.length ? rows : allRows).map(row => (
+                <section key={row.id} className="space-y-3 border-t border-current/20 py-4">
+                  <h3 className="font-bold">{row.unit_number ? `Unit ${row.unit_number}` : "Course content"}</h3>
+                  {splitIntoBullets(row.syllabus_content).map((text, index) => (
+                    <p key={index} className="leading-7">{text}</p>
+                  ))}
+                  {!row.syllabus_content.trim() && <p>No content published yet.</p>}
+                </section>
+              ))}
+              {learningOutcomes && <section><h3 className="font-bold">Learning outcomes</h3><p className="whitespace-pre-line leading-7">{learningOutcomes}</p></section>}
+            </SyllabusReader>
           </div>
         </div>
 
@@ -429,7 +414,8 @@ export default async function SyllabusPaperPage({ params }: PageProps) {
                 <a
                   key={row.id}
                   href={`#unit-${row.unit_number}`}
-                  className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-surface-container text-xs font-bold text-on-surface"
+                  aria-label={`Unit ${row.unit_number}`}
+                  className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-surface-container text-xs font-bold text-on-surface"
                 >
                   {row.unit_number}
                 </a>
@@ -446,10 +432,11 @@ export default async function SyllabusPaperPage({ params }: PageProps) {
                 <section
                   key={row.id}
                   id={`unit-${row.unit_number}`}
-                  className="scroll-mt-24 px-4 py-4"
+                  className="scroll-mt-32 px-4 py-4"
                   lang={bengali ? "bn" : undefined}
                 >
                   <VerifyStrip
+                    enabled={!!user}
                     variant="compact"
                     contentType="syllabus"
                     contentId={`syllabus:${canonicalCode}:unit:${row.unit_number}`}

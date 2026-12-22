@@ -32,8 +32,10 @@ export default function VerifyStrip({
   contentType,
   contentId,
   variant = "full",
+  enabled = true,
   children,
 }: {
+  enabled?: boolean;
   contentType: VerifyContentType;
   contentId: string;
   /** "compact" renders a one-row footer (~40px) instead of the full box —
@@ -153,8 +155,8 @@ export default function VerifyStrip({
   }, [contentType, contentId]);
 
   useEffect(() => {
-    void load();
-  }, [load]);
+    if (enabled) void load();
+  }, [load, enabled]);
 
   async function submit(verdict: "correct" | "flagged") {
     setSubmitting(true);
@@ -211,7 +213,7 @@ export default function VerifyStrip({
   // unit content is this component's children now, so hiding the whole
   // component would hide the units too. Render the content plainly
   // (no swipe, no footer) instead of returning null.
-  if (hidden) {
+  if (!enabled || hidden) {
     if (variant === "compact") {
       return <div>{children}</div>;
     }

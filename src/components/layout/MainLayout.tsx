@@ -72,28 +72,23 @@ export default function MainLayout({
 
   // Persist right sidebar collapsed state
   useEffect(() => {
-    const saved = localStorage.getItem('ea_right_sidebar_collapsed');
-    if (saved === 'true') setIsRightCollapsed(true);
+    try {
+      if (localStorage.getItem('ea_right_sidebar_collapsed') === 'true') setIsRightCollapsed(true);
+    } catch { /* Storage is optional. */ }
   }, []);
 
   const handleRightCollapseToggle = () => {
     const next = !isRightCollapsed;
     setIsRightCollapsed(next);
-    localStorage.setItem('ea_right_sidebar_collapsed', String(next));
+    try { localStorage.setItem('ea_right_sidebar_collapsed', String(next)); } catch { /* Session only. */ }
   };
 
-  // Always attempt /api/profile: the header needs the profile even on static
-  // pages (e.g. /about) whose server props are logged-out defaults. For guests
-  // the route 401s before any DB work (getServerUser returns null), so this
-  // costs 0 reads. The profile also feeds the header avatar/tier/role.
-  // Skip the round-trip entirely when there is no session cookie: without
-  // `ea_cf_session` the route would 401 anyway, and guests are the majority
-  // of traffic, so this removes one request from every guest page mount.
+  // The Cloudflare cookie is HttpOnly. Use server-provided session state.
   useEffect(() => {
+    if (!isLoggedIn) { setSidebarProfile(null); return; }
     let cancelled = false;
     async function loadSidebarProfile() {
       try {
-        if (!document.cookie.includes("ea_cf_session=")) return;
         const res = await fetch('/api/profile', { credentials: 'include' });
         if (!res.ok) return;
         const data = (await res.json()) as SidebarProfileResponse;
@@ -115,7 +110,7 @@ export default function MainLayout({
       cancelled = true;
       window.removeEventListener(PROFILE_REFRESH_EVENT, onProfileRefresh);
     };
-  }, []);
+  }, [isLoggedIn]);
 
   // Effective login identity: server-provided page props are the source of
   // truth when present (dynamic pages — no change, no flash). On static pages

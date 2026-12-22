@@ -1628,3 +1628,25 @@ body {
 .mc-shake {
   animation: mc-shake 0.35s ease;
 }
+
+/* Native dialogs use the site's selected theme, even if the OS differs. */
+.ea-study-dialog {
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--color-border);
+  border-radius: 1.25rem;
+  background: var(--color-surface);
+  color: var(--color-text);
+  width: min(26rem, calc(100% - 1rem));
+  max-width: none;
+  max-height: 90dvh;
+  overflow: auto;
+  overscroll-behavior: contain;
+  overflow-wrap: anywhere;
+  box-shadow: 0 18px 60px rgb(0 0 0 / 22%);
+}
+.ea-study-dialog::backdrop { background: rgb(0 12 10 / 58%); }
+.ea-study-dialog.ea-reader { width: min(46rem, calc(100% - 1rem)); }
+.ea-study-dialog [role="alert"] { color: #b91c1c; }
+[data-theme="dark"] .ea-study-dialog [role="alert"] { color: #fca5a5; }
+.ea-study-dialog :focus-visible { outline: 3px solid var(--color-primary); outline-offset: 2px; }

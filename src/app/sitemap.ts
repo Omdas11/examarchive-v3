@@ -1,4 +1,6 @@
 import type { MetadataRoute } from "next";
+import { NOTES_PAPERS } from "@/lib/notes";
+import { SEM2_PAPERS } from "@/lib/notes-sem2";
 import { ALL_GUIDES } from "@/lib/guides";
 import { getAllApprovedPapers } from "@/lib/papers-cache";
 import { getAllSyllabusRows } from "@/lib/syllabus-cache";
@@ -76,10 +78,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.8,
     })),
     { url: `${SITE_URL}/notes`, changeFrequency: "weekly", priority: 0.8 },
-    { url: `${SITE_URL}/notes/phydsc401t`, changeFrequency: "weekly", priority: 0.7 },
-    { url: `${SITE_URL}/notes/phydsc402t`, changeFrequency: "weekly", priority: 0.7 },
-    { url: `${SITE_URL}/notes/phydsc403t`, changeFrequency: "weekly", priority: 0.7 },
-    { url: `${SITE_URL}/notes/chm-dsm-401`, changeFrequency: "weekly", priority: 0.7 },
+    ...[
+      ...NOTES_PAPERS.map(paper => paper.slug),
+      ...SEM2_PAPERS.filter(paper => paper.resources.length).map(paper => `sem2/${paper.code}`),
+    ].map(path => ({
+      url: `${SITE_URL}/notes/${path}`,
+      changeFrequency: "weekly" as const,
+      priority: 0.7,
+    })),
     { url: `${SITE_URL}/copyright`, changeFrequency: "yearly", priority: 0.3 },
     { url: `${SITE_URL}/disclaimer`, changeFrequency: "yearly", priority: 0.3 },
     { url: `${SITE_URL}/terms`, changeFrequency: "yearly", priority: 0.3 },

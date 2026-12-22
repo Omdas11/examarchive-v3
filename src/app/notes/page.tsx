@@ -23,8 +23,8 @@ export default async function NotesPage() {
   const userInitials = userName ? userName.slice(0, 2).toUpperCase() : "";
   return (
     <MainLayout
-      title="7th Semester Notes"
-      breadcrumbs={[{ label: "Home", href: "/" }, { label: "7th Semester Notes" }]}
+      title="Study Notes"
+      breadcrumbs={[{ label: "Home", href: "/" }, { label: "Study Notes" }]}
       showSearch={false}
       sidebarItems={APP_SIDEBAR_ITEMS}
       userRole={user?.role ?? "student"}
@@ -33,10 +33,15 @@ export default async function NotesPage() {
       userInitials={userInitials}
     >
       <section className="mx-auto px-4 py-10" style={{ maxWidth: "var(--max-w)" }}>
-        <h1 className="text-2xl font-bold">7th Semester Notes</h1>
+        <h1 className="text-2xl font-bold">Study Notes</h1>
+        <nav aria-label="Jump to semester" className="mt-4 flex flex-wrap gap-3 text-sm font-bold">
+          <a href="#semester-2" className="rounded-full border px-4 py-2 hover:underline">Semester 2 sources</a>
+          <a href="#semester-7" className="rounded-full border px-4 py-2 hover:underline">Semester 7 PDFs</a>
+        </nav>
+        <h2 id="semester-7" className="mt-8 scroll-mt-24 text-xl font-bold">7th Semester Notes</h2>
         <p className="mt-2 text-sm leading-relaxed" style={{ color: "var(--color-text-muted)" }}>
           Written notes for all 20 units of the 7th semester — {total} pages across 4 papers.
-          Each unit starts with its top 2 high-mark topics, then the Assam University questions
+          Each unit starts with its top 2 high-mark topics, then any available Assam University questions
           for that unit, then extra important questions. Read a unit, then attempt its questions
           from the notes before you check anything else.
         </p>
@@ -71,7 +76,7 @@ export default async function NotesPage() {
                   {totalPages(paper)} pages
                 </span>
               </div>
-              <h2 className="mt-2 text-base font-bold leading-snug">{paper.name}</h2>
+              <h3 className="mt-2 text-base font-bold leading-snug">{paper.name}</h3>
               <p
                 className="mt-2 text-sm leading-relaxed"
                 style={{ color: "var(--color-text-muted)" }}
@@ -103,12 +108,12 @@ export default async function NotesPage() {
           ))}
         </div>
 
-        <h2 className="mt-14 text-2xl font-bold">Semester 2 Notes Library</h2>
+        <h2 id="semester-2" className="mt-14 scroll-mt-24 text-xl font-bold">Semester 2 Notes Library</h2>
         <p className="mt-2 text-sm leading-relaxed" style={{ color: "var(--color-text-muted)" }}>
           Linked study notes for Semester 2 papers, unit by unit, from IGNOU, NPTEL, SWAYAM
           and university sources. These notes belong to the source institutions and authors;
           ExamArchive links to the original source with credit and does not host them.
-          Units without verified notes are marked honestly.
+          Some sources cover only part of a unit. Check the topics against your syllabus.
         </p>
         {SEM2_DEPARTMENTS.map((dept) => (
           <div key={dept} className="mt-8">
@@ -140,7 +145,7 @@ export default async function NotesPage() {
                   </div>
                   <p className="mt-1 text-sm font-bold leading-snug break-words">{paper.title}</p>
                   <p className="mt-2 text-xs" style={{ color: "var(--color-text-muted)" }}>
-                    {sem2UnitsCovered(paper)}/5 units - {paper.resources.length} resources
+                    {sem2UnitsCovered(paper)}/{paper.units.length} units · {paper.resources.length} {paper.resources.length === 1 ? "source" : "sources"}
                   </p>
                 </Link>
               ))}

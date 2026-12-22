@@ -507,6 +507,29 @@ const SUBJECT_GUIDES: Guide[] = [
       },
     ],
   },
+  {
+    slug: "value-added-courses-paper-code-and-practice",
+    title: "How to Choose the Right VAC Paper and Practise a Short Answer",
+    department: "Value Added Courses",
+    excerpt: "Check the course code before using a past paper. Then practise turning a general statement into an answer with a specific example.",
+    sections: [
+      {
+        heading: "Match the whole code",
+        paragraphs: [
+          "UNIVAC101T and NSSVAC101T both end in VAC101T. The first is Understanding India and the second is National Service Scheme. A search for the shared ending can bring up both. Copy the full code from your course registration, check the title on the first page of the paper, and compare the units with your current syllabus.",
+          "Keep a list of questions under each unit heading. Put a question aside if you cannot identify its topic in your syllabus. A question from another VAC option can look familiar and still take up revision time you need for your own course.",
+        ],
+      },
+      {
+        heading: "Practise with a campus example",
+        paragraphs: [
+          "Try this sample prompt for community service practice. How could volunteers tell whether a campus book collection helped students get the books they needed?",
+          "A first draft might say that the volunteers collected 100 books. That measures donations. To answer the question, record the titles students request before the collection and count how many requests are filled. If 30 students each request one book and 18 receive it, the collection meets 18 out of 30 requests, or 60%.",
+          "Finish by naming one limit. The count tells you who received a requested book, but it cannot tell you whether their grades improved. Now close the guide and write your answer in three sentences covering the measure, the calculation and the limit.",
+        ],
+      },
+    ],
+  },
 ];
 
 export const ALL_GUIDES: Guide[] = [...GUIDES, ...MORE_GUIDES, ...SUBJECT_GUIDES];

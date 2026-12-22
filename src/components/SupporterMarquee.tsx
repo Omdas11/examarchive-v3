@@ -65,7 +65,7 @@ export default function SupporterMarquee() {
   if (!ready) {
     return (
       <div
-        className="sticky top-0 z-50 flex h-10 w-full items-center gap-2 bg-emerald-700 px-3 text-white sm:gap-3"
+        className="sticky top-0 z-50 flex h-10 w-full items-center justify-center gap-2 bg-emerald-700 px-3 text-white sm:gap-3"
         aria-hidden="true"
       />
     );
@@ -79,10 +79,10 @@ export default function SupporterMarquee() {
   const scrollText = messages.join("  •  ") + "  •  ";
 
   return (
-    <div className="sticky top-0 z-50 flex h-10 w-full items-center gap-2 bg-emerald-700 px-3 text-white sm:gap-3">
+    <div className="sticky top-0 z-50 flex h-10 w-full items-center justify-center gap-2 bg-emerald-700 px-3 text-white sm:gap-3">
       {/* Scrolling messages — duplicated for a seamless loop. */}
       <div
-        className="min-w-0 flex-1 overflow-hidden"
+        className="hidden min-w-0 flex-1 overflow-hidden sm:block"
         aria-label={scrollText}
       >
         <div className="animate-ea-marquee flex w-max whitespace-nowrap text-sm font-semibold">
@@ -97,14 +97,14 @@ export default function SupporterMarquee() {
         href={WHATSAPP_CHANNEL_URL}
         target="_blank"
         rel="noopener noreferrer"
-        className="shrink-0 rounded-lg border border-white/70 px-2.5 py-1 text-xs font-bold text-white transition-opacity hover:opacity-90 sm:px-3 sm:text-sm"
+        className="inline-flex min-h-9 shrink-0 items-center rounded-lg border border-white/70 px-2.5 py-1 text-xs font-bold text-white transition-opacity hover:opacity-90 sm:px-3 sm:text-sm"
       >
         Join WhatsApp
       </a>
       {!isSupporter && (
         <Link prefetch={false}
           href="/maintenance-cost"
-          className="shrink-0 rounded-lg bg-white px-2.5 py-1 text-xs font-bold text-emerald-800 transition-opacity hover:opacity-90 sm:px-3 sm:text-sm"
+          className="inline-flex min-h-9 shrink-0 items-center rounded-lg bg-white px-2.5 py-1 text-xs font-bold text-emerald-800 transition-opacity hover:opacity-90 sm:px-3 sm:text-sm"
         >
           Support ₹29/mo
         </Link>
