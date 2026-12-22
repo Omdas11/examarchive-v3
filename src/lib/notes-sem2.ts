@@ -119,7 +119,7 @@ export const SEM2_PAPERS: Sem2Paper[] = [
  },
  {
   "code": "ASMDSM151T",
-  "title": "অসমীয়া ৰোমাণ্টিক আৰু আধুনিক\\ কবিতা",
+  "title": "অসমীয়া ৰোমাণ্টিক আৰু আধুনিক কবিতা",
   "type": "DSM",
   "department": "Assamese",
   "units": [
@@ -195,7 +195,7 @@ export const SEM2_PAPERS: Sem2Paper[] = [
  },
  {
   "code": "ASMSEC151T",
-  "title": "কম্পিউটাৰ আৰু\\ অসমীয়া ভাষাৰ প্রয়োগ",
+  "title": "কম্পিউটাৰ আৰু অসমীয়া ভাষাৰ প্রয়োগ",
   "type": "SEC",
   "department": "Assamese",
   "units": [

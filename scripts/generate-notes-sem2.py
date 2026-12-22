@@ -31,6 +31,15 @@ EXTRA_UNIT_TITLES = {
 }
 
 
+def clean_title(text: str) -> str:
+    # Source titles copied from D1/CSV carried literal backslash-space
+    # escapes (e.g. Assamese headings). Strip them and fail loudly if any
+    # other backslash survives, so dirty headings cannot regenerate.
+    cleaned = (text or "").replace("\\ ", " ").strip()
+    assert "\\" not in cleaned, f"backslash in title: {cleaned!r}"
+    return cleaned
+
+
 def short_note(text: str) -> str:
     text = re.sub(r"\s+", " ", (text or "")).strip()
     text = re.split(r"\bVERIFY:", text)[0].strip()
@@ -54,7 +63,7 @@ def main():
 
     unit_titles = {}
     for u in units_rows:
-        unit_titles.setdefault(u["paper_code"], {})[int(u["unit_number"])] = u["unit_title"].strip()
+        unit_titles.setdefault(u["paper_code"], {})[int(u["unit_number"])] = clean_title(u["unit_title"])
     for code, titles in EXTRA_UNIT_TITLES.items():
         unit_titles.setdefault(code, {i + 1: t for i, t in enumerate(titles)})
 
@@ -62,7 +71,7 @@ def main():
     for r in rows:
         code = r["paper_code"]
         if code not in papers:
-            title = r["paper_title"].strip()
+            title = clean_title(r["paper_title"])
             if not title or set(title) <= {"_"}:
                 title = "Title to be confirmed"
             papers[code] = {

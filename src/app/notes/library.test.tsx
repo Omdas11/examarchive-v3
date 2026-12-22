@@ -39,3 +39,10 @@ it("includes populated notes in the sitemap and leaves empty pages accessible bu
     if (!resources.length) expect(meta.robots).toMatchObject({ index: false, follow: true });
   }
 });
+
+it("has no stray backslash escapes in paper or unit titles", () => {
+  for (const paper of SEM2_PAPERS) {
+    expect(paper.title).not.toContain("\\");
+    for (const unit of paper.units) expect(unit.title).not.toContain("\\");
+  }
+});
