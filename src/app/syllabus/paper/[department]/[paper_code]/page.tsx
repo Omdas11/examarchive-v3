@@ -425,6 +425,10 @@ export default async function SyllabusPaperPage({ params }: PageProps) {
 
             <div className="rounded-2xl border border-outline-variant/40 bg-surface divide-y divide-outline-variant/30 overflow-hidden">
               {rows.map((row) => {
+                const ids = new Set(allRows.filter(r => r.unit_number === row.unit_number)
+                  .flatMap(r => [r.id, r.entry_id]).filter(Boolean));
+                const questions = linkedQuestions.filter(q =>
+                  q.linked_syllabus_entry_id && ids.has(q.linked_syllabus_entry_id));
                 const bullets = splitIntoBullets(row.syllabus_content);
                 const displayTags = row.tags.filter(isDisplayTag);
                 const hasContent = row.syllabus_content.trim().length > 0;
@@ -479,6 +483,23 @@ export default async function SyllabusPaperPage({ params }: PageProps) {
                     </div>
                   )}
                   </VerifyStrip>
+                  {questions.length ? (
+                    <details className="mt-4">
+                      <summary className="cursor-pointer text-sm font-bold text-primary">
+                        Previous year questions · {questions.length}
+                      </summary>
+                      <ol className="mt-2 space-y-2 text-sm">
+                        {questions.map(q => (
+                          <li key={q.id} className="rounded-lg bg-surface-container p-3">
+                            <strong>{q.year || "Year unavailable"} · Q{q.question_no}{q.question_subpart}</strong>
+                            <p className="mt-1 whitespace-pre-wrap break-words">{q.question_content}</p>
+                          </li>
+                        ))}
+                      </ol>
+                    </details>
+                  ) : (
+                    <p className="mt-3 text-xs text-on-surface-variant">No past questions mapped to this unit yet.</p>
+                  )}
                 </section>
                 );
               })}

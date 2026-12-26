@@ -12,7 +12,7 @@ import {
 } from "@/lib/notes";
 
 const DISCLAIMER =
-  "These are student study notes written for the 7th semester (FYUGP, Assam University, Haflong Government College). They are not official university material. Use them with your syllabus and textbooks, and check the Assam University questions below against the original papers.";
+  "AI-generated study notes · Use with caution. Human verification is pending. These are unofficial Semester 7 materials. Use them with your syllabus and textbooks, and check the Assam University questions below against the original papers.";
 
 export function generateStaticParams() {
   return notesPaperSlugs().map((slug) => ({ paper: slug }));
@@ -82,7 +82,7 @@ export default async function NotesPaperPage({
           </p>
         )}
         <p
-          className="mt-4 rounded-2xl border border-outline-variant/10 bg-surface px-4 py-3 text-xs leading-relaxed"
+          className="mt-4 rounded-xl border border-amber-500/60 bg-amber-500/10 px-4 py-3 text-sm leading-relaxed"
           style={{ color: "var(--color-text-muted)" }}
         >
           {DISCLAIMER}
