@@ -228,7 +228,7 @@ export default function SupportForm({
           <p
             key={message}
             className="mc-pop mt-4 flex items-center gap-2 rounded-xl px-3 py-2 text-sm font-bold"
-            style={{ color: "#047857", background: "var(--color-accent-soft)" }}
+            style={{ color: "var(--color-primary)", background: "var(--color-accent-soft)" }}
           >
             <span className="material-symbols-outlined text-base" aria-hidden="true">
               check_circle

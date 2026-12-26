@@ -40,7 +40,7 @@ export default async function FellowshipsPage() {
         <div className="mt-5 flex flex-wrap gap-2">
           <span
             className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-bold"
-            style={{ color: "#047857", background: "color-mix(in srgb, #059669 12%, var(--color-surface))" }}
+            style={{ color: "var(--color-primary)", background: "color-mix(in srgb, #059669 12%, var(--color-surface))" }}
           >
             <span className="material-symbols-outlined text-base" aria-hidden="true">
               workspace_premium
@@ -49,7 +49,7 @@ export default async function FellowshipsPage() {
           </span>
           <span
             className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-bold"
-            style={{ color: "#047857", background: "color-mix(in srgb, #059669 12%, var(--color-surface))" }}
+            style={{ color: "var(--color-primary)", background: "color-mix(in srgb, #059669 12%, var(--color-surface))" }}
           >
             <span className="material-symbols-outlined text-base" aria-hidden="true">
               school
@@ -58,7 +58,7 @@ export default async function FellowshipsPage() {
           </span>
           <span
             className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-bold"
-            style={{ color: "#0369a1", background: "color-mix(in srgb, #0284c7 12%, var(--color-surface))" }}
+            style={{ color: "var(--notice-blue)", background: "color-mix(in srgb, #0284c7 12%, var(--color-surface))" }}
           >
             <span className="material-symbols-outlined text-base" aria-hidden="true">
               verified

@@ -63,7 +63,7 @@ function StatusPill({ status, daysLeft }: { status: Status; daysLeft: number | n
   return (
     <span
       className="inline-flex items-center rounded-full px-2 py-0.5 text-[11px] font-bold"
-      style={{ color: "#b45309", background: "color-mix(in srgb, #d97706 14%, var(--color-surface))" }}
+      style={{ color: "var(--notice-amber)", background: "color-mix(in srgb, #d97706 14%, var(--color-surface))" }}
     >
       Check portal
     </span>

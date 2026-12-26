@@ -52,15 +52,15 @@ export default async function CollegesPage() {
         </p>
 
         <div className="mt-5 flex flex-wrap gap-2">
-          <span className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-bold" style={{ color: "#047857", background: "color-mix(in srgb, #059669 12%, var(--color-surface))" }}>
+          <span className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-bold" style={{ color: "var(--color-primary)", background: "color-mix(in srgb, #059669 12%, var(--color-surface))" }}>
             <span className="material-symbols-outlined text-base" aria-hidden="true">domain</span>
             {COLLEGES.length} colleges
           </span>
-          <span className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-bold" style={{ color: "#0369a1", background: "color-mix(in srgb, #0284c7 12%, var(--color-surface))" }}>
+          <span className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-bold" style={{ color: "var(--notice-blue)", background: "color-mix(in srgb, #0284c7 12%, var(--color-surface))" }}>
             <span className="material-symbols-outlined text-base" aria-hidden="true">map</span>
             {DISTRICTS.length} districts
           </span>
-          <span className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-bold" style={{ color: "#6d28d9", background: "color-mix(in srgb, #7c3aed 12%, var(--color-surface))" }}>
+          <span className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-bold" style={{ color: "var(--notice-purple)", background: "color-mix(in srgb, #7c3aed 12%, var(--color-surface))" }}>
             <span className="material-symbols-outlined text-base" aria-hidden="true">language</span>
             {withWebsite} official websites
           </span>
@@ -70,7 +70,7 @@ export default async function CollegesPage() {
           className="mt-6 flex items-start gap-3 rounded-lg border p-4"
           style={{ borderColor: "var(--color-border)", background: "var(--color-surface)" }}
         >
-          <span className="material-symbols-outlined shrink-0" style={{ color: "#b45309" }} aria-hidden="true">
+          <span className="material-symbols-outlined shrink-0" style={{ color: "var(--notice-amber)" }} aria-hidden="true">
             schedule
           </span>
           <p className="m-0 text-sm leading-relaxed" style={{ color: "var(--color-text-muted)" }}>
@@ -105,7 +105,7 @@ export default async function CollegesPage() {
                 ) : (
                   <span
                     className="shrink-0 rounded-full px-2.5 py-1 text-xs font-black"
-                    style={{ color: "#92400e", background: "color-mix(in srgb, #f59e0b 16%, var(--color-surface))" }}
+                    style={{ color: "var(--notice-amber)", background: "color-mix(in srgb, #f59e0b 16%, var(--color-surface))" }}
                   >
                     Directory only
                   </span>
@@ -123,7 +123,7 @@ export default async function CollegesPage() {
                   target="_blank"
                   rel="noopener noreferrer"
                   className="mt-auto flex items-center gap-1.5 text-xs font-semibold"
-                  style={{ color: "#047857" }}
+                  style={{ color: "var(--color-primary)" }}
                 >
                   <span className="material-symbols-outlined text-base" aria-hidden="true">
                     language

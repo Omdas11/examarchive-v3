@@ -114,13 +114,13 @@ export default async function LeaderboardPage() {
         </p>
 
         {user && myRank !== null && (
-          <p className="mt-4 text-sm font-semibold" style={{ color: "#047857" }}>
+          <p className="mt-4 text-sm font-semibold" style={{ color: "var(--color-primary)" }}>
             Your rank: #{myRank} with {user.xp ?? 0} XP ({tierLabel(xpTier(user.xp ?? 0))} tier)
           </p>
         )}
         {!user && (
           <p className="mt-4 text-sm" style={{ color: "var(--color-text-muted)" }}>
-            <Link href="/login" style={{ color: "#047857", fontWeight: 700 }}>
+            <Link href="/login" style={{ color: "var(--color-primary)", fontWeight: 700 }}>
               Sign in
             </Link>{" "}
             to see your own rank on the board.
@@ -164,7 +164,7 @@ export default async function LeaderboardPage() {
                     <span className="min-w-0 flex-1 truncate text-sm font-semibold">
                       {displayName(row)}
                       {isMe && (
-                        <span className="ml-2 text-xs font-bold" style={{ color: "#047857" }}>
+                        <span className="ml-2 text-xs font-bold" style={{ color: "var(--color-primary)" }}>
                           You
                         </span>
                       )}
@@ -177,7 +177,7 @@ export default async function LeaderboardPage() {
                     <span
                       className="hidden shrink-0 rounded-full px-2.5 py-1 text-xs font-bold capitalize sm:inline-block"
                       style={{
-                        color: "#047857",
+                        color: "var(--color-primary)",
                         background: "color-mix(in srgb, #059669 12%, var(--color-surface))",
                       }}
                     >

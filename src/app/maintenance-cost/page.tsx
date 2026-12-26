@@ -401,7 +401,7 @@ export default async function MaintenanceCostPage() {
         ) : (
           <p
             className="mc-anim-up mt-3 rounded-lg px-4 py-3 text-sm font-bold"
-            style={{ color: "#047857", background: "var(--color-accent-soft)", animationDelay: "0.2s" }}
+            style={{ color: "var(--color-primary)", background: "var(--color-accent-soft)", animationDelay: "0.2s" }}
           >
             All milestones unlocked — thank you to every supporter.
           </p>
@@ -525,8 +525,8 @@ export default async function MaintenanceCostPage() {
                 className="shrink-0 rounded-full px-2.5 py-1 text-sm font-black"
                 style={
                   c.amountPaise === 0
-                    ? { color: "#047857", background: "color-mix(in srgb, #059669 12%, var(--color-surface))" }
-                    : { color: "#b45309", background: "color-mix(in srgb, #f59e0b 14%, var(--color-surface))" }
+                    ? { color: "var(--color-primary)", background: "color-mix(in srgb, #059669 12%, var(--color-surface))" }
+                    : { color: "var(--notice-amber)", background: "color-mix(in srgb, #f59e0b 14%, var(--color-surface))" }
                 }
               >
                 {c.amountPaise === 0 ? "Rs 0" : formatRupees(c.amountPaise)}
@@ -539,7 +539,7 @@ export default async function MaintenanceCostPage() {
           >
             <span
               className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full"
-              style={{ color: "#047857", background: "var(--color-accent-soft)" }}
+              style={{ color: "var(--color-primary)", background: "var(--color-accent-soft)" }}
               aria-hidden="true"
             >
               {COST_ICONS.heart}
