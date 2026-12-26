@@ -65,14 +65,14 @@ export default function CookieConsent() {
         <button
           type="button"
           onClick={() => choose("accepted")}
-          className="rounded-full bg-primary px-3 py-2.5 text-sm font-bold text-on-primary"
+          className="ea-control rounded-xl px-3 py-2.5 text-sm font-bold"
         >
           Allow analytics
         </button>
         <button
           type="button"
           onClick={() => choose("rejected")}
-          className="rounded-full border border-outline-variant/30 px-3 py-2.5 text-sm font-bold"
+          className="ea-control rounded-xl px-3 py-2.5 text-sm font-bold"
         >
           Reject analytics
         </button>

@@ -78,7 +78,7 @@ export default async function StudyResourcesPage() {
                     href={resource.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group block rounded-3xl border border-outline-variant/20 bg-surface p-6 shadow-lift transition-all duration-200 hover:-translate-y-1 hover:shadow-ambient"
+                    className="ea-link-card group block rounded-3xl border border-outline-variant/20 bg-surface p-6 shadow-lift transition-all duration-200 hover:-translate-y-1 hover:shadow-ambient"
                   >
                     <div className="flex items-start justify-between gap-3">
                       <h3 className="text-base font-bold text-on-surface group-hover:text-primary transition-colors">
@@ -102,7 +102,7 @@ export default async function StudyResourcesPage() {
                     <p className="mt-2 text-sm font-medium text-on-surface-variant leading-relaxed">
                       {resource.description}
                     </p>
-                    <p className="mt-3 text-[11px] font-bold uppercase tracking-widest text-primary/70 truncate">
+                    <p className="mt-3 text-[11px] font-bold uppercase tracking-widest text-primary truncate">
                       {new URL(resource.url).hostname}
                     </p>
                   </a>

@@ -106,11 +106,11 @@ export default async function HomePage() {
           </h1>
           <p className="mb-5 text-sm text-on-surface-variant">Haflong Government College · Assam University</p>
           <HomeSearch />
-          <nav aria-label="Study resources" className="mt-4 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm font-bold text-primary">
-            <Link href="/browse" prefetch={false} className="py-3 hover:underline">Browse papers</Link>
-            <Link href="/syllabus" prefetch={false} className="py-3 hover:underline">Syllabi</Link>
-            <Link href="/notes" prefetch={false} className="py-3 hover:underline">Study notes</Link>
-            <Link href="/guides" prefetch={false} className="btn-primary min-h-11 rounded-xl px-5 py-2 text-sm font-bold">Study guides</Link>
+          <nav aria-label="Study resources" className="mx-auto mt-4 grid max-w-xl grid-cols-2 gap-2 text-sm font-bold text-primary sm:flex sm:flex-wrap sm:justify-center">
+            <Link href="/browse" prefetch={false} className="ea-control rounded-xl px-2 py-3 sm:px-4">Browse papers</Link>
+            <Link href="/syllabus" prefetch={false} className="ea-control rounded-xl px-2 py-3 sm:px-4">Syllabi</Link>
+            <Link href="/notes" prefetch={false} className="ea-control rounded-xl px-2 py-3 sm:px-4">Study notes</Link>
+            <Link href="/guides" prefetch={false} className="ea-control rounded-xl px-2 py-3 sm:px-4">Study guides</Link>
           </nav>
           <p className="mt-2 text-sm text-on-surface-variant">Past papers are free to download without signing in.</p>
         </section>
@@ -123,9 +123,9 @@ export default async function HomePage() {
               background: "var(--brand-emerald-soft)",
             }}
           >
-            <p className="text-sm font-bold flex items-center justify-center gap-2 flex-wrap min-h-[1.5rem]" style={{ color: "var(--brand-emerald-dark)" }}>
+            <p className="text-sm font-bold flex items-center justify-center gap-2 flex-wrap min-h-[1.5rem]" style={{ color: "var(--color-primary)" }}>
               <span className="material-symbols-outlined text-lg font-bold">analytics</span>
-              <span className="uppercase tracking-widest text-xs opacity-70">Archive Status: </span>
+              <span className="uppercase tracking-widest text-xs">Archive Status: </span>
               <strong>{pluralCount(papersTotal, "paper", "papers")}</strong>
               {" "}·{" "}
               <strong>{pluralCount(syllabusTotal, "syllabus", "syllabi")}</strong>
@@ -168,10 +168,11 @@ export default async function HomePage() {
           <div className="grid gap-4 md:grid-cols-3">
             {ALL_GUIDES.filter(g => ["General", "Commerce", "Physics"].includes(g.department)).map(g => (
               <Link key={g.slug} prefetch={false} href={`/guides/${g.slug}`}
-                className="rounded-2xl border border-outline-variant/20 bg-surface p-5 shadow-lift transition-shadow hover:shadow-lg">
+                className="ea-link-card rounded-2xl border border-outline-variant/20 bg-surface p-5 shadow-lift transition-shadow hover:shadow-lg">
                 <span className="text-xs font-bold uppercase tracking-widest text-primary">{g.department}</span>
                 <h3 className="mt-2 text-base font-bold leading-snug">{g.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-on-surface-variant">{g.excerpt}</p>
+                <span className="mt-4 inline-block text-sm font-bold text-primary">Read guide →</span>
               </Link>
             ))}
           </div>
@@ -184,17 +185,17 @@ export default async function HomePage() {
             <h2 className="text-xl font-extrabold tracking-tight">Browse by Programme</h2>
           </div>
           <div className="grid gap-4 sm:grid-cols-3">
-            <Link prefetch={false} href="/fyug-question-papers" className="rounded-[var(--radius-sm)] border p-6 hover:bg-gray-50 transition-all">
-              <h3 className="font-bold text-lg">FYUG Question Papers</h3>
-              <p className="text-sm text-gray-600 mt-1">NEP 2020 Four-Year Undergraduate Programme papers</p>
+            <Link prefetch={false} href="/fyug-question-papers" className="ea-link-card rounded-[var(--radius-sm)] border p-6 hover:bg-surface-container-low transition-all">
+              <h3 className="font-bold text-lg">FYUG Question Papers →</h3>
+              <p className="text-sm text-on-surface-variant mt-1">NEP 2020 Four-Year Undergraduate Programme papers</p>
             </Link>
-            <Link prefetch={false} href="/cbcs-question-papers" className="rounded-[var(--radius-sm)] border p-6 hover:bg-gray-50 transition-all">
-              <h3 className="font-bold text-lg">CBCS Question Papers</h3>
-              <p className="text-sm text-gray-600 mt-1">Choice Based Credit System previous year papers</p>
+            <Link prefetch={false} href="/cbcs-question-papers" className="ea-link-card rounded-[var(--radius-sm)] border p-6 hover:bg-surface-container-low transition-all">
+              <h3 className="font-bold text-lg">CBCS Question Papers →</h3>
+              <p className="text-sm text-on-surface-variant mt-1">Choice Based Credit System previous year papers</p>
             </Link>
-            <Link prefetch={false} href="/assam-university-question-papers" className="rounded-[var(--radius-sm)] border p-6 hover:bg-gray-50 transition-all">
-              <h3 className="font-bold text-lg">Assam University Papers</h3>
-              <p className="text-sm text-gray-600 mt-1">All programmes & departments in one place</p>
+            <Link prefetch={false} href="/assam-university-question-papers" className="ea-link-card rounded-[var(--radius-sm)] border p-6 hover:bg-surface-container-low transition-all">
+              <h3 className="font-bold text-lg">Assam University Papers →</h3>
+              <p className="text-sm text-on-surface-variant mt-1">All programmes & departments in one place</p>
             </Link>
           </div>
         </section>
@@ -204,7 +205,7 @@ export default async function HomePage() {
           <h2 className="mb-12 text-2xl font-extrabold tracking-tight text-center">How It Works</h2>
           <div className="grid gap-6 sm:grid-cols-3">
             {HOW_IT_WORKS.map((step) => (
-              <div key={step.step} className="bg-surface p-8 text-center rounded-[var(--radius-sm)] border border-outline-variant/10 shadow-lift hover:shadow-ambient transition-all">
+              <div key={step.step} className="bg-surface p-8 text-center rounded-[var(--radius-sm)] border border-outline-variant/10 shadow-lift transition-all">
                 <div
                   className={`mx-auto mb-6 flex h-14 w-14 items-center justify-center rounded-2xl text-xl font-black text-white ${step.colorClass}`}
                 >

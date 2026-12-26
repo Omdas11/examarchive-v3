@@ -426,7 +426,7 @@ export default async function PaperPage({ params }: PaperPageProps) {
                 <Link
                   prefetch={false}
                   href={`/paper/${rp.id}`}
-                  className="bg-surface text-on-surface border border-outline-variant/20 px-5 py-2 rounded-full text-xs font-bold hover:bg-surface-container-low transition-all"
+                  className="ea-control bg-surface text-on-surface border border-outline-variant/20 px-5 py-2 rounded-full text-xs font-bold hover:bg-surface-container-low transition-all"
                 >
                   Switch
                 </Link>

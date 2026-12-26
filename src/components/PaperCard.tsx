@@ -76,7 +76,7 @@ export default function PaperCard({ paper }: PaperCardProps) {
 
   return (
     <div
-      className="group relative block overflow-hidden rounded-[var(--radius-sm)] border border-outline-variant/20 bg-surface shadow-lift transition-all duration-200 hover:-translate-y-1 hover:shadow-ambient"
+      className="ea-link-card group relative block overflow-hidden rounded-[var(--radius-sm)] border border-outline-variant/20 bg-surface shadow-lift transition-all duration-200 hover:-translate-y-1 hover:shadow-ambient"
     >
       {/* Coloured accent bar */}
       <div className="h-1 w-full" style={{ background: topGradient }} aria-hidden="true" />
@@ -100,7 +100,7 @@ export default function PaperCard({ paper }: PaperCardProps) {
             {paper.exam_type && (
               <span
                 className="inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-bold"
-                style={{ background: "rgba(16,185,129,0.10)", color: "var(--brand-emerald-dark)" }}
+                style={{ background: "rgba(16,185,129,0.10)", color: "var(--color-primary)" }}
               >
                 {paper.exam_type}
               </span>
@@ -109,7 +109,7 @@ export default function PaperCard({ paper }: PaperCardProps) {
             {paper.approved && (
               <span
                 className="inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-bold"
-                style={{ background: "var(--brand-emerald-soft)", color: "var(--brand-emerald-dark)" }}
+                style={{ background: "var(--brand-emerald-soft)", color: "var(--color-primary)" }}
                 title="Reviewed and approved by the ExamArchive admin team"
               >
                 <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -133,7 +133,7 @@ export default function PaperCard({ paper }: PaperCardProps) {
             className="flex h-11 w-11 items-center justify-center rounded-2xl text-sm font-bold ring-1"
             style={{
               background: "var(--brand-emerald-soft)",
-              color: "var(--brand-emerald-dark)",
+              color: "var(--color-primary)",
               "--tw-ring-color": "rgba(16,185,129,0.20)",
             } as React.CSSProperties}
           >
@@ -147,7 +147,7 @@ export default function PaperCard({ paper }: PaperCardProps) {
             {paper.title?.trim() || paper.course_code || "Untitled paper"}
           </h3>
           {courseLabel && (
-            <p className="text-[12px] font-medium text-on-surface-variant line-clamp-1 opacity-70">
+            <p className="text-[12px] font-medium text-on-surface-variant line-clamp-1">
               {paper.course_code ?? ""}
               {paper.course_name && paper.course_name !== paper.title ? (
                 paper.course_code ? <> · {paper.course_name}</> : <>{paper.course_name}</>
@@ -207,7 +207,7 @@ export default function PaperCard({ paper }: PaperCardProps) {
         {/* ── Row 4: uploader / stats + action buttons ── */}
         <div className="mt-1 flex flex-wrap items-center justify-between gap-2 border-t border-outline-variant/10 pt-3">
           {/* Left: uploader + stats */}
-          <div className="flex flex-wrap items-center gap-3 text-[11px] text-on-surface-variant opacity-60">
+          <div className="flex flex-wrap items-center gap-3 text-[11px] text-on-surface-variant">
             {uploaderDisplay && (
               <span className="inline-flex items-center gap-1 truncate max-w-[110px]" title={uploaderDisplay}>
                 <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -242,15 +242,14 @@ export default function PaperCard({ paper }: PaperCardProps) {
           </div>
 
           {/* Right: Open + Download buttons */}
-          <div className="flex items-center gap-2 relative z-20">
+          <div className="flex flex-wrap items-center gap-2 relative z-20">
             {/* Download button — prominent primary action: the card's main job
                 is getting the PDF onto the student's device. When the paper
                 has no file at all, render it disabled instead of a dead
                 href="#" link. */}
             {downloadUrl === "#" ? (
               <span
-                className="inline-flex items-center justify-center gap-1.5 rounded-full px-4 py-2 text-xs font-bold text-white opacity-50"
-                style={{ background: "var(--color-primary)" }}
+                className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-full px-4 py-2 text-xs font-bold bg-surface-container text-on-surface-variant"
                 aria-disabled="true"
                 title="PDF not yet uploaded"
               >
@@ -264,7 +263,7 @@ export default function PaperCard({ paper }: PaperCardProps) {
                 fileId={paper.file_id}
                 fileUrl={downloadUrl}
                 title="Download PDF"
-                className="inline-flex items-center justify-center gap-1.5 rounded-full bg-primary px-4 py-2 text-xs font-bold text-white shadow-sm transition-all active:scale-95 hover:opacity-90"
+                className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-full bg-primary px-4 py-2 text-xs font-bold text-white shadow-sm transition-all active:scale-95 hover:opacity-90"
               >
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                   <path d="M12 3v12" /><path d="M7 10l5 5 5-5" /><path d="M5 21h14" />
@@ -277,10 +276,10 @@ export default function PaperCard({ paper }: PaperCardProps) {
                 card is also a link, but a visible affordance must be one). */}
             <a
               href={`/paper/${paper.id}`}
-              className="inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-[11px] font-bold transition-all group-hover:translate-x-0.5"
+              className="ea-control inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-xs font-bold transition-all group-hover:translate-x-0.5"
               style={{
                 background: "var(--brand-emerald-soft)",
-                color: "var(--brand-emerald-dark)",
+                color: "var(--color-primary)",
               }}
             >
               Paper details

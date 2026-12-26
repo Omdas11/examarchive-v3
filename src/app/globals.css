@@ -4,6 +4,13 @@
 /* ── Academic Vitality Palette – Light theme (default) ── */
 :root {
   /* Brand tokens — Academic Vitality */
+  --action-fill: #047857;
+  --action-ink: #fff;
+  --notice-blue: #075985;
+  --notice-purple: #5b21b6;
+  --notice-amber: #92400e;
+  --action-soft: #e5f5ee;
+  --action-line: #89bfae;
   --brand-emerald: #047857;
   --brand-emerald-dark: #065f46;
   --brand-emerald-soft: #ecfdf5;
@@ -77,6 +84,13 @@
 
 /* ── Dark theme ── */
 [data-theme="dark"] {
+  --action-fill: #34d399;
+  --action-ink: #032b21;
+  --notice-blue: #7dd3fc;
+  --notice-purple: #c4b5fd;
+  --notice-amber: #fcd34d;
+  --action-soft: #11372f;
+  --action-line: #367f6a;
   --brand-emerald: #34d399;
   --brand-emerald-dark: #10b981;
   --brand-emerald-soft: #064e3b;
@@ -177,7 +191,21 @@
 }
 
 /* ── Material Symbols base config ── */
+@font-face {
+  font-family: "Material Symbols Outlined";
+  src: url("/fonts/ea-symbols.ttf") format("truetype");
+  font-display: block;
+}
 .material-symbols-outlined {
+  font-family: "Material Symbols Outlined";
+  font-weight: normal;
+  font-style: normal;
+  display: inline-block;
+  white-space: nowrap;
+  text-transform: none;
+  letter-spacing: normal;
+  direction: ltr;
+  font-feature-settings: "liga";
   font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
   font-size: 1.25rem;
   line-height: 1;
@@ -238,8 +266,8 @@ body {
   /* Visible keyboard-focus ring everywhere (WCAG 2.4.7). Kept in @layer base
    * so component focus-* utilities can still override it where needed. */
   :focus-visible {
-    outline: none;
-    box-shadow: 0 0 0 3px rgba(4,120,87,0.22);
+    outline: 3px solid var(--color-primary);
+    outline-offset: 2px;
     border-radius: var(--radius-sm);
   }
 }
@@ -285,7 +313,7 @@ body {
     box-shadow: var(--shadow-card);
     @apply transition-all duration-300 border border-outline-variant/5;
   }
-  .card:hover {
+  .card:is(a,button,[role="button"]):hover {
     box-shadow: var(--shadow-card-hover);
     @apply -translate-y-0.5;
   }
@@ -491,7 +519,7 @@ body {
    the old shine sweep, whose white band was clipped to the heading box and
    read as a rectangle behind the text instead of colouring the words. */
 .ea-text-gradient-green {
-  background: linear-gradient(90deg, var(--color-primary), #14b8a6);
+  background: linear-gradient(90deg, var(--color-primary), var(--color-primary-hover));
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -499,7 +527,7 @@ body {
 }
 
 .ea-text-gradient-blue {
-  background: linear-gradient(90deg, var(--brand-blue), #818cf8);
+  background: linear-gradient(90deg, #1d4ed8, #5145bc);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -1010,39 +1038,85 @@ body {
   transition: max-height 0.3s ease-out, opacity 0.25s;
 }
 
-/* ── Semi-transparent filter chips ── */
+/* Shared interactive surfaces. Keep informational panels visually quiet. */
+:where(button:enabled, summary, select:enabled, [role="button"]) { cursor: pointer; }
+:where(button, select, input):disabled { cursor: not-allowed; }
+:where(input, select, textarea) { accent-color: var(--action-fill); }
+
+.ea-control, .ea-icon, .filter-chip, .toggle-btn, .btn:not(.btn-primary) {
+  min-height: 44px;
+  border: 1px solid var(--action-line);
+  background-color: var(--action-soft);
+  color: var(--color-primary);
+  transition: background-color .15s, border-color .15s, box-shadow .15s;
+}
+.ea-icon, .filter-chip {
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+}
 .filter-chip {
   display: inline-flex;
-  align-items: center;
-  gap: 0.25rem;
-  padding: 0.375rem 0.875rem;
-  font-size: 0.75rem;
-  font-weight: 500;
+  padding: .5rem .95rem;
   border-radius: 9999px;
-  cursor: pointer;
-  transition: all 0.15s;
-  border: 1px solid var(--color-border);
-  background: color-mix(in srgb, var(--color-surface) 80%, transparent);
-  color: var(--color-text-muted);
-  backdrop-filter: blur(4px);
+  font-size: .8125rem;
+  font-weight: 650;
 }
-.filter-chip:hover {
-  border-color: var(--nav-teal);
-  color: var(--nav-teal);
+.ea-control:is([aria-current="page"],[aria-expanded="true"]),
+.filter-chip[aria-pressed="true"], .toggle-btn.active {
+  background-color: var(--action-fill);
+  border-color: var(--action-fill);
+  color: var(--action-ink);
+  box-shadow: var(--shadow-card);
 }
-[data-theme="dark"] .filter-chip:hover {
-  border-color: var(--success-green);
-  color: var(--success-green);
+.ea-icon:not(.w-full) { width: 44px; }
+.ea-control { font-weight: 650; }
+.ea-link-card {
+  border-color: var(--action-line);
+  box-shadow: var(--shadow-card);
+  overflow-wrap: anywhere;
 }
-.filter-chip.active {
-  background: var(--nav-teal);
-  border-color: var(--nav-teal);
-  color: #ffffff;
+.ea-link-card:is(:hover,:focus-within) {
+  border-color: var(--color-primary);
+  box-shadow: var(--shadow-card-hover);
 }
-[data-theme="dark"] .filter-chip.active {
-  background: var(--success-green);
-  border-color: var(--success-green);
-  color: #121212;
+:where(a,button).ea-link-card:is(:hover,:focus-visible) :is(h2,h3,h4) {
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+:is(.ea-control,.ea-icon,.filter-chip,.toggle-btn):not(:disabled):hover {
+  border-color: var(--color-primary);
+  box-shadow: inset 0 0 0 1px var(--color-primary);
+}
+:is(.ea-control,.ea-icon,.filter-chip,.toggle-btn):enabled:active {
+  box-shadow: inset 0 2px 5px rgb(0 0 0 / .2);
+}
+.ea-search, .input-field, #browse-search, #header-search {
+  border: 1px solid color-mix(in srgb, var(--color-text-muted) 75%, var(--color-surface));
+  min-height: 44px;
+}
+.ea-search:focus-within, .input-field:focus, #browse-search:focus, #header-search:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px var(--action-soft);
+}
+.input-field::placeholder { color: var(--color-text-muted); opacity: 1; }
+select.input-field, button.input-field { background-color: var(--action-soft); }
+[data-theme="dark"] .ea-text-gradient-blue { background-image: linear-gradient(90deg, #93c5fd, #a5b4fc); }
+[data-theme="dark"] .bg-primary:is(.text-white,.text-on-primary),
+[data-theme="dark"] .text-on-primary[style*="var(--color-primary)"] { color: var(--action-ink); }
+@media (max-width: 767px) {
+  :is(input, select, textarea):not([type="checkbox"],[type="radio"],[type="range"],[type="file"]) {
+    font-size: 16px;
+  }
+}
+@media screen {
+  :is(a[href],button,summary,select,textarea,input,[role="button"]):focus-visible {
+    outline: 3px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+  .filter-chip:focus-visible { outline-offset: -5px; outline-color: currentColor; }
+  .ea-search input:focus-visible { outline: none; }
+  .ea-search:has(input:focus-visible) { outline: 3px solid var(--color-primary); outline-offset: 2px; }
 }
 
 /* ── Admin inline spinner ── */

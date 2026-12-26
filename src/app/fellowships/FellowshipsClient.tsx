@@ -44,7 +44,7 @@ function StatusPill({ status, daysLeft }: { status: Status; daysLeft: number | n
     return (
       <span
         className="inline-flex items-center rounded-full px-2 py-0.5 text-[11px] font-bold"
-        style={{ color: "#047857", background: "color-mix(in srgb, #059669 14%, var(--color-surface))" }}
+        style={{ color: "var(--color-primary)", background: "color-mix(in srgb, #059669 14%, var(--color-surface))" }}
       >
         Open{daysLeft !== null ? ` · ${daysLeft === 0 ? "last day" : `${daysLeft} day${daysLeft === 1 ? "" : "s"} left`}` : ""}
       </span>
@@ -80,7 +80,7 @@ function FellowshipCard({ f, today }: { f: Fellowship; today: string }) {
       <div className="flex items-start gap-3">
         <span
           className="material-symbols-outlined mt-0.5 shrink-0"
-          style={{ color: f.section === "research" ? "#047857" : "#0369a1" }}
+          style={{ color: f.section === "research" ? "var(--color-primary)" : "rgb(var(--rgb-secondary))" }}
           aria-hidden="true"
         >
           {f.section === "research" ? "school" : "workspace_premium"}
@@ -93,7 +93,7 @@ function FellowshipCard({ f, today }: { f: Fellowship; today: string }) {
             <span
               className="inline-flex items-center rounded-full px-2 py-0.5 text-[11px] font-bold"
               style={{
-                color: f.section === "research" ? "#047857" : "#0369a1",
+                color: f.section === "research" ? "var(--color-primary)" : "rgb(var(--rgb-secondary))",
                 background:
                   f.section === "research"
                     ? "color-mix(in srgb, #059669 12%, var(--color-surface))"
@@ -111,7 +111,7 @@ function FellowshipCard({ f, today }: { f: Fellowship; today: string }) {
             <StatusPill status={status} daysLeft={daysLeft} />
           </div>
           <p className="mt-3 flex items-start gap-1.5 text-sm leading-relaxed" style={{ color: "var(--color-text)" }}>
-            <span className="material-symbols-outlined shrink-0 text-base" style={{ color: "#047857" }} aria-hidden="true">
+            <span className="material-symbols-outlined shrink-0 text-base" style={{ color: "var(--color-primary)" }} aria-hidden="true">
               payments
             </span>
             <span>{f.amount}</span>
@@ -186,12 +186,8 @@ export default function FellowshipsClient() {
               key={f.key}
               type="button"
               onClick={() => setFilter(f.key)}
-              className="rounded-lg border px-3 py-1.5 text-xs font-bold"
-              style={{
-                borderColor: active ? "#047857" : "var(--color-border)",
-                color: active ? "#ffffff" : "var(--color-text)",
-                background: active ? "#047857" : "var(--color-surface)",
-              }}
+              aria-pressed={active}
+              className="filter-chip"
             >
               {f.label}
             </button>
@@ -199,7 +195,7 @@ export default function FellowshipsClient() {
         })}
         <span
           className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-bold"
-          style={{ color: "#047857", background: "color-mix(in srgb, #059669 12%, var(--color-surface))" }}
+          style={{ color: "var(--color-primary)", background: "color-mix(in srgb, #059669 12%, var(--color-surface))" }}
         >
           <span className="material-symbols-outlined text-base" aria-hidden="true">
             check_circle
@@ -238,7 +234,7 @@ export default function FellowshipsClient() {
               href="https://www.iitg.ac.in/admission-fr"
               target="_blank"
               rel="noopener noreferrer"
-              style={{ color: "#047857", fontWeight: 700 }}
+              style={{ color: "var(--color-primary)", fontWeight: 700 }}
             >
               IIT Guwahati international portal
             </a>

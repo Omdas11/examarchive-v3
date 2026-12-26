@@ -88,7 +88,7 @@ export default async function CbcsQuestionPapersPage() {
       <h1 className="mt-4 text-3xl font-bold">
         CBCS Question Papers — Assam University (Free PDF Download)
       </h1>
-      <p className="mt-4 text-lg text-gray-700">
+      <p className="mt-4 text-lg text-on-surface-variant">
         Download <strong>Assam University CBCS previous year question papers</strong> as free PDFs.
         CBCS (Choice Based Credit System) papers — Honours Core (HCC), Discipline Specific Elective
         (DSE), Generic Elective (GE), Skill Enhancement (SEC) and Ability Enhancement (AECC) — from
@@ -106,13 +106,13 @@ export default async function CbcsQuestionPapersPage() {
         </>
       )}
 
-      <p className="mt-8 text-gray-700">
+      <p className="mt-8 text-on-surface-variant">
         Also see:{" "}
-        <Link href="/fyug-question-papers" className="text-blue-600 underline">
+        <Link href="/fyug-question-papers" className="text-primary underline">
           FYUG question papers
         </Link>{" "}
         ·{" "}
-        <Link href="/assam-university-question-papers" className="text-blue-600 underline">
+        <Link href="/assam-university-question-papers" className="text-primary underline">
           All Assam University question papers
         </Link>
       </p>

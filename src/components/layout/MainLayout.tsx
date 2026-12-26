@@ -154,6 +154,13 @@ export default function MainLayout({
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
     >
+      {/* Skip to content — visible only on keyboard focus */}
+      <a
+        href="#content"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-12 focus:z-[110] focus:rounded-lg focus:bg-surface focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-on-surface focus:shadow-lg"
+      >
+        Skip to content
+      </a>
       {/* Left Sidebar */}
       {!hideSidebar && (
         <div className="no-print">
@@ -176,7 +183,6 @@ export default function MainLayout({
 
       {/* Main Content Area */}
       <main
-        id="content"
         className={cn(
           'flex-1 min-w-0 flex flex-col overflow-hidden bg-surface text-on-surface',
           showRightColumn && 'lg:pr-[var(--current-right-padding)]',
@@ -203,7 +209,7 @@ export default function MainLayout({
 
         {/* Page Content */}
         <div className="flex-1 min-w-0 overflow-auto flex flex-col bg-surface">
-          <div className="flex-1 min-w-0 w-full">{children}</div>
+          <div id="content" tabIndex={-1} className="flex-1 min-w-0 w-full">{children}</div>
           {/* Footer on every new-layout page */}
           <div className="no-print">
             <Footer />

@@ -87,7 +87,7 @@ export default async function AssamUniversityPapersPage() {
       <h1 className="mt-4 text-3xl font-bold">
         Assam University Question Papers — Previous Year Papers (Free PDF)
       </h1>
-      <p className="mt-4 text-lg text-gray-700">
+      <p className="mt-4 text-lg text-on-surface-variant">
         Download <strong>Assam University previous year question papers</strong> as free PDFs.
         ExamArchive is starting with <strong>Haflong Government College</strong> (affiliated to
         Assam University, Silchar) and covers all 13 undergraduate departments — Assamese, Bengali,
@@ -98,13 +98,13 @@ export default async function AssamUniversityPapersPage() {
 
       <h2 className="mt-8 text-2xl font-semibold">Browse by Programme</h2>
       <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
-        <Link prefetch={false} href="/fyug-question-papers" className="rounded-lg border p-4 hover:bg-gray-50">
+        <Link prefetch={false} href="/fyug-question-papers" className="ea-link-card rounded-lg border p-4 hover:bg-surface-container-low">
           <h3 className="font-semibold">FYUG Question Papers</h3>
-          <p className="text-sm text-gray-600">NEP 2020 Four-Year Undergraduate Programme (2022 onwards)</p>
+          <p className="text-sm text-on-surface-variant">NEP 2020 Four-Year Undergraduate Programme (2022 onwards)</p>
         </Link>
-        <Link prefetch={false} href="/cbcs-question-papers" className="rounded-lg border p-4 hover:bg-gray-50">
+        <Link prefetch={false} href="/cbcs-question-papers" className="ea-link-card rounded-lg border p-4 hover:bg-surface-container-low">
           <h3 className="font-semibold">CBCS Question Papers</h3>
-          <p className="text-sm text-gray-600">Choice Based Credit System (pre-NEP pattern)</p>
+          <p className="text-sm text-on-surface-variant">Choice Based Credit System (pre-NEP pattern)</p>
         </Link>
       </div>
 
@@ -114,7 +114,7 @@ export default async function AssamUniversityPapersPage() {
           <Link prefetch={false}
             key={dept}
             href={`/papers/${dept}`}
-            className="rounded-lg border p-3 text-center capitalize hover:bg-gray-50"
+            className="ea-control rounded-lg border p-3 text-center capitalize hover:bg-surface-container-low"
           >
             {dept.replace("-", " ")}
           </Link>
@@ -137,7 +137,7 @@ export default async function AssamUniversityPapersPage() {
         {FAQS.map((f) => (
           <div key={f.q} className="rounded-lg border p-4">
             <h3 className="font-semibold">{f.q}</h3>
-            <p className="mt-1 text-gray-700">{f.a}</p>
+            <p className="mt-1 text-on-surface-variant">{f.a}</p>
           </div>
         ))}
       </div>

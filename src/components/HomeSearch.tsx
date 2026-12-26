@@ -106,7 +106,7 @@ export default function HomeSearch() {
       <div ref={wrapperRef} className="relative text-left" onKeyDown={handleKeyDown} onBlur={e => { if (!e.currentTarget.contains(e.relatedTarget)) setOpen(false); }}>
         <form
           action="/browse" method="get" role="search" onSubmit={handleSearch}
-          className="bg-surface flex items-center gap-2 p-2 pl-4 rounded-2xl shadow-floating border border-outline-variant/10 group focus-within:ring-2 focus-within:ring-primary/20 transition-all duration-300"
+          className="ea-search bg-surface flex items-center gap-2 p-2 pl-4 rounded-2xl shadow-floating border border-outline-variant/10 group focus-within:ring-2 focus-within:ring-primary/20 transition-all duration-300"
         >
           <input
             type="search"

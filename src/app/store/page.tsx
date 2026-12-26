@@ -54,7 +54,7 @@ export default async function StorePage() {
             </Link>
             <Link
               href="/dashboard"
-              className="bg-surface text-on-surface border border-outline-variant/20 font-bold text-sm px-6 py-2.5 rounded-full hover:bg-surface-container-low transition-all"
+              className="ea-control bg-surface text-on-surface border border-outline-variant/20 font-bold text-sm px-6 py-2.5 rounded-full hover:bg-surface-container-low transition-all"
             >
               Back to Dashboard
             </Link>

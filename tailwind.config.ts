@@ -159,7 +159,7 @@ const config: Config = {
           "-webkit-backdrop-filter": "blur(8px)",
         },
         ".gradient-primary": {
-          "background-image": "linear-gradient(135deg, #006c49 0%, #10b981 100%)",
+          "background-image": "linear-gradient(135deg, #065f46 0%, #047857 100%)",
         },
         ".gradient-secondary": {
           "background-image": "linear-gradient(135deg, #0058be 0%, #3b82f6 100%)",

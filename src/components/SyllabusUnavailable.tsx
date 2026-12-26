@@ -47,7 +47,7 @@ export default function SyllabusUnavailable() {
             </Link>
             <Link
               href="/browse"
-              className="inline-flex items-center gap-2 rounded-2xl border border-outline-variant/40 px-4 py-2 text-sm font-semibold text-on-surface"
+              className="ea-control inline-flex items-center gap-2 rounded-2xl border border-outline-variant/40 px-4 py-2 text-sm font-semibold text-on-surface"
             >
               Browse question papers
             </Link>

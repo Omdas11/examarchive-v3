@@ -38,7 +38,7 @@ export default async function GuidesPage() {
           <Link prefetch={false}
             key={g.slug}
             href={`/guides/${g.slug}`}
-            className="rounded-3xl border border-outline-variant/10 bg-surface p-6 hover:shadow-lg transition-shadow"
+            className="ea-link-card rounded-3xl border border-outline-variant/10 bg-surface p-6 hover:shadow-lg transition-shadow"
           >
             <p className="text-[11px] font-black uppercase tracking-widest" style={{ color: "var(--color-primary)" }}>
               {g.department}
@@ -47,6 +47,7 @@ export default async function GuidesPage() {
             <p className="mt-2 text-sm leading-relaxed" style={{ color: "var(--color-text-muted)" }}>
               {g.excerpt}
             </p>
+            <span className="mt-4 inline-block text-sm font-bold text-primary">Read guide →</span>
           </Link>
         ))}
       </div>

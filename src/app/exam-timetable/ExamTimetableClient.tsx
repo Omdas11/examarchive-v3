@@ -137,7 +137,7 @@ export default function ExamTimetableClient({
       <article
         key={key}
         className="rounded-lg border p-4 sm:p-5"
-        style={{ borderColor: "var(--color-border)", background: "#fff" }}
+        style={{ borderColor: "var(--color-border)", background: "var(--color-surface)" }}
       >
         <div className="flex flex-wrap items-start justify-between gap-2">
           <div>
@@ -204,7 +204,7 @@ export default function ExamTimetableClient({
                   href={SUBMIT_FORM_URL}
                   target="_blank"
                   rel="noreferrer"
-                  className="font-semibold text-emerald-700 underline"
+                  className="font-semibold text-primary underline"
                 >
                   Submit this paper
                 </a>
@@ -225,7 +225,7 @@ export default function ExamTimetableClient({
                             href={`/paper/${p.id}`}
                             target="_blank"
                             rel="noreferrer"
-                            className="text-emerald-700 underline"
+                            className="text-primary underline"
                           >
                             {p.paperName}
                           </a>
@@ -254,7 +254,7 @@ export default function ExamTimetableClient({
                       href={entry.syllabusHref}
                       target="_blank"
                       rel="noreferrer"
-                      className="text-emerald-700 underline"
+                      className="text-primary underline"
                     >
                       Open syllabus
                     </a>
@@ -286,11 +286,11 @@ export default function ExamTimetableClient({
           className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-lg border p-4"
           style={{
             borderColor: "var(--color-border)",
-            background: "linear-gradient(120deg, #ecfdf5, #eff6ff)",
+            background: "var(--action-soft)",
           }}
         >
           <div>
-            <p className="text-xs font-bold uppercase tracking-wide text-emerald-800">
+            <p className="text-xs font-bold uppercase tracking-wide text-primary">
               {nextIsToday ? "Today's exam" : "Next exam"}
             </p>
             <p className="mt-0.5 text-lg font-bold">
@@ -379,11 +379,8 @@ export default function ExamTimetableClient({
                 href={dateHref(d.iso)}
                 ref={selected ? selectedPillRef : undefined}
                 aria-current={selected ? "page" : undefined}
-                className="shrink-0 rounded-lg border px-3 py-2 text-left text-xs no-underline"
+                className="ea-control shrink-0 rounded-lg border px-3 py-2 text-left text-xs no-underline"
                 style={{
-                  borderColor: selected ? "#047857" : "var(--color-border)",
-                  background: selected ? "#047857" : "#fff",
-                  color: selected ? "#fff" : "inherit",
                   fontStyle: past && !selected ? "italic" : "normal",
                 }}
               >
@@ -392,11 +389,6 @@ export default function ExamTimetableClient({
                 </span>
                 <span
                   className="block"
-                  style={
-                    selected
-                      ? { color: "rgba(255,255,255,0.85)" }
-                      : { color: "var(--color-text-muted)" }
-                  }
                 >
                   {c.have}/{c.total} papers
                 </span>
@@ -411,8 +403,7 @@ export default function ExamTimetableClient({
         <div>
           <span className="mb-1 block text-xs font-semibold">Show</span>
           <div
-            className="inline-flex overflow-hidden rounded-lg border"
-            style={{ borderColor: "var(--color-border)" }}
+            className="flex flex-wrap gap-2"
             role="group"
             aria-label="Filter by availability"
           >
@@ -421,11 +412,7 @@ export default function ExamTimetableClient({
                 key={f}
                 href={filterHref(f)}
                 aria-current={filter === f ? "page" : undefined}
-                className="px-3 py-2 text-sm capitalize no-underline"
-                style={{
-                  background: filter === f ? "#047857" : "#fff",
-                  color: filter === f ? "#fff" : "inherit",
-                }}
+                className="ea-control inline-flex items-center rounded-lg px-3 py-2 text-sm no-underline"
               >
                 {f === "all" ? "All" : f === "have" ? "Past paper available" : "Missing"}
               </a>
@@ -446,7 +433,7 @@ export default function ExamTimetableClient({
               name="q"
               defaultValue={query}
               placeholder="e.g. PHYDSC301T"
-              className="w-full rounded-lg border bg-white px-3 py-2 text-sm"
+              className="input-field w-full rounded-lg border px-3 py-2 text-sm"
               style={{ borderColor: "var(--color-border)" }}
             />
             <button
@@ -473,7 +460,7 @@ export default function ExamTimetableClient({
               style={{ color: "var(--color-text-muted)" }}
             >
               No timetable slot matches that code.{" "}
-              <a href="/exam-timetable" className="text-emerald-700 underline">
+              <a href="/exam-timetable" className="text-primary underline">
                 Back to the timetable
               </a>
             </p>

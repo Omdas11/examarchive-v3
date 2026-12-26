@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Plus_Jakarta_Sans, Noto_Sans_Bengali } from "next/font/google";
 import "./globals.css";
-import { MATERIAL_SYMBOLS_URL } from "@/lib/material-symbols";
 // KaTeX CSS is deliberately NOT imported here: it is 24 KB that every
 // page used to download and parse, while only the maths renderers need
 // it (ReconstructedPaperView, MarkdownNotesRenderer, doubts thread /
@@ -11,7 +10,6 @@ import { getServerUser } from "@/lib/auth-cf";
 import DebugPanel from "@/components/DebugPanel";
 import { ToastProvider } from "@/components/ToastContext";
 import SupporterMarquee from "@/components/SupporterMarquee";
-import MaterialSymbolsLoader from "@/components/MaterialSymbolsLoader";
 import DeferredLayoutExtras from "@/components/DeferredLayoutExtras";
 
 const SITE_URL = "https://examarchive.dev";
@@ -160,18 +158,8 @@ export default async function RootLayout({
         <link rel="manifest" href="/manifest.json" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        {/* Material Symbols Outlined – used by Stitch/Indigo dashboard components.
-            Loaded after hydration by MaterialSymbolsLoader so the Google
-            Fonts CSS is not render-blocking on first paint. The <noscript>
-            fallback keeps icons working with JavaScript off. */}
-        <MaterialSymbolsLoader />
-        <noscript>
-          {/* eslint-disable-next-line @next/next/no-page-custom-font */}
-          <link
-            rel="stylesheet"
-            href={MATERIAL_SYMBOLS_URL}
-          />
-        </noscript>
+        <link rel="preload" href="/fonts/ea-symbols.ttf" as="font" type="font/ttf" crossOrigin="anonymous" />
+
         <script>{THEME_INIT_SCRIPT}</script>
         <script>{SERVICE_WORKER_SCRIPT}</script>
         {/* Ownership verification only. A global adsbygoogle loader could

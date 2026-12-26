@@ -518,7 +518,7 @@ export default function BrowseClient({
         </div>
         <div className="flex items-center gap-2">
           {!myCoursesActive && (
-            <button type="button" className="min-h-11 rounded-xl border px-4 font-semibold md:hidden"
+            <button type="button" className="ea-control min-h-11 rounded-xl border px-4 font-semibold md:hidden"
               aria-expanded={filtersOpen} aria-controls="paper-filters" onClick={() => setFiltersOpen(!filtersOpen)}>
               Filters{selected.length ? ` (${selected.length})` : ""}
             </button>
@@ -543,7 +543,7 @@ export default function BrowseClient({
           }}
         >
           <div className="flex items-center gap-3 min-w-0">
-            <div className="w-10 h-10 rounded-2xl bg-white flex items-center justify-center shadow-lift text-primary shrink-0">
+            <div className="w-10 h-10 rounded-2xl bg-surface flex items-center justify-center shadow-lift text-primary shrink-0">
               <span className="material-symbols-outlined font-bold text-xl">school</span>
             </div>
             <div className="min-w-0">
@@ -590,14 +590,14 @@ export default function BrowseClient({
           {/* Programme filter */}
           <div className="flex gap-2 items-center min-h-10">
             <span className="shrink-0 text-xs uppercase tracking-[0.15em] font-black text-on-surface-variant mr-2">Programme</span>
-            <div className="flex gap-2 overflow-x-auto flex-nowrap no-scrollbar py-0.5 pr-4">
+            <div className="flex min-w-0 gap-2 overflow-x-auto flex-nowrap py-1 pr-2">
             {PROGRAMMES.map((p) => (
               <button
                 key={p}
                 type="button"
                 aria-pressed={activeProgramme === p}
                 onClick={() => { setActiveProgramme(p); setActivePaperType(null); }}
-                className={`filter-chip rounded-full px-5 py-2 text-xs font-bold border transition-all ${activeProgramme === p ? "bg-primary text-on-primary border-primary shadow-lg shadow-primary/20" : "bg-surface text-on-surface-variant border-outline-variant/10 hover:border-primary/30"}`}
+                className="filter-chip"
               >
                 {p}
               </button>
@@ -609,7 +609,7 @@ export default function BrowseClient({
           {availablePaperTypes.length > 0 && (
             <div className="flex gap-2 items-center min-h-10">
               <span className="shrink-0 text-xs uppercase tracking-[0.15em] font-black text-on-surface-variant mr-2">Category</span>
-              <div className="flex gap-2 overflow-x-auto flex-nowrap no-scrollbar py-0.5 pr-4">
+              <div className="flex min-w-0 gap-2 overflow-x-auto flex-nowrap py-1 pr-2">
               {availablePaperTypes.map((pt) => {
                 const isActive = activePaperType === pt;
                 return (
@@ -618,7 +618,7 @@ export default function BrowseClient({
                     type="button"
                     aria-pressed={isActive}
                     onClick={() => setActivePaperType(isActive ? null : pt)}
-                    className={`filter-chip rounded-full px-5 py-2 text-xs font-bold border transition-all ${isActive ? "bg-primary text-on-primary border-primary shadow-lg shadow-secondary/20" : "bg-surface text-on-surface-variant border-outline-variant/10 hover:border-secondary/30"}`}
+                    className="filter-chip"
                   >
                     {pt}
                   </button>
@@ -632,14 +632,14 @@ export default function BrowseClient({
           {streams.length > 0 && (
             <div className="flex gap-2 items-center min-h-10">
               <span className="shrink-0 text-xs uppercase tracking-[0.15em] font-black text-on-surface-variant mr-2">Department</span>
-              <div className="flex gap-2 overflow-x-auto flex-nowrap no-scrollbar py-0.5 pr-4">
+              <div className="flex min-w-0 gap-2 overflow-x-auto flex-nowrap py-1 pr-2">
               {streams.map((s) => (
                 <button
                   key={s}
                   type="button"
                   aria-pressed={activeStream === s}
                   onClick={() => setActiveStream(activeStream === s ? null : s)}
-                  className={`filter-chip rounded-full px-5 py-2 text-xs font-bold border transition-all ${activeStream === s ? "bg-primary text-on-primary border-primary shadow-lg shadow-primary/20" : "bg-surface text-on-surface-variant border-outline-variant/10 hover:border-primary/30"}`}
+                  className="filter-chip"
                 >
                   {s}
                 </button>
@@ -652,14 +652,14 @@ export default function BrowseClient({
           {years.length > 0 && (
             <div className="flex gap-2 items-center min-h-10">
               <span className="shrink-0 text-xs uppercase tracking-[0.15em] font-black text-on-surface-variant mr-2">Year</span>
-              <div className="flex gap-2 overflow-x-auto flex-nowrap no-scrollbar py-0.5 pr-4">
+              <div className="flex min-w-0 gap-2 overflow-x-auto flex-nowrap py-1 pr-2">
               {years.map((y) => (
                 <button
                   key={y}
                   type="button"
                   aria-pressed={activeYear === y}
                   onClick={() => setActiveYear(activeYear === y ? null : y)}
-                  className={`filter-chip rounded-full px-5 py-2 text-xs font-bold border transition-all ${activeYear === y ? "bg-primary text-on-primary border-primary shadow-lg shadow-primary/20" : "bg-surface text-on-surface-variant border-outline-variant/10 hover:border-primary/30"}`}
+                  className="filter-chip"
                 >
                   {y}
                 </button>
@@ -672,14 +672,14 @@ export default function BrowseClient({
           {semesters.length > 0 && (
             <div className="flex gap-2 items-center min-h-10">
               <span className="shrink-0 text-xs uppercase tracking-[0.15em] font-black text-on-surface-variant mr-2">Semester</span>
-              <div className="flex gap-2 overflow-x-auto flex-nowrap no-scrollbar py-0.5 pr-4">
+              <div className="flex min-w-0 gap-2 overflow-x-auto flex-nowrap py-1 pr-2">
               {semesters.map((s) => (
                 <button
                   key={s}
                   type="button"
                   aria-pressed={activeSemester === s}
                   onClick={() => setActiveSemester(activeSemester === s ? null : s)}
-                  className={`filter-chip rounded-full px-5 py-2 text-xs font-bold border transition-all ${activeSemester === s ? "bg-primary text-on-primary border-primary shadow-lg shadow-primary/20" : "bg-surface text-on-surface-variant border-outline-variant/10 hover:border-primary/30"}`}
+                  className="filter-chip"
                 >
                   {semesterLabel(s)}
                 </button>
@@ -710,7 +710,7 @@ export default function BrowseClient({
           <button
             type="button"
             onClick={clearFilters}
-            className="shrink-0 inline-flex items-center gap-1 rounded-full px-4 py-2 text-xs font-bold border border-outline-variant/20 bg-surface text-on-surface-variant hover:border-primary/40 hover:text-primary transition-all active:scale-95"
+            className="ea-control shrink-0 inline-flex items-center gap-1 rounded-full px-4 py-2 text-xs font-bold border border-outline-variant/20 bg-surface text-on-surface-variant hover:border-primary/40 hover:text-primary transition-all active:scale-95"
           >
             <span className="material-symbols-outlined text-base leading-none">filter_alt_off</span>
             Clear filters
@@ -732,7 +732,7 @@ export default function BrowseClient({
                   title="Hide this paper"
                   disabled={deleting === p.id}
                   onClick={() => handleSoftDelete(p.id)}
-                  className="absolute top-4 right-4 rounded-full px-3 py-1 text-[9px] font-black uppercase tracking-widest shadow-lg opacity-0 group-hover:opacity-100 transition-all active:scale-90 z-[60]"
+                  className="absolute top-4 right-4 rounded-full px-3 py-1 text-[9px] font-black uppercase tracking-widest shadow-lg opacity-0 group-hover:opacity-100 focus-visible:opacity-100 transition-all active:scale-90 z-[60]"
                   style={{
                     background: "var(--danger-red)",
                     color: "#fff",
@@ -751,7 +751,7 @@ export default function BrowseClient({
               <span className="material-symbols-outlined font-black text-3xl">sentiment_dissatisfied</span>
             </div>
             <h3 className="text-lg font-extrabold tracking-tight">No past papers match these filters</h3>
-            <p className="mt-2 text-sm font-medium text-on-surface-variant opacity-70">
+            <p className="mt-2 text-sm font-medium text-on-surface-variant">
               Request this paper and we’ll email you when it’s added.
             </p>
           </div>
@@ -780,7 +780,7 @@ export default function BrowseClient({
             type="button"
             disabled={safePage === 1}
             onClick={() => setPage(safePage - 1)}
-            className="rounded-full px-5 py-2 text-xs font-bold border transition-all disabled:opacity-30 bg-surface text-on-surface-variant border-outline-variant/10 hover:border-primary/30"
+            className="ea-control rounded-full px-5 py-2 text-xs font-bold border transition-all disabled:opacity-50 bg-surface text-on-surface-variant border-outline-variant/10 hover:border-primary/30"
           >
             ← Prev
           </button>
@@ -793,7 +793,7 @@ export default function BrowseClient({
                 type="button"
                 onClick={() => setPage(n)}
                 aria-current={n === safePage ? "page" : undefined}
-                className={`rounded-full w-9 h-9 text-xs font-bold border transition-all ${n === safePage ? "bg-primary text-on-primary border-primary shadow-lg shadow-primary/20" : "bg-surface text-on-surface-variant border-outline-variant/10 hover:border-primary/30"}`}
+                className={`ea-control rounded-full w-11 h-11 text-xs font-bold border transition-all ${n === safePage ? "bg-primary text-on-primary border-primary shadow-lg shadow-primary/20" : "bg-surface text-on-surface-variant border-outline-variant/10 hover:border-primary/30"}`}
               >
                 {n}
               </button>
@@ -803,7 +803,7 @@ export default function BrowseClient({
             type="button"
             disabled={safePage === totalPages}
             onClick={() => setPage(safePage + 1)}
-            className="rounded-full px-5 py-2 text-xs font-bold border transition-all disabled:opacity-30 bg-surface text-on-surface-variant border-outline-variant/10 hover:border-primary/30"
+            className="ea-control rounded-full px-5 py-2 text-xs font-bold border transition-all disabled:opacity-50 bg-surface text-on-surface-variant border-outline-variant/10 hover:border-primary/30"
           >
             Next →
           </button>

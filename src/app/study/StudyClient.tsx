@@ -384,7 +384,7 @@ export default function StudyClient() {
                 <button
                   type="button"
                   key={entry.id}
-                  className="flex flex-col items-start gap-1 rounded-xl border border-outline/20 bg-surface px-3 py-3 text-left shadow-sm transition hover:-translate-y-0.5 hover:border-primary/50 hover:shadow-md"
+                  className="ea-control flex flex-col items-start gap-1 rounded-xl border border-outline/20 bg-surface px-3 py-3 text-left shadow-sm transition hover:-translate-y-0.5 hover:border-primary/50 hover:shadow-md"
                   onClick={() => loadHistoryEntry(entry)}
                 >
                   <span className="text-xs font-semibold uppercase tracking-wide text-primary">History</span>

@@ -24,10 +24,10 @@ const CATEGORY_LABELS: Record<string, string> = {
 };
 
 const CATEGORY_COLORS: Record<string, { color: string; bg: string }> = {
-  exam: { color: "#047857", bg: "#059669" },
-  results: { color: "#0369a1", bg: "#0284c7" },
-  admission: { color: "#6d28d9", bg: "#7c3aed" },
-  college: { color: "#b45309", bg: "#d97706" },
+  exam: { color: "var(--color-primary)", bg: "#059669" },
+  results: { color: "var(--notice-blue)", bg: "#0284c7" },
+  admission: { color: "var(--notice-purple)", bg: "#7c3aed" },
+  college: { color: "var(--notice-amber)", bg: "#d97706" },
 };
 
 function formatDate(iso: string | null): string {
@@ -93,21 +93,21 @@ export default async function NoticesPage({
         <div className="mt-5 flex flex-wrap gap-2">
           <span
             className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-bold"
-            style={{ color: "#047857", background: "color-mix(in srgb, #059669 12%, var(--color-surface))" }}
+            style={{ color: "var(--color-primary)", background: "color-mix(in srgb, #059669 12%, var(--color-surface))" }}
           >
             <span className="material-symbols-outlined text-base" aria-hidden="true">campaign</span>
             {notices.length} notices
           </span>
           <span
             className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-bold"
-            style={{ color: "#047857", background: "color-mix(in srgb, #059669 12%, var(--color-surface))" }}
+            style={{ color: "var(--color-primary)", background: "color-mix(in srgb, #059669 12%, var(--color-surface))" }}
           >
             <span className="material-symbols-outlined text-base" aria-hidden="true">school</span>
             {ausCount} Assam University
           </span>
           <span
             className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-bold"
-            style={{ color: "#0369a1", background: "color-mix(in srgb, #0284c7 12%, var(--color-surface))" }}
+            style={{ color: "var(--notice-blue)", background: "color-mix(in srgb, #0284c7 12%, var(--color-surface))" }}
           >
             <span className="material-symbols-outlined text-base" aria-hidden="true">domain</span>
             {hgcCount} Haflong Govt College
@@ -131,13 +131,13 @@ export default async function NoticesPage({
                 href={notice.source_url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="block rounded-lg border p-4 no-underline"
+                className="ea-link-card block rounded-lg border p-4 no-underline"
                 style={{ borderColor: "var(--color-border)", background: "var(--color-surface)" }}
               >
                 <span className="flex items-start gap-3">
                   <span
                     className="material-symbols-outlined mt-0.5 shrink-0"
-                    style={{ color: isAus ? "#047857" : "#0369a1" }}
+                    style={{ color: isAus ? "var(--color-primary)" : "var(--notice-blue)" }}
                     aria-hidden="true"
                   >
                     {isAus ? "school" : "domain"}
@@ -147,7 +147,7 @@ export default async function NoticesPage({
                       <span
                         className="inline-flex items-center rounded-full px-2 py-0.5 text-[11px] font-bold"
                         style={{
-                          color: isAus ? "#047857" : "#0369a1",
+                          color: isAus ? "var(--color-primary)" : "var(--notice-blue)",
                           background: isAus
                             ? "color-mix(in srgb, #059669 12%, var(--color-surface))"
                             : "color-mix(in srgb, #0284c7 12%, var(--color-surface))",
@@ -211,7 +211,7 @@ export default async function NoticesPage({
             {page > 1 && (
               <a
                 href={page === 2 ? "/notices" : `/notices?page=${page - 1}`}
-                className="rounded-lg border px-3 py-1.5 text-sm font-semibold no-underline"
+                className="ea-control rounded-lg border px-3 py-1.5 text-sm font-semibold no-underline"
                 style={{
                   borderColor: "var(--color-border)",
                   color: "var(--color-text)",
@@ -225,7 +225,7 @@ export default async function NoticesPage({
                 key={p}
                 href={p === 1 ? "/notices" : `/notices?page=${p}`}
                 aria-current={p === page ? "page" : undefined}
-                className="rounded-lg border px-3 py-1.5 text-sm font-semibold no-underline"
+                className="ea-control rounded-lg border px-3 py-1.5 text-sm font-semibold no-underline"
                 style={{
                   borderColor:
                     p === page ? "#047857" : "var(--color-border)",
@@ -239,7 +239,7 @@ export default async function NoticesPage({
             {page < totalPages && (
               <a
                 href={`/notices?page=${page + 1}`}
-                className="rounded-lg border px-3 py-1.5 text-sm font-semibold no-underline"
+                className="ea-control rounded-lg border px-3 py-1.5 text-sm font-semibold no-underline"
                 style={{
                   borderColor: "var(--color-border)",
                   color: "var(--color-text)",

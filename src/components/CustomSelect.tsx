@@ -121,6 +121,7 @@ export default function CustomSelect({
         ref={buttonRef}
         type="button"
         role="combobox"
+        aria-label={placeholder}
         aria-haspopup="listbox"
         aria-expanded={open}
         aria-controls={listboxId}

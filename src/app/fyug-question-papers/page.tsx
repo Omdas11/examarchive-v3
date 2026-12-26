@@ -105,7 +105,7 @@ export default async function FyugQuestionPapersPage() {
       <h1 className="mt-4 text-3xl font-bold">
         FYUG Question Papers — Assam University (Free PDF Download)
       </h1>
-      <p className="mt-4 text-lg text-gray-700">
+      <p className="mt-4 text-lg text-on-surface-variant">
         Download <strong>Assam University FYUG previous year question papers</strong> as free PDFs.
         FYUG (Four-Year Undergraduate Programme) is the NEP 2020 pattern adopted by Assam University,
         Silchar from 2022–23. Find FYUGP papers by subject — Physics, Chemistry, Bengali, English,
@@ -119,7 +119,7 @@ export default async function FyugQuestionPapersPage() {
           <Link prefetch={false}
             key={dept}
             href={`/papers/${dept}`}
-            className="rounded-lg border p-3 text-center capitalize hover:bg-gray-50"
+            className="ea-control rounded-lg border p-3 text-center capitalize hover:bg-surface-container-low"
           >
             {dept.replace("-", " ")}
           </Link>
@@ -138,7 +138,7 @@ export default async function FyugQuestionPapersPage() {
       )}
 
       <h2 className="mt-10 text-2xl font-semibold">FYUG Paper Code Guide</h2>
-      <p className="mt-2 text-gray-700">
+      <p className="mt-2 text-on-surface-variant">
         FYUG codes look like <code>PHYDSC101T</code>: the first 3 letters are the subject (PHY = Physics),
         the next 3 letters are the course type (DSC = Discipline Specific Core, DSM = Minor, SEC =
         Skill Enhancement, IDC = Interdisciplinary, AEC = Ability Enhancement, VAC = Value Added),
@@ -151,22 +151,22 @@ export default async function FyugQuestionPapersPage() {
         {FAQS.map((f) => (
           <div key={f.q} className="rounded-lg border p-4">
             <h3 className="font-semibold">{f.q}</h3>
-            <p className="mt-1 text-gray-700">{f.a}</p>
+            <p className="mt-1 text-on-surface-variant">{f.a}</p>
           </div>
         ))}
       </div>
 
-      <p className="mt-8 text-gray-700">
+      <p className="mt-8 text-on-surface-variant">
         Also see:{" "}
-        <Link prefetch={false} href="/cbcs-question-papers" className="text-blue-600 underline">
+        <Link prefetch={false} href="/cbcs-question-papers" className="text-primary underline">
           CBCS question papers
         </Link>{" "}
         ·{" "}
-        <Link prefetch={false} href="/assam-university-question-papers" className="text-blue-600 underline">
+        <Link prefetch={false} href="/assam-university-question-papers" className="text-primary underline">
           All Assam University question papers
         </Link>{" "}
         ·{" "}
-        <Link prefetch={false} href="/browse" className="text-blue-600 underline">
+        <Link prefetch={false} href="/browse" className="text-primary underline">
           Browse all papers
         </Link>
       </p>

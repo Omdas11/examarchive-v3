@@ -234,14 +234,14 @@ export default async function SyllabusDepartmentPage({
               <Link
                 prefetch={false}
                 href={`/guides/${guide.slug}`}
-                className="inline-flex items-center rounded-2xl border border-outline-variant/40 px-4 py-2 text-sm font-semibold text-on-surface"
+                className="ea-control inline-flex items-center rounded-2xl border border-outline-variant/40 px-4 py-2 text-sm font-semibold text-on-surface"
               >
                 {info.name} study guide
               </Link>
             )}
             <Link
               href="/syllabus"
-              className="inline-flex items-center gap-2 rounded-2xl border border-outline-variant/40 px-4 py-2 text-sm font-semibold text-on-surface"
+              className="ea-control inline-flex items-center gap-2 rounded-2xl border border-outline-variant/40 px-4 py-2 text-sm font-semibold text-on-surface"
             >
               All Departments
             </Link>
@@ -311,7 +311,7 @@ export default async function SyllabusDepartmentPage({
                   <a
                     key={sem}
                     href={`#semester-${sem}`}
-                    className="rounded-full border border-outline-variant/40 bg-surface px-3 py-1 text-xs font-bold text-on-surface"
+                    className="ea-control rounded-full border border-outline-variant/40 bg-surface px-3 py-1 text-xs font-bold text-on-surface"
                   >
                     {sem === 0 ? "Other" : `Semester ${sem}`} · {bySemester.get(sem)!.length}
                   </a>
@@ -335,7 +335,7 @@ export default async function SyllabusDepartmentPage({
                         key={p.code}
                         prefetch={false}
                         href={`/syllabus/paper/${department}/${p.code}`}
-                        className="group flex flex-col gap-2 rounded-[var(--radius-sm)] border border-outline-variant/30 bg-surface p-4 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md"
+                        className="ea-link-card group flex flex-col gap-2 rounded-[var(--radius-sm)] border border-outline-variant/30 bg-surface p-4 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md"
                         style={{ textDecoration: "none", color: "inherit" }}
                       >
                         <p className="flex items-center gap-2 font-mono text-xs font-bold text-primary">

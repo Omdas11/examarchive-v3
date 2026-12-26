@@ -1,5 +1,5 @@
-// Shared by the hydrated loader and the no-script fallback. Keep literal
-// ligatures and dynamic sidebar/dashboard icons sorted for Google Fonts.
+// Source URL for public/fonts/ea-symbols.ttf (Apache 2.0). Refresh the local
+// subset when adding ligatures. Keep the icon names sorted.
 const names = [
   "account_balance",
   "admin_panel_settings",

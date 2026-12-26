@@ -129,20 +129,13 @@ export default function Header({
         className
       )}
     >
-      {/* Skip to content — visible only on keyboard focus */}
-      <a
-        href="#content"
-        className="sr-only focus:not-sr-only focus:absolute focus:left-3 focus:top-3 focus:z-50 focus:rounded-lg focus:bg-surface focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-on-surface focus:shadow-lg"
-      >
-        Skip to content
-      </a>
       {/* Left: Hamburger (mobile only) + Title / Breadcrumbs */}
       <div className="flex items-center gap-3 flex-1 min-w-0">
         {/* Hamburger toggle — only visible on mobile */}
         {onMobileMenuToggle && (
           <button
             onClick={onMobileMenuToggle}
-            className="md:hidden p-2 rounded-full hover:bg-surface-container-low transition-colors flex-shrink-0"
+            className="ea-icon md:hidden p-2 rounded-full hover:bg-surface-container-low transition-colors flex-shrink-0"
             aria-label="Open navigation menu"
           >
             <span aria-hidden="true" className="material-symbols-outlined text-on-surface-variant">menu</span>
@@ -183,19 +176,20 @@ export default function Header({
       <div className="flex items-center gap-3 ml-2 md:ml-0">
         {/* Search Bar */}
         {showSearch && (
-          <div className="hidden md:flex items-center">
+          <form action="/browse" method="get" role="search" className="hidden md:flex items-center">
             <div className="relative">
               <label htmlFor="header-search" className="sr-only">
                 Search papers and courses
               </label>
               <input
                 id="header-search"
+                name="q"
                 type="text"
                 placeholder="Search papers, courses..."
                 value={searchQuery}
                 onChange={handleSearch}
                 className={cn(
-                  'w-80 px-6 py-2.5 pr-12',
+                  'w-48 xl:w-80 px-6 py-2.5 pr-12',
                   'bg-surface rounded-full shadow-floating',
                   'text-on-surface placeholder-on-surface-variant',
                   'ghost-border focus:ghost-border-focus',
@@ -203,14 +197,15 @@ export default function Header({
                   'outline-none text-sm'
                 )}
               />
-              <span
-                aria-hidden="true"
-                className="absolute right-4 top-1/2 -translate-y-1/2 text-primary pointer-events-none"
+              <button
+                type="submit"
+                aria-label="Search papers"
+                className="absolute right-0 top-1/2 flex size-11 -translate-y-1/2 items-center justify-center rounded-full text-primary hover:bg-surface-container"
               >
-                <span aria-hidden="true" className="material-symbols-outlined text-xl font-bold">search</span>
-              </span>
+                <span aria-hidden="true" className="material-symbols-outlined">search</span>
+              </button>
             </div>
-          </div>
+          </form>
         )}
 
         {/* Theme toggle */}
@@ -218,7 +213,7 @@ export default function Header({
           type="button"
           onClick={toggleTheme}
           className={cn(
-            'p-2.5 rounded-full transition-all duration-200',
+            'ea-icon p-2.5 rounded-full transition-all duration-200',
             'hover:bg-surface-container-low',
           )}
           aria-label={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
@@ -291,13 +286,13 @@ export default function Header({
             href="/login"
             aria-label="Sign In"
             className={cn(
-              'flex items-center gap-2 px-6 py-2.5 rounded-[var(--radius-sm)]',
+              'flex min-h-11 items-center gap-2 px-3 sm:px-6 py-2.5 rounded-[var(--radius-sm)]',
               'gradient-primary text-on-primary',
               'font-bold text-sm transition-all hover:shadow-floating active:scale-95'
             )}
           >
             <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M14 3h6v18h-6M3 12h12m-5-5 5 5-5 5"/></svg>
-            <span className="hidden sm:inline">Sign In</span>
+            <span className="whitespace-nowrap">Sign In</span>
           </Link>
         )}
       </div>

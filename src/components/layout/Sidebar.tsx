@@ -189,7 +189,7 @@ export default function Sidebar({
         isMobileOpen ? 'translate-x-0' : 'invisible -translate-x-full md:visible md:translate-x-0',
       )}
     >
-      <button type="button" data-drawer-close className="min-h-11 self-end px-5 font-bold md:hidden"
+      <button type="button" data-drawer-close className="ea-control my-2 mr-3 rounded-xl min-h-11 self-end px-5 font-bold md:hidden"
         onClick={onMobileClose}>Close menu</button>
       {/* Logo Section */}
       <div className="p-5 shrink-0">
@@ -215,7 +215,7 @@ export default function Sidebar({
         <button
           onClick={handleCollapseToggle}
           className={cn(
-            'hidden md:flex w-full p-2.5 rounded-full',
+            'ea-icon hidden md:flex w-full p-2.5 rounded-full',
             'hover:bg-surface-container-low',
             'transition-colors duration-200',
             'items-center justify-center border border-outline-variant/10'
