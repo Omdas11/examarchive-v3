@@ -1,3 +1,5 @@
+import { ArrowDown, ArrowRight, LibraryBig, FileText } from "lucide-react";
+import "@/app/notes/notes.css";
 import Library from "./Library";
 import { formats, formatOf } from "@/lib/notes-formats";
 import type { Metadata } from "next";
@@ -34,11 +36,11 @@ export default async function NotesPage() {
       userName={userName}
       userInitials={userInitials}
     >
-      <section className="mx-auto px-4 py-10" style={{ maxWidth: "var(--max-w)" }}>
+      <section className="notes-ui mx-auto px-4 py-8" style={{ maxWidth: "var(--max-w)" }}>
         <h1 className="text-2xl font-bold">Study Notes</h1>
-        <nav aria-label="Jump to semester" className="mt-4 flex flex-wrap gap-3 text-sm font-bold">
-          <a href="#semester-2" className="rounded-full border px-4 py-2 hover:underline">Semester 2 sources</a>
-          <a href="#semester-7" className="rounded-full border px-4 py-2 hover:underline">Semester 7 AI PDFs</a>
+        <nav aria-label="Jump to semester" className="mt-4 flex flex-wrap gap-2 text-sm font-bold">
+          <a href="#semester-2" className="notes-button notes-primary"><LibraryBig size={18} aria-hidden="true" />Semester 2<span className="hidden sm:inline">sources</span> <ArrowDown size={16} aria-hidden="true" /></a>
+          <a href="#semester-7" className="notes-button"><FileText size={18} aria-hidden="true" />Semester 7<span className="hidden sm:inline">AI PDFs</span> <ArrowDown size={16} aria-hidden="true" /></a>
         </nav>
         <h2 id="semester-2" className="mt-8 scroll-mt-24 text-xl font-bold">Semester 2 Notes Library</h2>
         <p className="mt-2 text-sm leading-relaxed">
@@ -72,7 +74,7 @@ export default async function NotesPage() {
             <Link prefetch={false}
               key={paper.slug}
               href={`/notes/${paper.slug}`}
-              className="rounded-3xl border border-outline-variant/10 bg-surface p-6 hover:shadow-lg transition-shadow"
+              className="notes-card"
             >
               <div className="flex items-center justify-between gap-2">
                 <p
@@ -113,11 +115,9 @@ export default async function NotesPage() {
                   </li>
                 ))}
               </ul>
-              <p className="mt-4 text-sm font-bold" style={{ color: "var(--color-primary)" }}>
+              <p className="notes-action">
                 View all 5 units
-                <span className="material-symbols-outlined align-middle text-base ml-1" aria-hidden="true">
-                  arrow_forward
-                </span>
+                <ArrowRight size={18} aria-hidden="true" />
               </p>
             </Link>
           ))}

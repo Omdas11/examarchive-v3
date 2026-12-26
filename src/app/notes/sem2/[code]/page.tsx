@@ -1,3 +1,5 @@
+import { ArrowUpRight, ArrowDown, BookOpen, FileText } from "lucide-react";
+import "@/app/notes/notes.css";
 import { formatOf, formats } from "@/lib/notes-formats";
 import { readings } from "@/lib/notes-sem2-readings";
 import { getServerUser } from "@/lib/auth-cf";
@@ -65,7 +67,7 @@ export default async function Sem2NotesPaperPage({
       userName={name}
       userInitials={name.slice(0, 2).toUpperCase()}
     >
-      <section className="mx-auto px-4 py-10" style={{ maxWidth: "var(--max-w)" }}>
+      <section className="notes-ui mx-auto px-4 py-8" style={{ maxWidth: "var(--max-w)" }}>
         <p
           className="text-[11px] font-black uppercase tracking-widest"
           style={{ color: "var(--color-primary)" }}
@@ -87,24 +89,18 @@ export default async function Sem2NotesPaperPage({
             <Link
               prefetch={false}
               href={`/syllabus/paper/${deptSlug}/${paper.code}`}
-              className="rounded-lg border border-outline-variant/20 bg-surface px-3 py-2"
-              style={{ color: "var(--color-primary)" }}
+              className="notes-button notes-primary"
             >
-              <span className="material-symbols-outlined align-middle text-base mr-1" aria-hidden="true">
-                menu_book
-              </span>
+              <BookOpen size={18} aria-hidden="true" />
               Syllabus
             </Link>
           )}
           <Link
             prefetch={false}
             href={`/browse?q=${encodeURIComponent(paper.code)}`}
-            className="rounded-lg border border-outline-variant/20 bg-surface px-3 py-2"
-            style={{ color: "var(--color-primary)" }}
+            className="notes-button"
           >
-            <span className="material-symbols-outlined align-middle text-base mr-1" aria-hidden="true">
-              description
-            </span>
+            <FileText size={18} aria-hidden="true" />
             Previous year papers
           </Link>
         </div>
@@ -116,8 +112,8 @@ export default async function Sem2NotesPaperPage({
         </p>
 
         <nav aria-label="Jump to unit or readings" className="mt-5 flex flex-wrap gap-2 text-sm font-semibold text-primary">
-          {paper.units.map(u => <a key={u.number} href={`#unit-${u.number}`} className="rounded-lg border px-3 py-2">Unit {u.number}</a>)}
-          {readings[paper.code] && <a href="#readings" className="rounded-lg border px-3 py-2">Recommended readings</a>}
+          {paper.units.map(u => <a key={u.number} href={`#unit-${u.number}`} className="notes-button"><ArrowDown aria-hidden="true" size={15} />Unit {u.number}</a>)}
+          {readings[paper.code] && <a href="#readings" className="notes-button"><BookOpen aria-hidden="true" size={16} />Recommended readings</a>}
         </nav>
         {sections.map((unit) => {
           const resources = paper.resources
@@ -133,10 +129,11 @@ export default async function Sem2NotesPaperPage({
                 if (section === "questions" && !unit.number) return null;
                 if (section === "questions") return (
                   <Link key={section} prefetch={false}
-                    className="mt-4 inline-block text-sm font-bold text-primary underline underline-offset-4"
+                    className="mt-4 notes-button"
                     href={deptSlug
                       ? `/syllabus/paper/${deptSlug}/${paper.code}#unit-${unit.number}`
                       : `/browse?q=${encodeURIComponent(paper.code)}`}>
+                    <BookOpen size={17} aria-hidden="true" className="shrink-0" />
                     {deptSlug ? `Unit ${unit.number} syllabus and available past questions` : "Search previous year papers"}
                   </Link>
                 );
@@ -152,24 +149,18 @@ export default async function Sem2NotesPaperPage({
                           href={r.url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="block min-w-0 rounded-xl border border-outline-variant/10 bg-surface p-4 hover:shadow-lg transition-shadow"
+                          className="notes-card"
                         >
                           <div className="flex items-start justify-between gap-2">
                             <h4 className="min-w-0 text-sm font-bold leading-snug break-words">{r.title}</h4>
-                            <span
-                              className="material-symbols-outlined shrink-0 text-base"
-                              style={{ color: "var(--color-primary)" }}
-                              aria-hidden="true"
-                            >
-                              open_in_new
-                            </span>
                           </div>
                           <p className="mt-1 text-xs leading-relaxed" style={{ color: "var(--color-text-muted)" }}>
                             {[r.author, r.institution].filter(Boolean).join(" - ")}
                           </p>
-                          <p className="mt-1 text-[11px] font-bold uppercase tracking-wide" style={{ color: "var(--color-text-muted)" }}>
+                          <p className="mt-1 mb-4 text-[11px] font-bold uppercase tracking-wide" style={{ color: "var(--color-text-muted)" }}>
                             {[r.kind, r.language].filter(Boolean).join(" - ")}
                           </p>
+                          <span className="notes-action">Open source <ArrowUpRight aria-hidden="true" size={18} /></span>
                         </a>
                       ))}
                     </div>
@@ -192,7 +183,7 @@ export default async function Sem2NotesPaperPage({
         })}
         {readings[paper.code] && (
           <details id="readings" className="mt-10 scroll-mt-24 rounded-xl border border-outline-variant/30 bg-surface p-4">
-            <summary className="cursor-pointer font-bold">Recommended textbooks and readings</summary>
+            <summary className="notes-button"><BookOpen size={18} aria-hidden="true" />Recommended textbooks and readings</summary>
             <p className="mt-2 text-sm">From the {paper.code} syllabus. These references apply to the whole paper.</p>
             <ol className="mt-3 list-decimal space-y-2 pl-5 text-sm leading-relaxed break-words">
               {readings[paper.code].map((entry, i) => <li key={i}>{entry}</li>)}

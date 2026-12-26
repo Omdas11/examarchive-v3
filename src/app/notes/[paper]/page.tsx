@@ -1,3 +1,5 @@
+import { ArrowUpRight, Download } from "lucide-react";
+import "@/app/notes/notes.css";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import MainLayout from "@/components/layout/MainLayout";
@@ -61,7 +63,7 @@ export default async function NotesPaperPage({
       userName={userName}
       userInitials={userInitials}
     >
-      <section className="mx-auto px-4 py-10" style={{ maxWidth: "var(--max-w)" }}>
+      <section className="notes-ui mx-auto px-4 py-8" style={{ maxWidth: "var(--max-w)" }}>
         <p
           className="text-[11px] font-black uppercase tracking-widest"
           style={{ color: "var(--color-primary)" }}
@@ -115,23 +117,19 @@ export default async function NotesPaperPage({
                   href={unit.pdf}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-bold text-on-primary gradient-primary transition-all hover:shadow-floating active:scale-95"
+                  className="notes-button notes-primary"
                 >
-                  <span className="material-symbols-outlined text-base" aria-hidden="true">
-                    open_in_new
-                  </span>
+                  <ArrowUpRight size={18} aria-hidden="true" />
                   Read PDF
                 </a>
                 <a
                   href={unit.pdf}
                   aria-label={`Download ${unit.label} — ${unit.title}`}
                   download
-                  className="inline-flex items-center gap-2 rounded-full border px-5 py-2.5 text-sm font-bold transition-all hover:shadow-floating active:scale-95"
+                  className="notes-button"
                   style={{ borderColor: "var(--color-primary)", color: "var(--color-primary)" }}
                 >
-                  <span className="material-symbols-outlined text-base" aria-hidden="true">
-                    download
-                  </span>
+                  <Download size={18} aria-hidden="true" />
                   Download
                 </a>
               </div>
