@@ -132,7 +132,6 @@ export default async function NoticesPage({
                 target="_blank"
                 rel="noopener noreferrer"
                 className="ea-link-card block rounded-lg border p-4 no-underline"
-                style={{ borderColor: "var(--color-border)", background: "var(--color-surface)" }}
               >
                 <span className="flex items-start gap-3">
                   <span

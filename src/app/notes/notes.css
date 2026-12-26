@@ -1,6 +1,6 @@
 .notes-ui {
   --notes-tint: color-mix(in srgb, var(--color-primary) 10%, var(--color-surface));
-  --notes-edge: color-mix(in srgb, var(--color-primary) 38%, var(--color-surface));
+  --notes-edge: color-mix(in srgb, var(--color-primary) 15%, var(--color-surface));
   --notes-fill: #047857;
   --notes-ink: white;
 }

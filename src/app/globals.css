@@ -10,7 +10,7 @@
   --notice-purple: #5b21b6;
   --notice-amber: #92400e;
   --action-soft: #e5f5ee;
-  --action-line: #89bfae;
+  --action-line: rgb(5 150 105 / .16);
   --brand-emerald: #047857;
   --brand-emerald-dark: #065f46;
   --brand-emerald-soft: #ecfdf5;
@@ -90,7 +90,7 @@
   --notice-purple: #c4b5fd;
   --notice-amber: #fcd34d;
   --action-soft: #11372f;
-  --action-line: #367f6a;
+  --action-line: rgb(52 211 153 / .18);
   --brand-emerald: #34d399;
   --brand-emerald-dark: #34d399;
   --brand-emerald-soft: #064e3b;
@@ -1724,3 +1724,45 @@ select.input-field, button.input-field { background-color: var(--action-soft); }
 .ea-study-dialog [role="alert"] { color: #b91c1c; }
 [data-theme="dark"] .ea-study-dialog [role="alert"] { color: #fca5a5; }
 .ea-study-dialog :focus-visible { outline: 3px solid var(--color-primary); outline-offset: 2px; }
+
+/* A translucent emerald-to-slate rim that follows each surface's radius. */
+@media screen and (forced-colors: none) {
+  :root {
+    --rim-start: rgb(5 150 105 / .28);
+    --rim-end: rgb(100 116 139 / .18);
+    --rim-base: var(--color-surface);
+  }
+  [data-theme="dark"] {
+    --rim-start: rgb(52 211 153 / .29);
+    --rim-end: rgb(148 163 184 / .2);
+  }
+  :is(.ea-control,.ea-icon,.filter-chip,.toggle-btn,.btn:not(.btn-primary),
+      select.input-field,button.input-field,.notes-ui .notes-button,.notes-ui select.notes-field) {
+    --rim-fill: var(--action-soft);
+  }
+  :is(.ea-search,.input-field,#header-search,#browse-search,.notes-ui .notes-field) {
+    --rim-start: color-mix(in srgb, var(--color-primary) 55%, transparent);
+    --rim-end: color-mix(in srgb, var(--color-text-muted) 50%, transparent);
+  }
+  :is(.ea-control,.ea-icon,.filter-chip,.toggle-btn,.btn:not(.btn-primary),
+      .ea-link-card,.card,.ea-search,.input-field,#header-search,#browse-search,
+      .notes-ui .notes-button,.notes-ui .notes-field,.notes-ui .notes-card,
+      .border.bg-surface[class*="border-outline-variant"]):not(
+        .active,.notes-primary,.gradient-primary,.border-dashed,.border-dotted,
+        [aria-pressed="true"],[aria-current="page"],[aria-expanded="true"],
+        [aria-invalid="true"],[disabled],[style*="background-image"]) {
+    --rim-surface: var(--rim-fill, var(--rim-base));
+    border-color: transparent;
+    background-color: var(--rim-surface);
+    background-image:
+      linear-gradient(var(--rim-surface), var(--rim-surface)),
+      linear-gradient(125deg, var(--rim-start), transparent 48%, var(--rim-end));
+    background-origin: border-box;
+    background-clip: padding-box, border-box;
+    box-shadow: 0 2px 9px rgb(6 78 59 / .06), 0 1px 3px rgb(15 23 42 / .035);
+  }
+  :is(.ea-control,.ea-icon,.filter-chip,.toggle-btn,.ea-link-card,.notes-card,.notes-button):is(:hover,:focus-visible) {
+    --rim-start: color-mix(in srgb, var(--color-primary) 54%, transparent);
+    --rim-end: color-mix(in srgb, var(--color-primary) 30%, transparent);
+  }
+}
