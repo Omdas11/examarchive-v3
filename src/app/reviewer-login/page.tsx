@@ -118,7 +118,7 @@ export default async function ReviewerLoginPage({ searchParams }: Props) {
               <button
                 type="submit"
                 className="w-full rounded-lg px-4 py-2.5 text-sm font-medium text-white transition-opacity hover:opacity-90"
-                style={{ background: "var(--color-primary)" }}
+                style={{ background: "var(--action-fill)", color: "var(--action-ink)" }}
               >
                 Sign in
               </button>

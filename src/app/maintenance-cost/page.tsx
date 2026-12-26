@@ -494,11 +494,11 @@ export default async function MaintenanceCostPage() {
           </span>
           Where the money goes
         </h2>
-        <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {COSTS.map((c, i) => (
             <div
               key={c.item}
-              className="mc-anim-up mc-cost-card flex items-center gap-3 rounded-2xl border p-4"
+              className="mc-anim-up mc-cost-card min-w-0 [overflow-wrap:anywhere] flex items-center gap-3 rounded-2xl border p-4"
               style={{
                 borderColor: "var(--color-border)",
                 background: "var(--color-surface)",
@@ -516,7 +516,7 @@ export default async function MaintenanceCostPage() {
                 {c.icon}
               </span>
               <span className="min-w-0 flex-1">
-                <span className="block truncate text-sm font-bold">{c.item}</span>
+                <span className="block break-words text-sm font-bold">{c.item}</span>
                 <span className="block text-xs" style={{ color: "var(--color-text-muted)" }}>
                   {c.detail}
                 </span>
@@ -534,7 +534,7 @@ export default async function MaintenanceCostPage() {
             </div>
           ))}
           <div
-            className="mc-anim-up mc-cost-card flex items-center gap-3 rounded-2xl border-2 border-dashed p-4"
+            className="mc-anim-up mc-cost-card min-w-0 [overflow-wrap:anywhere] flex items-center gap-3 rounded-2xl border-2 border-dashed p-4"
             style={{ borderColor: "var(--color-border)", animationDelay: "0.5s" }}
           >
             <span

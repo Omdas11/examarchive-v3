@@ -225,7 +225,7 @@ export default async function PaperPage({ params }: PaperPageProps) {
             <div className="mt-6">
               <span
                 className="inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-[11px] font-bold uppercase tracking-wider shadow-sm"
-                style={{ background: "var(--color-primary)", color: "#fff" }}
+                style={{ background: "var(--action-fill)", color: "var(--action-ink)" }}
                 title="This paper passed admin review for quality and authenticity"
               >
                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">

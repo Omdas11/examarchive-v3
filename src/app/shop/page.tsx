@@ -93,7 +93,7 @@ export default async function ShopPage() {
           style={{
             borderColor: "var(--color-border)",
             background: "var(--brand-emerald-soft)",
-            color: "var(--color-text-muted)",
+            color: "var(--color-text)",
           }}
         >
           As an Amazon Associate I earn from qualifying purchases. Prices
@@ -128,7 +128,7 @@ export default async function ShopPage() {
                 </p>
                 <span
                   className="mt-2 block rounded-[var(--radius-sm)] px-3 py-2 text-center text-xs font-semibold text-white transition-opacity hover:opacity-90"
-                  style={{ background: "var(--brand-emerald)" }}
+                  style={{ background: "var(--action-fill)", color: "var(--action-ink)" }}
                 >
                   {card.cta}
                 </span>
@@ -189,7 +189,7 @@ export default async function ShopPage() {
 
               <span
                 className="mt-auto block rounded-[var(--radius-sm)] px-3 py-1.5 text-center text-xs font-semibold text-white transition-opacity hover:opacity-90"
-                style={{ background: "var(--brand-emerald)" }}
+                style={{ background: "var(--action-fill)", color: "var(--action-ink)" }}
               >
                 Buy from Amazon
               </span>

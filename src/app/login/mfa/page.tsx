@@ -49,7 +49,7 @@ export default async function MfaLoginPage({ searchParams }: Props) {
             <div className="mb-6 text-center">
               <span
                 className="inline-flex h-10 w-10 items-center justify-center rounded-xl text-base font-black text-white"
-                style={{ background: "var(--color-primary)" }}
+                style={{ background: "var(--action-fill)", color: "var(--action-ink)" }}
               >
                 EA
               </span>
