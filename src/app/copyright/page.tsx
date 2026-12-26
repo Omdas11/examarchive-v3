@@ -24,7 +24,7 @@ export default async function CopyrightPage() {
       userName={userName}
       userInitials={userName.slice(0, 2).toUpperCase()}
     >
-      <article className="mx-auto max-w-3xl space-y-8 px-5 py-10 text-sm leading-7">
+      <article className="mx-auto max-w-3xl [overflow-wrap:anywhere] space-y-8 px-5 py-10 text-sm leading-7">
         <h1 className="text-3xl font-bold leading-tight">Sources, corrections and copyright</h1>
         <section className="space-y-3">
           <h2 className="text-xl font-bold">What the verification badge covers</h2>

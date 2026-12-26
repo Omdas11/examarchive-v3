@@ -95,7 +95,7 @@ export default async function SupportPage() {
         <p className="mt-2 text-sm" style={{ color: "var(--color-text-muted)" }}>
           Openings for moderators will be announced here.
         </p>
-        <div className="mt-4 rounded-md p-8 text-center text-sm" style={{ background: "var(--color-accent-soft)", color: "var(--color-text-muted)" }}>
+        <div className="mt-4 rounded-md p-8 text-center text-sm" style={{ background: "var(--color-accent-soft)", color: "var(--color-text)" }}>
           Admin applications are currently closed.
         </div>
       </div>
