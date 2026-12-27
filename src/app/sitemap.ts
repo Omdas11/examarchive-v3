@@ -48,7 +48,7 @@ const DEPARTMENTS = [
  * Generates /sitemap.xml via Next.js Metadata API.
  * Includes static pages, department landing pages (/papers + /syllabus),
  * ALL approved papers, and ALL syllabus papers from the syllabus table
- * (517 canonical paper codes; variant spellings of one paper share a
+ * (canonical paper codes; variant spellings of one paper share a
  * single URL). Paper + syllabus data come from the shared caches
  * (papers-cache, 24h; syllabus-cache, 7d), so this costs no fresh reads.
  *
