@@ -15,6 +15,8 @@ export interface SyllabusTableRow {
   learning_outcomes?: string;
   /** Source PDF the syllabus was verified against (e.g. PHYSICS-revised-2026.pdf). */
   source_reference?: string;
+  /** JSON {"objective": string, "readings": string[]} when stored (same on every row). */
+  notes?: string;
   tags: string[];
   status?: "pending" | "published";
 }
@@ -89,9 +91,32 @@ export function toSyllabusTableRow(doc: Record<string, unknown>): SyllabusTableR
       typeof doc.source_reference === "string" && doc.source_reference.trim().length > 0
         ? doc.source_reference.trim()
         : undefined,
+    notes:
+      typeof doc.notes === "string" && doc.notes.trim().length > 0
+        ? doc.notes.trim()
+        : undefined,
     tags,
     status: (doc.status === "pending" || doc.status === "published") ? doc.status : undefined,
   };
+}
+
+/** Course objective + suggested readings stored as JSON in the notes column. */
+export function parseSyllabusNotes(notes?: string): { objective?: string; readings: string[] } {
+  if (!notes) return { readings: [] };
+  try {
+    const parsed = JSON.parse(notes) as { objective?: unknown; readings?: unknown };
+    return {
+      objective:
+        typeof parsed.objective === "string" && parsed.objective.trim().length > 0
+          ? parsed.objective.trim()
+          : undefined,
+      readings: Array.isArray(parsed.readings)
+        ? parsed.readings.filter((r): r is string => typeof r === "string" && r.trim().length > 0)
+        : [],
+    };
+  } catch {
+    return { readings: [] };
+  }
 }
 
 export function buildPaperMarkdown(args: {

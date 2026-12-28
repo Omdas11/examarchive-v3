@@ -16328,9 +16328,9 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "ব্ৰজবুলি সাহিত্য মুকুৰ : ভূপেন্দ্ৰ ৰায়চৌধুৰী ব্ৰজবুলি ভাষা সাহিত্য : নাৰায়ণ দাস ভাৰতীয় সাহিত্য সংকলন : পৰাগ কুমাৰ ভট্টাচাৰ্য আৰু পৰমানন্দ ৰাজবংশী আধুনিক ভাৰতীয় সাহিত্য : শৈলেন ভৰালী বৈষ্ণৱ পদাৱলী সাহিত্য পশ্চাৎপট ও উৎস : দেৱীদাস ভট্টাচাৰ্য প্ৰেম ধৰ্ম আৰু বৈষ্ণৱ কাব্য : পৰাগ কুমাৰ ভট্টাচাৰ্য",
     ],
   },
-    {
+  {
     paper_code: "ASMDSC401T",
-    paper_name: "বিশেষ এক সাহিত্যৰ অধ্যয়ন (কন্দলি ৰামায়ণ)",
+    paper_name: "বিশেষ এক সাহিত্যৰ অধ্যয়ন",
     semester: 7,
     subject: "Assamese",
     credits: 4,
@@ -16338,51 +16338,28 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     university: "Assam University",
     category: "DSC",
     full_marks: 100,
+    course_objective: "অসমীয়া সাহিত্য সম্ভাৰৰ মাজৰ পৰা নিৰ্বাচন কৰি লোৱা বিশেষ এক সাহিত্য-কৃতি অধ্যয়নৰ যোগেদি সেই সাহিত্য-কৃতিৰ পটভূমি, সাহিত্যিক মূল্য আৰু পৰৱৰ্তী কালৰ সাহিত্যত তাৰ প্ৰভাৱ সম্পৰ্কে অনুসন্ধান কৰাই এই কাকতৰ মূল লক্ষ্য।",
     units: [
-      {
-        unit: 1,
-        name: "ৰামায়ণ : উৎপত্তি আৰু ক্ৰমবিকাশ, ভাৰতীয় প্ৰাদেশিক ভাষাত ৰামায়ণ",
-        topics: [
-          "ৰামায়ণ : উৎপত্তি আৰু ক্ৰমবিকাশ, ভাৰতীয় প্ৰাদেশিক ভাষাত ৰামায়ণ",
-        ],
-      },
-      {
-        unit: 2,
-        name: "মাধৱ কন্দলিৰ ৰামায়ণ : ভাষা, অনুবাদ ৰীতি আৰু কাব্যিক সৌন্দৰ্য মৌলিকত্ব",
-        topics: [
-          "মাধৱ কন্দলিৰ ৰামায়ণ : ভাষা, অনুবাদ ৰীতি আৰু কাব্যিক সৌন্দৰ্য মৌলিকত্ব",
-        ],
-      },
-      {
-        unit: 3,
-        name: "কন্দলি ৰামায়ণৰ মৌলিকত্ব আৰু বৈশিষ্ট্য",
-        topics: [
-          "কন্দলি ৰামায়ণৰ মৌলিকত্ব আৰু বৈশিষ্ট্য",
-        ],
-      },
-      {
-        unit: 4,
-        name: "কন্দলি ৰামায়ণত অসমৰ প্ৰকৃতি আৰু সমাজ",
-        topics: [
-          "কন্দলি ৰামায়ণত অসমৰ প্ৰকৃতি আৰু সমাজ-জীৱনৰ চিত্ৰ",
-        ],
-      },
-      {
-        unit: 5,
-        name: "পৰৱৰ্তী কালৰ সাহিত্যত কন্দলি ৰামায়ণৰ প্ৰভাৱ",
-        topics: [
-          "পৰৱৰ্তী কালৰ সাহিত্যত কন্দলি ৰামায়ণৰ প্ৰভাৱ",
-        ],
-      },
+      { unit: 1, name: "ৰামায়ণ : উৎপত্তি আৰু ক্ৰমবিকাশ, ভাৰতীয় প্ৰাদেশিক ভাষাত ৰামায়ণ", topics: ["ৰামায়ণ : উৎপত্তি আৰু ক্ৰমবিকাশ, ভাৰতীয় প্ৰাদেশিক ভাষাত ৰামায়ণ"] },
+      { unit: 2, name: "মাধৱ কন্দলিৰ ৰামায়ণ : ভাষা, অনুবাদ ৰীতি আৰু কাব্যিক সৌন্দৰ্য মৌলিকত্ব", topics: ["মাধৱ কন্দলিৰ ৰামায়ণ : ভাষা, অনুবাদ ৰীতি আৰু কাব্যিক সৌন্দৰ্য মৌলিকত্ব"] },
+      { unit: 3, name: "কন্দলি ৰামায়ণৰ মৌলিকত্ব আৰু বৈশিষ্ট্য", topics: ["কন্দলি ৰামায়ণৰ মৌলিকত্ব আৰু বৈশিষ্ট্য"] },
+      { unit: 4, name: "কন্দলি ৰামায়ণত অসমৰ প্ৰকৃতি আৰু সমাজ-জীৱনৰ চিত্ৰ", topics: ["কন্দলি ৰামায়ণত অসমৰ প্ৰকৃতি আৰু সমাজ-জীৱনৰ চিত্ৰ"] },
+      { unit: 5, name: "পৰৱৰ্তী কালৰ সাহিত্যত কন্দলি ৰামায়ণৰ প্ৰভাৱ", topics: ["পৰৱৰ্তী কালৰ সাহিত্যত কন্দলি ৰামায়ণৰ প্ৰভাৱ"] },
     ],
     reference_books: [
-      "মাধৱ কন্দলিৰ সপ্তকাণ্ড ৰামায়ণ—হৰিনাৰায়ণ দত্তবৰুৱা (সম্পাদিত)",
-      "ৰামায়ণৰ ইতিবৃত্ত : সত্যেন্দ্ৰনাথ শৰ্মা অসমীয়া ৰামায়ণ সাহিত্য : উপেন্দ্ৰ চন্দ্ৰ লেখাৰু অসমীয়া ৰামায়ণ সাহিত্য- কথাবস্তুৰ আতিগুৰি : কেশদা মহন্ত ৰামায়ণী সাহিত্যৰ অধ্যয়নঃ সমীক্ষাত্মক আলোচনা : ইন্দিৰা শইকীয়া বৰা আৰু কমলাকান্ত বৰা (সম্পাদিত) মাধৱ কন্দলিৰ ৰামায়ণ : শশী শৰ্মা মাধৱ কন্দলিৰ ৰামায়ণ : লীলাৱতী শইকীয়া বৰা ৰামায়ণঃ গঙ্গাৰ পৰা ব্ৰহ্মপুত্ৰলৈ : ইন্দিৰা গোস্বামী (অনু. পার্থপ্রতিম হাজৰিকা)",
+      "পাঠ্যপুথি : মাধৱ কন্দলিৰ সপ্তকাণ্ড ৰামায়ণ—হৰিনাৰায়ণ দত্তবৰুৱা (সম্পাদিত)",
+      "প্ৰসংগ পুথি : ৰামায়ণৰ ইতিবৃত্ত : সত্যেন্দ্ৰনাথ শৰ্মা",
+      "প্ৰসংগ পুথি : অসমীয়া ৰামায়ণ সাহিত্য : উপেন্দ্ৰ চন্দ্ৰ লেখাৰু",
+      "প্ৰসংগ পুথি : অসমীয়া ৰামায়ণ সাহিত্য- কথাবস্তুৰ আতিগুৰি : কেশদা মহন্ত",
+      "প্ৰসংগ পুথি : ৰামায়ণী সাহিত্যৰ অধ্যয়ন : সমীক্ষাত্মক আলোচনা : ইন্দিৰা শইকীয়া বৰা আৰু কমলাকান্ত বৰা (সম্পাদিত)",
+      "প্ৰসংগ পুথি : মাধৱ কন্দলিৰ ৰামায়ণ : শশী শৰ্মা",
+      "প্ৰসংগ পুথি : মাধৱ কন্দলিৰ ৰামায়ণ : লীলাৱতী শইকীয়া বৰা",
+      "প্ৰসংগ পুথি : ৰামায়ণ : গংগাৰ পৰা ব্ৰহ্মপুত্ৰলৈ : ইন্দিৰা গোস্বামী (অনু. পাৰ্থপ্ৰতিম হাজৰিকা)",
     ],
   },
-    {
+  {
     paper_code: "ASMDSC402T",
-    paper_name: "অসমৰ লোক পৰিবেশ্য-কলা",
+    paper_name: "অসমৰ লোক পৰিৱেশ্য-কলা",
     semester: 7,
     subject: "Assamese",
     credits: 4,
@@ -16390,46 +16367,22 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     university: "Assam University",
     category: "DSC",
     full_marks: 100,
+    course_objective: "এই পাঠ্যক্ৰমৰ জৰিয়তে ছাত্ৰ-ছাত্ৰীসকলে লোক পৰিৱেশ্য কলাৰ বিষয়ে অধ্যয়ন কৰিবলৈ সুবিধা পাব। সমাজৰ পৃষ্ঠপোষকতাত এইবিধ কলা জীয়াই থাকে। সমাজ আৰু মানৱ জাতিৰ নান্দনিক প্ৰকৃতি এইবিধ কলাৰ মাজেৰে প্ৰকাশ পায়। পৰিৱেশ্য কলাৰ লগত সমাজ জীৱন, জনবিশ্বাস, ৰীতি, আৱেগ-অনুভূতিৰ যে এক গভীৰ সম্বন্ধ আছে সেয়া এই অধ্যয়নৰ জৰিয়তে বুজাত সহায় হ'ব।",
     units: [
-      {
-        unit: 1,
-        name: "লোক পৰিবেশ্য",
-        topics: [
-          "লোক পৰিবেশ্য-কলাৰ পৰিচয়",
-        ],
-      },
-      {
-        unit: 2,
-        name: "পৰিবেশ্য কলাত ভৌতিক সংস্কৃতিৰ উপাদানঃ বিবিধ ধৰণৰ বাদ্যযন্ত্ৰ, মুখা, সাজ",
-        topics: [
-          "পৰিবেশ্য কলাত ভৌতিক সংস্কৃতিৰ উপাদানঃ বিবিধ ধৰণৰ বাদ্যযন্ত্ৰ, মুখা, সাজ-পোছাক আৰু অন্যান্য",
-        ],
-      },
-      {
-        unit: 3,
-        name: "পৰিবেশ্য কলা আৰু পৰিবেশন শৈলী",
-        topics: [
-          "পৰিবেশ্য কলা আৰু পৰিবেশন শৈলী",
-        ],
-      },
-      {
-        unit: 4,
-        name: "অসমৰ সত্ৰ",
-        topics: [
-          "অসমৰ সত্ৰ-নামঘৰ আৰু পৰিবেশ্য কলাৰ সংৰক্ষণত ইয়াৰ অৱদান",
-        ],
-      },
-      {
-        unit: 5,
-        name: "অসমৰ লোক পৰিবেশ্য কলা, খুলীয়া ভাউৰীয়া, ওজাপালি, ভাৰীগান, কুশান গান, ঢুলীয়া ভাৱৰীয়া",
-        topics: [
-          "অসমৰ লোক পৰিবেশ্য কলা, খুলীয়া ভাউৰীয়া, ওজাপালি, ভাৰীগান, কুশান গান, ঢুলীয়া ভাৱৰীয়া",
-        ],
-      },
+      { unit: 1, name: "লোক পৰিৱেশ্য-কলাৰ পৰিচয়", topics: ["লোক পৰিৱেশ্য-কলাৰ পৰিচয়"] },
+      { unit: 2, name: "পৰিৱেশ্য কলাত ভৌতিক সংস্কৃতিৰ উপাদান : বিবিধ ধৰণৰ বাদ্যযন্ত্ৰ, মুখা, সাজ-পোছাক আৰু অন্যান্য", topics: ["পৰিৱেশ্য কলাত ভৌতিক সংস্কৃতিৰ উপাদান : বিবিধ ধৰণৰ বাদ্যযন্ত্ৰ, মুখা, সাজ-পোছাক আৰু অন্যান্য"] },
+      { unit: 3, name: "পৰিৱেশ্য কলা আৰু পৰিৱেশন শৈলী", topics: ["পৰিৱেশ্য কলা আৰু পৰিৱেশন শৈলী"] },
+      { unit: 4, name: "অসমৰ সত্ৰ-নামঘৰ আৰু পৰিৱেশ্য কলাৰ সংৰক্ষণত ইয়াৰ অৱদান", topics: ["অসমৰ সত্ৰ-নামঘৰ আৰু পৰিৱেশ্য কলাৰ সংৰক্ষণত ইয়াৰ অৱদান"] },
+      { unit: 5, name: "অসমৰ লোক পৰিৱেশ্য কলা, খুলীয়া ভাউৰীয়া, ওজাপালি, ভাৰীগান, কুশান গান, ঢুলীয়া ভাৰৰীয়া", topics: ["অসমৰ লোক পৰিৱেশ্য কলা, খুলীয়া ভাউৰীয়া, ওজাপালি, ভাৰীগান, কুশান গান, ঢুলীয়া ভাৰৰীয়া"] },
     ],
     reference_books: [
-      "অসমীয়া লোক সংস্কৃতিৰ আভাষ : নবীন চন্দ্ৰ শৰ্মা উত্তৰ পূৱ ভাৰতৰ লোক পৰিবেশ্য কলা : নবীন চন্দ্ৰ শৰ্মা সত্ৰ সংস্কৃতিৰ ৰূপৰেখা : কেশৱানন্দ দেৱগোস্বামী",
-      "অসমৰ বিভিন্ন জনগোষ্ঠীৰ লোকনৃত্য : নবীন চন্দ্ৰ শৰ্মা সত্ৰীয়া নৃত্য আৰু সত্ৰীয়া নৃত্যৰ তাল : মহেশ্বৰ নেওগ অসমৰ নাট্য- নৃত্যকলা : সুৰেশ চন্দ্ৰ গোস্বামী অসমীয়া লোক নাট্যৰ পৰম্পৰা : শৈলেন ভৰালী",
+      "পাঠ্যপুথি : অসমীয়া লোক সংস্কৃতিৰ আভাস : নবীন চন্দ্ৰ শৰ্মা",
+      "পাঠ্যপুথি : উত্তৰ পূব ভাৰতৰ লোক পৰিৱেশ্য কলা : নবীন চন্দ্ৰ শৰ্মা",
+      "পাঠ্যপুথি : সত্ৰ সংস্কৃতিৰ ৰূপৰেখা : কেশৱানন্দ দেৱগোস্বামী",
+      "প্ৰসংগ পুথি : অসমৰ বিভিন্ন জনগোষ্ঠীৰ লোকনৃত্য : নবীন চন্দ্ৰ শৰ্মা",
+      "প্ৰসংগ পুথি : সত্ৰীয়া নৃত্য আৰু সত্ৰীয়া নৃত্যৰ তাল : মহেশ্বৰ নেওগ",
+      "প্ৰসংগ পুথি : অসমৰ নাট্য-নৃত্যকলা : সুৰেশ চন্দ্ৰ গোস্বামী",
+      "প্ৰসংগ পুথি : অসমীয়া লোক নাট্যৰ পৰম্পৰা : শৈলেন ভৰালী",
     ],
   },
     {
@@ -16484,9 +16437,9 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "অসমীয়া ব্যাকৰণ আৰু ভাষাতত্ত্ব : কালিৰাম মেধি অসমীয়া ভাষাৰ গঠন আৰু বিকাশ : (অনু) বিশ্বেশ্বৰ হাজৰিকা অসমীয়া ভাষাৰ উদ্ভৱ, সমৃদ্ধি আৰু বিকাশ : উপেন্দ্ৰ নাথ গোস্বামী ব্যাকৰণ আৰু প্ৰকৰণ বিজ্ঞান : ৰমেশ পাঠক অসমীয়া ব্যাকৰণৰ মৌলিক বিচাৰ : গোলোক চন্দ্ৰ গোস্বামী অসমীয়া ভাষাৰ পৰিচয় : উপেন্দ্ৰ নাথ গোস্বামী অসমীয়া ভাষাৰ ৰূপ-কথা : উপেন্দ্ৰ নাথ গোস্বামী অসমীয়া ভাষাৰ ব্যাকৰণ : উপেন্দ্ৰ নাথ গোস্বামী Structure of Assamese : Golok Ch. Goswami Assamese : Its Formation and Developement : Banikanta Kakati",
     ],
   },
-    {
+  {
     paper_code: "ASMDSC404T",
-    paper_name: "অসমীয়া লিপি",
+    paper_name: "অসমীয়া লিপি",
     semester: 7,
     subject: "Assamese",
     credits: 4,
@@ -16494,46 +16447,22 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     university: "Assam University",
     category: "DSC",
     full_marks: 100,
+    course_objective: "এই পাঠ্যক্ৰমৰ জৰিয়তে অসমীয়া লিপিৰ উৎপত্তি আৰু ক্ৰমবিকাশৰ বিষয়ে ছাত্ৰ-ছাত্ৰীসকল জ্ঞাত হ'ব পাৰিব।",
     units: [
-      {
-        unit: 1,
-        name: "লিপিৰ জন্ম আৰু বিকাশ",
-        topics: [
-          "লিপিৰ জন্ম আৰু বিকাশ",
-        ],
-      },
-      {
-        unit: 2,
-        name: "ভাৰতীয় পুৰালিপিৰ উৎপত্তি আৰু বিকাশ",
-        topics: [
-          "ভাৰতীয় পুৰালিপিৰ উৎপত্তি আৰু বিকাশ",
-        ],
-      },
-      {
-        unit: 3,
-        name: "অসমীয়া লিপিৰ উৎপত্তি আৰু বিকাশৰ ধাৰণা, অসমীয়া লিপিৰ উৎসসমূহ আৰু লিখন সামগ্ৰী",
-        topics: [
-          "অসমীয়া লিপিৰ উৎপত্তি আৰু বিকাশৰ ধাৰণা, অসমীয়া লিপিৰ উৎসসমূহ আৰু লিখন সামগ্ৰী",
-        ],
-      },
-      {
-        unit: 4,
-        name: "পঞ্চম শতিকাৰ পৰা দ্বাদশ শতিকাৰ শেষলৈকে প্রাপ্ত অসমীয়া লিপিসমূহৰ পৰিচয়",
-        topics: [
-          "পঞ্চম শতিকাৰ পৰা দ্বাদশ শতিকাৰ শেষলৈকে প্রাপ্ত অসমীয়া লিপিসমূহৰ পৰিচয়",
-        ],
-      },
-      {
-        unit: 5,
-        name: "ত্ৰয়োদশ শতিকাৰ পৰা ঊনবিংশ শতিকালৈ প্রাপ্ত লিপি আৰু আধুনিক অসমীয়া লিপিৰ পৰিচয়",
-        topics: [
-          "ত্ৰয়োদশ শতিকাৰ পৰা ঊনবিংশ শতিকালৈ প্রাপ্ত লিপি আৰু আধুনিক অসমীয়া লিপিৰ পৰিচয়",
-        ],
-      },
+      { unit: 1, name: "লিপিৰ জন্ম আৰু বিকাশ", topics: ["লিপিৰ জন্ম আৰু বিকাশ"] },
+      { unit: 2, name: "ভাৰতীয় পুৰালিপিৰ উৎপত্তি আৰু বিকাশ", topics: ["ভাৰতীয় পুৰালিপিৰ উৎপত্তি আৰু বিকাশ"] },
+      { unit: 3, name: "অসমীয়া লিপিৰ উৎপত্তি আৰু বিকাশৰ ধাৰণা, অসমীয়া লিপিৰ উৎসসমূহ আৰু লেখন সামগ্ৰী", topics: ["অসমীয়া লিপিৰ উৎপত্তি আৰু বিকাশৰ ধাৰণা, অসমীয়া লিপিৰ উৎসসমূহ আৰু লেখন সামগ্ৰী"] },
+      { unit: 4, name: "পঞ্চম শতিকাৰ পৰা দ্বাদশ শতিকাৰ শেষলৈকে প্ৰাপ্ত অসমীয়া লিপিসমূহৰ পৰিচয়", topics: ["পঞ্চম শতিকাৰ পৰা দ্বাদশ শতিকাৰ শেষলৈকে প্ৰাপ্ত অসমীয়া লিপিসমূহৰ পৰিচয়"] },
+      { unit: 5, name: "ত্ৰয়োদশ শতিকাৰ পৰা ঊনবিংশ শতিকালৈ প্ৰাপ্ত লিপি আৰু আধুনিক অসমীয়া লিপিৰ পৰিচয়", topics: ["ত্ৰয়োদশ শতিকাৰ পৰা ঊনবিংশ শতিকালৈ প্ৰাপ্ত লিপি আৰু আধুনিক অসমীয়া লিপিৰ পৰিচয়"] },
     ],
     reference_books: [
-      "অসমীয়া লিপি : উপেন্দ্ৰ নাথ গোস্বামী অসমীয়া প্রাচীন লিপি : সর্বেশ্বৰ কটকী",
-      "অসমীয়া সাহিত্যৰ সমীক্ষাত্মক ইতিবৃত্ত : সত্যেন্দ্র নাথ শর্মা অসমীয়া সাহিত্যৰ ৰূপৰেখা : মহেশ্বৰ নেওগ বিশ্বলিপিৰ ভূমিকা : নাৰায়ণ দাস The Evolution of Assamese Script : Mahendra Bora অসমীয়া লিপিৰ পৰিচয় : কনক চন্দ্ৰ চহৰীয়া",
+      "পাঠ্য পুথি : অসমীয়া লিপি : উপেন্দ্ৰ নাথ গোস্বামী",
+      "পাঠ্য পুথি : অসমীয়া প্ৰাচীন লিপি : সৰ্বেশ্বৰ কটকী",
+      "প্ৰসংগ পুথি : অসমীয়া সাহিত্যৰ সমীক্ষাত্মক ইতিবৃত্ত : সত্যেন্দ্ৰ নাথ শৰ্মা",
+      "প্ৰসংগ পুথি : অসমীয়া সাহিত্যৰ ৰূপৰেখা : মহেশ্বৰ নেওগ",
+      "প্ৰসংগ পুথি : বিশ্বলিপিৰ ভূমিকা : নাৰায়ণ দাস",
+      "প্ৰসংগ পুথি : The Evolution of Assamese Script : Mahendra Bora",
+      "প্ৰসংগ পুথি : অসমীয়া লিপিৰ পৰিচয় : কনক চন্দ্ৰ চহৰীয়া",
     ],
   },
     {
@@ -18835,7 +18764,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "বর্ণমালা সাহিত্যপত্র,",
     ],
   },
-    {
+  {
     paper_code: "BENDSC401T",
     paper_name: "পাশ্চাত্য সাহিত্যতত্ত্ব ও সমালোচনা",
     semester: 7,
@@ -18845,62 +18774,30 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     university: "Assam University",
     category: "DSC",
     full_marks: 100,
+    course_objective: "This paper aims to provide instruction on western literary theories developed in twentieth century alongside it introduces some critical essays on literature and culture.",
+    learning_outcomes: "Study of selected theories and critical essays would make the students capable of thinking critically from different theoretical perspective and critically review earlier opinions on a text. This is, indeed a basic requirement of a literary critique.",
     units: [
-      {
-        unit: 1,
-        name: "এরিস্টটল : কাব্যতত্ত্ব (শিশিরকুমার দাশ সম্পা.) ট্র্যাজেডি, মহাকাব্য",
-        topics: [
-          "এরিস্টটল : কাব্যতত্ত্ব (শিশিরকুমার দাশ সম্পা.) ট্র্যাজেডি, মহাকাব্য",
-        ],
-      },
-      {
-        unit: 2,
-        name: "রোমান্টিক সাহিত্যতত্ত্ব, কলাকৈবল্যবাদ, বাস্তববাদ, স্বভাববাদ",
-        topics: [
-          "রোমান্টিক সাহিত্যতত্ত্ব, কলাকৈবল্যবাদ, বাস্তববাদ, স্বভাববাদ",
-        ],
-      },
-      {
-        unit: 3,
-        name: "পরাবাস্তববাদ, সমাজতান্ত্রিক বাস্তববাদ, নারীচেতনাবাদ, আধুনিকতাবাদ",
-        topics: [
-          "পরাবাস্তববাদ, সমাজতান্ত্রিক বাস্তববাদ, নারীচেতনাবাদ, আধুনিকতাবাদ",
-        ],
-      },
-      {
-        unit: 4,
-        name: "অলোক রায়, পবিত্র সরকার, অভ্র ঘোষ (সম্পা) : দুশো বছরের বাংলা প্রবন্ধ সাহিত্য, ২য় খণ্ড",
-        topics: [
-          "অলোক রায়, পবিত্র সরকার, অভ্র ঘোষ (সম্পা) : দুশো বছরের বাংলা প্রবন্ধ সাহিত্য, ২য় খণ্ড।",
-          "নির্বাচিত প্রবন্ধ: জীবনানন্দ দাশ : কবিতার কথা",
-          "সুকুমার সেন : গল্পের গাঁটছড়া কালিদাস রায় : মধুসূদনের রাজসিকতা",
-          "শ্রীকুমার বন্দ্যোপাধ্যায় : সংস্কৃতির স্বরূপ",
-        ],
-      },
-      {
-        unit: 5,
-        name: "পার্থপ্রতীম বন্দ্যোপাধ্যায় : উপন্যাসের সমাজতত্ত্ব (নির্বাচিত প্রবন্ধ",
-        topics: [
-          "পার্থপ্রতীম বন্দ্যোপাধ্যায় : উপন্যাসের সমাজতত্ত্ব (নির্বাচিত প্রবন্ধ-উপন্যাসের সমাজতত্ত্ব",
-          "উপন্যাসের দৃষ্টিকোণ : নির্বাচিত পাঠ- কপালকুণ্ডলা, ঘরে বাইরে, গৃহদাহ)",
-        ],
-      },
+      { unit: 1, name: "এরিস্টটল : কাব্যতত্ত্ব", topics: ["এরিস্টটল : কাব্যতত্ত্ব (শিশিরকুমার দাশ সম্পা.) ট্র্যাজেডি, মহাকাব্য"] },
+      { unit: 2, name: "রোম্যান্টিক সাহিত্যতত্ত্ব", topics: ["রোম্যান্টিক সাহিত্যতত্ত্ব, কলাকৈবল্যবাদ, বাস্তববাদ, স্বভাববাদ"] },
+      { unit: 3, name: "পরাবাস্তববাদ", topics: ["পরাবাস্তববাদ, সমাজতান্ত্রিক বাস্তববাদ, নারীচেতনাবাদ, আধুনিকতাবাদ"] },
+      { unit: 4, name: "দুশো বছরের বাংলা প্রবন্ধ সাহিত্য", topics: ["অলোক রায়, পবিত্র সরকার, অভ্র ঘোষ (সম্পা) : দুশো বছরের বাংলা প্রবন্ধ সাহিত্য, ২য় খণ্ড। নির্বাচিত প্রবন্ধ: জীবনানন্দ দাশ : কবিতার কথা; সুকুমার সেন : গল্পের গাঁটছড়া; কালিদাস রায় : মধুসূদনের রাজসিকতা ; শ্রীকুমার বন্দ্যোপাধ্যায় : সংস্কৃতির স্বারূপ"] },
+      { unit: 5, name: "উপন্যাসের সমাজতত্ত্ব", topics: ["পার্থপ্রতীম বন্দ্যোপাধ্যায় : উপন্যাসের সমাজতত্ত্ব (নির্বাচিত প্রবন্ধ-উপন্যাসের সমাজতত্ত্ব; উপন্যাসের দৃষ্টিকোণ : নির্বাচিত পাঠ- কপালকুণ্ডলা, ঘরে বাইরে, গৃহদাহ)"] },
     ],
     reference_books: [
-      "সুধাংশু শেখর তুঙ্গ- অ্যারিস্টটলের পয়েটিক্স তত্ত্ব ও ব্যাখ্যা, অশোক প্রকাশন।",
-      "হীরেন চট্টোপাধ্যায়- সাহিত্যতত্ত্ব প্রাচ্য ও পাশ্চাত্য, দে'জ পাবলিশিং, কলকাতা।",
+      "সুধাংশু শেখর তুঙ্গ- অ্যারিস্টটলের পয়েটিক্স তত্ত্ব ও ব্যাখ্যা, অশোক প্রকাশন।",
+      "হীরেন চট্টোপাধ্যায়- সাহিত্যতত্ত্ব প্রাচ্য ও পাশ্চাত্য, দে'জ পাবলিশিং, কলকাতা।",
       "তপোধীর ভট্টাচার্য- প্রতীচ্যের সাহিত্যতত্ত্ব, দে'জ পাবলিশিং, কলকাতা।",
       "তপোধীর ভট্টাচার্য- আধুনিকতা পর্ব থেকে পর্বান্তর, পুস্তক বিপণি, কলকাতা।",
-      "সাধনকুমার ভট্টাচার্য- এরিস্টটলের পয়েটিক্স ও সাহিত্যতত্ত্ব, দে'জ পাবলিশিং, কলকাতা",
-      "বিমলকুমার মুখোপাধ্যায়- সাহিত্য বিবেক, দে'জ পাবলিশিং, কলকাতা",
-      "গৌরমোহন মুখোপাধ্যায়- বাংলা সাহিত্যে রোম্যান্টিসিজম, পত্রভারতী, কলকাতা।",
-      "নবেন্দু সেন (সম্পাদিত) - পাশ্চাত্য সাহিত্যতত্ত্ব ও সাহিত্যভাবনা, রত্নাবলী, কলকাতা।",
+      "সাধনকুমার ভট্টাচার্য- এরিস্টটলের পয়েটিকস ও সাহিত্যতত্ত্ব, দে'জ পাবলিশিং, কলকাতা",
+      "বিমলকুমার মুখোপাধ্যায়- সাহিত্য বিবেক, দে'জ পাবলিশিং, কলকাতা",
+      "গৌরমোহন মুখোপাধ্যায়- বাংলা সাহিত্যে রোম্যান্টিসিজম, পত্রভারতী, কলকাতা।",
+      "নবেন্দু সেন (সম্পাদিত) – পাশ্চাত্য সাহিত্যতত্ত্ব ও সাহিত্যভাবনা, রত্নাবলী, কলকাতা।",
       "শ্রীশ চন্দ্র দাশ -- সাহিত্যসন্দর্শন, দে'জ পাবলিশিং, কলকাতা",
     ],
   },
-    {
+  {
     paper_code: "BENDSC402T",
-    paper_name: "বাংলার সামাজিক সাংস্কৃতিক ইতিহাস",
+    paper_name: "বাংলার সামাজিক-সাংস্কৃতিক ইতিহাস",
     semester: 7,
     subject: "Bengali",
     credits: 4,
@@ -18908,60 +18805,32 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     university: "Assam University",
     category: "DSC",
     full_marks: 100,
+    course_objective: "This paper aims to provide scope for in-depth study of social, cultural and political history of Bengal.",
+    learning_outcomes: "In depth Study of social, cultural and political history of Bengal would definiterly help understanding the conflicts and coexistence of different sects, ideologies and stratas of society. Literature as such mirrors the social dymanics; understanding of social history would help in developing deeper understanding of deep structure of literature.",
     units: [
-      {
-        unit: 1,
-        name: "বাঙালির নৃতাত্ত্বিক পরিচয় প্রাচীন বাংলার রাষ্ট্রশাসন ব্যবস্থা রাষ্ট্রনাম",
-        topics: [
-          "বাঙালির নৃতাত্ত্বিক পরিচয় প্রাচীন বাংলার রাষ্ট্রশাসন ব্যবস্থা রাষ্ট্রনাম- গৌড় ও বঙ্গ",
-        ],
-      },
-      {
-        unit: 2,
-        name: "প্রাচীন বাংলার ধর্মজীবন প্রাচীন ও মধ্যযুগের বাংলার সামাজিক ও গার্হস্থ্য জীবন মধ্যযুগের বাংলার শিক্ষাব্যবস্থা",
-        topics: [
-          "প্রাচীন বাংলার ধর্মজীবন প্রাচীন ও মধ্যযুগের বাংলার সামাজিক ও গার্হস্থ্য জীবন মধ্যযুগের বাংলার শিক্ষাব্যবস্থা",
-        ],
-      },
-      {
-        unit: 3,
-        name: "তুর্কি আক্রমণ ও বাংলার সমাজ",
-        topics: [
-          "তুর্কি আক্রমণ ও বাংলার সমাজ- সংস্কৃতি বাংলার সমাজ- সংস্কৃতিতে চৈতন্যদেবের অবদান মধ্যযুগের ধর্মসাধনায় বিরোধ ও সমন্বয়",
-        ],
-      },
-      {
-        unit: 4,
-        name: "বাংলার নবজাগরণ : ইয়ং বেঙ্গল, রামমোহন, বিদ্যাসাগর উনিশ শতকে ইংরেজি শিক্ষা বিস্তার",
-        topics: [
-          "বাংলার নবজাগরণ : ইয়ং বেঙ্গল, রামমোহন, বিদ্যাসাগর উনিশ শতকে ইংরেজি শিক্ষা বিস্তার",
-        ],
-      },
-      {
-        unit: 5,
-        name: "উনিশ শতকে স্ত্রী শিক্ষা বিস্তার উনিশ শতকে জাতীয় চেতনার উন্মেষ বঙ্গভঙ্গ ও রবীন্দ্রনাথ",
-        topics: [
-          "উনিশ শতকে স্ত্রী শিক্ষা বিস্তার উনিশ শতকে জাতীয় চেতনার উন্মেষ বঙ্গভঙ্গ ও রবীন্দ্রনাথ",
-        ],
-      },
+      { unit: 1, name: "বাঙালির নৃতাত্ত্বিক পরিচয়", topics: ["বাঙালির নৃতাত্ত্বিক পরিচয়\nপ্রাচীন বাংলার রাষ্ট্রশাসন ব্যবস্থা\nরাষ্ট্রনাম- গৌড় ও বঙ্গ"] },
+      { unit: 2, name: "প্রাচীন বাংলার ধর্মজীবন", topics: ["প্রাচীন বাংলার ধর্মজীবন\nপ্রাচীন ও মধ্যযুগের বাংলার সামাজিক ও গার্হস্থ্য জীবন\nমধ্যযুগের বাংলার শিক্ষাব্যবস্থা"] },
+      { unit: 3, name: "তুর্কি আক্রমণ ও বাংলার সমাজ-সংস্কৃতি", topics: ["তুর্কি আক্রমণ ও বাংলার সমাজ- সংস্কৃতি\nবাংলার সমাজ- সংস্কৃতিতে চৈতন্যদেবের অবদান\nমধ্যযুগের ধর্মসাধনায় বিরোধ ও সমন্বয়"] },
+      { unit: 4, name: "বাংলার নবজাগরণ", topics: ["বাংলার নবজাগরণ : ইয়ং বেঙ্গল, রামমোহন, বিদ্যাসাগর\nউনিশ শতকে ইংরেজি শিক্ষা বিস্তার"] },
+      { unit: 5, name: "উনিশ শতকে স্ত্রী শিক্ষা বিস্তার", topics: ["উনিশ শতকে স্ত্রী শিক্ষা বিস্তার\nউনিশ শতকে জাতীয় চেতনার উন্মেষ\nবঙ্গভঙ্গ ও রবীন্দ্রনাথ"] },
     ],
     reference_books: [
-      "অতুল সুর - বাঙালীর নৃতাত্ত্বিক পরিচয়, বিশ্ববিদ্যা পরিচয়।",
-      "নীহাররঞ্জন রায়- বাঙ্গালীর ইতিহাস (আদিপর্ব), দে'জ পাবলিশিং, কলকাতা।",
+      "অতুল সুর – বাঙালীর নৃতাত্ত্বিক পরিচয়, বিশ্ববিদ্যা পরিচয়।",
+      "নীহাররঞ্জন রায়- বাঙ্গালীর ইতিহাস (আদিপর্ব), দে'জ পাবলিশিং, কলকাতা।",
       "সুকুমার সেন- বঙ্গভূমিকা, পশ্চিমবঙ্গ বাংলা আকাদেমি।",
-      "সুকুমার সেন- প্রাচীন বাংলা ও বাঙালী, বিশ্বভারতী গ্রন্থালয়, কলকাতা।",
+      "সুকুমার সেন- প্রাচীন বাংলা ও বাঙালী, বিশ্বভারতী গ্রন্থালয়, কলকাতা।",
       "সুকুমার সেন- মধ্যযুগের বাংলা ও বাঙালী, বিশ্ববিদ্যা সংগ্রহ।",
-      "আহমদ শরীফ- বাঙালী ও বাংলাসাহিত্য (১ম ও২য় খণ্ড),নিউ এজ পাবলিকেশনস, ঢাকা।",
-      "স্বপন বসু- বাংলায় নবচেতনার ইতিহাস, পুস্তক বিপণি, কলকাতা।",
-      "বিনয় ঘোষ- বাংলার নবজাগৃতি, ওরিয়েন্ট লংম্যান, কলকাতা।",
+      "আহমদ শরীফ- বাঙালী ও বাংলাসাহিত্য (১ম ও২য় খণ্ড),নিউ এজ পাবলিকেশনস, ঢাকা।",
+      "স্বপন বসু - বাংলায় নবচেতনার ইতিহাস, পুস্তক বিপণি, কলকাতা।",
+      "বিনয় ঘোষ- বাংলার নবজাগৃতি, ওরিয়েন্ট লংম্যান, কলকাতা।",
       "অতুল সুর – বাঙলা ও বাঙালীর বিবর্তন, সাহিত্যলোক, কলকাতা",
-      "বিনয় ঘোষ- বাংলার সামাজিক ইতিহাসের ধারা, দীপ প্রকাশন, কলকাতা",
-      "স্বপন বসু- সংবাদ- সাময়িকপত্রে উনিশ শতকের বাঙালি সমাজ, পুস্তক বিপণি, কলকাতা",
+      "বিনয় ঘোষ- বাংলার সামাজিক ইতিহাসের ধারা, দীপ প্রকাশন, কলকাতা",
+      "স্বপন বসু- সংবাদ- সাময়িকপত্রে উনিশ শতকের বাঙালি সমাজ, পুস্তক বিপণি, কলকাতা",
     ],
   },
-    {
+  {
     paper_code: "BENDSC403T",
-    paper_name: "বাংলা কল্পবিজ্ঞান ও গোয়েন্দা সাহিত্য",
+    paper_name: "বাংলা কল্পবিজ্ঞান, ফ্যান্টাসি ও গোয়েন্দা সাহিত্য",
     semester: 7,
     subject: "Bengali",
     credits: 4,
@@ -18969,57 +18838,28 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     university: "Assam University",
     category: "DSC",
     full_marks: 100,
+    course_objective: "This paper aims to provide scope for in-depth study of Science Fiction , Fantasy and Detective Literature.",
+    learning_outcomes: "Science Fiction, Fantasy and Detective Literature are few genres of literature which are less discussed in academia. Study of selected texts would open new areas of critical appreciation, leading to an opportunity to become a good critic on these genres. This may open new job opportunities too.",
     units: [
-      {
-        unit: 1,
-        name: "সত্যজিৎ রায়",
-        topics: [
-          "সত্যজিৎ রায় – সেলাম প্রফেসর শঙ্কু (১৯৯৫",
-          "আনন্দ পাবলিশার্স) (নির্বাচিত রচনা : নেফ্রুদেৎ এর সমাধি, ডা: দানিয়েলের আবিষ্কার, শঙ্কু ও ফ্রাঙ্কেনস্টাইন, ডন ক্রিস্টোবাল্ডির ভবিষ্যদ্বাণী)",
-        ],
-      },
-      {
-        unit: 2,
-        name: "অদ্রীশ বর্ধন : সেরা কল্পবিজ্ঞান অমনিবাস (পত্রভারতী",
-        topics: [
-          "অদ্রীশ বর্ধন : সেরা কল্পবিজ্ঞান অমনিবাস (পত্রভারতী - ২০১৩) নির্বাচিত গল্প : বাড়ির নাম ব্যাবিলন, অদৃশ্য অবতার, সময়ের ঘূর্ণিপাকে, ইলেকট্রিক মানুষ",
-        ],
-      },
-      {
-        unit: 3,
-        name: "লীলা মজুমদার : সব ভূতুড়ে (পেনেটিতে, দামুকাকার বিপত্তি, গোলাবাড়ির সার্কিট হাউস, কাঠপুতুলি)",
-        topics: [
-          "লীলা মজুমদার : সব ভূতুড়ে (পেনেটিতে, দামুকাকার বিপত্তি, গোলাবাড়ির সার্কিট হাউস, কাঠপুতুলি)",
-        ],
-      },
-      {
-        unit: 4,
-        name: "নীহাররঞ্জন গুপ্ত : বৌরাণীর বিল (উপন্যাস) (কিরীটী অমনিবাস",
-        topics: [
-          "নীহাররঞ্জন গুপ্ত : বৌরাণীর বিল (উপন্যাস) (কিরীটী অমনিবাস – ১ম খণ্ড, মিত্র ও ঘোষ – ১৪০০ বঙ্গাব্দ)",
-        ],
-      },
-      {
-        unit: 5,
-        name: "শরদিন্দু বন্দ্যোপাধ্যায় : বোমকেশ সমগ্র (নির্বাচিত পাঠ : সত্যান্বেষী, রক্তমুখী নীলা, ব্যোমকেশ ও বরদা, সজারুর কাঁটা)",
-        topics: [
-          "শরদিন্দু বন্দ্যোপাধ্যায় : বোমকেশ সমগ্র (নির্বাচিত পাঠ : সত্যান্বেষী, রক্তমুখী নীলা, ব্যোমকেশ ও বরদা, সজারুর কাঁটা)",
-        ],
-      },
+      { unit: 1, name: "সত্যজিৎ রায় – সেলাম প্রফেসর শঙ্কু", topics: ["সত্যজিৎ রায় – সেলাম প্রফেসর শঙ্কু (১৯৯৫; আনন্দ পাবলিশার্স) (নির্বাচিত রচনা : নেফুদেৎ এর সমাধি, ডা: দানিয়েলের আবিষ্কার, শঙ্কু ও ফ্রাঙ্কেনস্টাইন, ডন ক্রিস্টোবান্ডির ভবিষ্যদ্বাণী)"] },
+      { unit: 2, name: "অদ্রীশ বর্ধন : সেরা কল্পবিজ্ঞান অমনিবাস", topics: ["অদ্রীশ বর্ধন : সেরা কল্পবিজ্ঞান অমনিবাস (পত্রভারতী - ২০১৩) নির্বাচিত গল্প : বাড়ির নাম ব্যাবিলন , অদৃশ্য অবতার, সময়ের ঘূর্ণিপাকে, ইলেকট্রিক মানুষ)"] },
+      { unit: 3, name: "লীলা মজুমদার : সব ভুতুড়ে", topics: ["লীলা মজুমদার : সব ভুতুড়ে (পেনেটিতে, দামুকাকার বিপত্তি, গোলাবাড়ির সার্কিট হাউস, কাঠপুতুলি)"] },
+      { unit: 4, name: "নীহাররঞ্জন গুপ্ত : বৌরাণীর বিল", topics: ["নীহাররঞ্জন গুপ্ত : বৌরাণীর বিল (উপন্যাস) (কিরীটি অমনিবাস – ১ম খণ্ড, মিত্র ও ঘোষ – ১৪০০ বঙ্গাব্দ)"] },
+      { unit: 5, name: "শরদিন্দু বন্দ্যোপাধ্যায় : বোমকেশ সমগ্র", topics: ["শরদিন্দু বন্দ্যোপাধ্যায় : বোমকেশ সমগ্র (নির্বাচিত পাঠ : সত্যান্বেষী, রক্তমুখী নীলা, ব্যোমকেশ ও বরদা, সজারুর কাঁটা)"] },
     ],
     reference_books: [
-      "পার্থজিৎ গঙ্গোপাধ্যায়, গোয়েন্দা সাহিত্য, ব্যোমকেশ বক্সী ও অন্যান্য, একুশ শতক, কলকাতা।",
-      "সৌরভ বন্দ্যোপাধ্যায়, বাংলা সাহিত্যে কল্পবিজ্ঞান, বঙ্গীয় সাহিত্য সংসদ, কলকাতা।",
-      "শ্রাবণী পাল- শরদিন্দু বন্দ্যোপাধ্যায় : জীবনী, সাহিত্য আকাদেমি, কলকাতা।",
+      "পার্থজিৎ গঙ্গোপাধ্যায়, গোয়েন্দা সাহিত্য, ব্যোমকেশ বক্সী ও অন্যান্য, একুশ শতক, কলকাতা।",
+      "সৌরভ বন্দ্যোপাধ্যায়, বাংলা সাহিত্যে কল্পবিজ্ঞান, বঙ্গীয় সাহিত্য সংসদ, কলকাতা।",
+      "শ্রাবণী পাল- শরদিন্দু বন্দ্যোপাধ্যায় : জীবনী, সাহিত্য আকাদেমি, কলকাতা।",
       "সুকুমার সেন- ক্রাইম কাহিনীর ক্রান্তিকাল, আনন্দ পাবলিশার্স, কলকাতা।",
-      "ক্ষেত্র গুপ্ত- শরদিন্দু রহস্যভেদ , পত্রভারতী, কলকাতা।",
+      "ক্ষেত্র গুপ্ত- শরদিন্দুর রহস্যভেদ , পত্রভারতী, কলকাতা।",
       "সুকুমার সেন- ভুতের গল্প, আনন্দ পাবলিশার্স, কলকাতা।",
-      "ক্ষেত্র গুপ্ত- সত্যজিতের সাহিত্য, প্রসঙ্গ ফেলুদা, শঙ্কু, অন্যান্য গল্প ও চিওত্রনাট্য, অভিযান পাবলিশার্স, কলকাতা",
+      "ক্ষেত্র গুপ্ত- সত্যজিতের সাহিত্য, প্রসঙ্গ ফেলুদা, শঙ্কু, অন্যান্য গল্প ও চিত্রনাট্য, অভিযান পাবলিশার্স, কলকাতা",
     ],
   },
-    {
+  {
     paper_code: "BENDSC404T",
-    paper_name: "বাংলা অনুবাদে ভারতীয় সাহিত্য",
+    paper_name: "বাংলা অনুবাদে ভারতীয় সাহিত্য",
     semester: 7,
     subject: "Bengali",
     credits: 4,
@@ -19027,55 +18867,22 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     university: "Assam University",
     category: "DSC",
     full_marks: 100,
+    course_objective: "This course aims to introduce the students with Indian literature in Translation. Translation studies has been an important discipline that unfolds the similarities and differences of culture, lifestyle and knowledge system in diverse world. India is a lend of multiple culture and languages. Study of literature through translation is the only way to know the soul of the vast country.",
+    learning_outcomes: "Study of thic course is important in terms of knowing India, which is one of the important objectives of NEP 2020. The knowledge gathered through this course would open new avenues of earning in different sector based on translation works.",
     units: [
-      {
-        unit: 1,
-        name: "ঈশ্বরচন্দ্র বিদ্যাসাগর : শকুন্তলা",
-        topics: [
-          "ঈশ্বরচন্দ্র বিদ্যাসাগর : শকুন্তলা",
-        ],
-      },
-      {
-        unit: 2,
-        name: "প্রসূন বর্মন ও সঞ্জয় চক্রবর্তী (সম্পাদিত): আধুনিক অসমিয়া কবিতা (অক্ষর প্রকাশন) নির্বাচিত কবিতা",
-        topics: [
-          "প্রসূন বর্মন ও সঞ্জয় চক্রবর্তী (সম্পাদিত): আধুনিক অসমিয়া কবিতা (অক্ষর প্রকাশন) নির্বাচিত কবিতা- দেবকান্ত বরুয়া- সাগর দেখেছ",
-          "অমূল্যবরুয়া- বিপ্লবী",
-          "নবকান্ত বরুয়া- আঁধার রাতের এলিজি",
-          "বীরেন্দ্রকুমার ভট্টাচার্য- বিষ্ণু রাভা এখন কত রাত",
-        ],
-      },
-      {
-        unit: 3,
-        name: "গিরিশ কারনাড : হয়বদন (শঙ্খঘোষ )",
-        topics: [
-          "গিরিশ কারনাড : হয়বদন (শঙ্খঘোষ )",
-        ],
-      },
-      {
-        unit: 4,
-        name: "ভারত জোড়া গল্পকথা : রামকুমার মুখোপাধ্যায় (সম্পা) : (মিত্র ও ঘোষ) কনে দেখা (পাঞ্জাবি- অমৃতা",
-        topics: [
-          "ভারত জোড়া গল্পকথা : রামকুমার মুখোপাধ্যায় (সম্পা) : (মিত্র ও ঘোষ) কনে দেখা (পাঞ্জাবি- অমৃতা প্রীতম), দেয়াল (মালয়ালম – ভি.",
-          "এম.",
-          "বশীর), কফন (মুন্সী প্রেমচন্দ), ইলিশ মাছের স্বাদ (মণিপুরী-নো.কু.সিংহ)",
-        ],
-      },
-      {
-        unit: 5,
-        name: "গোপীনাথ মোহান্তি : দাদিবুড়া",
-        topics: [
-          "গোপীনাথ মোহান্তি : দাদিবুড়া",
-        ],
-      },
+      { unit: 1, name: "ঈশ্বরচন্দ্র বিদ্যাসাগর : শকুন্তলা", topics: ["ঈশ্বরচন্দ্র বিদ্যাসাগর : শকুন্তলা"] },
+      { unit: 2, name: "আধুনিক অসমিয়া কবিতা", topics: ["প্রসূন বর্মন ও সঞ্জয় চক্রবর্তী (সম্পাদিত): আধুনিক অসমিয়া কবিতা (অক্ষর প্রকাশন) নির্বাচিত কবিতা- দেবকান্ত বরুয়া- সাগর দেখেছ; অমূল্যবরুয়া- বিপ্লবী;নবকান্ত বরুয়া- আঁধার রাতের এলিজি; বীরেন্দ্রকুমার ভট্টাচার্য- বিষ্ণু রাভা এখন কত রাত"] },
+      { unit: 3, name: "গিরিশ কারনাড : হয়বদন", topics: ["গিরিশ কারনাড : হয়বদন (শঙ্খঘোষ )"] },
+      { unit: 4, name: "ভারত জোড়া গল্পকথা", topics: ["ভারত জোড়া গল্পকথা : রামকুমার মুখোপাধ্যায় (সম্পা) : (মিত্র ও ঘোষ) কনে দেখা (পাঞ্জাবি- অমৃতা প্রীতম), দেয়াল (মালয়ালম – ভি. এম. বশীর), কফন (মুন্সী প্রেমচন্দ), ইলিশ মাছের স্বাদ (মণিপুরী-নো.কু.সিংহ)"] },
+      { unit: 5, name: "গোপীনাথ মোহান্তি : দাদিবুড়া", topics: ["গোপীনাথ মোহান্তি : দাদিবুড়া"] },
     ],
     reference_books: [
-      "আধুনিক ভারতীয় সাহিত্য- শান্তিরঞ্জন বন্দ্যোপাধ্যায়, দীপায়ন, কলকাতা।",
-      "অসিতকুমার বন্দ্যোপাধ্যায়- বাংলা সাহিত্যে বিদ্যাসাগর, দে’জ পাবলিশিং",
-      "কুমার বিষ্ণু দে- হৃদয়ের আলোছায়ায় বিশ শতকের পাঁচটি অসমীয়া কবিতা, স্কলার বুক সেলার অ্যান্ড পাবলিশার্স, কলকাতা",
+      "আধুনিক ভারতীয় সাহিত্য- শান্তিরঞ্জন বন্দ্যোপাধ্যায়, দীপায়ণ, কলকাতা।",
+      "অসিতকুমার বন্দ্যোপাধ্যায়- বাংলা সাহিত্যে বিদ্যাসাগর, দে'জ পাবলিশিং",
+      "কুমার বিষ্ণু দে- হৃদয়ের আলোছায়ায় বিশ শতকের পাঁচটি অসমীয়া কবিতা, স্কলার বুক সেলার অ্যান্ড পাবলিশার্স, কলকাতা",
       "S. Mahapatra: Reaching the Other Shore, The World of gopinath mohanty's Fiction, B R Publishing Corporation",
-      "তপোধীর ভট্টাচার্য- প্রতীচ্যের সাহিত্যতত্ত্ব, দে’জ পাবলিশিং, কলকাতা",
-      "নীরাজনা মহন্ত বেজবরা- অনুবাদ : তত্ত্ব আরু প্রয়োগ (অসমিয়া), বনলতা, গুয়াহাটি।",
+      "তপোধীর ভট্টাচার্য- প্রতীচ্যের সাহিত্যতত্ত্ব, দে'জ পাবলিশিং, কলকাতা",
+      "নীরাজনা মহন্ত বেজবরা- অনুবাদ : তত্ত্ব আরু প্রয়োগ (অসমিয়া), বনলতা, গুয়াহাটি।",
       "Praful D Kulkarni: The Dramatic World of Girish Karnad, Creative Books, Nanded",
       "Jolly Das : Tracing Karnad's Theatrical Trajectory: An Integrated Approach to His Life and Creativity. New Delhi: Paragon, 2015.",
     ],
@@ -19822,7 +19629,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "শান্তিকুমার দাশগুপ্ত- রবীন্দ্রনাথের রূপকনাট্য, বুকল্যান্ড প্রাইভেট লিমিটেড, কলকাতা।",
     ],
   },
-    {
+  {
     paper_code: "BENDSM401T",
     paper_name: "বাংলা লোকসাহিত্য ও লোকসংস্কৃতি",
     semester: 7,
@@ -19832,59 +19639,31 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     university: "Assam University",
     category: "DSM",
     full_marks: 100,
+    course_objective: "This paper aims to provide general understanding of the genre of Folklore and historical development of systematic study of Folklore in Bengali alongside critical reading of some forms of folk and oral literature and performance.",
+    learning_outcomes: "Students will be enriched with knowledge of development of culture as a whole; the origin of different expressions, rituals and forms of performance like music and drama. Study of this paper would help in developing creativity and critical historical approach towards social life and experience.",
     units: [
-      {
-        unit: 1,
-        name: "লোকসংস্কৃতি : সংজ্ঞা, শ্রেণিবিভাগ, পরিভাষা, ধারাসমূহ",
-        topics: [
-          "লোকসংস্কৃতি : সংজ্ঞা, শ্রেণিবিভাগ, পরিভাষা, ধারাসমূহ",
-        ],
-      },
-      {
-        unit: 2,
-        name: "বাংলা লোকসাহিত্যচর্চার ইতিহাস",
-        topics: [
-          "বাংলা লোকসাহিত্যচর্চার ইতিহাস- ধাঁধা, ছড়া, বরাক উপত্যকার প্রবাদ ও লোককথা",
-        ],
-      },
-      {
-        unit: 3,
-        name: "মৈমনসিংহ গীতিকা (নির্বাচিত পাঠ",
-        topics: [
-          "মৈমনসিংহ গীতিকা (নির্বাচিত পাঠ- মহুয়া, মলুয়া, চন্দ্রাবতী, দস্যু কেনারামের পালা)",
-        ],
-      },
-      {
-        unit: 4,
-        name: "বাংলা লোকসঙ্গীত : ভাটিয়ালি, জারি, ঝুমুর, ধামাইল",
-        topics: [
-          "বাংলা লোকসঙ্গীত : ভাটিয়ালি, জারি, ঝুমুর, ধামাইল",
-        ],
-      },
-      {
-        unit: 5,
-        name: "বাংলা লোকনাট্য",
-        topics: [
-          "বাংলা লোকনাট্য- ছৌ, গম্ভীরা, গাজি, ওঝা",
-        ],
-      },
+      { unit: 1, name: "লোকসংস্কৃতি", topics: ["লোকসংস্কৃতি : সংজ্ঞা, শ্রেণিবিভাগ, পরিভাষা, ধারাসমূহ"] },
+      { unit: 2, name: "বাংলা লোকসাহিত্যচর্চার ইতিহাস", topics: ["বাংলা লোকসাহিত্যচর্চার ইতিহাস- ধাঁধা, ছড়া, বরাক উপত্যকার প্রবাদ ও লোককথা"] },
+      { unit: 3, name: "মৈমনসিংহ গীতিকা", topics: ["মৈমনসিংহ গীতিকা (নির্বাচিত পাঠ- মহুয়া, মলুয়া, চন্দ্রাবতী, দস্যু কেনারামের পালা)"] },
+      { unit: 4, name: "বাংলা লোকসঙ্গীত", topics: ["বাংলা লোকসঙ্গীত : ভাটিয়ালি, জারি, ঝুমুর, ধামাইল"] },
+      { unit: 5, name: "বাংলা লোকনাট্য", topics: ["বাংলা লোকনাট্য- ছৌ, গম্ভীরা, গাজি, ওঝা"] },
     ],
     reference_books: [
       "দুলাল চৌধুরী ও পল্লব সেনগুপ্ত (সম্পাদিত)- বাংলার লোকসংস্কৃতির বিশ্বকোষ, পুস্তক বিপণি, কলকাতা।",
       "আশুতোষ ভট্টাচার্য- বাংলার লোকসাহিত্য (১ম খণ্ড), ক্যালকাটা বুক হাউস, কলকাতা।",
       "মযহারুল ইসলাম- ফোকলোর: পরিচিতি ও পঠন-পাঠন, বাংলা একাডেমী, ঢাকা।",
-      "আশরাফ সিদ্দিকী- লোকসাহিত্য (১ম ও ২য় খণ্ড) গতিধারা, ঢাকা।",
-      "তুষার চট্টোপাধ্যায়- লোকসংস্কৃতি পাঠের ভূমিকা, দে'জ পাবলিশিং, কলকাতা।",
-      "বরুণকুমার চক্রবর্তী- বাংলা লোকসাহিত্য চর্চার ইতিহাস, পুস্তক বিপণি, কলকাতা।",
+      "আশরাফ সিদ্দিকী- লোকসাহিত্য (১ম ও ২য় খণ্ড) গতিধারা, ঢাকা।",
+      "তুষার চট্টোপাধ্যায়- লোকসংস্কৃতি পাঠের ভূমিকা, দে'জ পাবলিশিং, কলকাতা।",
+      "বরুণকুমার চক্রবর্তী- বাংলা লোকসাহিত্য চর্চার ইতিহাস,পুস্তক বিপণি, কলকাতা।",
       "পল্লব সেনগুপ্ত,- লোকসংস্কৃতির সীমানা ও স্বরূপ, পুস্তক বিপণি, কলকাতা।",
-      "বুবুল শর্মা- বরাক উপত্যকার লৌকিক ঐতিহ্য, পুলি, শিলিগুড়ি।",
+      "বুবুল শর্মা- বরাক উপত্যকার লৌকিক ঐতিহ্য, পুলি, শিলিগুড়ি।",
       "দীনেশচন্দ্র সেন সম্পাদিত – মৈমনসিংহ গীতিকা, প্রজ্ঞা বিকাশ, কলকাতা।",
-      "শহীদুর রহমান- ময়মনসিংহ গীতিকায় নারী চরিত্রের স্বরূপ, বাংলা একাডেমী, ঢাকা।",
-      "গুরুসদয় দত্ত- শ্রীহট্টের লোকসঙ্গীত, কলিকাতা বিশ্ববিদ্যালয়।",
-      "রমাকান্ত দাস ও অনির্বাণ দত্ত- বাংলার লোকনাট্য, নাট্যমঞ্চ ও অন্যান্য প্রসঙ্গ, ক্রিয়েটিভ পাবলিকেশন,",
+      "শহীদুর রহমান- ময়মনসিংহ গীতিকায় নারী চরিত্রের স্বরূপ, বাংলা একাডেমী, ঢাকা।",
+      "গুরুসদয় দত্ত- শ্রীহট্টের লোকসংগীত, কলিকাতা বিশ্ববিদ্যালয়।",
+      "রমাকান্ত দাস ও অনির্বাণ দত্ত- বাংলার লোকনাট্য, নাট্যমঞ্চ ও অন্যান্য প্রসঙ্গ, ক্রিয়েটিভ পাবলিকেশন,",
       "অমর পাল ও দুলাল চৌধুরী (সম্পাদিত)- বাংলার লোকসঙ্গীত, পাঁচালি প্রকাশন, কলকাতা।",
-      "ওয়াকিল আহমদ- বাংলা লোকসঙ্গীতের ধারা, বাতায়ন প্রকাশন, ঢাকা।",
-      "সঞ্জীব নাথ- বাংলার লোকনাট্য : স্বরূপ ও বৈশিষ্ট্য, অপর্ণা বুক ডিস্ট্রিবিউটার্স, কলকাতা।",
+      "ওয়াকিল আহমদ- বাংলা লোকসংগীতের ধারা, বাতায়ন প্রকাশন, ঢাকা।",
+      "সঞ্জীব নাথ- বাংলার লোকনাট্য : স্বরূপ ও বৈশিষ্ট্য, অর্পণা বুক ডিস্ট্রিবিউটার্স, কলকাতা।",
     ],
   },
     {
@@ -34289,7 +34068,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Tillich, P., Dynamics of Faith, Allen and Unwin.",
     ],
   },
-    {
+  {
     paper_code: "PHIDSC401",
     paper_name: "Philosophy of Mind",
     semester: 7,
@@ -34299,53 +34078,18 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     university: "Assam University",
     category: "DSC",
     full_marks: 100,
-    learning_outcomes:
-      "Upon completing the \"Philosophy of Mind\" course, students will possess a comprehensive understanding of the fundamental questions and theories surrounding the nature of the mind, consciousness, and personal identity. They will critically engage with key philosophical concepts such as mind-body dualism, the hard problem of consciousness, and the challenges of understanding other minds. Students will be equipped to analyze influential theories from figures like Freud and Jung, as well as contemporary debates regarding private language and category mistakes. This knowledge will enable them to articulate nuanced arguments and contribute meaningfully to discussions at the intersection of philosophy, psychology, and cognitive science, fostering a deeper appreciation of the complexities of human thought and experience.",
+    course_objective: "The objectives of this paper are as follows: i. To explore the historical context and evolution of the discipline. ii. To analyze and compare key theories, including mind-body dualism and mind-body identity theory. iii. To examine the philosophical challenges associated with consciousness and in establishing the existence of other minds. iv. To analyze philosophical perspectives on the nature of language and thought and examine Freud's notion of the unconscious and its impact on psychology and philosophy.",
+    learning_outcomes: "Upon completing the \"Philosophy of Mind\" course, students will possess a comprehensive understanding of the fundamental questions and theories surrounding the nature of the mind, consciousness, and personal identity. They will critically engage with key philosophical concepts such as mind-body dualism, the hard problem of consciousness, and the challenges of understanding other minds. Students will be equipped to analyze influential theories from figures like Freud and Jung, as well as contemporary debates regarding private language and category mistakes. This knowledge will enable them to articulate nuanced arguments and contribute meaningfully to discussions at the intersection of philosophy, psychology, and cognitive science, fostering a deeper appreciation of the complexities of human thought and experience.",
     units: [
-      {
-        unit: 1,
-        name: "Philosophy of Mind: Nature and Scope Theories of Mind: Mind- Body Identity Theory- J.J.C. Smart Mind- Body Dualism Category Mistake- Ryle",
-        topics: [
-          "Philosophy of Mind: Nature and Scope Theories of Mind- Body Identity Theory- J.J.C.",
-          "Smart Mind- Body Dualism Category Mistake- Ryle",
-        ],
-      },
-      {
-        unit: 2,
-        name: "Consciousness: First Person Account, Third Person Account, Compromise Solution (Shaffer) Hard Problem (David Chalmers)",
-        topics: [
-          "Consciousness: First Person Account, Third Person Account, Compromise Solution (Shaffer) Hard Problem (David Chalmers)",
-        ],
-      },
-      {
-        unit: 3,
-        name: "Problem of Other Minds: Analogical Inference, Criteriological Approach to Other Minds. Problem of Private Language and Knowledge of Other Minds",
-        topics: [
-          "Problem of Other Minds: Analogical Inference, Criteriological Approach to Other Minds.",
-          "Problem of Private Language and Knowledge of Other Minds",
-        ],
-      },
-      {
-        unit: 4,
-        name: "Personhood and Personal Identity, Persistence Question, Memory and Body Criteria",
-        topics: [
-          "Personhood and Personal Identity, Persistence Question, Memory and Body Criteria",
-        ],
-      },
-      {
-        unit: 5,
-        name: "Freud",
-        topics: [
-          "Freud: Notion of Unconscious, Id, Ego and Super- Ego, Theory of Dream Jung: Collective Unconscious, Archetypes, Persona.",
-          "They will critically engage with key philosophical concepts such as mind-body dualism, the hard problem of consciousness, and the challenges of understanding other minds.",
-          "Students will be equipped to analyze influential theories from figures like Freud and Jung, as well as contemporary debates regarding private language and category mistakes.",
-          "This knowledge will enable them to articulate nuanced arguments and contribute meaningfully to discussions at the intersection of philosophy, psychology, and cognitive science, fostering a deeper appreciation of the complexities of human thought and experience.",
-        ],
-      },
+      { unit: 1, name: "Philosophy of Mind: Nature and Scope", topics: ["Philosophy of Mind: Nature and Scope. Theories of Mind: Mind-Body Identity Theory - J.J.C. Smart. Mind-Body Dualism. Category Mistake - Ryle."] },
+      { unit: 2, name: "Consciousness", topics: ["Consciousness: First Person Account, Third Person Account, Compromise Solution (Shaffer). Hard Problem (David Chalmers)."] },
+      { unit: 3, name: "Problem of Other Minds", topics: ["Problem of Other Minds: Analogical Inference, Criteriological Approach to Other Minds. Problem of Private Language and Knowledge of Other Minds."] },
+      { unit: 4, name: "Personhood and Personal Identity", topics: ["Personhood and Personal Identity, Persistence Question, Memory and Body Criteria."] },
+      { unit: 5, name: "Freud and Jung", topics: ["Freud: Notion of Unconscious, Id, Ego and Super-Ego, Theory of Dream. Jung: Collective Unconscious, Archetypes, Persona."] },
     ],
     reference_books: [
       "Philosophy of Mind: Classical and Contemporary Readings, David Chalmers (ed.), Oxford, OUP, 2002.",
-      "G. Ryle, The Concept of Mind, Chapter –I",
+      "G. Ryle, The Concept of Mind, Chapter-I",
       "B. Williams, Problems of the Self.",
       "Shaffer, J.A., Philosophy of Mind, Prentice Hall, India",
       "Ryle, G., Concept of Mind, Chapter-I",
@@ -34354,7 +34098,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Jung, Carl. (1959). Archetypes and the Collective Unconscious. Jung, Carl. The Development of Personality.",
     ],
   },
-    {
+  {
     paper_code: "PHIDSC402",
     paper_name: "Comparative Religion I",
     semester: 7,
@@ -34364,53 +34108,20 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     university: "Assam University",
     category: "DSC",
     full_marks: 100,
-    learning_outcomes:
-      "Upon completing the \"Comparative Religion I\" course, students will have developed a nuanced understanding of the diverse landscape of religious beliefs and practices around the world. They will be equipped with critical analytical skills to compare and contrast various religious traditions, while also grasping the methodological approaches used in the field. Students will engage thoughtfully with concepts such as religious pluralism, relativism, and inter-religious dialogue, fostering a deep appreciation for the ethical implications of religious diversity. This course will promote attitudes of tolerance and respect, enabling students to navigate complex religious issues with sensitivity and informed perspective, ultimately encouraging a commitment to lifelong learning in the study of religion.",
+    course_objective: "The objectives of this paper are as follows: i. To encourage critical thinking about complex religious issues and foster the ability to apply comparative analysis to contemporary religious questions. ii. To familiarize students with various methods and approaches used in the study of comparative religion. iii. To cultivate an appreciation for the diversity of religious beliefs and practices across cultures. iv. To encourage attitudes of tolerance and respect towards different religious perspectives and practices.",
+    learning_outcomes: "Upon completing the \"Comparative Religion I\" course, students will have developed a nuanced understanding of the diverse landscape of religious beliefs and practices around the world. They will be equipped with critical analytical skills to compare and contrast various religious traditions, while also grasping the methodological approaches used in the field. Students will engage thoughtfully with concepts such as religious pluralism, relativism, and inter-religious dialogue, fostering a deep appreciation for the ethical implications of religious diversity. This course will promote attitudes of tolerance and respect, enabling students to navigate complex religious issues with sensitivity and informed perspective, ultimately encouraging a commitment to lifelong learning in the study of religion.",
     units: [
-      {
-        unit: 1,
-        name: "Meaning of Comparative Religion,",
-        topics: [
-          "Meaning of Comparative Religion, Necessity of a Comparative Study of Religion Aim and Objectives of comparative study of religion Objections to the study of comparative religion",
-        ],
-      },
-      {
-        unit: 2,
-        name: "Methods of Comparative Religion: Anthopological, Sociological, Historical, Psychological and Philosophical",
-        topics: [
-          "Methods of Comparative Religion: Anthopological, Sociological, Historical, Psychological and Philosophical",
-        ],
-      },
-      {
-        unit: 3,
-        name: "Religious Language: Cognitivist and Non-Cognitivist Debate, Concept of Religion as Family Resemblance",
-        topics: [
-          "Religious Language: Cognitivist and Non-Cognitivist Debate, Concept of Religion as Family Resemblance",
-        ],
-      },
-      {
-        unit: 4,
-        name: "Religious Pluralism, Religious Relativism, Secularism",
-        topics: [
-          "Religious Pluralism, Religious Relativism, Secularism",
-        ],
-      },
-      {
-        unit: 5,
-        name: "Conflicting Truth",
-        topics: [
-          "Conflicting Truth Claims of Religions, Inter-religious Dialogues, Religious Tolerance.",
-          "They will be equipped with critical analytical skills to compare and contrast various religious traditions, while also grasping the methodological approaches used in the field.",
-          "Students will engage thoughtfully with concepts such as religious pluralism, relativism, and inter-religious dialogue, fostering a deep appreciation for the ethical implications of religious diversity.",
-          "This course will promote attitudes of tolerance and respect, enabling students to navigate complex religious issues with sensitivity and informed perspective, ultimately encouraging a commitment to lifelong learning in the study of religion.",
-        ],
-      },
+      { unit: 1, name: "Meaning of Comparative Religion", topics: ["Meaning of Comparative Religion, Necessity of a Comparative Study of Religion. Aim and Objectives of comparative study of religion. Objections to the study of comparative religion."] },
+      { unit: 2, name: "Methods of Comparative Religion", topics: ["Methods of Comparative Religion: Anthopological [sic], Sociological, Historical, Psychological and Philosophical."] },
+      { unit: 3, name: "Religious Language", topics: ["Religious Language: Cognitivist and Non-Cognitivist Debate, Concept of Religion as Family Resemblance."] },
+      { unit: 4, name: "Religious Pluralism", topics: ["Religious Pluralism, Religious Relativism, Secularism."] },
+      { unit: 5, name: "Conflicting Truth Claims of Religions", topics: ["Conflicting Truth Claims of Religions, Inter-religious Dialogues, Religious Tolerance."] },
     ],
     reference_books: [
       "Chatterjee, P.B., Comparative Religion. Calcutta University.",
-      "Smart, Ninian. The Religious Experiences of Mankind. Charles Scribner’s Sons. 1969.",
+      "Smart, Ninian. The Religious Experiences of Mankind. Charles Scribner's Sons. 1969.",
       "Bouquet, A.C. Comparative Religion: A Short Outline. Penguin Books. 1953 (Fourth Revised Edition)",
-      "Das, Bhagawan. The Essential Unity of All Religion. Theosophical Publishing House.",
+      "Das, Bhagawan. The Essential Unity of All Religion. Theosophical Publishing House. 1932.",
       "Hick, John, An Interpretation of Religion, Macmillan, 2004.",
       "Hick, John, Philosophy of Religion, Prentice Hall. 1973.",
       "William, James. The Varieties of Religious Experience. Longmans, Green & Co. 1922.",
@@ -34419,9 +34130,9 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Tagore, Rabindranath., The Religion of Man. Allen & Unwin. 1922.",
     ],
   },
-    {
+  {
     paper_code: "PHIDSC403",
-    paper_name: "Philosophy of M.K. Gandhi",
+    paper_name: "Philosophy of M. K. Gandhi",
     semester: 7,
     subject: "Philosophy",
     credits: 4,
@@ -34429,62 +34140,27 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     university: "Assam University",
     category: "DSC",
     full_marks: 100,
-    learning_outcomes:
-      "Upon completing the \"Philosophy of M. K. Gandhi\" course, students will gain a comprehensive understanding of Gandhi's foundational concepts, including truth, non- violence, and social justice. They will critically analyze his philosophies on education, self-rule, and community welfare, recognizing their relevance to contemporary issues. Students will also explore the interplay between religion and politics in Gandhi's thought, fostering insights into ethical leadership and activism. By engaging with Gandhi’s principles, students will be equipped to apply his ideas to modern social challenges, promoting non-violent approaches to conflict resolution and advocating for justice and equality in diverse contexts.",
+    course_objective: "The objectives of studying this paper are as follows: i. To explore Gandhi's concepts of truth (Satya) and non-violence (Ahimsa) and their significance in his philosophy. ii. To examine the concepts of Swaraj (self-rule) and Swadeshi (self-sufficiency) and their relevance to Indian independence and socio-economic development. iii. To investigate the principles of Sarvodaya (welfare of all) and Satyagraha (truth-force) as tools for social change and justice. iv. To discuss Gandhi's views on human nature and how they inform his ethical and political philosophy. v. To encourage critical thinking about Gandhian philosophy and their applicability to contemporary social and political issues.",
+    learning_outcomes: "Upon completing the \"Philosophy of M. K. Gandhi\" course, students will gain a comprehensive understanding of Gandhi's foundational concepts, including truth, non-violence, and social justice. They will critically analyze his philosophies on education, self-rule, and community welfare, recognizing their relevance to contemporary issues. Students will also explore the interplay between religion and politics in Gandhi's thought, fostering insights into ethical leadership and activism. By engaging with Gandhi's principles, students will be equipped to apply his ideas to modern social challenges, promoting non-violent approaches to conflict resolution and advocating for justice and equality in diverse contexts.",
     units: [
-      {
-        unit: 1,
-        name: "Concept of Truth, Absolute and Relative Truth, Truth is God, Truth in Politics and Society",
-        topics: [
-          "Concept of Truth, Absolute and Relative Truth is God, Truth in Politics and Society.",
-        ],
-      },
-      {
-        unit: 2,
-        name: "Meaning of Ahimsā in Gandhi’s Philosophy, Ahimsā in Buddhism and Jainism",
-        topics: [
-          "Meaning of Ahimsā in Gandhi’s Philosophy, Ahimsā in Buddhism and Jainism",
-        ],
-      },
-      {
-        unit: 3,
-        name: "Philosophy of Basic Education Social and Political Thought: Swarāj and Swadeshi",
-        topics: [
-          "Philosophy of Basic Education Social and Political Thought: Swarāj and Swadeshi",
-        ],
-      },
-      {
-        unit: 4,
-        name: "Sarvodaya, Satyāgraha and Civil Disobedience",
-        topics: [
-          "Sarvodaya, Satyāgraha and Civil Disobedience",
-        ],
-      },
-      {
-        unit: 5,
-        name: "Original",
-        topics: [
-          "Original Goodness and Human Nature, Religion and Politics.",
-          "K. Gandhi\" course, students will gain a comprehensive understanding of Gandhi's foundational concepts, including truth, non- violence, and social justice.",
-          "They will critically analyze his philosophies on education, self-rule, and community welfare, recognizing their relevance to contemporary issues.",
-          "Students will also explore the interplay between religion and politics in Gandhi's thought, fostering insights into ethical leadership and activism.",
-          "By engaging with Gandhi’s principles, students will be equipped to apply his ideas to modern social challenges, promoting non-violent approaches to conflict resolution and advocating for justice and equality in diverse contexts.",
-        ],
-      },
+      { unit: 1, name: "Concept of Truth", topics: ["Concept of Truth, Absolute and Relative Truth, Truth is God, Truth in Politics and Society."] },
+      { unit: 2, name: "Ahimsa", topics: ["Meaning of Ahimsa in Gandhi's Philosophy, Ahimsa in Buddhism and Jainism."] },
+      { unit: 3, name: "Philosophy of Basic Education; Social and Political Thought", topics: ["Philosophy of Basic Education. Social and Political Thought: Swaraj and Swadeshi."] },
+      { unit: 4, name: "Sarvodaya, Satyagraha and Civil Disobedience", topics: ["Sarvodaya, Satyagraha and Civil Disobedience."] },
+      { unit: 5, name: "Original Goodness and Human Nature", topics: ["Original Goodness and Human Nature, Religion and Politics."] },
     ],
     reference_books: [
       "Iyer, Raghavan (ed.), The Essential Writings of Mahatma Gandhi, Oxford Univ. Press, India 1991. (Relevant Portions)",
-      "Iyer, Raghavan, The Moral and Political Thought of Mahatma Gandhi,. Oxford Univ. Press India. (Relevant portions)",
+      "Iyer, Raghavan, The Moral and Political Thought of Mahatma Gandhi, Oxford Univ. Press India. (Relevant portions)",
       "Datta, D.M., The Philosophy of Mahatma Gandhi, Calcutta University.",
       "Dalton, Dennis, Power of Gandhi: Non-Violence in Action",
       "Pieterse, Jan Nederveen & Parekh Bhikhu The Decolonization of Imagination",
-      "Radhakrishnan, Mahatma Gandhi : Essays and Reflections.",
+      "Radhakrishnan, Mahatma Gandhi: Essays and Reflections.",
       "M. K. Gandhi, My Experiments with Truth, Navajivan Publications.",
       "The Collected Works of Mahatma Gandhi.",
-      "CurriCulum for the four-Year undergraduate Programme under the neW eduCation PoliCY",
     ],
   },
-    {
+  {
     paper_code: "PHIDSC404",
     paper_name: "Phenomenology and Existentialism",
     semester: 7,
@@ -34494,66 +34170,32 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     university: "Assam University",
     category: "DSC",
     full_marks: 100,
-    learning_outcomes:
-      "Upon completing the \"Phenomenology and Existentialism\" course, students will have developed a comprehensive understanding of key philosophical concepts and figures within these two significant movements. They will be equipped to critically analyze foundational texts and ideas, exploring themes such as consciousness, intentionality, and the nature of being. Students will gain insights into the distinctions between theistic and atheistic existentialism, as well as the interpersonal dimensions of Buber's I-Thou relationship. Through this exploration, they will learn to apply phenomenological and existential principles to contemporary issues, fostering a deeper appreciation for the complexities of human experience and the ethical considerations that arise in our interactions with others. This course will cultivate both critical thinking and effective communication skills, preparing students for further philosophical inquiry and reflection.",
+    course_objective: "The objectives of this paper are as follows: i. To familiarize students with the phenomenological method and its application in philosophical inquiry. ii. To encourage critical thinking about existential and phenomenological themes, enabling students to apply these philosophies to contemporary issues in human experience and relationships. iii. To provide a foundational understanding of key concepts and figures in phenomenology and existentialism. iv. To encourage students to apply philosophical concepts to real-world issues, fostering personal and social reflection.",
+    learning_outcomes: "Upon completing the \"Phenomenology and Existentialism\" course, students will have developed a comprehensive understanding of key philosophical concepts and figures within these two significant movements. They will be equipped to critically analyze foundational texts and ideas, exploring themes such as consciousness, intentionality, and the nature of being. Students will gain insights into the distinctions between theistic and atheistic existentialism, as well as the interpersonal dimensions of Buber's I-Thou relationship. Through this exploration, they will learn to apply phenomenological and existential principles to contemporary issues, fostering a deeper appreciation for the complexities of human experience and the ethical considerations that arise in our interactions with others. This course will cultivate both critical thinking and effective communication skills, preparing students for further philosophical inquiry and reflection.",
     units: [
-      {
-        unit: 1,
-        name: "Meaning and Concept of Phenomenology, Different Types of Phenomenology, Critique of Psychologism",
-        topics: [
-          "Meaning and Concept of Phenomenology, Different Types of Phenomenology, Critique of Psychologism",
-        ],
-      },
-      {
-        unit: 2,
-        name: "The Concept of Intentionality of Consciousness, Phenomenological Method: Husserl",
-        topics: [
-          "The Concept of Intentionality of Consciousness, Phenomenological Method: Husserl",
-        ],
-      },
-      {
-        unit: 3,
-        name: "Existential Phenomenology: Sartre’ notion of Being-for-itself and Being-in-itself, Freedom",
-        topics: [
-          "Existential Phenomenology: Sartre’ notion of Being-for-itself and Being-in-itself, Freedom",
-        ],
-      },
-      {
-        unit: 4,
-        name: "Theistic and Atheistic Existentialism: Kierkegaard, Nietzsche, Sartre",
-        topics: [
-          "Theistic and Atheistic Existentialism: Kierkegaard, Nietzsche, Sartre.",
-        ],
-      },
-      {
-        unit: 5,
-        name: "Heidegger",
-        topics: [
-          "Heidegger: Problem of Being Buber: Concept of Dialogue and ‘I-Thou’ Relationship",
-          "They will be equipped to critically analyze foundational texts and ideas, exploring themes such as consciousness, intentionality, and the nature of being.",
-          "Students will gain insights into the distinctions between theistic and atheistic existentialism, as well as the interpersonal dimensions of Buber's I-Thou relationship.",
-          "Through this exploration, they will learn to apply phenomenological and existential principles to contemporary issues, fostering a deeper appreciation for the complexities of human experience and the ethical considerations that arise in our interactions with others.",
-          "This course will cultivate both critical thinking and effective communication skills, preparing students for further philosophical inquiry and reflection.",
-        ],
-      },
+      { unit: 1, name: "Meaning and Concept of Phenomenology", topics: ["Meaning and Concept of Phenomenology, Different Types of Phenomenology, Critique of Psychologism."] },
+      { unit: 2, name: "Intentionality of Consciousness", topics: ["The Concept of Intentionality of Consciousness, Phenomenological Method: Husserl."] },
+      { unit: 3, name: "Existential Phenomenology: Sartre", topics: ["Existential Phenomenology: Sartre' notion of Being-for-itself and Being-in-itself, Freedom."] },
+      { unit: 4, name: "Theistic and Atheistic Existentialism", topics: ["Theistic and Atheistic Existentialism: Kierkegaard, Nietzsche, Sartre."] },
+      { unit: 5, name: "Heidegger and Buber", topics: ["Heidegger: Problem of Being. Buber: Concept of Dialogue and 'I-Thou' Relationship."] },
     ],
     reference_books: [
-      "• Herbert Spiegelberg: Phenomenological Movement: A Historical Introduction Vol. – I",
-      "& II (Relevant portions on Specific topics) The Haque, Martinus Nijhoff, 1965.",
-      "Robert Solomon: From Rationalism to Existentialism Harpepr and Row Publishers, 1972",
+      "Herbert Spiegelberg: Phenomenological Movement: A Historical Introduction Vol. I & II (Relevant portions on Specific topics) The Haque, Martinus Nijhoff, 1965.",
+      "Robert Solomon: From Rationalism to Existentialism Harpepr [sic] and Row Publishers, 1972",
       "Thomas Flynn: Existentialism: A Very Short Introduction",
       "M.K. Bhadra: Critical Survey of Phenomenology & Existentialism, ICPR, New Delhi.",
       "Moran, Dermot: Edmund Husserl: Founder of Phenomenology.",
       "Moran, Dermot: Introduction to Phenomenology, UK: Routledge.",
-      "Zahavi, Dan: Husserl’s Phenomenology, Stanford University Press.",
+      "Zahavi, Dan: Husserl's Phenomenology, Stanford University Press.",
       "Merleau-Ponty: Phenomenology of Perception",
-      "Jean-Paul Sartre: Transcendence of the Ego, Rutledge, London.",
+      "Jean-Paul Sartre: Transcendence of the Ego, Rutledge [sic], London.",
       "Jean-Paul Sartre: Existentialism and Humanism",
-      "Geoffrey C1ive(ed): The Philosophy of Nietzsche, Meridian Publication, USA.",
+      "Geoffrey C1ive [sic] (ed): The Philosophy of Nietzsche, Meridian Publication, USA.",
       "M. Buber: I & Thou",
       "James Mundackle: Man in Dialogue",
       "Franson Manjali (Ed): Nietzsche: Philologist, Philosopher and Cultural Critic, Allied Publishers.",
-      "Martin Heidegger: Being and Time Maurice Friedman: Martin Buber: The life of Dialogue, Routledge",
+      "Martin Heidegger: Being and Time",
+      "Maurice Friedman: Martin Buber: The Life of Dialogue, Routledge",
     ],
   },
     {
@@ -35300,61 +34942,34 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Lemos,Noah.,IntroductiontoTheoryofKnowledge,CambridgeUniversityPress.",
     ],
   },
-    {
+  {
     paper_code: "PHIDSM401",
-    paper_name: "PHILOSOPHYOFRELIGION",
+    paper_name: "Philosophy of Religion",
     semester: 7,
     subject: "Philosophy",
-    credits: 0,
+    credits: 4,
     programme: "FYUGP",
     university: "Assam University",
     category: "DSM",
+    full_marks: 100,
+    course_objective: "Philosophy of Religion as a discipline of study intends to do a philosophical reflection on the nature and concept of religion and religious behaviour of human being from a purely scientific temper. It not only conducts a scientific and critical analysis of the nature and origin of religion but also reflects on the nature and conditions of religious experiences of man as a social as well as isolated being. It thus intends to bring among the learners a tendency to reflect upon the grounds that are effective in shaping different conditions of religious experiences and religious behaviouralism. The objective of the course is to arise among the students a scientific aptitude and deep understanding of religion vis-a-vis religious experiences as one of the basic characteristics of human rational/trans-rational nature, thus understanding religion as a universal phenomenon and basic to human ways of experiencing the world. In its way of scientific enquiry, in a larger aspect, the Philosophy of Religion thus aims in bringing an integrity and harmony of different belief systems bringing in social harmony.",
+    learning_outcomes: "By pursuing this course, the students are expected to develop a scientific as well as critical understanding of religion and various nature of religious experiences as a universal phenomenon of human nature. It not only enquires on the nature and concerns of a religion but also reflects on the nature and concerns of philosophical understandings of religion and religious experiences. At the same time, it not only questions on the different theories of the origin of religion but also its relation and distinction from science and morality. The course also gives a panoramic view of the different theories of the rational defense of the existence of God and the discussions on the problems of Evil and their challenges. This course scientifically intervenes into the mysteries of the conditions of faith and tries to evaluate their nature.",
     units: [
-      {
-        unit: 1,
-        name: "PhilosophyofReligion: Natureand Concern",
-        topics: [
-          "PhilosophyofReligion: Natureand Concern",
-        ],
-      },
-      {
-        unit: 2,
-        name: "Religion andMorality, ScienceandReligion",
-        topics: [
-          "Religion andMorality, ScienceandReligion",
-        ],
-      },
-      {
-        unit: 3,
-        name: "TheoriesoftheoriginofReligion: AnthropologicalandPsychological",
-        topics: [
-          "TheoriesoftheoriginofReligion: AnthropologicalandPsychological",
-        ],
-      },
-      {
-        unit: 4,
-        name: "ArgumentsfortheExistenceofGod: Ontological, Cosmological, TeleologicalandMoral",
-        topics: [
-          "ArgumentsfortheExistenceofGod: Ontological, Cosmological, TeleologicalandMoral",
-        ],
-      },
-      {
-        unit: 5,
-        name: "ProblemofEvil, Faith, ReasonandRevelation",
-        topics: [
-          "ProblemofEvil, Faith, ReasonandRevelation.",
-        ],
-      },
+      { unit: 1, name: "Philosophy of Religion: Nature and Concern", topics: ["Philosophy of Religion: Nature and Concern."] },
+      { unit: 2, name: "Religion and Morality, Science and Religion", topics: ["Religion and Morality, Science and Religion."] },
+      { unit: 3, name: "Theories of the Origin of Religion", topics: ["Theories of the Origin of Religion: Anthropological and Psychological."] },
+      { unit: 4, name: "Arguments for the Existence of God", topics: ["Arguments for the Existence of God: Ontological, Cosmological, Teleological and Moral."] },
+      { unit: 5, name: "Problem of Evil, Faith, Reason and Revelation", topics: ["Problem of Evil, Faith, Reason and Revelation."] },
     ],
     reference_books: [
-      "Hick,J.,PhilosophyofReligion,PrenticeHall.",
-      "Hick,J.,(ed.),ClassicalandContemporary Readings.",
-      "Hick,J.,AnInterpretationof Religion.",
-      "Caird,J.,PhilosophyofReligion.",
-      "Ranganatha,Swami,ScienceandReligion,RamkrishnaMission.",
-      "Radhakrihnan,S.,Science,Religionand Culture.",
-      "SelectedportionsfromtheworksofVivekananda,SriAurobindo,GandhiM.K.,Tagore and Krishnamurti.J",
-      "Tillich,P.,DynamicsofFaith,AllenandUnwin",
+      "Hick, J., Philosophy of Religion, Prentice Hall.",
+      "Hick, J., (ed.), Classical and Contemporary Readings.",
+      "Hick, J., An Interpretation of Religion.",
+      "Caird, J., Philosophy of Religion.",
+      "Ranganatha, Swami, Science and Religion, Ramkrishna Mission.",
+      "Radhakrihnan [sic], S., Science, Religion and Culture.",
+      "Selected portions from the works of Vivekananda, Sri Aurobindo, Gandhi M.K., Tagore and Krishnamurti.",
+      "Tillich, P., Dynamics of Faith, Allen and Unwin",
     ],
   },
     {
@@ -37107,7 +36722,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Drezner, D. W. (2018). Theories of International Politics and Zombies (Revived Edition). Princeton University Press.",
     ],
   },
-    {
+  {
     paper_code: "POLDSC401T",
     paper_name: "Public Policy and Administration in India",
     semester: 7,
@@ -37117,51 +36732,14 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     university: "Assam University",
     category: "DSC",
     full_marks: 100,
+    course_objective: "1. To provide students with a comprehensive understanding of public policy, including its definition, characteristics, and different models used for policy analysis. 2. To examine the public policy process in India, including the stages of policy formulation, implementation, and evaluation, and the key actors and institutions involved. 3. To explore the concept of decentralization in governance and its significance in promoting effective and responsive public administration. This includes an examination of different types of decentralization and a focus on local self-government in rural and urban areas. 4. To introduce students to the concept of budgeting, its significance in public administration, and various approaches and types of budgeting. This includes an in-depth study of the budget-making process in India. 5. To analyze the interface between citizens and administration in India, with a specific focus on the Right to Public Service Act and mechanisms for redressing public grievances such as Lokpal and Lok Ayukta. 6. To examine social welfare policies in India, including the Right to Education, National Health Mission, Right to Food Security, and Mahatma Gandhi National Rural Employment Guarantee Act (MGNREGA). This includes understanding the objectives, implementation, and impact of these policies. 7. To develop research and analytical skills through the study of real-life case studies, policy analysis, and the evaluation of policy outcomes in India.",
+    learning_outcomes: "By the end of the course, students will be able to: 1. Understand the key concepts, theories, and models related to public policy and their relevance in the Indian context. 2. Analyze and evaluate the different stages of the public policy process in India, including policy formulation, implementation, and evaluation. 3. Demonstrate an understanding of the principles and practices of decentralization and their implications for effective governance and public administration in India. 4. Comprehend the budgeting process in India, including different approaches and types of budgeting, and their role in public administration. 5. Evaluate the interface between citizens and administration in India, including mechanisms for ensuring public service delivery and redressing public grievances. 6. Critically assess social welfare policies in India, including their objectives, implementation challenges, and impact on society. 7. Develop a comprehensive understanding of the complexities, challenges, and opportunities in public policy and administration in the Indian context.",
     units: [
-      {
-        unit: 1,
-        name: "Public Policy",
-        topics: [
-          "Public Policy: Definition, Characteristics and Models.",
-          "Public Policy Process in India.",
-          "2",
-        ],
-      },
-      {
-        unit: 2,
-        name: "Decentralization",
-        topics: [
-          "Decentralization: Meaning, Significance and Types.",
-          "Local Self Government- Rural and Urban.",
-        ],
-      },
-      {
-        unit: 3,
-        name: "Budget",
-        topics: [
-          "Budget: Concept and Significance of Budget.",
-          "Various Approaches and Types of Budgeting.",
-          "Budget Making in India.",
-        ],
-      },
-      {
-        unit: 4,
-        name: "Citizen and Administration Interface",
-        topics: [
-          "Citizen and Administration Interface: Right to Public Service Act.",
-          "Redressal of Public Grievances- Lokpal and Lok Ayukta.",
-        ],
-      },
-      {
-        unit: 5,
-        name: "Social Welfare Policies",
-        topics: [
-          "Social Welfare Policies: Education- Right to Education.",
-          "Health- National Health Mission.",
-          "Food- Right to Food Security.",
-          "Employment- MGNREGA.",
-        ],
-      },
+      { unit: 1, name: "Public Policy", topics: ["Public Policy: Definition, Characteristics and Models. Public Policy Process in India."] },
+      { unit: 2, name: "Decentralization", topics: ["Decentralization: Meaning, Significance and Types. Local Self Government- Rural and Urban."] },
+      { unit: 3, name: "Budget", topics: ["Budget: Concept and Significance of Budget. Various Approaches and Types of Budgeting. Budget Making in India."] },
+      { unit: 4, name: "Citizen and Administration Interface", topics: ["Citizen and Administration Interface: Right to Public Service Act. Redressal of Public Grievances- Lokpal and Lok Ayukta."] },
+      { unit: 5, name: "Social Welfare Policies", topics: ["Social Welfare Policies: Education- Right to Education. Health- National Health Mission. Food- Right to Food Security. Employment- MGNREGA."] },
     ],
     reference_books: [
       "Datta, B. (2021). Public Policy: Concept, Theory and Practice. Oxford University Press.",
@@ -37172,10 +36750,11 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Khera, R. (2019). The Right to Education in India: The Importance of Enforceability. Oxford University Press.",
       "Kaur, R. (2020). Health Policy and Politics in India: Lessons from Global Experiences. Springer.",
       "Chandrashekhar, C. P. (2019). The Right to Food and Food Security in India. Oxford University Press.",
-      "Deshpande, S. (2020). Employment Guarantee in India: Political Economy and Public Policy. Oxford University Press. 10.Thakur, R. (2020). Right to Information in India: Reconceptualizing the Architecture for Accountability. Oxford University Press.",
+      "Deshpande, S. (2020). Employment Guarantee in India: Political Economy and Public Policy. Oxford University Press.",
+      "Thakur, R. (2020). Right to Information in India: Reconceptualizing the Architecture for Accountability. Oxford University Press.",
     ],
   },
-    {
+  {
     paper_code: "POLDSC402T",
     paper_name: "Modern Political Analysis",
     semester: 7,
@@ -37185,47 +36764,14 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     university: "Assam University",
     category: "DSC",
     full_marks: 100,
+    course_objective: "1. To provide students with an understanding of the meaning, evolution, and characteristics of modern political analysis, including its differences from traditional political science. 2. To introduce students to different approaches in the study of political science, including normative and empirical approaches, and the philosophical, institutional, and behavioral perspectives. 3. To explore the concepts of power, authority, and legitimacy, including their meanings, types, and interrelationships in political systems. 4. To analyze political participation, including its meaning, modes, and determinants, as well as the phenomenon of political apathy and its implications. 5. To study influential approaches in modern political analysis, including the decision-making approach of Herbert Simon, system analysis as developed by David Easton, and the structural-functional approach of Gabriel Almond. 6. To develop critical thinking and analytical skills in analyzing political phenomena using various theoretical perspectives and approaches. 7. To promote effective communication skills in presenting and discussing concepts, theories, and empirical findings related to modern political analysis.",
+    learning_outcomes: "By the end of the course, students will be able to: 1. Understand the nature and characteristics of modern political analysis and its significance in studying political phenomena. 2. Differentiate between normative and empirical approaches to political science and analyze their strengths and limitations. 3. Analyze the concepts of power, authority, and legitimacy and their implications for political systems and governance. 4. Evaluate different modes of political participation and understand the factors influencing political behavior and engagement. 5. Critically assess the contributions and limitations of influential approaches in modern political analysis, including decision-making theory, system analysis, and structural-functionalism. 6. Effectively communicate complex political concepts and theories orally and in written form. 7. Develop a deeper understanding of the interconnections between theory and practice in the field of political analysis.",
     units: [
-      {
-        unit: 1,
-        name: "Modern Political Analysis",
-        topics: [
-          "Modern Political Analysis: Meaning, Evolution, Characteristics, Differences with Traditional Political Science",
-          "Fact and Value Controversy.",
-        ],
-      },
-      {
-        unit: 2,
-        name: "Approaches to the study of Political Science",
-        topics: [
-          "Approaches to the study of Political Science: Normative and Empirical- Philosophical, Institutional, Behavioural Approach, Post-Behavioural Revolution.",
-          "3",
-        ],
-      },
-      {
-        unit: 3,
-        name: "Power, Authority and Legitimacy",
-        topics: [
-          "Power, Authority and Legitimacy: Meaning, Types and Relationship.",
-          "4",
-        ],
-      },
-      {
-        unit: 4,
-        name: "Political Participation",
-        topics: [
-          "Political Participation: Meaning, Mode and Determinants, Political Apathy.",
-        ],
-      },
-      {
-        unit: 5,
-        name: "Decision Making Approach",
-        topics: [
-          "Decision Making Approach: Herbert Simon.",
-          "System Analysis: David Easton.",
-          "Structural Functional Approach: Gabriel Almond.",
-        ],
-      },
+      { unit: 1, name: "Modern Political Analysis", topics: ["Modern Political Analysis: Meaning, Evolution, Characteristics, Differences with Traditional Political Science; Fact and Value Controversy."] },
+      { unit: 2, name: "Approaches to the study of Political Science", topics: ["Approaches to the study of Political Science: Normative and Empirical- Philosophical, Institutional, Behavioural Approach, Post-Behavioural Revolution."] },
+      { unit: 3, name: "Power, Authority and Legitimacy", topics: ["Power, Authority and Legitimacy: Meaning, Types and Relationship."] },
+      { unit: 4, name: "Political Participation", topics: ["Political Participation: Meaning, Mode and Determinants, Political Apathy."] },
+      { unit: 5, name: "Decision Making Approach; System Analysis; Structural Functional Approach", topics: ["Decision Making Approach: Herbert Simon. System Analysis: David Easton. Structural Functional Approach: Gabriel Almond."] },
     ],
     reference_books: [
       "Dahl, R. A. (2015). Modern Political Analysis (8th ed.). Pearson.",
@@ -37240,9 +36786,9 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Bevir, M. (2013). The SAGE Handbook of Governance. SAGE Publications.",
     ],
   },
-    {
+  {
     paper_code: "POLDSC403T",
-    paper_name: "India'S Foreign Policy in A Globalizing World",
+    paper_name: "India's Foreign Policy in a Globalizing World",
     semester: 7,
     subject: "Political Science",
     credits: 4,
@@ -37250,42 +36796,14 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     university: "Assam University",
     category: "DSC",
     full_marks: 100,
+    course_objective: "1. To provide students with an understanding of the evolution of India's foreign policy and its changing dynamics in the context of globalization. 2. To examine India's relations with major global powers, such as the USA and the USSR/Russia, and analyze the key factors shaping these relationships. 3. To explore India's engagements with China and understand the complexities and challenges in the bilateral relationship. 4. To analyze India's relations with its neighboring countries, with a specific focus on regional organizations like SAARC (South Asian Association for Regional Cooperation) and ASEAN (Association of Southeast Asian Nations). 5. To study India's negotiating strategies in various domains, including trade, environment, and security regimes, and analyze the opportunities and challenges they present in the globalized world. 6. To foster critical thinking and analytical skills in evaluating India's foreign policy decisions and their implications for national interests, regional dynamics, and global affairs. 7. To encourage students to reflect on the ethical dimensions and values underlying India's foreign policy choices and their impact on global governance and international relations.",
+    learning_outcomes: "By the end of the course, students will be able to: 1. Understand the historical evolution of India's foreign policy and its adaptation to the changing global landscape. 2. Analyze the key drivers and factors influencing India's relations with major powers, such as the USA and Russia, and assess the opportunities and challenges in these relationships. 3. Evaluate the dynamics of India's engagements with China and comprehend the complexities and implications for regional stability and global order. 4. Assess India's interactions and engagements with neighboring countries through regional organizations like SAARC and ASEAN, and understand the significance of regional cooperation in India's foreign policy. 5. Analyze India's negotiating strategies in trade, environment, and security regimes, and evaluate their effectiveness in advancing national interests in a globalized world. 6. Apply ethical reasoning to assess the values and principles guiding India's foreign policy choices and their impact on international relations.",
     units: [
-      {
-        unit: 1,
-        name: "India’s Foreign Policy",
-        topics: [
-          "India’s Foreign Policy: Evolution and Changing Scenario.",
-        ],
-      },
-      {
-        unit: 2,
-        name: "India’s Relations with the USA and the USSR/Russia",
-        topics: [
-          "India’s Relations with the USA and the USSR/Russia.",
-        ],
-      },
-      {
-        unit: 3,
-        name: "India’s Engagements with China",
-        topics: [
-          "India’s Engagements with China.",
-        ],
-      },
-      {
-        unit: 4,
-        name: "India and Its Neighbours- SAARC, ASEAN",
-        topics: [
-          "India and Its Neighbours- SAARC, ASEAN.",
-        ],
-      },
-      {
-        unit: 5,
-        name: "India’s Negotiating Strategies",
-        topics: [
-          "India’s Negotiating Strategies: Trade, Environment and Security Regimes.",
-        ],
-      },
+      { unit: 1, name: "India's Foreign Policy", topics: ["India's Foreign Policy: Evolution and Changing Scenario."] },
+      { unit: 2, name: "India's Relations with the USA and the USSR/Russia", topics: ["India's Relations with the USA and the USSR/Russia."] },
+      { unit: 3, name: "India's Engagements with China", topics: ["India's Engagements with China."] },
+      { unit: 4, name: "India and Its Neighbours", topics: ["India and Its Neighbours- SAARC, ASEAN."] },
+      { unit: 5, name: "India's Negotiating Strategies", topics: ["India's Negotiating Strategies: Trade, Environment and Security Regimes."] },
     ],
     reference_books: [
       "Pant, H. V. (2021). India's Foreign Policy: A Short Introduction. Oxford University Press.",
@@ -38181,7 +37699,7 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
       "Mazumder, Narayan C. (2019). Comparative Government and Politics. Amardeep Publications",
     ],
   },
-    {
+  {
     paper_code: "POLDSM401T",
     paper_name: "Introduction to International Relations",
     semester: 7,
@@ -38191,52 +37709,21 @@ export const SYLLABUS_REGISTRY: SyllabusRegistryEntry[] = [
     university: "Assam University",
     category: "DSM",
     full_marks: 100,
+    course_objective: "1. To provide students with a comprehensive understanding of the field of International Relations (IR), including its meaning, subject matter, and scope. 2. To explore the historical development of IR as a distinct field of study and its growth in response to global events and changing international dynamics. 3. To emphasize the importance and utility of studying IR in understanding the complex and interconnected world of international politics and relations. 4. To analyze the components of national capability and the limitations that states face in their pursuit of national interests and objectives in the international arena. 5. To examine the League of Nations and the United Nations Organization as key international institutions aimed at promoting collective security and addressing global challenges. 6. To examine the factors and events that led to the end of the Cold War and the subsequent transformations in the international system. 7. To foster critical thinking and analytical skills in assessing international events, conflicts, and developments through the lens of IR theories and concepts. 8. To develop research and communication skills through assignments, presentations, and discussions on various topics related to international relations.",
+    learning_outcomes: "By the end of the course, students will be able to: 1. Define and explain the field of International Relations, its subject matter, and its scope. 2. Understand the historical evolution of International Relations as a discipline and its significance in analyzing global politics. 3. Recognize the utility and relevance of studying International Relations in comprehending and analyzing contemporary international issues and challenges. 4. Identify and analyze the components of national capability and assess the limitations that states face in pursuing their national interests in the international arena. 5. Evaluate the League of Nations and the United Nations Organization as international institutions and assess their roles in promoting collective security and global governance. 6. Define and understand the concept of foreign policy, its objectives, and the factors that shape a state's foreign policy decisions. 7. Conduct independent research on specific topics related to international relations, demonstrate critical thinking and analytical skills, and effectively communicate their findings through presentations and written assignments.",
     units: [
-      {
-        unit: 1,
-        name: "International Relations",
-        topics: [
-          "International Relations: Meaning, Subject matter and Scope of International Relations, Growth of International Relations as a Field of Study, Utility of the Study of International Relations.",
-          "2",
-        ],
-      },
-      {
-        unit: 2,
-        name: "National Capability",
-        topics: [
-          "National Capability: Components and Limitations of National Capability.",
-          "3",
-        ],
-      },
-      {
-        unit: 3,
-        name: "League of Nations and Collective Security",
-        topics: [
-          "The United Nations Organization and its Security Council.",
-        ],
-      },
-      {
-        unit: 4,
-        name: "Foreign Policy",
-        topics: [
-          "Foreign Policy: Meaning, Definition and Objectives of Foreign Policy",
-          "Determinants of Foreign Policy.",
-        ],
-      },
-      {
-        unit: 5,
-        name: "Cold War",
-        topics: [
-          "Cold War: Definition, Origin, Characteristics, Causes and Consequences, End of the Cold War.",
-        ],
-      },
+      { unit: 1, name: "International Relations", topics: ["International Relations: Meaning, Subject matter and Scope of International Relations, Growth of International Relations as a Field of Study, Utility of the Study of International Relations."] },
+      { unit: 2, name: "National Capability", topics: ["National Capability: Components and Limitations of National Capability."] },
+      { unit: 3, name: "League of Nations and Collective Security; The United Nations Organization", topics: ["League of Nations and Collective Security. The United Nations Organization and its Security Council."] },
+      { unit: 4, name: "Foreign Policy", topics: ["Foreign Policy: Meaning, Definition and Objectives of Foreign Policy; Determinants of Foreign Policy."] },
+      { unit: 5, name: "Cold War", topics: ["Cold War: Definition, Origin, Characteristics, Causes and Consequences, End of the Cold War."] },
     ],
     reference_books: [
       "Baylis, J., Smith, S., & Owens, P. (2017). The Globalization of World Politics: An Introduction to International Relations. Oxford University Press.",
       "Goldstein, J., & Pevehouse, J. (2019). International Relations. Pearson.",
       "Burchill, S., Linklater, A., Devetak, R., Donnelly, J., Nardin, T., & Paterson, M. (2017). Theories of International Relations. Palgrave Macmillan.",
       "Dunne, T., Kurki, M., & Smith, S. (2017). International Relations Theories: Discipline and Diversity. Oxford University Press.",
-      "Morgenthau, H. J. (2016). Politics among Nations: The Struggle for Power and Peace. McGraw- Hill Education.",
+      "Morgenthau, H. J. (2016). Politics among Nations: The Struggle for Power and Peace. McGraw-Hill Education.",
       "Waltz, K. N. (2010). Theory of International Politics. Waveland Press.",
       "Keohane, R. O., & Nye, J. S. (2020). Power and Interdependence: World Politics in Transition. Longman.",
       "Mearsheimer, J. J. (2014). The Tragedy of Great Power Politics. W. W. Norton & Company.",

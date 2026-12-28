@@ -17,6 +17,7 @@ import {
   derivePaperNameFromRows,
   derivePaperTypeFromRows,
   normalizePaperCode,
+  parseSyllabusNotes,
   semesterForPaperCode,
   toSyllabusTableRow,
 } from "@/lib/syllabus-table";
@@ -283,6 +284,9 @@ export default async function SyllabusPaperPage({ params }: PageProps) {
   // so read from allRows (pre-dedup): dedupeSyllabusRowsByUnit drops
   // unit-0 rows, and unit-0-only practicals would otherwise lose theirs.
   const learningOutcomes = allRows.find((row) => row.learning_outcomes?.trim())?.learning_outcomes?.trim();
+  const { objective: courseObjective, readings: suggestedReadings } = parseSyllabusNotes(
+    allRows.find((row) => row.notes?.trim())?.notes,
+  );
 
   // View counting is not ported to D1 (no writes on read paths by design),
   // so the view is not recorded here. Stats shown below are read live.
@@ -371,7 +375,9 @@ export default async function SyllabusPaperPage({ params }: PageProps) {
                   {!row.syllabus_content.trim() && <p>No content published yet.</p>}
                 </section>
               ))}
+              {courseObjective && <section><h3 className="font-bold">Course objective</h3><p className="whitespace-pre-line leading-7">{courseObjective}</p></section>}
               {learningOutcomes && <section><h3 className="font-bold">Learning outcomes</h3><p className="whitespace-pre-line leading-7">{learningOutcomes}</p></section>}
+              {suggestedReadings.length > 0 && <section><h3 className="font-bold">Suggested readings</h3><ol className="list-decimal pl-5">{suggestedReadings.map((reading, i) => <li key={i} className="leading-7">{reading}</li>)}</ol></section>}
             </SyllabusReader>
           </div>
         </div>
@@ -409,6 +415,17 @@ export default async function SyllabusPaperPage({ params }: PageProps) {
 
         <div className="mt-6 grid gap-6 lg:grid-cols-3">
           <div className="space-y-4 lg:col-span-2">
+            {courseObjective && (
+              <section
+                className="rounded-2xl border border-outline-variant/40 bg-surface px-4 py-4"
+                lang={isBengali(courseObjective) ? "bn" : undefined}
+              >
+                <h2 className="text-lg font-semibold text-on-surface">Course Objective</h2>
+                <p className="mt-3 text-sm text-on-surface-variant break-words leading-relaxed">
+                  {courseObjective}
+                </p>
+              </section>
+            )}
             <nav aria-label="Jump to unit" className="flex flex-wrap items-center gap-1.5 pb-1">
               {rows.length > 0 && <span className="text-sm font-semibold">Jump to unit</span>}
               {rows.map((row) => (
@@ -514,6 +531,19 @@ export default async function SyllabusPaperPage({ params }: PageProps) {
                 <p className="mt-3 text-sm text-on-surface-variant break-words leading-relaxed">
                   {learningOutcomes}
                 </p>
+              </section>
+            )}
+
+            {suggestedReadings.length > 0 && (
+              <section className="rounded-2xl border border-outline-variant/40 bg-surface px-4 py-4">
+                <h2 className="text-lg font-semibold text-on-surface">Suggested Readings</h2>
+                <ol className="mt-3 list-decimal space-y-1.5 pl-5 text-sm text-on-surface-variant">
+                  {suggestedReadings.map((reading, i) => (
+                    <li key={i} className="break-words leading-relaxed" lang={isBengali(reading) ? "bn" : undefined}>
+                      {reading}
+                    </li>
+                  ))}
+                </ol>
               </section>
             )}
 
