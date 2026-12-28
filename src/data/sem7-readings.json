@@ -1,0 +1,902 @@
+{
+  "ASMDSC401T": {
+    "name": "বিশেষ এক সাহিত্যৰ অধ্যয়ন",
+    "books": [
+      {
+        "title": "পাঠ্যপুথি : মাধৱ কন্দলিৰ সপ্তকাণ্ড ৰামায়ণ—হৰিনাৰায়ণ দত্তবৰুৱা (সম্পাদিত)",
+        "url": "",
+        "label": ""
+      },
+      {
+        "title": "প্ৰসংগ পুথি : ৰামায়ণৰ ইতিবৃত্ত : সত্যেন্দ্ৰনাথ শৰ্মা",
+        "url": "https://archive.org/details/in.ernet.dli.2015.452062",
+        "label": "Archive.org"
+      },
+      {
+        "title": "প্ৰসংগ পুথি : অসমীয়া ৰামায়ণ সাহিত্য : উপেন্দ্ৰ চন্দ্ৰ লেখাৰু",
+        "url": "",
+        "label": ""
+      },
+      {
+        "title": "প্ৰসংগ পুথি : অসমীয়া ৰামায়ণ সাহিত্য- কথাবস্তুৰ আতিগুৰি : কেশদা মহন্ত",
+        "url": "",
+        "label": ""
+      },
+      {
+        "title": "প্ৰসংগ পুথি : ৰামায়ণী সাহিত্যৰ অধ্যয়ন : সমীক্ষাত্মক আলোচনা : ইন্দিৰা শইকীয়া বৰা আৰু কমলাকান্ত বৰা (সম্পাদিত)",
+        "url": "",
+        "label": ""
+      },
+      {
+        "title": "প্ৰসংগ পুথি : মাধৱ কন্দলিৰ ৰামায়ণ : শশী শৰ্মা",
+        "url": "",
+        "label": ""
+      },
+      {
+        "title": "প্ৰসংগ পুথি : মাধৱ কন্দলিৰ ৰামায়ণ : লীলাৱতী শইকীয়া বৰা",
+        "url": "",
+        "label": ""
+      },
+      {
+        "title": "প্ৰসংগ পুথি : ৰামায়ণ : গংগাৰ পৰা ব্ৰহ্মপুত্ৰলৈ : ইন্দিৰা গোস্বামী (অনু. পাৰ্থপ্ৰতিম হাজৰিকা)",
+        "url": "",
+        "label": ""
+      }
+    ]
+  },
+  "ASMDSC402T": {
+    "name": "অসমৰ লোক পৰিৱেশ্য-কলা",
+    "books": [
+      {
+        "title": "পাঠ্যপুথি : অসমীয়া লোক সংস্কৃতিৰ আভাস : নবীন চন্দ্ৰ শৰ্মা",
+        "url": "",
+        "label": ""
+      },
+      {
+        "title": "পাঠ্যপুথি : উত্তৰ পূব ভাৰতৰ লোক পৰিৱেশ্য কলা : নবীন চন্দ্ৰ শৰ্মা",
+        "url": "",
+        "label": ""
+      },
+      {
+        "title": "পাঠ্যপুথি : সত্ৰ সংস্কৃতিৰ ৰূপৰেখা : কেশৱানন্দ দেৱগোস্বামী",
+        "url": "",
+        "label": ""
+      },
+      {
+        "title": "প্ৰসংগ পুথি : অসমৰ বিভিন্ন জনগোষ্ঠীৰ লোকনৃত্য : নবীন চন্দ্ৰ শৰ্মা",
+        "url": "",
+        "label": ""
+      },
+      {
+        "title": "প্ৰসংগ পুথি : সত্ৰীয়া নৃত্য আৰু সত্ৰীয়া নৃত্যৰ তাল : মহেশ্বৰ নেওগ",
+        "url": "",
+        "label": ""
+      },
+      {
+        "title": "প্ৰসংগ পুথি : অসমৰ নাট্য-নৃত্যকলা : সুৰেশ চন্দ্ৰ গোস্বামী",
+        "url": "",
+        "label": ""
+      },
+      {
+        "title": "প্ৰসংগ পুথি : অসমীয়া লোক নাট্যৰ পৰম্পৰা : শৈলেন ভৰালী",
+        "url": "",
+        "label": ""
+      }
+    ]
+  },
+  "ASMDSC404T": {
+    "name": "অসমীয়া লিপি",
+    "books": [
+      {
+        "title": "পাঠ্য পুথি : অসমীয়া লিপি : উপেন্দ্ৰ নাথ গোস্বামী",
+        "url": "",
+        "label": ""
+      },
+      {
+        "title": "পাঠ্য পুথি : অসমীয়া প্ৰাচীন লিপি : সৰ্বেশ্বৰ কটকী",
+        "url": "https://as.wikisource.org/wiki/%E0%A6%AA%E0%A7%83%E0%A6%B7%E0%A7%8D%E0%A6%A0%E0%A6%BE:%E0%A6%85%E0%A6%B8%E0%A6%AE%E0%A7%80%E0%A6%AF%E0%A6%BC%E0%A6%BE_%E0%A6%AA%E0%A7%8D%E0%A7%B0%E0%A6%BE%E0%A6%9A%E0%A7%80%E0%A6%A8_%E0%A6%B2%E0%A6%BF%E0%A6%AA%E0%A6%BF.pdf/%E0%A7%A7",
+        "label": "Wikisource page"
+      },
+      {
+        "title": "প্ৰসংগ পুথি : অসমীয়া সাহিত্যৰ সমীক্ষাত্মক ইতিবৃত্ত : সত্যেন্দ্ৰ নাথ শৰ্মা",
+        "url": "",
+        "label": ""
+      },
+      {
+        "title": "প্ৰসংগ পুথি : অসমীয়া সাহিত্যৰ ৰূপৰেখা : মহেশ্বৰ নেওগ",
+        "url": "",
+        "label": ""
+      },
+      {
+        "title": "প্ৰসংগ পুথি : বিশ্বলিপিৰ ভূমিকা : নাৰায়ণ দাস",
+        "url": "",
+        "label": ""
+      },
+      {
+        "title": "প্ৰসংগ পুথি : The Evolution of Assamese Script : Mahendra Bora",
+        "url": "https://books.google.com/books?id=9scvAAAAIAAJ",
+        "label": "Google Books"
+      },
+      {
+        "title": "প্ৰসংগ পুথি : অসমীয়া লিপিৰ পৰিচয় : কনক চন্দ্ৰ চহৰীয়া",
+        "url": "",
+        "label": ""
+      }
+    ]
+  },
+  "BENDSC401T": {
+    "name": "পাশ্চাত্য সাহিত্যতত্ত্ব ও সমালোচনা",
+    "books": [
+      {
+        "title": "সুধাংশু শেখর তুঙ্গ- অ্যারিস্টটলের পয়েটিক্স তত্ত্ব ও ব্যাখ্যা, অশোক প্রকাশন।",
+        "url": "",
+        "label": ""
+      },
+      {
+        "title": "হীরেন চট্টোপাধ্যায়- সাহিত্যতত্ত্ব প্রাচ্য ও পাশ্চাত্য, দে'জ পাবলিশিং, কলকাতা।",
+        "url": "https://www.rokomari.com/book/139891/sahityototho-prachyo-o-pashchatyo?ref=rncl_8",
+        "label": "Book listing"
+      },
+      {
+        "title": "তপোধীর ভট্টাচার্য- প্রতীচ্যের সাহিত্যতত্ত্ব, দে'জ পাবলিশিং, কলকাতা।",
+        "url": "https://www.wafilife.com/%E0%A6%AA%E0%A7%8D%E0%A6%B0%E0%A6%A4%E0%A7%80%E0%A6%9A%E0%A7%8D%E0%A6%AF%E0%A7%87%E0%A6%B0-%E0%A6%B8%E0%A6%BE%E0%A6%B9%E0%A6%BF%E0%A6%A4%E0%A7%8D%E0%A6%AF-%E0%A6%A4%E0%A6%A4%E0%A7%8D%E0%A6%A4%E0%A7%8D%E0%A6%AC/pd/160567",
+        "label": "Book listing"
+      },
+      {
+        "title": "তপোধীর ভট্টাচার্য- আধুনিকতা পর্ব থেকে পর্বান্তর, পুস্তক বিপণি, কলকাতা।",
+        "url": "",
+        "label": ""
+      },
+      {
+        "title": "সাধনকুমার ভট্টাচার্য- এরিস্টটলের পয়েটিকস ও সাহিত্যতত্ত্ব, দে'জ পাবলিশিং, কলকাতা",
+        "url": "https://www.boierhaat.com/product/aristotle-er-poetics-o-sahityatattwa",
+        "label": "Book listing"
+      },
+      {
+        "title": "বিমলকুমার মুখোপাধ্যায়- সাহিত্য বিবেক, দে'জ পাবলিশিং, কলকাতা",
+        "url": "https://matribhasa.com/product/sahitya-bibek-bimal-kumar-mukhopadhyay/",
+        "label": "Book listing"
+      },
+      {
+        "title": "গৌরমোহন মুখোপাধ্যায়- বাংলা সাহিত্যে রোম্যান্টিসিজম, পত্রভারতী, কলকাতা।",
+        "url": "https://www.rokomari.com/book/81382/bangla-sahitye-romantisism",
+        "label": "Book listing"
+      },
+      {
+        "title": "নবেন্দু সেন (সম্পাদিত) – পাশ্চাত্য সাহিত্যতত্ত্ব ও সাহিত্যভাবনা, রত্নাবলী, কলকাতা।",
+        "url": "https://www.rokomari.com/book/316833/pashchattya-sahittyatattwa-o-sahittyabhabna",
+        "label": "Book listing"
+      },
+      {
+        "title": "শ্রীশ চন্দ্র দাশ -- সাহিত্যসন্দর্শন, দে'জ পাবলিশিং, কলকাতা",
+        "url": "https://www.rokomari.com/book/14211/shahitto-sondorshon",
+        "label": "Book listing"
+      }
+    ]
+  },
+  "BENDSC402T": {
+    "name": "বাংলার সামাজিক-সাংস্কৃতিক ইতিহাস",
+    "books": [
+      {
+        "title": "অতুল সুর – বাঙালীর নৃতাত্ত্বিক পরিচয়, বিশ্ববিদ্যা পরিচয়।",
+        "url": "https://www.rokomari.com/book/175223/vangalir-naitatvik-parichaya",
+        "label": "Book listing"
+      },
+      {
+        "title": "নীহাররঞ্জন রায়- বাঙ্গালীর ইতিহাস (আদিপর্ব), দে'জ পাবলিশিং, কলকাতা।",
+        "url": "https://www.google.co.kr/books/edition/B%C4%81%E1%B9%85g%C4%81l%C4%ABra_itih%C4%81sa/pUc40AEACAAJ?hl=en&sa=X&ved=2ahUKEwj_lKSEoPyXAxW5g4QIHfeuIhYQiqUDegQIChAN",
+        "label": "Google Books"
+      },
+      {
+        "title": "সুকুমার সেন- বঙ্গভূমিকা, পশ্চিমবঙ্গ বাংলা আকাদেমি।",
+        "url": "https://www.wafilife.com/%E0%A6%AC%E0%A6%99%E0%A7%8D%E0%A6%97-%E0%A6%AD%E0%A7%82%E0%A6%AE%E0%A6%BF%E0%A6%95%E0%A6%BE/pd/152302",
+        "label": "Book listing"
+      },
+      {
+        "title": "সুকুমার সেন- প্রাচীন বাংলা ও বাঙালী, বিশ্বভারতী গ্রন্থালয়, কলকাতা।",
+        "url": "",
+        "label": ""
+      },
+      {
+        "title": "সুকুমার সেন- মধ্যযুগের বাংলা ও বাঙালী, বিশ্ববিদ্যা সংগ্রহ।",
+        "url": "",
+        "label": ""
+      },
+      {
+        "title": "আহমদ শরীফ- বাঙালী ও বাংলাসাহিত্য (১ম ও২য় খণ্ড),নিউ এজ পাবলিকেশনস, ঢাকা।",
+        "url": "",
+        "label": ""
+      },
+      {
+        "title": "স্বপন বসু - বাংলায় নবচেতনার ইতিহাস, পুস্তক বিপণি, কলকাতা।",
+        "url": "https://www.rokomari.com/book/147662/banglai-nobochetonar-itihas",
+        "label": "Book listing"
+      },
+      {
+        "title": "বিনয় ঘোষ- বাংলার নবজাগৃতি, ওরিয়েন্ট লংম্যান, কলকাতা।",
+        "url": "https://boichitro.in/product/banglar-nabajagriti-by-binoy-ghosh/",
+        "label": "Book listing"
+      },
+      {
+        "title": "অতুল সুর – বাঙলা ও বাঙালীর বিবর্তন, সাহিত্যলোক, কলকাতা",
+        "url": "https://baatighar.com/shop/8186946729-46016",
+        "label": "Book listing"
+      },
+      {
+        "title": "বিনয় ঘোষ- বাংলার সামাজিক ইতিহাসের ধারা, দীপ প্রকাশন, কলকাতা",
+        "url": "https://baatighar.com/shop/9789389584998-41378",
+        "label": "Book listing"
+      },
+      {
+        "title": "স্বপন বসু- সংবাদ- সাময়িকপত্রে উনিশ শতকের বাঙালি সমাজ, পুস্তক বিপণি, কলকাতা",
+        "url": "",
+        "label": ""
+      }
+    ]
+  },
+  "BENDSC403T": {
+    "name": "বাংলা কল্পবিজ্ঞান, ফ্যান্টাসি ও গোয়েন্দা সাহিত্য",
+    "books": [
+      {
+        "title": "পার্থজিৎ গঙ্গোপাধ্যায়, গোয়েন্দা সাহিত্য, ব্যোমকেশ বক্সী ও অন্যান্য, একুশ শতক, কলকাতা।",
+        "url": "https://www.haritbooks.com/product/goyenda_sahitya_byomkesh_bakshi_o_onnanyo/",
+        "label": "Book listing"
+      },
+      {
+        "title": "সৌরভ বন্দ্যোপাধ্যায়, বাংলা সাহিত্যে কল্পবিজ্ঞান, বঙ্গীয় সাহিত্য সংসদ, কলকাতা।",
+        "url": "https://www.bangiyasahityasamsad.in/book?title=BANGLA-SAHITYE-KALPABIGYAN",
+        "label": "Book listing"
+      },
+      {
+        "title": "শ্রাবণী পাল- শরদিন্দু বন্দ্যোপাধ্যায় : জীবনী, সাহিত্য আকাদেমি, কলকাতা।",
+        "url": "",
+        "label": ""
+      },
+      {
+        "title": "সুকুমার সেন- ক্রাইম কাহিনীর ক্রান্তিকাল, আনন্দ পাবলিশার্স, কলকাতা।",
+        "url": "",
+        "label": ""
+      },
+      {
+        "title": "ক্ষেত্র গুপ্ত- শরদিন্দুর রহস্যভেদ , পত্রভারতী, কলকাতা।",
+        "url": "https://www.rokomari.com/book/227492/shorodindu-r-rohosyobhed",
+        "label": "Book listing"
+      },
+      {
+        "title": "সুকুমার সেন- ভুতের গল্প, আনন্দ পাবলিশার্স, কলকাতা।",
+        "url": "",
+        "label": ""
+      },
+      {
+        "title": "ক্ষেত্র গুপ্ত- সত্যজিতের সাহিত্য, প্রসঙ্গ ফেলুদা, শঙ্কু, অন্যান্য গল্প ও চিত্রনাট্য, অভিযান পাবলিশার্স, কলকাতা",
+        "url": "https://www.rokomari.com/book/264973/satyajiter-sahitya",
+        "label": "Book listing"
+      }
+    ]
+  },
+  "BENDSC404T": {
+    "name": "বাংলা অনুবাদে ভারতীয় সাহিত্য",
+    "books": [
+      {
+        "title": "আধুনিক ভারতীয় সাহিত্য- শান্তিরঞ্জন বন্দ্যোপাধ্যায়, দীপায়ণ, কলকাতা।",
+        "url": "",
+        "label": ""
+      },
+      {
+        "title": "অসিতকুমার বন্দ্যোপাধ্যায়- বাংলা সাহিত্যে বিদ্যাসাগর, দে'জ পাবলিশিং",
+        "url": "https://www.rokomari.com/book/69174/bangla-sahitte-bidhasagar",
+        "label": "Book listing"
+      },
+      {
+        "title": "কুমার বিষ্ণু দে- হৃদয়ের আলোছায়ায় বিশ শতকের পাঁচটি অসমীয়া কবিতা, স্কলার বুক সেলার অ্যান্ড পাবলিশার্স, কলকাতা",
+        "url": "",
+        "label": ""
+      },
+      {
+        "title": "S. Mahapatra: Reaching the Other Shore, The World of gopinath mohanty's Fiction, B R Publishing Corporation",
+        "url": "https://books.google.com/books?id=RMsvAAAAMAAJ",
+        "label": "Google Books"
+      },
+      {
+        "title": "তপোধীর ভট্টাচার্য- প্রতীচ্যের সাহিত্যতত্ত্ব, দে'জ পাবলিশিং, কলকাতা",
+        "url": "https://www.wafilife.com/%E0%A6%AA%E0%A7%8D%E0%A6%B0%E0%A6%A4%E0%A7%80%E0%A6%9A%E0%A7%8D%E0%A6%AF%E0%A7%87%E0%A6%B0-%E0%A6%B8%E0%A6%BE%E0%A6%B9%E0%A6%BF%E0%A6%A4%E0%A7%8D%E0%A6%AF-%E0%A6%A4%E0%A6%A4%E0%A7%8D%E0%A6%A4%E0%A7%8D%E0%A6%AC/pd/160567",
+        "label": "Book listing"
+      },
+      {
+        "title": "নীরাজনা মহন্ত বেজবরা- অনুবাদ : তত্ত্ব আরু প্রয়োগ (অসমিয়া), বনলতা, গুয়াহাটি।",
+        "url": "",
+        "label": ""
+      },
+      {
+        "title": "Praful D Kulkarni: The Dramatic World of Girish Karnad, Creative Books, Nanded",
+        "url": "https://creativepublicationsned.com/product/the-dramatic-world-of-girish-karnad/?utm_source=rss&utm_medium=rss&utm_campaign=the-dramatic-world-of-girish-karnad",
+        "label": "Book listing"
+      },
+      {
+        "title": "Jolly Das : Tracing Karnad's Theatrical Trajectory: An Integrated Approach to His Life and Creativity. New Delhi: Paragon, 2015.",
+        "url": "",
+        "label": ""
+      }
+    ]
+  },
+  "BENDSM401T": {
+    "name": "বাংলা লোকসাহিত্য ও লোকসংস্কৃতি",
+    "books": [
+      {
+        "title": "দুলাল চৌধুরী ও পল্লব সেনগুপ্ত (সম্পাদিত)- বাংলার লোকসংস্কৃতির বিশ্বকোষ, পুস্তক বিপণি, কলকাতা।",
+        "url": "https://www.rokomari.com/book/118715/লোকসংস্কৃতির-বিশ্বকোষ",
+        "label": "Book listing"
+      },
+      {
+        "title": "আশুতোষ ভট্টাচার্য- বাংলার লোকসাহিত্য (১ম খণ্ড), ক্যালকাটা বুক হাউস, কলকাতা।",
+        "url": "",
+        "label": ""
+      },
+      {
+        "title": "মযহারুল ইসলাম- ফোকলোর: পরিচিতি ও পঠন-পাঠন, বাংলা একাডেমী, ঢাকা।",
+        "url": "https://boibazar.com/book/folklor--poriceti-o-poton-paton",
+        "label": "Book listing"
+      },
+      {
+        "title": "আশরাফ সিদ্দিকী- লোকসাহিত্য (১ম ও ২য় খণ্ড) গতিধারা, ঢাকা।",
+        "url": "",
+        "label": ""
+      },
+      {
+        "title": "তুষার চট্টোপাধ্যায়- লোকসংস্কৃতি পাঠের ভূমিকা, দে'জ পাবলিশিং, কলকাতা।",
+        "url": "https://www.rokomari.com/book/69341/lokosongskti-pather-bhumika",
+        "label": "Book listing"
+      },
+      {
+        "title": "বরুণকুমার চক্রবর্তী- বাংলা লোকসাহিত্য চর্চার ইতিহাস,পুস্তক বিপণি, কলকাতা।",
+        "url": "",
+        "label": ""
+      },
+      {
+        "title": "পল্লব সেনগুপ্ত,- লোকসংস্কৃতির সীমানা ও স্বরূপ, পুস্তক বিপণি, কলকাতা।",
+        "url": "https://www.rokomari.com/book/147632/lokosongkritir-simana-o-sworup",
+        "label": "Book listing"
+      },
+      {
+        "title": "বুবুল শর্মা- বরাক উপত্যকার লৌকিক ঐতিহ্য, পুলি, শিলিগুড়ি।",
+        "url": "",
+        "label": ""
+      },
+      {
+        "title": "দীনেশচন্দ্র সেন সম্পাদিত – মৈমনসিংহ গীতিকা, প্রজ্ঞা বিকাশ, কলকাতা।",
+        "url": "https://www.rokomari.com/book/21306/moymonshing-gitika",
+        "label": "Book listing"
+      },
+      {
+        "title": "শহীদুর রহমান- ময়মনসিংহ গীতিকায় নারী চরিত্রের স্বরূপ, বাংলা একাডেমী, ঢাকা।",
+        "url": "https://www.rokomari.com/book/27889/moymonsingh-gitekay-nari-choriterer-shorup",
+        "label": "Book listing"
+      },
+      {
+        "title": "গুরুসদয় দত্ত- শ্রীহট্টের লোকসংগীত, কলিকাতা বিশ্ববিদ্যালয়।",
+        "url": "",
+        "label": ""
+      },
+      {
+        "title": "রমাকান্ত দাস ও অনির্বাণ দত্ত- বাংলার লোকনাট্য, নাট্যমঞ্চ ও অন্যান্য প্রসঙ্গ, ক্রিয়েটিভ পাবলিকেশন,",
+        "url": "",
+        "label": ""
+      },
+      {
+        "title": "অমর পাল ও দুলাল চৌধুরী (সম্পাদিত)- বাংলার লোকসঙ্গীত, পাঁচালি প্রকাশন, কলকাতা।",
+        "url": "",
+        "label": ""
+      },
+      {
+        "title": "ওয়াকিল আহমদ- বাংলা লোকসংগীতের ধারা, বাতায়ন প্রকাশন, ঢাকা।",
+        "url": "",
+        "label": ""
+      },
+      {
+        "title": "সঞ্জীব নাথ- বাংলার লোকনাট্য : স্বরূপ ও বৈশিষ্ট্য, অর্পণা বুক ডিস্ট্রিবিউটার্স, কলকাতা।",
+        "url": "",
+        "label": ""
+      }
+    ]
+  },
+  "PHIDSC401": {
+    "name": "Philosophy of Mind",
+    "books": [
+      {
+        "title": "Philosophy of Mind: Classical and Contemporary Readings, David Chalmers (ed.), Oxford, OUP, 2002.",
+        "url": "https://www.oup.com.au/books/higher-education/humanities-social-sciences/9780190640859",
+        "label": "Publisher"
+      },
+      {
+        "title": "G. Ryle, The Concept of Mind, Chapter-I",
+        "url": "https://books.google.com/books/about/The_Concept_of_Mind.html?id=YXN4AgAAQBAJ",
+        "label": "Google Books"
+      },
+      {
+        "title": "B. Williams, Problems of the Self.",
+        "url": "https://www.google.co.in/books/edition/_/CfeUAwAAQBAJ?sa=X&ved=2ahUKEwjt5aCK1o2YAxWmw8kDHZJEOZ8Q7_IDegQIDhAF",
+        "label": "Google Books"
+      },
+      {
+        "title": "Shaffer, J.A., Philosophy of Mind, Prentice Hall, India",
+        "url": "",
+        "label": ""
+      },
+      {
+        "title": "Ryle, G., Concept of Mind, Chapter-I",
+        "url": "https://books.google.com/books/about/The_Concept_of_Mind.html?id=YXN4AgAAQBAJ",
+        "label": "Google Books"
+      },
+      {
+        "title": "Chakraborty, D.K., Fundamental Questions of Epistemology and Metaphysics.",
+        "url": "",
+        "label": ""
+      },
+      {
+        "title": "Freud, Sigmund, The Ego and the Id., Standard edition, Vol. 19, Chapter I and II, Hogarth Press, London",
+        "url": "https://www.google.co.uk/books/edition/_/qXotygAACAAJ?hl=en&authuser=2&sa=X&ved=2ahUKEwiT54aHtdqYAxWKYkEAHfamBfQQre8FegQIDBAK",
+        "label": "Google Books"
+      },
+      {
+        "title": "Jung, Carl. (1959). Archetypes and the Collective Unconscious. Jung, Carl. The Development of Personality.",
+        "url": "https://www.google.co.in/books/edition/_/ZLPgBQAAQBAJ?sa=X&ved=2ahUKEwihhOb1l_OXAxWmRjABHYexATIQre8FegQIDxAK",
+        "label": "Google Books"
+      }
+    ]
+  },
+  "PHIDSC402": {
+    "name": "Comparative Religion I",
+    "books": [
+      {
+        "title": "Chatterjee, P.B., Comparative Religion. Calcutta University.",
+        "url": "",
+        "label": ""
+      },
+      {
+        "title": "Smart, Ninian. The Religious Experiences of Mankind. Charles Scribner's Sons. 1969.",
+        "url": "",
+        "label": ""
+      },
+      {
+        "title": "Bouquet, A.C. Comparative Religion: A Short Outline. Penguin Books. 1953 (Fourth Revised Edition)",
+        "url": "",
+        "label": ""
+      },
+      {
+        "title": "Das, Bhagawan. The Essential Unity of All Religion. Theosophical Publishing House. 1932.",
+        "url": "https://books.google.com/books?id=iPGblMjPxFEC&newbks=0",
+        "label": "Google Books"
+      },
+      {
+        "title": "Hick, John, An Interpretation of Religion, Macmillan, 2004.",
+        "url": "",
+        "label": ""
+      },
+      {
+        "title": "Hick, John, Philosophy of Religion, Prentice Hall. 1973.",
+        "url": "",
+        "label": ""
+      },
+      {
+        "title": "William, James. The Varieties of Religious Experience. Longmans, Green & Co. 1922.",
+        "url": "https://archive.org/stream/the-varieties-of-religious-experience_202109/The%20Varieties%20of%20Religious%20Experience_djvu.txt",
+        "label": "Archive.org"
+      },
+      {
+        "title": "Radhakrishnan, S., Hindu View of Life. Allen & Unwin. 1949.",
+        "url": "https://www.google.com.au/books/edition/The_Hindu_View_of_Life/JsXLTDOwHSsC?sa=X&ved=2ahUKEwjTv5O_082YAxWpk2oFHTAzAT4QiqUDegQIDRAJ",
+        "label": "Google Books"
+      },
+      {
+        "title": "Mashi, Y. A Comparative Study of Religion. Motilal Banarsidass. 1993.",
+        "url": "https://books.google.com/books?id=8E-DSnG_8KYC",
+        "label": "Google Books"
+      },
+      {
+        "title": "Tagore, Rabindranath., The Religion of Man. Allen & Unwin. 1922.",
+        "url": "https://www.google.at/books/edition/The_Religion_of_Man/jGkZ0QEACAAJ?sa=X&ved=2ahUKEwiHw-S4laWXAxVGvokEHWvoCKcQiKUDegQIDBAI",
+        "label": "Google Books"
+      }
+    ]
+  },
+  "PHIDSC403": {
+    "name": "Philosophy of M. K. Gandhi",
+    "books": [
+      {
+        "title": "Iyer, Raghavan (ed.), The Essential Writings of Mahatma Gandhi, Oxford Univ. Press, India 1991. (Relevant Portions)",
+        "url": "https://www.google.com.sg/books/edition/_/BVmgAAAAMAAJ?hl=en&sa=X&ved=2ahUKEwjHx6j9zfOXAxXYjIkEHdCoMPEQre8FegQIDhAN",
+        "label": "Google Books"
+      },
+      {
+        "title": "Iyer, Raghavan, The Moral and Political Thought of Mahatma Gandhi, Oxford Univ. Press India. (Relevant portions)",
+        "url": "",
+        "label": ""
+      },
+      {
+        "title": "Datta, D.M., The Philosophy of Mahatma Gandhi, Calcutta University.",
+        "url": "",
+        "label": ""
+      },
+      {
+        "title": "Dalton, Dennis, Power of Gandhi: Non-Violence in Action",
+        "url": "",
+        "label": ""
+      },
+      {
+        "title": "Pieterse, Jan Nederveen & Parekh Bhikhu The Decolonization of Imagination",
+        "url": "https://books.google.com/books?id=bHZnAAAAMAAJ",
+        "label": "Google Books"
+      },
+      {
+        "title": "Radhakrishnan, Mahatma Gandhi: Essays and Reflections.",
+        "url": "https://books.google.com/books?id=QKqbDwAAQBAJ",
+        "label": "Google Books"
+      },
+      {
+        "title": "M. K. Gandhi, My Experiments with Truth, Navajivan Publications.",
+        "url": "https://archive.org/stream/ghs3.autobiographyros0000maha/ghs3.autobiographyros0000maha_djvu.txt",
+        "label": "Archive.org"
+      },
+      {
+        "title": "The Collected Works of Mahatma Gandhi.",
+        "url": "https://www.gujaratvidyapith.org/extension/cwmg",
+        "label": "Book listing"
+      }
+    ]
+  },
+  "PHIDSC404": {
+    "name": "Phenomenology and Existentialism",
+    "books": [
+      {
+        "title": "Herbert Spiegelberg: Phenomenological Movement: A Historical Introduction Vol. I & II (Relevant portions on Specific topics) The Haque, Martinus Nijhoff, 1965.",
+        "url": "https://www.google.ca/books/edition/_/b-kPAQAAIAAJ?hl=en&sa=X&ved=2ahUKEwiUpq6lwc6YAxWgGlkFHZnDMnQQre8FegQIERAK",
+        "label": "Google Books"
+      },
+      {
+        "title": "Robert Solomon: From Rationalism to Existentialism Harpepr [sic] and Row Publishers, 1972",
+        "url": "",
+        "label": ""
+      },
+      {
+        "title": "Thomas Flynn: Existentialism: A Very Short Introduction",
+        "url": "",
+        "label": ""
+      },
+      {
+        "title": "M.K. Bhadra: Critical Survey of Phenomenology & Existentialism, ICPR, New Delhi.",
+        "url": "",
+        "label": ""
+      },
+      {
+        "title": "Moran, Dermot: Edmund Husserl: Founder of Phenomenology.",
+        "url": "https://books.google.com/books?id=eJrdpI-NynoC&source=gbs_citations_module_r&cad=2",
+        "label": "Google Books"
+      },
+      {
+        "title": "Moran, Dermot: Introduction to Phenomenology, UK: Routledge.",
+        "url": "https://www.routledge.com/Introduction-to-Phenomenology/Moran/p/book/9780415183734",
+        "label": "Publisher"
+      },
+      {
+        "title": "Zahavi, Dan: Husserl's Phenomenology, Stanford University Press.",
+        "url": "https://www.google.co.in/books/edition/Husserl_s_phenomenology/kdVqnnJXVoMC?sa=X&ved=2ahUKEwj52NLH-uWXAxXyjokEHdY5IT0QiKUDegQIDhAQ",
+        "label": "Google Books"
+      },
+      {
+        "title": "Merleau-Ponty: Phenomenology of Perception",
+        "url": "",
+        "label": ""
+      },
+      {
+        "title": "Jean-Paul Sartre: Transcendence of the Ego, Rutledge [sic], London.",
+        "url": "https://play.google.com/store/books/details/Jean_Paul_Sartre_The_Transcendence_of_the_Ego?id=HOB_AgAAQBAJ",
+        "label": "Google Play"
+      },
+      {
+        "title": "Jean-Paul Sartre: Existentialism and Humanism",
+        "url": "",
+        "label": ""
+      },
+      {
+        "title": "Geoffrey C1ive [sic] (ed): The Philosophy of Nietzsche, Meridian Publication, USA.",
+        "url": "",
+        "label": ""
+      },
+      {
+        "title": "M. Buber: I & Thou",
+        "url": "",
+        "label": ""
+      },
+      {
+        "title": "James Mundackle: Man in Dialogue",
+        "url": "",
+        "label": ""
+      },
+      {
+        "title": "Franson Manjali (Ed): Nietzsche: Philologist, Philosopher and Cultural Critic, Allied Publishers.",
+        "url": "",
+        "label": ""
+      },
+      {
+        "title": "Martin Heidegger: Being and Time",
+        "url": "https://www.google.co.in/books/edition/Being_and_Time/0351VlMDqGEC?sa=X&ved=2ahUKEwiFmfW9gueXAxVKkYkEHTuhHVwQiqUDegQIEhAC",
+        "label": "Google Books"
+      },
+      {
+        "title": "Maurice Friedman: Martin Buber: The Life of Dialogue, Routledge",
+        "url": "https://www.google.fr/books/edition/_/OVxg4iroKUsC?sa=X&ved=2ahUKEwiXkJj2lZKYAxUq1ckDHWNFB2MQre8FegQIDxAI",
+        "label": "Google Books"
+      }
+    ]
+  },
+  "PHIDSM401": {
+    "name": "Philosophy of Religion",
+    "books": [
+      {
+        "title": "Hick, J., Philosophy of Religion, Prentice Hall.",
+        "url": "https://books.google.com/books/about/Philosophy_of_Religion.html?id=jGFdzwEACAAJ",
+        "label": "Google Books"
+      },
+      {
+        "title": "Hick, J., (ed.), Classical and Contemporary Readings.",
+        "url": "",
+        "label": ""
+      },
+      {
+        "title": "Hick, J., An Interpretation of Religion.",
+        "url": "",
+        "label": ""
+      },
+      {
+        "title": "Caird, J., Philosophy of Religion.",
+        "url": "",
+        "label": ""
+      },
+      {
+        "title": "Ranganatha, Swami, Science and Religion, Ramkrishna Mission.",
+        "url": "https://books.google.co.in/books?id=0XP9FSue39oC&source=gbs_navlinks_s",
+        "label": "Google Books"
+      },
+      {
+        "title": "Radhakrihnan [sic], S., Science, Religion and Culture.",
+        "url": "",
+        "label": ""
+      },
+      {
+        "title": "Selected portions from the works of Vivekananda, Sri Aurobindo, Gandhi M.K., Tagore and Krishnamurti.",
+        "url": "",
+        "label": ""
+      },
+      {
+        "title": "Tillich, P., Dynamics of Faith, Allen and Unwin",
+        "url": "https://books.google.com/books?id=aA7EuFYk6UMC",
+        "label": "Google Books"
+      }
+    ]
+  },
+  "POLDSC401T": {
+    "name": "Public Policy and Administration in India",
+    "books": [
+      {
+        "title": "Datta, B. (2021). Public Policy: Concept, Theory and Practice. Oxford University Press.",
+        "url": "",
+        "label": ""
+      },
+      {
+        "title": "Devarajan, S., Khemani, S., & Walton, M. (Eds.). (2020). Handbook of Public Policy in India: Theory, Politics, and Practice. Oxford University Press.",
+        "url": "",
+        "label": ""
+      },
+      {
+        "title": "Shukla, A. (2021). Decentralization and Local Governance in India: Lessons for Developing Countries. Cambridge University Press.",
+        "url": "",
+        "label": ""
+      },
+      {
+        "title": "Srivastava, V. (2022). Public Finance: Principles and Practice. Pearson.",
+        "url": "",
+        "label": ""
+      },
+      {
+        "title": "Jha, N. (2021). Public Administration in India: Institutions and Issues. Routledge.",
+        "url": "",
+        "label": ""
+      },
+      {
+        "title": "Khera, R. (2019). The Right to Education in India: The Importance of Enforceability. Oxford University Press.",
+        "url": "",
+        "label": ""
+      },
+      {
+        "title": "Kaur, R. (2020). Health Policy and Politics in India: Lessons from Global Experiences. Springer.",
+        "url": "",
+        "label": ""
+      },
+      {
+        "title": "Chandrashekhar, C. P. (2019). The Right to Food and Food Security in India. Oxford University Press.",
+        "url": "",
+        "label": ""
+      },
+      {
+        "title": "Deshpande, S. (2020). Employment Guarantee in India: Political Economy and Public Policy. Oxford University Press.",
+        "url": "",
+        "label": ""
+      },
+      {
+        "title": "Thakur, R. (2020). Right to Information in India: Reconceptualizing the Architecture for Accountability. Oxford University Press.",
+        "url": "",
+        "label": ""
+      }
+    ]
+  },
+  "POLDSC402T": {
+    "name": "Modern Political Analysis",
+    "books": [
+      {
+        "title": "Dahl, R. A. (2015). Modern Political Analysis (8th ed.). Pearson.",
+        "url": "https://books.google.com/books/about/Modern_Political_Analysis.html?id=f60gAQAAIAAJ",
+        "label": "Google Books"
+      },
+      {
+        "title": "Easton, D. (2018). The Political System: An Inquiry into the State of Political Science (3rd ed.). University of Chicago Press.",
+        "url": "https://www.google.com.au/books/edition/The_Political_System/dvZhQgAACAAJ?hl=en&sa=X&ved=2ahUKEwiDr_3ggOGYAxXF4TgGHZzTBuMQiqUDegQIHxAC",
+        "label": "Google Books"
+      },
+      {
+        "title": "Almond, G. A., & Powell, G. B. (2016). Comparative Politics Today: A World View (12th ed.). Pearson.",
+        "url": "",
+        "label": ""
+      },
+      {
+        "title": "Simon, H. A. (1997). Administrative Behavior: A Study of Decision-Making Processes in Administrative Organizations (4th ed.). Free Press.",
+        "url": "https://www.google.pl/books/edition/Administrative_behavior_a_study_of_decis/jmzWLn8pBKUC?hl=en&sa=X&ved=2ahUKEwjE15OE0aeXAxXYkokEHdbzH0YQiKUDegQIHRAK",
+        "label": "Google Books"
+      },
+      {
+        "title": "Heywood, A. (2017). Political Theory: An Introduction (4th ed.). Palgrave Macmillan.",
+        "url": "",
+        "label": ""
+      },
+      {
+        "title": "Dunn, J. (2018). Modern Political Thought: A Reader (2nd ed.). Oxford University Press.",
+        "url": "",
+        "label": ""
+      },
+      {
+        "title": "Sabine, G. H., & Thorson, T. L. (2017). A History of Political Theory (6th ed.). Cengage Learning.",
+        "url": "https://books.google.com/books?id=KiFOwQKf4PsC&newbks=0",
+        "label": "Google Books"
+      },
+      {
+        "title": "Ball, T., & Dagger, R. (Eds.). (2018). Political Ideologies and the Democratic Ideal (10th ed.). Pearson.",
+        "url": "",
+        "label": ""
+      },
+      {
+        "title": "O'Neil, P. H., Rogowski, R., & Lieberman, R. C. (2018). Essentials of Comparative Politics (6th ed.). W. W. Norton & Company.",
+        "url": "",
+        "label": ""
+      },
+      {
+        "title": "Bevir, M. (2013). The SAGE Handbook of Governance. SAGE Publications.",
+        "url": "https://www.sagepub.com/shop/buy-a-book/the-sage-handbook-of-governance-1-233053",
+        "label": "Publisher"
+      }
+    ]
+  },
+  "POLDSC403T": {
+    "name": "India's Foreign Policy in a Globalizing World",
+    "books": [
+      {
+        "title": "Pant, H. V. (2021). India's Foreign Policy: A Short Introduction. Oxford University Press.",
+        "url": "",
+        "label": ""
+      },
+      {
+        "title": "Malik, M. S. (2020). India and the United States: Estranged Democracies, 1941-1991. Cambridge University Press.",
+        "url": "",
+        "label": ""
+      },
+      {
+        "title": "Pant, H. V. (2021). India-China Relations: The Border Issue and Beyond. Routledge.",
+        "url": "",
+        "label": ""
+      },
+      {
+        "title": "Chellaney, B. (2021). Asian Juggernaut: The Rise of China, India, and Japan. HarperCollins.",
+        "url": "",
+        "label": ""
+      },
+      {
+        "title": "Ganguly, S. (2021). India and Its Neighbours: Conflict and Cooperation. Cambridge University Press.",
+        "url": "",
+        "label": ""
+      },
+      {
+        "title": "Singh, S. P. (2020). India's Look East Policy and Act East Policy: Continuity and Change. Routledge.",
+        "url": "",
+        "label": ""
+      },
+      {
+        "title": "Bajpai, K., & Pant, H. V. (Eds.). (2020). India's Foreign Policy: Coping with the Changing World. Oxford University Press.",
+        "url": "",
+        "label": ""
+      },
+      {
+        "title": "Chari, P. R., & Cheema, P. S. (Eds.). (2018). India's Foreign Policy: Dilemmas of Developing State. Oxford University Press.",
+        "url": "",
+        "label": ""
+      },
+      {
+        "title": "Panagariya, A. (2021). India and the WTO. Oxford University Press.",
+        "url": "",
+        "label": ""
+      },
+      {
+        "title": "Medcalf, R., & Roy, S. (Eds.). (2020). India and the Asia-Pacific: Strategic, Geopolitical, and Economic Implications. Oxford University Press.",
+        "url": "",
+        "label": ""
+      }
+    ]
+  },
+  "POLDSM401T": {
+    "name": "Introduction to International Relations",
+    "books": [
+      {
+        "title": "Baylis, J., Smith, S., & Owens, P. (2017). The Globalization of World Politics: An Introduction to International Relations. Oxford University Press.",
+        "url": "https://www.oup.com.au/books/higher-education/politics/9780192898142",
+        "label": "Publisher"
+      },
+      {
+        "title": "Goldstein, J., & Pevehouse, J. (2019). International Relations. Pearson.",
+        "url": "",
+        "label": ""
+      },
+      {
+        "title": "Burchill, S., Linklater, A., Devetak, R., Donnelly, J., Nardin, T., & Paterson, M. (2017). Theories of International Relations. Palgrave Macmillan.",
+        "url": "https://www.google.com.gh/books/edition/Theories_of_International_Relations/wgzIQgAACAAJ?sa=X&ved=2ahUKEwi3udbu1t2YAxXtlIkEHZm7NH8QiKUDegQIERAE",
+        "label": "Google Books"
+      },
+      {
+        "title": "Dunne, T., Kurki, M., & Smith, S. (2017). International Relations Theories: Discipline and Diversity. Oxford University Press.",
+        "url": "https://www.google.fi/books/edition/_/r-oIEQAAQBAJ?sa=X&ved=2ahUKEwiwlvyIx5iXAxWUTjABHZebAOUQ7_IDegQICxAC",
+        "label": "Google Books"
+      },
+      {
+        "title": "Morgenthau, H. J. (2016). Politics among Nations: The Struggle for Power and Peace. McGraw-Hill Education.",
+        "url": "",
+        "label": ""
+      },
+      {
+        "title": "Waltz, K. N. (2010). Theory of International Politics. Waveland Press.",
+        "url": "https://www.google.co.in/books/edition/Theory_of_International_Politics/OaMfAAAAQBAJ?sa=X&ved=2ahUKEwijypSY4_yXAxXAVTABHZcKOFQQiKUDegQIERAQ",
+        "label": "Google Books"
+      },
+      {
+        "title": "Keohane, R. O., & Nye, J. S. (2020). Power and Interdependence: World Politics in Transition. Longman.",
+        "url": "https://books.google.co.cr/books?id=VG8kAQAAIAAJ&source=gbs_book_other_versions_r&cad=4",
+        "label": "Google Books"
+      },
+      {
+        "title": "Mearsheimer, J. J. (2014). The Tragedy of Great Power Politics. W. W. Norton & Company.",
+        "url": "https://books.google.com/books?id=i7EXnwEACAAJ",
+        "label": "Google Books"
+      },
+      {
+        "title": "Slaughter, A.-M. (2017). The Chessboard and the Web: Strategies of Connection in a Networked World. Yale University Press.",
+        "url": "https://drupal.yalebooks.yale.edu/book/9780300234664/chessboard-and-web",
+        "label": "Publisher"
+      },
+      {
+        "title": "Jervis, R. (2017). Perception and Misperception in International Politics: New Edition. Princeton University Press.",
+        "url": "https://books.google.com/books?id=3QlsDQAAQBAJ",
+        "label": "Google Books"
+      },
+      {
+        "title": "Mazumder, Narayan C. (2020). International Relations. Amardeep Publications",
+        "url": "",
+        "label": ""
+      }
+    ]
+  }
+}

@@ -1,3 +1,4 @@
+import { ReadingDirectory } from "@/components/Sem7Readings";
 import { ArrowDown, ArrowRight, LibraryBig, FileText } from "lucide-react";
 import "@/app/notes/notes.css";
 import Library from "./Library";
@@ -41,6 +42,7 @@ export default async function NotesPage() {
         <nav aria-label="Jump to semester" className="mt-4 flex flex-wrap gap-2 text-sm font-bold">
           <a href="#semester-2" className="notes-button notes-primary"><LibraryBig size={18} aria-hidden="true" />Semester 2<span className="hidden sm:inline">sources</span> <ArrowDown size={16} aria-hidden="true" /></a>
           <a href="#semester-7" className="notes-button"><FileText size={18} aria-hidden="true" />Semester 7<span className="hidden sm:inline">AI PDFs</span> <ArrowDown size={16} aria-hidden="true" /></a>
+          <a href="#semester-7-readings" className="notes-button">Semester 7 readings <ArrowDown size={16} aria-hidden="true" /></a>
         </nav>
         <h2 id="semester-2" className="mt-8 scroll-mt-24 text-xl font-bold">Semester 2 Notes Library</h2>
         <p className="mt-2 text-sm leading-relaxed">
@@ -55,6 +57,7 @@ export default async function NotesPage() {
           covered: sem2UnitsCovered(p), units: p.units.length, count: p.resources.length,
           kinds: formats.filter(k => p.resources.some(r => formatOf(r) === k)),
         }))} />
+        <ReadingDirectory />
         <h2 id="semester-7" className="mt-8 scroll-mt-24 text-xl font-bold">7th Semester Notes</h2>
         <p className="mt-2 text-sm leading-relaxed" style={{ color: "var(--color-text-muted)" }}>
           AI-generated PDFs for all 20 units of the 7th semester — {total} pages across 4 papers.

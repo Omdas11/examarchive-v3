@@ -1,3 +1,4 @@
+import { ReadingLink, ReadingNotice } from "@/components/Sem7Readings";
 import { SyllabusReader } from "@/components/CaptchaSyllabusDownloadButton";
 import { splitIntoBullets } from "@/lib/syllabus-bullets";
 import type { Metadata } from "next";
@@ -537,10 +538,12 @@ export default async function SyllabusPaperPage({ params }: PageProps) {
             {suggestedReadings.length > 0 && (
               <section className="rounded-2xl border border-outline-variant/40 bg-surface px-4 py-4">
                 <h2 className="text-lg font-semibold text-on-surface">Suggested Readings</h2>
+                <ReadingNotice code={canonicalCode} />
                 <ol className="mt-3 list-decimal space-y-1.5 pl-5 text-sm text-on-surface-variant">
                   {suggestedReadings.map((reading, i) => (
                     <li key={i} className="break-words leading-relaxed" lang={isBengali(reading) ? "bn" : undefined}>
                       {reading}
+                      <ReadingLink code={canonicalCode} title={reading} />
                     </li>
                   ))}
                 </ol>
