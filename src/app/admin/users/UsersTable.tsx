@@ -184,7 +184,9 @@ export default function UsersTable({ users, currentAdminId, currentAdminRole }: 
             ),
           );
         }
-
+        if (typeof saved.showEmail === "boolean") {
+          setShowEmail(saved.showEmail);
+        }
       }
     } catch {
       // Corrupt prefs are ignored; defaults apply.
@@ -197,7 +199,7 @@ export default function UsersTable({ users, currentAdminId, currentAdminRole }: 
     try {
       localStorage.setItem(
         TABLE_PREFS_KEY,
-        JSON.stringify({ hidden: [...hiddenColumns] }),
+        JSON.stringify({ hidden: [...hiddenColumns], showEmail }),
       );
     } catch {
       // Storage full/blocked — the view still works for this session.
